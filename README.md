@@ -6,7 +6,7 @@
 
 **tube** is a maintained version of the original [TizenTube](https://github.com/reisxd/TizenTube) by Reis Can. One userscript for Samsung Tizen and for Android TV, Google TV, Fire TV and other smart TVs.
 
-The GitHub module name stays `whoisjayd/TizenTube`. That is the install id. The app on the TV is **tube**. Samsung and Android are both version 2.2.0. Moving from an older install is covered in [MIGRATION.md](./MIGRATION.md).
+The GitHub module name stays `whoisjayd/TizenTube`. That is the install id. The app on the TV is **tube**. Samsung and Android are both version 2.3.0. Moving from an older install is covered in [MIGRATION.md](./MIGRATION.md).
 
 ## Install
 

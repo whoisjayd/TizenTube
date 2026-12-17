@@ -62,7 +62,7 @@ Download the APK from this repo's Releases and sideload it.
 - `cobalt-arm64.apk` for 64-bit devices. This is the one for almost every Android TV, Google TV and Fire TV from the last several years.
 - `cobalt-arm.apk` for 32-bit devices.
 
-The player package is `io.gh.reisxd.tizentube.cobalt` and it reports version 2.2.0, the same version as the Samsung app. It loads the userscript from this repository, not from the upstream npm package. The signature is this fork's, so uninstall an official TizenTube Cobalt install before installing this one. The name on the Android home screen stays TizenTube.
+The player package is `io.gh.reisxd.tizentube.cobalt` and it reports version 2.3.0, the same version as the Samsung app. It loads the userscript from this repository, not from the upstream npm package. The signature is this fork's, so uninstall an official TizenTube Cobalt install before installing this one. The name on the Android home screen stays TizenTube.
 
 The in-app updater reads this repository's latest release and installs the `cobalt-arm64.apk` or `cobalt-arm.apk` that matches the TV when the release tag is newer than 2.2.0. That works over a universal install too, because all of the APKs share one signature.
 
