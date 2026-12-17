@@ -9,7 +9,7 @@ import checkForUpdates from './features/updater.js';
 import { startUpdate } from './features/updateDownload.js';
 import { t } from './translations/t.js';
 import { rememberSpeedForCurrentChannel } from './utils/channelSpeed.js';
-import { requestNextAndNavigateChannel, getFeedbackPanelTokens, sendFeedbackToken } from './utils/innerTubeCalls.js';
+import { requestNextAndNavigateChannel, getFeedbackPanelTokens, sendFeedbackToken, setSubscription } from './utils/innerTubeCalls.js';
 import qrcode from 'qrcode-generator';
 import { exportSettings } from './utils/settingsBackup.js';
 import showGuideSettings from './ui/sidebarModification.js';
@@ -303,6 +303,15 @@ function customAction(action, parameters) {
             hideVideoLocally(parameters.videoId);
             showToast('TizenTube', t('toasts.videoHidden'));
             break;
+        case 'SUBSCRIBE':
+        case 'UNSUBSCRIBE': {
+            const subscribe = action === 'SUBSCRIBE';
+            setSubscription(parameters.id, subscribe).then(
+                () => showToast('TizenTube', t(subscribe ? 'toasts.subscribed' : 'toasts.unsubscribed', { name: parameters.name || parameters.id })),
+                () => showToast('TizenTube', t('toasts.subscriptionFailed'))
+            );
+            break;
+        }
         case 'SHARE_VIDEO':
             showShareQr(parameters.videoId);
             break;
