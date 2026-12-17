@@ -36,6 +36,10 @@ Install steps, proxy packages and the developer-mode IP are in the [installation
 
 Previews, DeArrow and the layout stay on when their settings are on, including 1 GB boxes. The device budget only limits cache size and how many requests run at once.
 
+## Language
+
+tube's own interface (settings, toasts and menus) is English only. YouTube's pages, titles and subtitles still follow your YouTube language. See [MIGRATION.md](./MIGRATION.md) for why the other languages were removed.
+
 ## Development
 
 ```sh

@@ -52,3 +52,7 @@ Push a tag `v*.*.*` matching `package.json`. The release workflow copies that ve
 A release still publishes the userscript and the APKs if the widget step fails.
 
 Stay on the current majors. Babel 8, Rollup 4 and a newer Express are untested on Tizen 3 (Chrome 47) and Cobalt.
+
+## Interface text
+
+All text that tube shows lives in `mods/translations/en.js`, and `mods/translations/t.js` looks it up with `t('dotted.key', { name: value })`. There is only one language, so a new string is one entry in `en.js`. A key ending in `_one` and `_other` is chosen by `count`. A missing key shows the key itself, and a test fails if source code uses a key that `en.js` does not have.
