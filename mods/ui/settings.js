@@ -691,6 +691,33 @@ export default function modernUI(update, parameters) {
                     value: 'hideShortsOnHome'
                 },
                 {
+                    name: t('settings.options.uiSettings.options.resumeLocally'),
+                    icon: 'PLAY_CIRCLE',
+                    value: 'resumeLocally'
+                },
+                {
+                    name: t('settings.options.uiSettings.options.speedCycleKey'),
+                    icon: 'SLOW_MOTION_VIDEO',
+                    value: 'speedCycleKey'
+                },
+                {
+                    name: t('settings.options.uiSettings.options.seekButtons.title'),
+                    icon: 'TIMER',
+                    value: null,
+                    menuId: 'tt-seek-buttons',
+                    menuHeader: {
+                        title: t('settings.options.uiSettings.options.seekButtons.title'),
+                        subtitle: t('settings.options.uiSettings.options.seekButtons.subtitle')
+                    },
+                    options: [0, 5, 10, 30, 60].map((seconds) => ({
+                        name: seconds === 0
+                            ? t('settings.options.uiSettings.options.seekButtons.off')
+                            : t('settings.options.time.seconds', { count: seconds }),
+                        key: 'seekButtonSeconds',
+                        value: seconds
+                    }))
+                },
+                {
                     name: t('settings.options.uiSettings.options.pauseWhenHidden'),
                     icon: 'TV',
                     value: 'pauseWhenHidden'

@@ -30,3 +30,5 @@ import "./features/autoFrameRate.js";
 import "./ui/clock.js";
 import "./features/playbackExtras.js";
 import "./features/pauseWhenHidden.js";
+import "./features/localResume.js";
+import "./features/remoteKeys.js";
