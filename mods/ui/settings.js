@@ -671,6 +671,11 @@ export default function modernUI(update, parameters) {
                     value: 'enableHideWatchedVideos'
                 },
                 {
+                    name: t('settings.options.uiSettings.options.sidebarRefresh'),
+                    icon: 'REFRESH',
+                    value: 'showSidebarRefresh'
+                },
+                {
                     name: t('settings.options.uiSettings.options.screenDimming.title'),
                     icon: 'EYE_OFF',
                     value: null,

@@ -27,10 +27,10 @@ export default function resolveCommand(cmd, _) {
 // Patch resolveCommand to be able to change TizenTube settings
 
 // The sidebar's Shorts entry carries a reelWatchEndpoint that the client runs as soon as
-// the entry is focused, so just moving past it opens the Shorts player. Hold the command
-// back and run it when OK is pressed on the entry. The client resolves the reel command
+// the entry is focused, so just moving past it opens the Shorts player. The Refresh entry
+// would reload the app the same way. Hold such commands back and run them when OK is pressed. The client resolves the reel command
 // again while opening it, so replayUntil lets those nested calls through.
-let pendingShortsCommand = null;
+let pendingHeldCommand = null;
 let selectListenerAdded = false;
 let replayUntil = 0;
 
@@ -38,20 +38,22 @@ function guardShortsKeys() {
     if (selectListenerAdded) return;
     selectListenerAdded = true;
     window.addEventListener('keydown', (e) => {
-        if (e.keyCode === 13 && pendingShortsCommand) {
-            const pending = pendingShortsCommand;
-            pendingShortsCommand = null;
+        if (e.keyCode === 13 && pendingHeldCommand) {
+            const pending = pendingHeldCommand;
+            pendingHeldCommand = null;
             replayUntil = Date.now() + 3000;
             setTimeout(pending, 150);
         } else if (e.keyCode !== 13) {
-            pendingShortsCommand = null;
+            pendingHeldCommand = null;
             replayUntil = 0;
         }
     }, true);
 }
 
-function isShortsPivotCommand(cmd) {
-    return cmd?.reelWatchEndpoint?.watchEndpointSource === 'REEL_WATCH_ENDPOINT_SOURCE_SHORTS_PIVOT_BAR';
+// Sidebar entries whose command must wait for OK instead of running on focus.
+function isHeldCommand(cmd) {
+    return cmd?.reelWatchEndpoint?.watchEndpointSource === 'REEL_WATCH_ENDPOINT_SOURCE_SHORTS_PIVOT_BAR'
+        || cmd?.customAction?.action === 'REFRESH_HOME';
 }
 
 export function patchResolveCommand() {
@@ -61,8 +63,8 @@ export function patchResolveCommand() {
 
             const ogResolve = window._yttv[key].instance.resolveCommand;
             window._yttv[key].instance.resolveCommand = function (cmd, _) {
-                if (isShortsPivotCommand(cmd) && Date.now() > replayUntil) {
-                    pendingShortsCommand = () => ogResolve.call(this, cmd, _);
+                if (isHeldCommand(cmd) && Date.now() > replayUntil) {
+                    pendingHeldCommand = () => ogResolve.call(this, cmd, _);
                     return true;
                 }
                 if (!cmd) return ogResolve.call(this, cmd, _);
@@ -242,6 +244,9 @@ function customAction(action, parameters) {
             document.dispatchEvent(kE);
 
             document.querySelector('video').currentTime = parameters.time;
+            break;
+        case 'REFRESH_HOME':
+            resolveCommand({ signalAction: { signal: 'RELOAD_PAGE' } });
             break;
         case 'TT_SETTINGS_SHOW':
             modernUI();

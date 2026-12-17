@@ -2,6 +2,7 @@ import { configChangeEmitter, configRead, configWrite } from "../config.js";
 import getCommandExecutor from "./customCommandExecution.js";
 import { GuideEntryRenderer } from "./ytUI.js";
 import { guideEntryKey } from "../utils/guideEntry.js";
+import { t } from "../translations/t.js";
 
 const origParse = JSON.parse;
 JSON.parse = function () {
@@ -92,6 +93,11 @@ JSON.parse = function () {
             });
             r.items[0].guideSectionRenderer.items = orderedItems;
         }
+    }
+
+    if (configRead('showSidebarRefresh') && r?.items?.[0]?.guideSectionRenderer && Array.isArray(r.items[0].guideSectionRenderer.items)) {
+        // Added after ordering, so it always sits last. It has no browse id, so sorting and hiding ignore it.
+        r.items[0].guideSectionRenderer.items.push(GuideEntryRenderer(t('sidebar.refresh'), { customAction: { action: 'REFRESH_HOME' } }, 'REFRESH'));
     }
 
     const disabledSidebarContents = configRead('disabledSidebarContents');
