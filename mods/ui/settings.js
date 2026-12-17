@@ -1,6 +1,6 @@
 import { configRead } from '../config.js';
 import { showModal, buttonItem, overlayPanelItemListRenderer, scrollPaneRenderer, overlayMessageRenderer, QrCodeRenderer } from './ytUI.js';
-import qrcode from 'qrcode-npm';
+import qrcode from 'qrcode-generator';
 import { t } from 'i18next';
 import resolveCommand from '../resolveCommand.js';
 
@@ -80,7 +80,7 @@ export default function modernUI(update, parameters) {
                 }
             ].map((option) => {
                 if (!qrcodes[option.name]) {
-                    const qr = qrcode.qrcode(6, 'H');
+                    const qr = qrcode(6, 'H');
                     qr.addData(option.link);
                     qr.make();
 
