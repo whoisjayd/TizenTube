@@ -318,6 +318,11 @@ export default function modernUI(update, parameters) {
                     name: t('settings.options.misc.options.longPress'),
                     value: 'enableLongPress'
                 },
+                buttonItem(
+                    { title: t('settings.options.backup.title'), subtitle: t('settings.options.backup.subtitle') },
+                    { icon: 'SETTINGS' },
+                    [{ customAction: { action: 'SHOW_SETTINGS_BACKUP' } }]
+                ),
                 {
                     name: t('settings.options.misc.options.shorts'),
                     icon: 'YOUTUBE_SHORTS_FILL_24',

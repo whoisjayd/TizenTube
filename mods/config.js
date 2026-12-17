@@ -1,7 +1,7 @@
 // Captured before any module patches JSON.parse; patched parsers call configRead(), so cloning defaults with the patched one recurses forever.
 const nativeJSONParse = JSON.parse;
 const CONFIG_KEY = 'ytaf-configuration';
-const defaultConfig = {
+export const defaultConfig = {
   enableAdBlock: true,
   enableSponsorBlock: true,
   enableSponsorBlockToasts: true,
