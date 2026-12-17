@@ -671,69 +671,9 @@ export default function modernUI(update, parameters) {
                     ]
                 },
                 {
-                    name: t('settings.options.uiSettings.options.hideWatchedVideos.title'),
+                    name: t('settings.options.uiSettings.options.hideWatchedVideos'),
                     icon: 'VISIBILITY_OFF',
-                    value: null,
-                    menuId: 'tt-hide-watched-videos-settings',
-                    options: [
-                        {
-                            name: t('settings.options.uiSettings.options.hideWatchedVideos.options.enableHideWatchedVideos'),
-                            icon: 'VISIBILITY_OFF',
-                            value: 'enableHideWatchedVideos'
-                        },
-                        {
-                            name: t('settings.options.uiSettings.options.hideWatchedVideos.options.watchedVideosThreshold.title'),
-                            value: null,
-                            menuId: 'tt-hide-watched-videos-threshold',
-                            menuHeader: {
-                                title: t('settings.options.uiSettings.options.hideWatchedVideos.options.watchedVideosThreshold.title'),
-                                subtitle: t('settings.options.uiSettings.options.hideWatchedVideos.options.watchedVideosThreshold.subtitle')
-                            },
-                            options: [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100].map((percent) => {
-                                return {
-                                    name: `${percent}%`,
-                                    key: 'hideWatchedVideosThreshold',
-                                    value: percent
-                                }
-                            })
-                        },
-                        {
-                            name: t('settings.options.uiSettings.options.hideWatchedVideos.options.setPagesToHideWatchedVideos'),
-                            value: null,
-                            arrayToEdit: 'hideWatchedVideosPages',
-                            menuId: 'tt-hide-watched-videos-pages',
-                            options: [
-                                {
-                                    name: t('settings.options.uiSettings.options.categories.searchResults'),
-                                    value: 'search'
-                                },
-                                {
-                                    name: t('settings.options.uiSettings.options.categories.home'),
-                                    value: 'home'
-                                },
-                                {
-                                    name: t('settings.options.uiSettings.options.categories.music'),
-                                    value: 'music'
-                                },
-                                {
-                                    name: t('settings.options.uiSettings.options.categories.gaming'),
-                                    value: 'gaming'
-                                },
-                                {
-                                    name: t('settings.options.uiSettings.options.categories.subscriptions'),
-                                    value: 'subscriptions'
-                                },
-                                {
-                                    name: t('settings.options.uiSettings.options.categories.library'),
-                                    value: 'library'
-                                },
-                                {
-                                    name: t('settings.options.uiSettings.options.categories.more'),
-                                    value: 'more'
-                                }
-                            ]
-                        }
-                    ]
+                    value: 'enableHideWatchedVideos'
                 },
                 {
                     name: t('settings.options.uiSettings.options.screenDimming.title'),
