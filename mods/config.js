@@ -156,7 +156,7 @@ export function configRead(key) {
 }
 
 export function configWrite(key, value) {
-  console.info('Setting key', key, 'to', value);
+  console.info('Setting key', key);
   localConfig[key] = value;
   window.localStorage[CONFIG_KEY] = JSON.stringify(localConfig);
   configChangeEmitter.dispatchEvent(new CustomEvent('configChange', { detail: { key, value } }));
