@@ -1,4 +1,4 @@
-import { t } from 'i18next';
+import { t } from '../translations/t.js';
 
 function parseTimestamps(input) {
     var lines = input.trim().split('\n');

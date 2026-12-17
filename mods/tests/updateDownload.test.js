@@ -13,7 +13,7 @@ async function run(bridge) {
         this.setExport('t', key => key);
     }, { context });
     const module = new vm.SourceTextModule(await readFile(new URL('../features/updateDownload.js', import.meta.url), 'utf8'), { context });
-    await module.link(name => name === 'i18next' ? i18n : ui);
+    await module.link(name => name === '../translations/t.js' ? i18n : ui);
     await module.evaluate();
     const accepted = await module.namespace.startUpdate('https://example.com/app.apk');
     return { accepted, toasts };

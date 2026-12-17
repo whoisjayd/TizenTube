@@ -8,7 +8,7 @@ import { findFeedbackToken } from '../utils/innerTubeCalls.js';
 import { deArrowItem } from './deArrow.js';
 import { getVideoId, getChannelInfo, removeBlocked } from '../utils/blocklist.js';
 import { PatchSettings } from '../ui/customYTSettings.js';
-import { t } from 'i18next';
+import { t } from '../translations/t.js';
 import { setCurrentChannelId } from '../utils/channelSpeed.js';
 import { restoreFromQuery } from '../utils/searchRestore.js';
 

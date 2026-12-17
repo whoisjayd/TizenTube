@@ -2,7 +2,7 @@
 
 import { buttonItem, showModal, showToast, overlayPanelItemListRenderer, scrollPaneRenderer, overlayMessageRenderer } from '../ui/ytUI.js';
 import { configRead } from '../config.js';
-import { t } from 'i18next';
+import { t } from '../translations/t.js';
 import { compareVersions, getCompatibleApkUrl } from '../utils/updateRelease.js';
 
 // If TizenTube is not running on Cobalt, do nothing

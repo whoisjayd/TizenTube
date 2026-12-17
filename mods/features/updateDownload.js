@@ -1,5 +1,5 @@
 import { showToast } from '../ui/ytUI.js';
-import { t } from 'i18next';
+import { t } from '../translations/t.js';
 
 export async function startUpdate(url) {
     try {

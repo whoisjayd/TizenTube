@@ -1,7 +1,7 @@
 import { getGuide } from '../utils/innerTubeCalls.js';
 import { configRead, configWrite } from '../config.js';
 import { buttonItem, overlayPanelItemListRenderer, showModal } from './ytUI.js';
-import { t } from 'i18next';
+import { t } from '../translations/t.js';
 import { guideEntryKey } from '../utils/guideEntry.js';
 
 function showSetting(settingType, parameters) {

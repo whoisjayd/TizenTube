@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
-test('every launch-page option has an English label', () => {
-    const en = JSON.parse(readFileSync(new URL('../translations/resources/en.json', import.meta.url), 'utf8'));
+test('every launch-page option has an English label', async () => {
+    const en = (await import('../translations/en.js')).default;
     const source = readFileSync(new URL('../ui/settings.js', import.meta.url), 'utf8');
     const block = source.slice(source.indexOf('const LAUNCH_PAGES'), source.indexOf('];', source.indexOf('const LAUNCH_PAGES')));
     const keys = [...block.matchAll(/^\s+\['(\w+)'/gm)].map(m => m[1]);

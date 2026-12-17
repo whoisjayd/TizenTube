@@ -1,4 +1,4 @@
-import { t } from 'i18next';
+import { t } from '../translations/t.js';
 import resolveCommand from '../resolveCommand.js';
 
 function showToast(title, subtitle, thumbnails) {

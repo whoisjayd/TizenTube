@@ -39,7 +39,7 @@ async function loadUpdater({ current = '2.0.2', latest = 'v2.0.3', architecture 
         const module = {
             '../ui/ytUI.js': ui,
             '../config.js': config,
-            'i18next': i18n,
+            '../translations/t.js': i18n,
             '../utils/updateRelease.js': helpers
         }[specifier];
         if (!module) throw new Error(`Unexpected import: ${specifier}`);

@@ -1,7 +1,7 @@
 // Playback extras that use the same <video> element on Samsung Tizen and Android TV Cobalt.
 import { configRead, configWrite, configChangeEmitter } from '../config.js';
 import { showToast } from '../ui/ytUI.js';
-import { t } from 'i18next';
+import { t } from '../translations/t.js';
 import { formatCount, formatEndTime, videoIdFromLocation } from '../utils/playbackFormat.js';
 
 const DISLIKE_API = 'https://returnyoutubedislikeapi.com/votes?videoId=';
