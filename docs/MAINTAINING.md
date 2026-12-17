@@ -71,4 +71,4 @@ Beyond that, check the built `dist/userScript.js` in real browsers before a rele
 
 ## Bundle size
 
-The bundle is about 397 KB (about 130 KB compressed). The biggest parts are `acorn` (about 110 KB, used once to find property names in YouTube's player class), core-js polyfills for Chrome 47 (about 45 KB after dropping ones our code does not use, see `exclude` in `rollup.config.js`), then our own code. Startup takes roughly 27 ms in desktop Chromium and uses about 1 MB of heap. Dropping a language file or a polyfill is the way to make it smaller; there is no `fetch` polyfill because Chrome 47 has it natively.
+The bundle is about 397 KB (about 126 KB compressed). The biggest parts are `acorn` (about 110 KB, used once to find property names in YouTube's player class), core-js polyfills for Chrome 47 (about 45 KB after dropping ones our code does not use, see `exclude` in `rollup.config.js`), then our own code. Startup takes roughly 27 ms in desktop Chromium and uses about 1 MB of heap. Dropping a language file or a polyfill is the way to make it smaller; there is no `fetch` polyfill because Chrome 47 has it natively.
