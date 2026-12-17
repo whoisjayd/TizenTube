@@ -25,6 +25,11 @@ export default {
                     useBuiltIns: 'usage',
                     corejs: '3.46',
                     modules: false,
+                    // Spec-edge fixes and newer APIs our code never touches; each one costs bytes on every TV.
+                    exclude: [
+                        /^es\.(error\.cause|array\.(concat|slice|splice|map|filter|reduce|index-of|unshift|push)|regexp\.(constructor|exec|test|to-string)|string\.(match|replace|search|split)|iterator\..*|set\..*|json\.stringify|symbol\.description|array\.unscopables\.flat|regexp\.(dot-all|sticky)|reflect\.to-string-tag)$/,
+                        /^esnext\./, /^web\.dom-exception\./, /^web\.url-search-params\.(delete|has|size)$/, /^web\.url\.to-json$/,
+                    ],
                 }],
             ],
         }),
