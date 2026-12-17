@@ -204,3 +204,23 @@ test('malformed grid items and secondary-nav tabs never abort processing', () =>
     assert.equal(result.continuationContents.gridContinuation.items.length, 3, 'only Shorts are dropped');
     assert.deepEqual(errors, []);
 });
+
+test('resolution-first priority keeps the top resolution when the codec is missing there, codec-first does not', () => {
+    const formats = () => [
+        { mimeType: 'video/mp4; codecs="av01.0"', width: 1280, height: 720 },
+        { mimeType: 'video/mp4; codecs="avc1.64"', width: 1280, height: 720 },
+        { mimeType: 'video/mp4; codecs="avc1.64"', width: 1920, height: 1080 },
+        { mimeType: 'audio/mp4; codecs="mp4a.40.2"' },
+    ];
+    const heights = (out) => Array.from(out.filter(f => f.mimeType.startsWith('video/')), f => f.height);
+    const codecs = (out) => Array.from(out.filter(f => f.height === 720), f => f.mimeType.split('"')[1].slice(0, 4));
+
+    const { context } = page({ preferredVideoCodec: 'av01' });
+    const first = parse(context, { streamingData: { adaptiveFormats: formats() } }).streamingData.adaptiveFormats;
+    assert.deepEqual(heights(first), [720], 'codec first drops 1080p');
+
+    const { context: byResolution } = page({ preferredVideoCodec: 'av01', formatPriority: 'resolution' });
+    const second = parse(byResolution, { streamingData: { adaptiveFormats: formats() } }).streamingData.adaptiveFormats;
+    assert.deepEqual(heights(second), [720, 1080], 'resolution first keeps 1080p');
+    assert.deepEqual(codecs(second), ['av01'], 'the codec still wins where it is offered');
+});
