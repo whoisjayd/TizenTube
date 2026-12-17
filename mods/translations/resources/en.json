@@ -182,6 +182,7 @@
                         }
                     },
                     "trueBlackBackground": "True Black Background",
+                    "resetSpeedEachVideo": "Reset Speed For Each Video",
                     "rememberSpeedPerChannel": "Remember Speed Per Channel",
                     "progressBarColor": {
                         "title": "Progress Bar Color",

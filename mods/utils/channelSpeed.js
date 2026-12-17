@@ -11,9 +11,10 @@ export function getCurrentChannelId() {
   return window.__ttCurrentChannelId || null;
 }
 
-// Speed to apply when a video starts: the channel's remembered speed when the option is on, else the global speed.
+// Speed to apply when a video starts: the channel's remembered speed when the option is on, else the global
+// speed, or plain 1x when the user wants every video to start at normal speed.
 export function getSpeedForCurrentChannel() {
-  const globalSpeed = configRead('videoSpeed');
+  const globalSpeed = configRead('resetSpeedEachVideo') ? 1 : configRead('videoSpeed');
   if (!configRead('rememberSpeedPerChannel')) return globalSpeed;
   const channelId = getCurrentChannelId();
   const saved = channelId ? configRead('channelSpeeds')?.[channelId] : undefined;

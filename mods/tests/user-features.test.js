@@ -169,3 +169,29 @@ test('new settings all have English strings and safe defaults', () => {
     }
     assert.ok(context);
 });
+
+test('reset speed for each video starts at 1x, but a remembered channel speed still wins', async () => {
+    globalThis.window = { localStorage: { 'ytaf-configuration': JSON.stringify({ videoSpeed: 2 }) } };
+    const realConsole = globalThis.console;
+    globalThis.console = Object.assign(Object.create(realConsole), { log() {}, info() {}, warn() {}, error() {} });
+    try {
+        const { configWrite } = await import('../config.js');
+        const speed = await import('../utils/channelSpeed.js');
+        configWrite('rememberSpeedPerChannel', false);
+        configWrite('videoSpeed', 2);
+        configWrite('resetSpeedEachVideo', false);
+        assert.equal(speed.getSpeedForCurrentChannel(), 2);
+        configWrite('resetSpeedEachVideo', true);
+        assert.equal(speed.getSpeedForCurrentChannel(), 1);
+
+        configWrite('rememberSpeedPerChannel', true);
+        speed.setCurrentChannelId('UCreset');
+        speed.rememberSpeedForCurrentChannel(1.5);
+        assert.equal(speed.getSpeedForCurrentChannel(), 1.5);
+        configWrite('resetSpeedEachVideo', false);
+        configWrite('rememberSpeedPerChannel', false);
+    } finally {
+        globalThis.console = realConsole;
+        delete globalThis.window;
+    }
+});

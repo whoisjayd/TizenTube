@@ -810,6 +810,11 @@ export default function modernUI(update, parameters) {
                     }))
                 },
                 {
+                    name: t('settings.options.uiSettings.options.resetSpeedEachVideo'),
+                    icon: 'TIMER',
+                    value: 'resetSpeedEachVideo'
+                },
+                {
                     name: t('settings.options.uiSettings.options.rememberSpeedPerChannel'),
                     icon: 'TIMER',
                     value: 'rememberSpeedPerChannel'
