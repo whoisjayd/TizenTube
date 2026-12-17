@@ -48,6 +48,8 @@ function page(config = {}, extras = {}) {
     const errors = [];
     const context = vm.createContext({
         ...eventTarget(),
+        atob, // browsers have these; a bare vm context does not
+        btoa,
         document,
         navigator: {
             language: 'en-US',
@@ -235,5 +237,16 @@ test('hiding Shorts from the sidebar leaves Search in place', () => {
     const { context, errors } = page({ enableShorts: true, disabledSidebarContents: ['shorts'] });
     const items = parse(context, guide()).items[0].guideSectionRenderer.items;
     assert.deepEqual(Array.from(items, i => Object.keys(i.guideEntryRenderer.navigationEndpoint)[0]), ['searchEndpoint', 'browseEndpoint']);
+    assert.deepEqual(errors, []);
+});
+
+test('searching normally is untouched; typing a backup code into search restores settings', () => {
+    const { context, errors } = page();
+    const stringify = (value) => { context.body = value; return vm.runInContext('JSON.stringify(body)', context); };
+    assert.equal(stringify({ query: 'cats', n: 1 }), '{"query":"cats","n":1}');
+    assert.equal(stringify({ query: 5 }), '{"query":5}');
+    const backup = 'tt1.' + Buffer.from(JSON.stringify({ enableClock: true }), 'utf8').toString('base64url');
+    assert.equal(stringify({ query: backup }), JSON.stringify({ query: backup }), 'the request itself still goes out unchanged');
+    assert.equal(JSON.parse(context.localStorage['ytaf-configuration']).enableClock, true);
     assert.deepEqual(errors, []);
 });

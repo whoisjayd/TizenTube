@@ -60,7 +60,14 @@ Settings live in the TV's local storage, so a factory reset, reinstall or new TV
 
 **Back up.** Open the tube settings, then **Misc → Back Up Settings**. The screen shows a QR code and the same text as a code starting with `tt1.`. Scan it with a phone or copy the text and keep it somewhere safe. The code holds only the settings you changed. It leaves out per-device state such as update reminders and caption key backups.
 
-**Restore.** Launch tube with the launch parameter `ttSettings=<code>`. The parameter is read once at startup, applied, and removed from the address. Anything that is not a known setting of the right type is ignored, so a damaged or foreign code cannot break the app. Restart tube after restoring so every feature picks up the new values.
+**Restore from the TV.** Open Search and submit one of these:
+
+- `tt1.<code>` to restore from the code itself. Long codes are tedious to type, so use the next form for big backups.
+- `ttrestore <link>` where the link points to a plain-text file holding the code, for example the raw link of a GitHub gist. The host must allow cross-origin requests. Keep the link short; a URL shortener works.
+
+A toast says how many settings were applied, or that the code could not be read. The search itself still runs and shows ordinary results, which you can ignore. Only these exact forms trigger a restore; any other search is untouched.
+
+**Restore from a launch parameter.** Launch tube with the launch parameter `ttSettings=<code>`. The parameter is read once at startup, applied, and removed from the address. Anything that is not a known setting of the right type is ignored, so a damaged or foreign code cannot break the app. Restart tube after restoring so every feature picks up the new values.
 
 Where the parameter is forwarded:
 

@@ -3,13 +3,14 @@ import { applyFormatPreferences } from '../utils/formatPreferences.js';
 import { previewLimits } from '../utils/deviceBudget.js';
 import Chapters from '../ui/chapters.js';
 import resolveCommand from '../resolveCommand.js';
-import { timelyAction, longPressData, MenuServiceItemRenderer, ShelfRenderer, TileRenderer, ButtonRenderer } from '../ui/ytUI.js';
+import { showToast, timelyAction, longPressData, MenuServiceItemRenderer, ShelfRenderer, TileRenderer, ButtonRenderer } from '../ui/ytUI.js';
 import { findFeedbackToken } from '../utils/innerTubeCalls.js';
 import { deArrowItem } from './deArrow.js';
 import { getVideoId, getChannelInfo, removeBlocked } from '../utils/blocklist.js';
 import { PatchSettings } from '../ui/customYTSettings.js';
 import { t } from 'i18next';
 import { setCurrentChannelId } from '../utils/channelSpeed.js';
+import { restoreFromQuery } from '../utils/searchRestore.js';
 
 /**
  * This is a minimal reimplementation of the following uBlock Origin rule:
@@ -357,8 +358,26 @@ JSON.parse = function () {
 // cloning the whole player request through parse+stringify (that doubled the
 // allocation of every playback start).
 
+// Typing a backup command into the search box restores settings (see utils/searchRestore.js).
+function restoreFromSearch(query) {
+  // Cheap prefix test first: this runs for every serialized request that has a query.
+  if (query.length < 4 || (query.charAt(0) !== 't' && query.charAt(0) !== 'T')) return;
+  try {
+    restoreFromQuery(query, {
+      fetchText: (url) => window.fetch(url).then((r) => r.text()),
+      notify: (ok, result) => showToast(
+        t(ok ? 'toasts.settingsRestored.title' : 'toasts.settingsRestoreFailed.title'),
+        ok ? t('toasts.settingsRestored.subtitle', { count: result.applied.length }) : t('toasts.settingsRestoreFailed.subtitle')
+      )
+    });
+  } catch (err) {
+    console.warn('Search restore failed:', err);
+  }
+}
+
 const origStringify = JSON.stringify;
 JSON.stringify = function (value, replacer, space) {
+  if (typeof value?.query === 'string') restoreFromSearch(value.query);
   const ctx = value?.playbackContext?.contentPlaybackContext;
   if (ctx && !ctx.isInlinePlaybackNoAd) {
     try {
