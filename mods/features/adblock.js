@@ -112,7 +112,7 @@ function processInnertube(r) {
     ) {
       const gridContent = r.contents.tvBrowseRenderer.content.tvSurfaceContentRenderer.content.gridRenderer;
       addLongPress(gridContent.items);
-      gridContent.items = removeBlocked(gridContent.items);
+      gridContent.items = filterGridItems(gridContent.items);
     }
 
     if (r.endscreen && configRead('enableHideEndScreenCards')) {
@@ -165,7 +165,7 @@ function processInnertube(r) {
 
     if (r?.continuationContents?.gridContinuation?.items) {
       addLongPress(r.continuationContents.gridContinuation.items);
-      r.continuationContents.gridContinuation.items = removeBlocked(r.continuationContents.gridContinuation.items);
+      r.continuationContents.gridContinuation.items = filterGridItems(r.continuationContents.gridContinuation.items);
     }
 
     const secondaryNavSections = r?.contents?.tvBrowseRenderer?.content?.tvSecondaryNavRenderer?.sections;
@@ -190,7 +190,7 @@ function processInnertube(r) {
           }
           if (content?.gridRenderer?.items) {
             addLongPress(content.gridRenderer.items);
-            content.gridRenderer.items = removeBlocked(content.gridRenderer.items);
+            content.gridRenderer.items = filterGridItems(content.gridRenderer.items);
           }
         }
       }
@@ -420,6 +420,12 @@ function isShortItem(item) {
   return item.tileRenderer?.tvhtml5ShelfRendererType === 'TVHTML5_TILE_RENDERER_TYPE_SHORTS'
     || item.lockupViewModel?.contentType === 'LOCKUP_CONTENT_TYPE_SHORT'
     || !!item.tileRenderer?.onSelectCommand?.reelWatchEndpoint;
+}
+
+// Grid views (Subscriptions, channel pages) also carry Shorts, not just shelves.
+function filterGridItems(items) {
+  const visible = removeBlocked(items);
+  return configRead('enableShorts') ? visible : visible.filter((item) => !isShortItem(item));
 }
 
 function processShelves(shelves, shouldAddPreviews = true) {

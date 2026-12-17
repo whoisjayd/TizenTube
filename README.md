@@ -28,6 +28,7 @@ Install steps, proxy packages and the developer-mode IP are in the [installation
 - SponsorBlock and DeArrow
 - Video previews, speed, quality and per-channel speed
 - Picture-in-picture, voice search, block channels
+- Hide Shorts everywhere: shelves and grid views such as Subscriptions
 - Progress-bar colour and a true-black background
 - End time, dislike counts, sleep timer
 - OLED care: hide the YouTube logo, and shift the clock off the same pixels
