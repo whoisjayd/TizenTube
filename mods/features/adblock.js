@@ -4,6 +4,7 @@ import { previewLimits } from '../utils/deviceBudget.js';
 import { showToast, timelyAction, longPressData, MenuServiceItemRenderer, ShelfRenderer, TileRenderer, ButtonRenderer } from '../ui/ytUI.js';
 import { findFeedbackToken } from '../utils/innerTubeCalls.js';
 import { deArrowItem } from './deArrow.js';
+import { longPressExtras } from '../utils/longPressExtras.js';
 import { removeByType } from '../utils/contentFilter.js';
 import { getVideoId, getChannelInfo, removeBlocked, parseKeywordCommand, addKeyword, removeKeyword } from '../utils/blocklist.js';
 import { PatchSettings } from '../ui/customYTSettings.js';
@@ -623,13 +624,12 @@ function addFeedbackMenuItems(item, menuItems) {
     }
   }
   if (configRead('longPressExtras')) {
-    const videoId = getVideoId(item);
-    const action = (name, parameters) => ({ clickTrackingParams: null, playlistEditEndpoint: { customAction: { action: name, parameters } } });
-    menuItems.push(
-      MenuServiceItemRenderer(t('videoMenu.playNext'), action('PLAY_NEXT', cloneJSON(item))),
-      MenuServiceItemRenderer(t('videoMenu.shareQr'), action('SHARE_VIDEO', { videoId })),
-      MenuServiceItemRenderer(t('videoMenu.hideVideo'), action('HIDE_VIDEO', { videoId }))
-    );
+    for (const extra of longPressExtras({ videoId: getVideoId(item), item: cloneJSON(item), channel })) {
+      menuItems.push(MenuServiceItemRenderer(t(extra.label), {
+        clickTrackingParams: null,
+        playlistEditEndpoint: { customAction: { action: extra.action, parameters: extra.parameters } }
+      }));
+    }
   }
   if (channel) {
     menuItems.push(MenuServiceItemRenderer(t('videoMenu.blockChannel'), {
