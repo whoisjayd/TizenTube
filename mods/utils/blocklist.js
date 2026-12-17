@@ -48,6 +48,38 @@ export function blockChannel(channel) {
   configWrite('blockedChannelNames', { ...configRead('blockedChannelNames'), [key]: channel.name || channel.id });
 }
 
+const MAX_KEYWORDS = 100;
+const norm = (word) => String(word).trim().toLowerCase().replace(/\s+/g, ' ');
+
+export function addKeyword(word) {
+  const keyword = norm(word);
+  const list = configRead('blockedKeywords');
+  if (keyword.length < 2 || list.includes(keyword)) return false;
+  configWrite('blockedKeywords', [...list, keyword].slice(-MAX_KEYWORDS));
+  return true;
+}
+
+export function removeKeyword(word) {
+  const keyword = norm(word);
+  const list = configRead('blockedKeywords');
+  if (!list.includes(keyword)) return false;
+  configWrite('blockedKeywords', list.filter((k) => k !== keyword));
+  return true;
+}
+
+// Typed into the TV's search box, ended with "!" so half-typed words are never saved:
+//   ttblock cats!    ttunblock cats!
+// Search suggestions fire while typing, and a word is only a command once it is closed.
+export function parseKeywordCommand(query) {
+  const match = /^tt(un)?block\s+(.{2,40}?)\s*!$/i.exec(String(query).trim());
+  return match ? { remove: Boolean(match[1]), word: match[2] } : null;
+}
+
+export function getTitle(item) {
+  return textOf(item?.tileRenderer?.metadata?.tileMetadataRenderer?.title
+    ?? item?.lockupViewModel?.metadata?.lockupMetadataViewModel?.title);
+}
+
 export function hideVideoLocally(videoId) {
   const hidden = configRead('hiddenVideos');
   if (!videoId || hidden.includes(videoId)) return;
@@ -77,7 +109,8 @@ function filterBlocked(items) {
   if (EXEMPT_PAGES.test(window.location?.hash ?? '')) return items;
   const blockedKeys = configRead('blockedChannels');
   const hidden = new Set(configRead('hiddenVideos'));
-  if (!blockedKeys.length && !hidden.size) return items;
+  const keywords = configRead('blockedKeywords');
+  if (!blockedKeys.length && !hidden.size && !keywords.length) return items;
   const blockedIds = new Set(blockedKeys.filter((k) => k.startsWith('id:')));
   const names = configRead('blockedChannelNames');
   const blockedNameOnly = new Set(blockedKeys.filter((k) => k.startsWith('name:')));
@@ -86,6 +119,10 @@ function filterBlocked(items) {
   return items.filter((item) => {
     if (!isVideoTile(item)) return true;
     if (hidden.has(getVideoId(item))) return false;
+    if (keywords.length) {
+      const title = getTitle(item).toLowerCase();
+      if (keywords.some((k) => title.includes(k))) return false;
+    }
     const channel = getChannelInfo(item);
     if (!channel) return true;
     const nameBlocked = channel.name && (blockedNameOnly.has(nameKey(channel.name))
