@@ -8,7 +8,7 @@ import { startUpdate } from './features/updateDownload.js';
 import { t } from 'i18next';
 import { rememberSpeedForCurrentChannel } from './utils/channelSpeed.js';
 import { requestNextAndNavigateChannel, getFeedbackPanelTokens, sendFeedbackToken } from './utils/innerTubeCalls.js';
-import qrcode from 'qrcode-npm';
+import qrcode from 'qrcode-generator';
 import { exportSettings } from './utils/settingsBackup.js';
 import showGuideSettings from './ui/sidebarModification.js';
 import { blockChannel, hideVideoLocally } from './utils/blocklist.js';
@@ -332,7 +332,7 @@ function customAction(action, parameters) {
             const videoId = videoData.video_id;
             const shareUrl = `https://www.youtube.com/watch?v=${videoId}`;
 
-            const qr = qrcode.qrcode(6, 'H');
+            const qr = qrcode(6, 'H');
             qr.addData(shareUrl);
             qr.make();
 
@@ -351,7 +351,7 @@ function customAction(action, parameters) {
             const lines = [overlayMessageRenderer(t('settings.options.backup.instructions')), overlayMessageRenderer(code)];
             try {
                 // Type 0 lets the QR library pick the smallest size that fits.
-                const backupQr = qrcode.qrcode(0, 'L');
+                const backupQr = qrcode(0, 'L');
                 backupQr.addData(code);
                 backupQr.make();
                 lines.unshift(QrCodeRenderer(backupQr.createImgTag(4, 4).match(/src="([^"]+)"/)[1]));
