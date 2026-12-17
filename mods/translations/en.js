@@ -180,6 +180,13 @@ export default {
                     "hideWatchedVideos": "Hide Watched Videos",
                     "longPressExtras": "More Long-Press Options",
                     "hideShortsOnHome": "Hide Shorts On Home Page Only",
+                    "resumeLocally": "Resume Videos Where I Left Off (On This TV)",
+                    "speedCycleKey": "Yellow Button Cycles Playback Speed",
+                    "seekButtons": {
+                        "title": "Rewind And Fast-Forward Buttons",
+                        "subtitle": "How far the remote's rewind and fast-forward buttons skip.",
+                        "off": "Default"
+                    },
                     "pauseWhenHidden": "Pause When App Goes To Background",
                     "hideLiveVideos": "Hide Live Streams",
                     "hideShortVideos": "Hide Videos Under 4 Minutes",
@@ -451,6 +458,7 @@ export default {
         "subscribed": "Subscribed to {{name}}.",
         "unsubscribed": "Unsubscribed from {{name}}.",
         "subscriptionFailed": "Could not change the subscription. Are you signed in?",
+        "speedChanged": "Playback speed {{speed}}x",
         "playNextAdded": "This video plays next.",
         "keywordBlocked": "Videos with \"{{word}}\" in the title are hidden after the page refreshes.",
         "keywordUnblocked": "\"{{word}}\" is no longer blocked.",
