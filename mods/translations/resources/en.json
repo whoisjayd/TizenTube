@@ -311,7 +311,7 @@
             "backup": {
                 "title": "Back Up Settings",
                 "subtitle": "Show a code that restores your settings on any TV",
-                "instructions": "Scan the QR code or copy the code below and keep it. To restore, launch tube with the parameter ttSettings=<code> (see the install guide)."
+                "instructions": "Scan the QR code or copy the code below and keep it. To restore, type the code (or ttrestore followed by a link to a text file holding it) into the search box and search."
             }
         },
         "ttSettings": {
@@ -412,6 +412,14 @@
         "sidebarContentsUpdated": {
             "title": "Sidebar Contents Updated",
             "subtitle": "The sidebar contents have been updated."
+        },
+        "settingsRestored": {
+            "title": "Settings Restored",
+            "subtitle": "{{count}} settings applied. Restart to use them everywhere."
+        },
+        "settingsRestoreFailed": {
+            "title": "Restore Failed",
+            "subtitle": "That backup code or link could not be read."
         }
     }
 }
