@@ -1,3 +1,6 @@
+import { recommendedForNewInstall } from './utils/recommendedDefaults.js';
+import { getDeviceBudget } from './utils/deviceBudget.js';
+
 // Captured before any module patches JSON.parse; patched parsers call configRead(), so cloning defaults with the patched one recurses forever.
 const nativeJSONParse = JSON.parse;
 const CONFIG_KEY = 'ytaf-configuration';
@@ -107,6 +110,23 @@ try {
 // Valid JSON such as "null", a number or an array would otherwise break every configRead.
 if (!localConfig || typeof localConfig !== 'object' || Array.isArray(localConfig)) {
   localConfig = {};
+}
+
+// Keys the first-run preset changed on this TV, so the welcome message can say so.
+export const appliedRecommendations = [];
+
+// Only a brand-new install has no stored settings at all; anyone who has used the app keeps their own.
+if (window.localStorage[CONFIG_KEY] === undefined) {
+  try {
+    const recommended = recommendedForNewInstall(getDeviceBudget());
+    for (const key of Object.keys(recommended)) {
+      localConfig[key] = recommended[key];
+      appliedRecommendations.push(key);
+    }
+    if (appliedRecommendations.length) window.localStorage[CONFIG_KEY] = JSON.stringify(localConfig);
+  } catch (err) {
+    console.warn('First-run preset skipped:', err);
+  }
 }
 
 // Deep-clones plain JSON data without going through patched JSON.parse hooks.
