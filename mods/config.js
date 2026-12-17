@@ -36,6 +36,7 @@ export const defaultConfig = {
   enableShorts: true,
   showSidebarRefresh: false,
   pinHash: '',
+  autoRemoveWatchLater: false,
   captionAutoSelect: false,
   captionLanguages: [],
   captionAllowAuto: true,

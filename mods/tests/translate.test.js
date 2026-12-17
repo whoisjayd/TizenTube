@@ -23,7 +23,7 @@ test('t() never throws: unknown keys return the key, unknown placeholders stay, 
 test('every t(...) key used in the source exists in English', () => {
     const files = ['resolveCommand.js', 'ui/ytUI.js', 'ui/customYTSettings.js', 'ui/ui.js', 'ui/settings.js', 'ui/speedUI.js',
         'ui/sidebarModification.js', 'ui/customUI.js', 'features/sponsorblock.js', 'features/adblock.js', 'features/updateDownload.js',
-        'features/moreSubtitles.js', 'features/playbackExtras.js', 'features/updater.js', 'features/pinLock.js', 'ui/customGuideAction.js'];
+        'features/moreSubtitles.js', 'features/playbackExtras.js', 'features/updater.js', 'features/pinLock.js', 'features/watchLaterCleanup.js', 'ui/customGuideAction.js'];
     const missing = [];
     for (const file of files) {
         const source = readFileSync(new URL('../' + file, import.meta.url), 'utf8');

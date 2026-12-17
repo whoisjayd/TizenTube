@@ -701,6 +701,11 @@ export default function modernUI(update, parameters) {
                     ]
                 },
                 {
+                    name: t('settings.options.uiSettings.options.autoRemoveWatchLater'),
+                    icon: 'WATCH_LATER',
+                    value: 'autoRemoveWatchLater'
+                },
+                {
                     name: t('settings.options.uiSettings.options.sidebarRefresh'),
                     icon: 'REFRESH',
                     value: 'showSidebarRefresh'

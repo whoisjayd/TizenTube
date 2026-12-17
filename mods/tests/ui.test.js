@@ -314,3 +314,63 @@ test('captions auto-select: translation fallback and a player without the option
     assert.doesNotThrow(() => bare.fire('onStateChange'));
     assert.equal(bare.set.length, 0);
 });
+
+// ---- Watch Later cleanup -------------------------------------------------------------------------------
+function watchLaterPage(config, { list = 'WL', state = 0, fail = false } = {}) {
+    const queue = [];
+    const handlers = {};
+    const calls = [];
+    const player = {
+        ...element(),
+        addEventListener(type, fn) { (handlers[type] ||= []).push(fn); },
+        getVideoData: () => ({ video_id: player.videoId, list }),
+        getPlayerState: () => player.state,
+        getPlayerStateObject: () => ({}),
+        videoId: 'abc', state,
+    };
+    const client = { fetch: (request) => ({ subscribe: (ok, bad) => { calls.push(request); if (fail) bad(new Error('x')); else ok({}); } }) };
+    const context = page(config, { setTimeout: (fn) => { queue.push(fn); return queue.length; }, _yttv: { app: { mappings: true, get: () => client } } }, {
+        querySelector: (selector) => (selector === '.html5-video-player' ? player : null),
+    });
+    // Drains a few rounds of queued timers, which is how the page's Promise polyfill delivers results.
+    const settle = () => { for (let i = 0; i < 5; i++) queue.splice(0, 20).forEach((fn) => fn()); };
+    return { player, calls, settle, fire: () => (handlers.onStateChange || []).forEach((fn) => fn()), context };
+}
+
+test('Watch Later cleanup: removes a finished video once, only when the option is on', async () => {
+    const off = watchLaterPage({});
+    off.fire();
+    assert.equal(off.calls.length, 0);
+
+    const on = watchLaterPage({ autoRemoveWatchLater: true });
+    on.fire();
+    on.fire();
+    assert.equal(on.calls.length, 1, 'ended can be reported twice');
+    assert.equal(on.calls[0].path, '/youtubei/v1/browse/edit_playlist');
+    assert.deepEqual(JSON.parse(JSON.stringify(on.calls[0].payload)), {
+        playlistId: 'WL', actions: [{ action: 'ACTION_REMOVE_VIDEO_BY_VIDEO_ID', removedVideoId: 'abc' }],
+    });
+    on.player.videoId = 'def';
+    on.fire();
+    assert.equal(on.calls.length, 2);
+});
+
+test('Watch Later cleanup: ignores unfinished videos and other playlists', () => {
+    const playing = watchLaterPage({ autoRemoveWatchLater: true }, { state: 1 });
+    playing.fire();
+    assert.equal(playing.calls.length, 0);
+
+    const other = watchLaterPage({ autoRemoveWatchLater: true }, { list: 'PLxyz' });
+    other.fire();
+    assert.equal(other.calls.length, 0);
+});
+
+test('Watch Later cleanup: a failed request never throws, and a missing client is survived', () => {
+    const failing = watchLaterPage({ autoRemoveWatchLater: true }, { fail: true });
+    assert.doesNotThrow(() => failing.fire());
+    assert.equal(failing.calls.length, 1);
+
+    const noClient = watchLaterPage({ autoRemoveWatchLater: true });
+    noClient.context._yttv.app.get = () => { throw new Error('no client'); };
+    assert.doesNotThrow(() => noClient.fire());
+});
