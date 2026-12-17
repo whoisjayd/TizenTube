@@ -16,6 +16,7 @@ const defaultConfig = {
   enableSponsorBlockFiller: false,
   enableSponsorBlockHighlight: true,
   videoSpeed: 1,
+  resetSpeedEachVideo: false,
   preferredVideoQuality: 'auto',
   enableDeArrow: true,
   enableDeArrowThumbnails: false,
