@@ -172,19 +172,19 @@ function processInnertube(r) {
     if (secondaryNavSections) {
       const sortTabs = configRead('sortSubscriptionsByAlphabet');
       for (const navSection of secondaryNavSections) {
-        const section = navSection.tvSecondaryNavSectionRenderer;
-        if (!section || !section.tabs) continue;
+        const section = navSection?.tvSecondaryNavSectionRenderer;
+        if (!section || !Array.isArray(section.tabs)) continue;
 
         if (sortTabs) {
           section.tabs.sort((a, b) => {
-            if (a.tabRenderer.selected && !b.tabRenderer.selected) return -1;
-            if (!a.tabRenderer.selected && b.tabRenderer.selected) return 1;
-            return a.tabRenderer.title.localeCompare(b.tabRenderer.title);
+            if (a?.tabRenderer?.selected && !b?.tabRenderer?.selected) return -1;
+            if (!a?.tabRenderer?.selected && b?.tabRenderer?.selected) return 1;
+            return String(a?.tabRenderer?.title ?? '').localeCompare(String(b?.tabRenderer?.title ?? ''));
           });
         }
 
         for (const tab of section.tabs) {
-          const content = tab.tabRenderer.content?.tvSurfaceContentRenderer?.content;
+          const content = tab?.tabRenderer?.content?.tvSurfaceContentRenderer?.content;
           if (content?.sectionListRenderer?.contents) {
             processShelves(content.sectionListRenderer.contents);
           }
@@ -417,15 +417,16 @@ if (window.Response?.prototype?.json) {
 
 
 function isShortItem(item) {
-  return item.tileRenderer?.tvhtml5ShelfRendererType === 'TVHTML5_TILE_RENDERER_TYPE_SHORTS'
-    || item.lockupViewModel?.contentType === 'LOCKUP_CONTENT_TYPE_SHORT'
-    || !!item.tileRenderer?.onSelectCommand?.reelWatchEndpoint;
+  return item?.tileRenderer?.tvhtml5ShelfRendererType === 'TVHTML5_TILE_RENDERER_TYPE_SHORTS'
+    || item?.lockupViewModel?.contentType === 'LOCKUP_CONTENT_TYPE_SHORT'
+    || !!item?.tileRenderer?.onSelectCommand?.reelWatchEndpoint;
 }
 
 // Grid views (Subscriptions, channel pages) also carry Shorts, not just shelves.
 function filterGridItems(items) {
   const visible = removeBlocked(items);
-  return configRead('enableShorts') ? visible : visible.filter((item) => !isShortItem(item));
+  if (!Array.isArray(visible) || configRead('enableShorts')) return visible;
+  return visible.filter((item) => !isShortItem(item));
 }
 
 function processShelves(shelves, shouldAddPreviews = true) {
@@ -463,7 +464,7 @@ function addPreviews(items) {
   const limits = previewLimits();
   if (!limits) return;
   for (const item of items) {
-    if (item.tileRenderer) {
+    if (item?.tileRenderer) {
       if (item.tileRenderer?.onFocusCommand?.playbackEndpoint) continue;
       if (item.tileRenderer?.onFocusCommand?.commandExecutorCommand) continue;
       const watchEndpoint = item.tileRenderer.onSelectCommand;
@@ -489,7 +490,7 @@ function addPreviews(items) {
 function deArrowify(items) {
   // Iterate a copy: removing an ad slot below would otherwise skip the tile after it.
   for (const item of items.slice()) {
-    if (item.adSlotRenderer) {
+    if (item?.adSlotRenderer) {
       const index = items.indexOf(item);
       items.splice(index, 1);
       continue;
@@ -502,7 +503,7 @@ function deArrowify(items) {
 
 function hqify(items) {
   for (const item of items) {
-    if (!item.tileRenderer && !item.lockupViewModel) continue;
+    if (!item?.tileRenderer && !item?.lockupViewModel) continue;
     if (item?.tileRenderer?.style !== 'TILE_STYLE_YTLR_DEFAULT' && item?.lockupViewModel?.contentType !== 'LOCKUP_CONTENT_TYPE_VIDEO') continue;
     if (configRead('enableHqThumbnails')) {
       if (!item?.tileRenderer?.onSelectCommand?.watchEndpoint?.videoId && !item?.lockupViewModel?.contentId) continue;
@@ -528,7 +529,7 @@ function hqify(items) {
 
 function addLongPress(items) {
   for (const item of items) {
-    if (!item.tileRenderer && !item.lockupViewModel) continue;
+    if (!item?.tileRenderer && !item?.lockupViewModel) continue;
     if (item?.tileRenderer?.style !== 'TILE_STYLE_YTLR_DEFAULT' && item?.lockupViewModel?.contentType !== 'LOCKUP_CONTENT_TYPE_VIDEO') continue;
     if (item?.tileRenderer?.onLongPressCommand?.showMenuCommand?.menu?.menuRenderer?.items
       || item?.lockupViewModel?.rendererContext?.commandContext?.onLongPress?.innertubeCommand?.showMenuCommand?.menu?.menuRenderer?.items) {
@@ -654,7 +655,7 @@ function feedbackMenuItems(panel, videoId, channel) {
 
 function hideVideo(items) {
   return removeBlocked(items).filter(item => {
-    if (!item.tileRenderer) return true;
+    if (!item?.tileRenderer) return true;
     const progressBar = item?.tileRenderer ? item.tileRenderer.header?.tileHeaderRenderer?.thumbnailOverlays?.find(overlay => overlay.thumbnailOverlayResumePlaybackRenderer)?.thumbnailOverlayResumePlaybackRenderer
     : item.lockupViewModel?.contentImage?.thumbnailViewModel?.overlays?.find(overlay => overlay.thumbnailBottomOverlayViewModel?.progressBar)?.thumbnailBottomOverlayViewModel?.progressBar. thumbnailOverlayProgressBarViewModel;
     if (!progressBar) return true;
