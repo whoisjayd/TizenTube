@@ -52,7 +52,7 @@ Push a tag `v*.*.*` matching `package.json`. The release workflow copies that ve
 
 A release still publishes the userscript and the APKs if the widget step fails.
 
-Stay on the current majors. Babel 8, Rollup 4 and a newer Express are untested on Tizen 3 (Chrome 47) and Cobalt.
+Dependencies are at their latest releases that work together. Babel 8 and Rollup 5 are held back: `@rollup/plugin-babel` needs Babel 7, and Rollup 5 produced a bundle with a missing helpers global. Rollup 4 and Babel 7 are verified on real Chrome 47 and 69. Re-check on both before bumping Express or any build tool.
 
 ## Interface text
 
@@ -71,4 +71,4 @@ Beyond that, check the built `dist/userScript.js` in real browsers before a rele
 
 ## Bundle size
 
-The bundle is about 496 KB (150 KB compressed). The biggest parts are `esprima` (134 KB, used once to find property names in YouTube's player class), core-js polyfills for Chrome 47 (118 KB), then our own code. Startup takes roughly 27 ms in desktop Chromium and uses about 1 MB of heap. Dropping a language file or a polyfill is the way to make it smaller; swapping `esprima` for `acorn` saves only about 25 KB.
+The bundle is about 485 KB (about 148 KB compressed). The biggest parts are `esprima` (134 KB, used once to find property names in YouTube's player class), core-js polyfills for Chrome 47 (118 KB), then our own code. Startup takes roughly 27 ms in desktop Chromium and uses about 1 MB of heap. Dropping a language file or a polyfill is the way to make it smaller; there is no `fetch` polyfill because Chrome 47 has it natively; swapping `esprima` for `acorn` saves only about 25 KB.
