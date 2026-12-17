@@ -54,8 +54,6 @@ export const defaultConfig = {
   enableSwapMPWithPIP: false,
   enablePreviews: true,
   enableHideWatchedVideos: false,
-  hideWatchedVideosThreshold: 80,
-  hideWatchedVideosPages: [],
   enableHideEndScreenCards: false,
   enableYouThereRenderer: true,
   lastAnnouncementCheck: 0,

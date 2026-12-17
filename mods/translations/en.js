@@ -171,17 +171,7 @@ export default {
                         "count_other": "{{count}} videos hidden",
                         "clear": "Show all hidden videos again"
                     },
-                    "hideWatchedVideos": {
-                        "title": "Hide Watched Videos",
-                        "options": {
-                            "enableHideWatchedVideos": "Enable Hide Watched Videos",
-                            "watchedVideosThreshold": {
-                                "title": "Watched Videos Threshold",
-                                "subtitle": "Set the percentage threshold for hiding watched videos"
-                            },
-                            "setPagesToHideWatchedVideos": "Set Pages to Hide Watched Videos"
-                        }
-                    },
+                    "hideWatchedVideos": "Hide Watched Videos",
                     "trueBlackBackground": "True Black Background",
                     "resetSpeedEachVideo": "Reset Speed For Each Video",
                     "rememberSpeedPerChannel": "Remember Speed Per Channel",

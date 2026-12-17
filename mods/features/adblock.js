@@ -441,7 +441,7 @@ function isShortItem(item) {
 
 // Grid views (Subscriptions, channel pages) also carry Shorts, not just shelves.
 function filterGridItems(items) {
-  const visible = removeBlocked(items);
+  const visible = hideVideo(items);
   if (!Array.isArray(visible) || configRead('enableShorts')) return visible;
   return visible.filter((item) => !isShortItem(item));
 }
@@ -466,8 +466,14 @@ function processShelves(shelves, shouldAddPreviews = true) {
       if (disableEnlarge) shelve.shelfRenderer.tvhtml5Style.effects.enlarge = false;
       if (shrinkThumbs) shelve.shelfRenderer.tvhtml5Style.effects.shrink = true;
       if (!shelve.shelfRenderer.content?.horizontalListRenderer?.items) continue;
-      shelve.shelfRenderer.content.horizontalListRenderer.items =
-        processTiles(shelve.shelfRenderer.content.horizontalListRenderer.items, shouldAddPreviews);
+      const row = shelve.shelfRenderer.content.horizontalListRenderer;
+      const hadItems = Array.isArray(row.items) && row.items.length > 0;
+      row.items = processTiles(row.items, shouldAddPreviews);
+      // A row whose videos were all hidden would show an empty titled shelf.
+      if (hadItems && Array.isArray(row.items) && row.items.length === 0) {
+        shelves.splice(shelves.indexOf(shelve), 1);
+        continue;
+      }
       if (!allowShorts) {
         if (shelve.shelfRenderer.tvhtml5ShelfRendererType === 'TVHTML5_SHELF_RENDERER_TYPE_SHORTS') {
           shelves.splice(shelves.indexOf(shelve), 1);
@@ -674,22 +680,26 @@ function feedbackMenuItems(panel, videoId, channel) {
   ];
 }
 
-function hideVideo(items) {
-  return removeBlocked(items).filter(item => {
-    if (!item?.tileRenderer) return true;
-    const progressBar = item?.tileRenderer ? item.tileRenderer.header?.tileHeaderRenderer?.thumbnailOverlays?.find(overlay => overlay.thumbnailOverlayResumePlaybackRenderer)?.thumbnailOverlayResumePlaybackRenderer
-    : item.lockupViewModel?.contentImage?.thumbnailViewModel?.overlays?.find(overlay => overlay.thumbnailBottomOverlayViewModel?.progressBar)?.thumbnailBottomOverlayViewModel?.progressBar. thumbnailOverlayProgressBarViewModel;
-    if (!progressBar) return true;
-    const pages = configRead('hideWatchedVideosPages');
-    if (!pages.length) return true;
-    const hash = location.hash.substring(1);
-    const pageName = hash === '/' ? 'home' : hash.startsWith('/search') ? 'search' : hash.split('?')[1]?.split('&')[0]?.split('=')[1]?.replace('FE', '')?.replace('topics_', '') ?? '';
-    if (!pages.includes(pageName)) return true;
+// A video counts as completely watched from this progress. YouTube shows the bar up to the last seconds and
+// credits, so exactly 100 would almost never match; partly watched videos stay visible.
+const FULLY_WATCHED_PERCENT = 95;
 
-    const percentWatched = (progressBar?.percentDurationWatched ||
-      progressBar?.startPercent || 0);
-    return percentWatched <= configRead('hideWatchedVideosThreshold');
-  });
+// Watched percentage of a tile (old tileRenderer or newer lockupViewModel layout); 0 when it has no progress bar.
+function watchedPercent(item) {
+  const resume = item?.tileRenderer?.header?.tileHeaderRenderer?.thumbnailOverlays
+    ?.find((overlay) => overlay?.thumbnailOverlayResumePlaybackRenderer)?.thumbnailOverlayResumePlaybackRenderer;
+  const bar = item?.lockupViewModel?.contentImage?.thumbnailViewModel?.overlays
+    ?.find((overlay) => overlay?.thumbnailBottomOverlayViewModel?.progressBar)
+    ?.thumbnailBottomOverlayViewModel?.progressBar?.thumbnailOverlayProgressBarViewModel;
+  const percent = Number(resume?.percentDurationWatched ?? bar?.startPercent);
+  return percent > 0 ? percent : 0;
+}
+
+// Blocked channels, hidden videos and (when enabled) completely watched videos.
+function hideVideo(items) {
+  const visible = removeBlocked(items);
+  if (!Array.isArray(visible) || !configRead('enableHideWatchedVideos')) return visible;
+  return visible.filter((item) => watchedPercent(item) < FULLY_WATCHED_PERCENT);
 }
 
 // Keys that never contain an ad slot. A browse response is mostly tracking,

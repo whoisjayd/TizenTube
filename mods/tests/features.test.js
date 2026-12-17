@@ -278,3 +278,108 @@ test('a brand-new install on a lean TV starts with previews off; existing and la
     const { context: existingPreviews } = page({ enablePreviews: true }, { deviceMemory: 0.5 });
     assert.equal(JSON.parse(stored(existingPreviews)).enablePreviews, true);
 });
+
+// ---- Hide watched videos -------------------------------------------------------------------------------
+const withProgress = (id, percent) => ({ tileRenderer: { contentId: id, onSelectCommand: { watchEndpoint: { videoId: id } },
+    header: { tileHeaderRenderer: { thumbnailOverlays: [{ thumbnailOverlayResumePlaybackRenderer: { percentDurationWatched: percent } }] } } } });
+const lockup = (id, startPercent) => ({ lockupViewModel: { contentId: id, contentType: 'LOCKUP_CONTENT_TYPE_VIDEO',
+    contentImage: { thumbnailViewModel: { overlays: [{ thumbnailBottomOverlayViewModel: { progressBar: { thumbnailOverlayProgressBarViewModel: { startPercent } } } }] } } } });
+const idOf = (item) => item?.tileRenderer?.contentId ?? item?.lockupViewModel?.contentId;
+const idsOf = (items) => Array.from(items, idOf);
+
+test('hide watched: completely watched videos go, partly watched and unwatched stay (boundary at 95%)', () => {
+    const { context, errors } = page({ enableHideWatchedVideos: true });
+    const items = [withProgress('done100', 100), withProgress('done96', 96), withProgress('edge95', 95), withProgress('part94', 94),
+        withProgress('half', 50), withProgress('zero', 0), tile('fresh')];
+    const result = parse(context, { contents: { sectionListRenderer: { contents: [shelf(items)] } } });
+    assert.deepEqual(idsOf(result.contents.sectionListRenderer.contents[0].shelfRenderer.content.horizontalListRenderer.items),
+        ['part94', 'half', 'zero', 'fresh']);
+    assert.deepEqual(errors, []);
+});
+
+test('hide watched: off by default, and turning it off keeps everything', () => {
+    const items = () => [withProgress('done', 100), tile('fresh')];
+    for (const config of [{}, { enableHideWatchedVideos: false }]) {
+        const { context } = page(config);
+        const result = parse(context, { contents: { sectionListRenderer: { contents: [shelf(items())] } } });
+        assert.equal(result.contents.sectionListRenderer.contents[0].shelfRenderer.content.horizontalListRenderer.items.length, 2);
+    }
+});
+
+test('hide watched: applies to home shelves, search/grids, row continuations, watch-next and both tile layouts', () => {
+    const { context, errors } = page({ enableHideWatchedVideos: true });
+    const mixed = () => [withProgress('seen', 100), lockup('seenL', 100), lockup('partL', 40), tile('new')];
+
+    const home = parse(context, { contents: { tvBrowseRenderer: { content: { tvSurfaceContentRenderer: { content: { sectionListRenderer: { contents: [shelf(mixed())] } } } } } } });
+    assert.deepEqual(idsOf(home.contents.tvBrowseRenderer.content.tvSurfaceContentRenderer.content.sectionListRenderer.contents[0].shelfRenderer.content.horizontalListRenderer.items), ['partL', 'new']);
+
+    const grid = parse(context, { contents: { tvBrowseRenderer: { content: { tvSurfaceContentRenderer: { content: { gridRenderer: { items: mixed() } } } } } } });
+    assert.deepEqual(idsOf(grid.contents.tvBrowseRenderer.content.tvSurfaceContentRenderer.content.gridRenderer.items), ['partL', 'new']);
+
+    const gridMore = parse(context, { continuationContents: { gridContinuation: { items: mixed() } } });
+    assert.deepEqual(idsOf(gridMore.continuationContents.gridContinuation.items), ['partL', 'new']);
+
+    const rowMore = parse(context, { continuationContents: { horizontalListContinuation: { items: mixed() } } });
+    assert.deepEqual(idsOf(rowMore.continuationContents.horizontalListContinuation.items), ['partL', 'new']);
+
+    const search = parse(context, { contents: { sectionListRenderer: { contents: [shelf(mixed())] } } });
+    assert.deepEqual(idsOf(search.contents.sectionListRenderer.contents[0].shelfRenderer.content.horizontalListRenderer.items), ['partL', 'new']);
+
+    const watchNext = parse(context, { contents: { singleColumnWatchNextResults: { pivot: { sectionListRenderer: { contents: [shelf(mixed())] } } } } });
+    assert.deepEqual(idsOf(watchNext.contents.singleColumnWatchNextResults.pivot.sectionListRenderer.contents.find(c => c.shelfRenderer).shelfRenderer.content.horizontalListRenderer.items), ['partL', 'new']);
+
+    const tabbed = parse(context, { contents: { tvBrowseRenderer: { content: { tvSecondaryNavRenderer: { sections: [{ tvSecondaryNavSectionRenderer: { tabs: [
+        { tabRenderer: { title: 'Subs', content: { tvSurfaceContentRenderer: { content: { gridRenderer: { items: mixed() } } } } } }] } }] } } } } });
+    assert.deepEqual(idsOf(tabbed.contents.tvBrowseRenderer.content.tvSecondaryNavRenderer.sections[0].tvSecondaryNavSectionRenderer.tabs[0].tabRenderer.content.tvSurfaceContentRenderer.content.gridRenderer.items), ['partL', 'new']);
+    assert.deepEqual(errors, []);
+});
+
+test('hide watched: a shelf whose videos were all hidden disappears, an originally empty one is left alone', () => {
+    const { context, errors } = page({ enableHideWatchedVideos: true });
+    const result = parse(context, { contents: { sectionListRenderer: { contents: [
+        shelf([withProgress('a', 100), withProgress('b', 99)]),
+        shelf([]),
+        shelf([tile('keep')]),
+        shelf([withProgress('c', 100)]),
+    ] } } });
+    const shelves = result.contents.sectionListRenderer.contents;
+    assert.equal(shelves.length, 2);
+    assert.equal(shelves[0].shelfRenderer.content.horizontalListRenderer.items.length, 0, 'the empty one was already empty');
+    assert.deepEqual(idsOf(shelves[1].shelfRenderer.content.horizontalListRenderer.items), ['keep']);
+    assert.deepEqual(errors, []);
+});
+
+test('hide watched: malformed progress data never hides a video or aborts parsing', () => {
+    const { context, errors } = page({ enableHideWatchedVideos: true });
+    const odd = (id, overlays) => ({ tileRenderer: { contentId: id, header: { tileHeaderRenderer: { thumbnailOverlays: overlays } } } });
+    const items = [
+        odd('nullOverlays', [null, undefined, {}]),
+        odd('noOverlays', undefined),
+        odd('stringPercent', [{ thumbnailOverlayResumePlaybackRenderer: { percentDurationWatched: 'lots' } }]),
+        odd('negative', [{ thumbnailOverlayResumePlaybackRenderer: { percentDurationWatched: -50 } }]),
+        odd('nan', [{ thumbnailOverlayResumePlaybackRenderer: { percentDurationWatched: NaN } }]),
+        odd('numericString', [{ thumbnailOverlayResumePlaybackRenderer: { percentDurationWatched: '100' } }]),
+        { lockupViewModel: { contentId: 'bareLockup' } },
+        {}, null,
+    ];
+    const result = parse(context, { continuationContents: { gridContinuation: { items } } });
+    const kept = Array.from(result.continuationContents.gridContinuation.items, idOf);
+    assert.deepEqual(kept, ['nullOverlays', 'noOverlays', 'stringPercent', 'negative', 'nan', 'bareLockup', undefined, undefined],
+        'only the numeric-string 100 counts as watched; nothing malformed is hidden');
+    assert.deepEqual(errors, []);
+});
+
+test('hide watched works together with Shorts hiding and blocked channels', () => {
+    const { context, errors } = page({ enableHideWatchedVideos: true, enableShorts: false, hiddenVideos: ['MANUALHIDE1'] });
+    const short = { tileRenderer: { contentId: 'short', onSelectCommand: { reelWatchEndpoint: { videoId: 'short' } } } };
+    const manuallyHidden = { tileRenderer: { style: 'TILE_STYLE_YTLR_DEFAULT', contentId: 'MANUALHIDE1', onSelectCommand: { watchEndpoint: { videoId: 'MANUALHIDE1' } } } };
+    const result = parse(context, { continuationContents: { gridContinuation: { items: [short, manuallyHidden, withProgress('seen', 100), tile('fresh')] } } });
+    assert.deepEqual(idsOf(result.continuationContents.gridContinuation.items), ['fresh']);
+    assert.deepEqual(errors, []);
+});
+
+test('the old threshold and page-list settings are gone from the defaults', async () => {
+    const src = readFileSync(new URL('../config.js', import.meta.url), 'utf8');
+    assert.equal(/hideWatchedVideosThreshold|hideWatchedVideosPages/.test(src), false);
+    assert.ok(src.includes('enableHideWatchedVideos: false'), 'the feature is off by default');
+});

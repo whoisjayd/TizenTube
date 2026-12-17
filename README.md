@@ -29,6 +29,7 @@ Install steps, proxy packages and the developer-mode IP are in the [installation
 - Video previews, speed, quality and per-channel speed
 - Picture-in-picture, voice search, block channels
 - Hide Shorts everywhere: shelves and grid views such as Subscriptions
+- Hide fully watched videos everywhere (off by default): home, search, subscriptions, recommendations and watch-next hide videos you finished (95% or more); partly watched videos stay
 - Progress-bar colour and a true-black background
 - End time, dislike counts, sleep timer
 - Settings backup as a QR code, restorable at launch
