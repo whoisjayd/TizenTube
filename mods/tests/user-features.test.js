@@ -41,11 +41,14 @@ function page(config = {}) {
         head: element(),
         body: element(),
         createElement: element,
+        // core-js's Promise polyfill (Chrome 47 target) schedules microtasks with a text node.
+        createTextNode: () => ({}),
         querySelector: () => null,
         getElementById: () => null,
     };
     const storage = { 'ytaf-configuration': JSON.stringify(config) };
     const context = vm.createContext({
+        DOMException, // browsers have it; core-js's DOMException polyfill builds on the native one
         ...eventTarget(),
         document,
         navigator: { language: 'en-US', userAgent: 'Tizen' },
