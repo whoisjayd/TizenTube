@@ -172,6 +172,7 @@ export default {
                         "clear": "Show all hidden videos again"
                     },
                     "hideWatchedVideos": "Hide Watched Videos",
+                    "sidebarRefresh": "Refresh Button in Sidebar",
                     "trueBlackBackground": "True Black Background",
                     "resetSpeedEachVideo": "Reset Speed For Each Video",
                     "rememberSpeedPerChannel": "Remember Speed Per Channel",
@@ -322,6 +323,9 @@ export default {
                 "6": "- GitHub Sponsors: https://github.com/sponsors/reisxd"
             }
         }
+    },
+    "sidebar": {
+        "refresh": "Refresh"
     },
     "welcomeMsg": {
         "title": "tube",

@@ -34,6 +34,7 @@ export const defaultConfig = {
   enableHqThumbnails: false,
   enableLongPress: true,
   enableShorts: true,
+  showSidebarRefresh: false,
   dontCheckUpdateUntil: 0,
   enableWhoIsWatchingMenu: false,
   permanentlyEnableWhoIsWatchingMenu: false,
