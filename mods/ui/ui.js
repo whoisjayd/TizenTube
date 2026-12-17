@@ -175,7 +175,7 @@ function execute_once_dom_loaded() {
         container.style.setProperty('opacity', (1 - configRead('dimmingOpacity')).toString(), 'important');
       }, configRead('dimmingTimeout') * 1000);
     }
-    if (evt.keyCode == 403) {
+    if (evt.keyCode === 403) {
       console.info('Taking over!');
       evt.preventDefault();
       evt.stopPropagation();
@@ -193,11 +193,11 @@ function execute_once_dom_loaded() {
         } catch (e) { }
       }
       return false;
-    } else if (evt.keyCode == 404) {
+    } else if (evt.keyCode === 404) {
       if (evt.type === 'keydown') {
         modernUI();
       }
-    } else if (evt.keyCode == 39) {
+    } else if (evt.keyCode === 39) {
       // Right key, for PiP
       if (evt.type === 'keydown') {
         if (document.querySelector('ytlr-search-text-box > .zylon-focus') && window.isPipPlaying) {
@@ -206,7 +206,7 @@ function execute_once_dom_loaded() {
           pipToFullscreen();
         }
       }
-    };
+    }
     return true;
   }
 

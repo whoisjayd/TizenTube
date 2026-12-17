@@ -399,7 +399,7 @@ window.addEventListener(
     const videoID = newURL.search.replace('?v=', '').split('&')[0];
     const needsReload =
       videoID &&
-      (!window.sponsorblock || window.sponsorblock.videoID != videoID);
+      (!window.sponsorblock || window.sponsorblock.videoID !== videoID);
 
     console.info(
       'hashchange',

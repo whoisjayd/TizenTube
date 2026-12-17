@@ -18,7 +18,7 @@ export function classifyDevice(nav, perf) {
             else if (heap < 384 * 1024 * 1024) level = Math.min(level, 1);
         }
         const ua = (nav && nav.userAgent) || '';
-        const match = /Tizen[\/ ](\d+)/i.exec(ua);
+        const match = /Tizen[/ ](\d+)/i.exec(ua);
         if (match) {
             const major = parseInt(match[1], 10);
             if (major <= 4) level = Math.min(level, 0);

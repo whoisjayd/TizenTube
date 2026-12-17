@@ -17,7 +17,7 @@ const LANGUAGE_CODES = [
 ];
 
 // Return an object mapping language code -> localized language name.
-export function getComprehensiveLanguageList() {
+function getComprehensiveLanguageList() {
     try {
         const map = {};
         LANGUAGE_CODES.forEach((code) => {
@@ -41,7 +41,7 @@ export function getComprehensiveLanguageList() {
 
 // Infer the most likely language for a given ISO 3166-1 alpha-2 country code using Intl.Locale.
 // Returns { code, name } or null if unknown.
-export function getCountryLanguage(countryCode) {
+function getCountryLanguage(countryCode) {
     if (!countryCode) return null;
     try {
         const region = String(countryCode).toUpperCase();

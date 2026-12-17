@@ -24,23 +24,6 @@ function showToast(title, subtitle, thumbnails) {
     resolveCommand(toastCmd);
 }
 
-function OverlayPanelHeaderRenderer(title, subtitle, thumbnails) {
-    return {
-        overlayPanelHeaderRenderer: {
-            title: {
-                simpleText: title
-            },
-            subtitle: {
-                simpleText: subtitle
-            },
-            image: {
-                thumbnails: thumbnails
-            },
-            style: "OVERLAY_PANEL_HEADER_STYLE_VIDEO_THUMBNAIL"
-        }
-    }
-}
-
 function Modal(header, content, id, update) {
     const titleSubtitleObj = typeof header === 'string' ? { title: header, subtitle: '' } : header;
     const overlayPanelHeaderRenderer = header.overlayPanelHeaderRenderer || {
@@ -117,7 +100,7 @@ function overlayPanelItemListRenderer(items, selectedIndex) {
             selectedIndex
         }
     }
-};
+}
 
 function buttonItem(title, icon, commands) {
     const button = {
@@ -490,15 +473,12 @@ function GuideEntryRenderer(simpleText, navigationEndpoint, icon, thumbnail) {
 
 export {
     showToast,
-    Modal,
-    OverlayPanelHeaderRenderer,
     showModal,
     buttonItem,
     overlayPanelItemListRenderer,
     overlayMessageRenderer,
     timelyAction,
     scrollPaneRenderer,
-    scrollPaneItemListRenderer,
     longPressData,
     MenuServiceItemRenderer,
     SettingsCategory,
