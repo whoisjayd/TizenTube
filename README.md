@@ -15,8 +15,9 @@ The GitHub module name stays `whoisjayd/TizenTube`. That is the install id. The 
 | Samsung, any year | TizenBrew module `whoisjayd/TizenTube` | This repo. `dist/` is what the TV loads. |
 | Samsung Tizen 6+ (2021 and later) | `TizenTubeCobalt.wgt` | [Releases](https://github.com/whoisjayd/TizenTube/releases) |
 | Samsung Tizen 3–5.5 | `TizenTubeOld.wgt` | [Releases](https://github.com/whoisjayd/TizenTube/releases) |
-| Android TV, Google TV, Fire TV, other 64-bit smart TVs | `cobalt-arm64.apk` | [Releases](https://github.com/whoisjayd/TizenTube/releases) |
-| 32-bit smart TVs | `cobalt-arm.apk` | [Releases](https://github.com/whoisjayd/TizenTube/releases) |
+| Any Android TV, Google TV or Fire TV (not sure which? use this) | `cobalt-universal.apk` | [Releases](https://github.com/whoisjayd/TizenTube/releases) |
+| Smaller download for 64-bit TVs | `cobalt-arm64.apk` | [Releases](https://github.com/whoisjayd/TizenTube/releases) |
+| Smaller download for 32-bit TVs | `cobalt-arm.apk` | [Releases](https://github.com/whoisjayd/TizenTube/releases) |
 
 The Samsung app and the Android/smart-TV build run the same `dist/userScript.js`. Android remotes use Back (`4`) and D-pad center (`23`). Picture-in-picture uses the Cobalt `h5vcc` bridge when the device has it.
 
