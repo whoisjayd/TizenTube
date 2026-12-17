@@ -28,3 +28,11 @@ test('hides live streams and under-4-minute videos separately', () => {
     assert.deepEqual(removeByType([live, short, exact, none], { hideShort: true }), [live, exact, none]);
     assert.deepEqual(removeByType([live, short, exact, none], { hideLive: true }), [short, exact, none]);
 });
+
+import { isHomeHash } from '../utils/contentFilter.js';
+
+test('home page detection', () => {
+    for (const h of ['', '#', '#/', '#/browse?c=FEwhat_to_watch']) assert.equal(isHomeHash(h), true, h);
+    for (const h of ['#/browse?c=FEsubscriptions', '#/results?search_query=x', '#/watch?v=1']) assert.equal(isHomeHash(h), false, h);
+    assert.equal(isHomeHash(undefined), true);
+});

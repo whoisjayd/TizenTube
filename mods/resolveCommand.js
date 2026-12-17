@@ -299,6 +299,12 @@ function customAction(action, parameters) {
             showToast('TizenTube', t('toasts.playNextAdded'));
             break;
         }
+        case 'REMOVE_FROM_HISTORY':
+            sendFeedbackToken(parameters.token).then(
+                () => showToast('TizenTube', t('toasts.removedFromHistory')),
+                () => showToast('TizenTube', t('toasts.removeFromHistoryFailed'))
+            );
+            break;
         case 'HIDE_VIDEO':
             hideVideoLocally(parameters.videoId);
             showToast('TizenTube', t('toasts.videoHidden'));

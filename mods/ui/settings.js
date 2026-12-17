@@ -686,6 +686,16 @@ export default function modernUI(update, parameters) {
                     value: 'longPressExtras'
                 },
                 {
+                    name: t('settings.options.uiSettings.options.hideShortsOnHome'),
+                    icon: 'VISIBILITY_OFF',
+                    value: 'hideShortsOnHome'
+                },
+                {
+                    name: t('settings.options.uiSettings.options.pauseWhenHidden'),
+                    icon: 'TV',
+                    value: 'pauseWhenHidden'
+                },
+                {
                     name: t('settings.options.uiSettings.options.hideLiveVideos'),
                     icon: 'VISIBILITY_OFF',
                     value: 'hideLiveVideos'

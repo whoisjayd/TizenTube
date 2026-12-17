@@ -5,7 +5,7 @@ import { showToast, timelyAction, longPressData, MenuServiceItemRenderer, ShelfR
 import { findFeedbackToken } from '../utils/innerTubeCalls.js';
 import { deArrowItem } from './deArrow.js';
 import { longPressExtras } from '../utils/longPressExtras.js';
-import { removeByType } from '../utils/contentFilter.js';
+import { removeByType, isHomeHash } from '../utils/contentFilter.js';
 import { getVideoId, getChannelInfo, removeBlocked, parseKeywordCommand, addKeyword, removeKeyword } from '../utils/blocklist.js';
 import { PatchSettings } from '../ui/customYTSettings.js';
 import { t } from '../translations/t.js';
@@ -426,10 +426,15 @@ function isShortItem(item) {
     || !!item?.tileRenderer?.onSelectCommand?.reelWatchEndpoint;
 }
 
+// Shorts can be allowed everywhere except the home page.
+function shortsAllowed() {
+  return configRead('enableShorts') && !(configRead('hideShortsOnHome') && isHomeHash(window.location?.hash));
+}
+
 // Grid views (Subscriptions, channel pages) also carry Shorts, not just shelves.
 function filterGridItems(items) {
   const visible = hideVideo(items);
-  if (!Array.isArray(visible) || configRead('enableShorts')) return visible;
+  if (!Array.isArray(visible) || shortsAllowed()) return visible;
   return visible.filter((item) => !isShortItem(item));
 }
 
@@ -443,7 +448,7 @@ function processTiles(items, shouldAddPreviews = true) {
 }
 
 function processShelves(shelves, shouldAddPreviews = true) {
-  const allowShorts = configRead('enableShorts');
+  const allowShorts = shortsAllowed();
   const disableEnlarge = configRead('disableEnlargingThumbnails');
   const shrinkThumbs = configRead('enableShrinkingThumbnails');
   // Iterate a copy: removing a shelf below would otherwise skip the one after it.
@@ -597,10 +602,14 @@ function addLongPress(items) {
 // carries such a panel reference and the menu doesn't already contain feedback items,
 // add them back. The actual token fetching / feedback sending happens on click via
 // the NOT_INTERESTED / DONT_RECOMMEND_CHANNEL custom actions (see resolveCommand.js).
-function getFeedbackPanel(item) {
-  const onLongPress = item?.tileRenderer
+function originalLongPress(item) {
+  return item?.tileRenderer
     ? item.tileRenderer.onLongPressCommand
     : item?.lockupViewModel?.rendererContext?.commandContext?.onLongPress;
+}
+
+function getFeedbackPanel(item) {
+  const onLongPress = originalLongPress(item);
   const endpoint = onLongPress?.showEngagementPanelEndpoint
     ?? onLongPress?.innertubeCommand?.showEngagementPanelEndpoint;
   if (endpoint?.identifier?.tag && endpoint?.globalConfiguration?.params) {
@@ -624,6 +633,14 @@ function addFeedbackMenuItems(item, menuItems) {
     }
   }
   if (configRead('longPressExtras')) {
+    // On the History page the tile's own menu holds the "remove from history" token.
+    const historyToken = /FEhistory/i.test(window.location?.hash ?? '') ? findFeedbackToken(originalLongPress(item)) : null;
+    if (historyToken) {
+      menuItems.push(MenuServiceItemRenderer(t('videoMenu.removeFromHistory'), {
+        clickTrackingParams: null,
+        playlistEditEndpoint: { customAction: { action: 'REMOVE_FROM_HISTORY', parameters: { token: historyToken } } }
+      }));
+    }
     for (const extra of longPressExtras({ videoId: getVideoId(item), item: cloneJSON(item), channel })) {
       menuItems.push(MenuServiceItemRenderer(t(extra.label), {
         clickTrackingParams: null,
