@@ -154,13 +154,10 @@ function processInnertube(r) {
       processShelves(r.continuationContents.sectionListContinuation.contents);
     }
 
-    if (r?.continuationContents?.horizontalListContinuation?.items) {
-      deArrowify(r.continuationContents.horizontalListContinuation.items);
-      hqify(r.continuationContents.horizontalListContinuation.items);
-      addLongPress(r.continuationContents.horizontalListContinuation.items);
-      // Later tiles of a row arrive through this continuation; without this they had no preview.
-      addPreviews(r.continuationContents.horizontalListContinuation.items);
-      r.continuationContents.horizontalListContinuation.items = hideVideo(r.continuationContents.horizontalListContinuation.items);
+    const rowContinuation = r?.continuationContents?.horizontalListContinuation;
+    if (rowContinuation?.items) {
+      // Later tiles of a row arrive through this continuation; they need previews too.
+      rowContinuation.items = processTiles(rowContinuation.items);
     }
 
     if (r?.continuationContents?.gridContinuation?.items) {
@@ -429,6 +426,15 @@ function filterGridItems(items) {
   return visible.filter((item) => !isShortItem(item));
 }
 
+// The per-tile pipeline shared by shelves and row continuations.
+function processTiles(items, shouldAddPreviews = true) {
+  deArrowify(items);
+  hqify(items);
+  addLongPress(items);
+  if (shouldAddPreviews) addPreviews(items);
+  return hideVideo(items);
+}
+
 function processShelves(shelves, shouldAddPreviews = true) {
   const allowShorts = configRead('enableShorts');
   const disableEnlarge = configRead('disableEnlargingThumbnails');
@@ -440,13 +446,8 @@ function processShelves(shelves, shouldAddPreviews = true) {
       if (disableEnlarge) shelve.shelfRenderer.tvhtml5Style.effects.enlarge = false;
       if (shrinkThumbs) shelve.shelfRenderer.tvhtml5Style.effects.shrink = true;
       if (!shelve.shelfRenderer.content?.horizontalListRenderer?.items) continue;
-      deArrowify(shelve.shelfRenderer.content.horizontalListRenderer.items);
-      hqify(shelve.shelfRenderer.content.horizontalListRenderer.items);
-      addLongPress(shelve.shelfRenderer.content.horizontalListRenderer.items);
-      if (shouldAddPreviews) {
-        addPreviews(shelve.shelfRenderer.content.horizontalListRenderer.items);
-      }
-      shelve.shelfRenderer.content.horizontalListRenderer.items = hideVideo(shelve.shelfRenderer.content.horizontalListRenderer.items);
+      shelve.shelfRenderer.content.horizontalListRenderer.items =
+        processTiles(shelve.shelfRenderer.content.horizontalListRenderer.items, shouldAddPreviews);
       if (!allowShorts) {
         if (shelve.shelfRenderer.tvhtml5ShelfRendererType === 'TVHTML5_SHELF_RENDERER_TYPE_SHORTS') {
           shelves.splice(shelves.indexOf(shelve), 1);
