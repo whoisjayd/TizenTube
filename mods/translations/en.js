@@ -331,7 +331,10 @@ export default {
         "languages": "Caption Languages (in priority order)",
         "languagesSubtitle": "Select languages in the order you prefer them",
         "allowAuto": "Use Auto-Generated Captions",
-        "translate": "Translate When Nothing Matches"
+        "translate": "Translate When Nothing Matches",
+        "offWhenNative": "Turn Off Captions When Audio Is In My Language",
+        "skipMusic": "Skip Music Topic Channels",
+        "skipShorts": "Skip Videos Under 1 Minute"
     },
     "pin": {
         "enter": "Enter PIN",
