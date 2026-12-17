@@ -224,3 +224,16 @@ test('resolution-first priority keeps the top resolution when the codec is missi
     assert.deepEqual(heights(second), [720, 1080], 'resolution first keeps 1080p');
     assert.deepEqual(codecs(second), ['av01'], 'the codec still wins where it is offered');
 });
+
+test('hiding Shorts from the sidebar leaves Search in place', () => {
+    const entry = (navigationEndpoint) => ({ guideEntryRenderer: { formattedTitle: { simpleText: 'x' }, navigationEndpoint } });
+    const guide = () => ({ items: [{ guideSectionRenderer: { items: [
+        entry({ searchEndpoint: { query: '' } }),
+        entry({ reelWatchEndpoint: { videoId: 'v' } }),
+        entry({ browseEndpoint: { browseId: 'FEsubscriptions' } }),
+    ] } }] });
+    const { context, errors } = page({ enableShorts: true, disabledSidebarContents: ['shorts'] });
+    const items = parse(context, guide()).items[0].guideSectionRenderer.items;
+    assert.deepEqual(Array.from(items, i => Object.keys(i.guideEntryRenderer.navigationEndpoint)[0]), ['searchEndpoint', 'browseEndpoint']);
+    assert.deepEqual(errors, []);
+});
