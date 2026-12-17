@@ -64,6 +64,7 @@ export const defaultConfig = {
   enablePreviews: true,
   enableHideWatchedVideos: false,
   longPressExtras: false,
+  enablePlayerBlockChannel: false,
   hideLiveVideos: false,
   hideShortVideos: false,
   enableHideEndScreenCards: false,

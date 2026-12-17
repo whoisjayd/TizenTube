@@ -101,6 +101,7 @@ export default {
                             "showSuperThxBtn": "Show Super Thanks Button",
                             "showAIAskBtn": "Show Ask Button",
                             "showSpeedCtrlBtn": "Show Speed Controls Button",
+                        "showBlockChannelBtn": "Show Block Channel Button",
                             "addMPBtn": "Show Mini Player Button",
                             "swapMPWithPIP": "Swap Mini Player Button with PiP Button"
                         }
@@ -392,6 +393,7 @@ export default {
         }
     },
     "player": {
+        "blockChannel": "Block Channel",
         "playbackSpeed": {
             "title": "Playback Speed",
             "button": "Speed Controls",

@@ -13,7 +13,7 @@ import { requestNextAndNavigateChannel, getFeedbackPanelTokens, sendFeedbackToke
 import qrcode from 'qrcode-generator';
 import { exportSettings } from './utils/settingsBackup.js';
 import showGuideSettings from './ui/sidebarModification.js';
-import { blockChannel, hideVideoLocally } from './utils/blocklist.js';
+import { blockChannel, hideVideoLocally, channelFromVideoData } from './utils/blocklist.js';
 
 function showShareQr(videoId) {
     const qr = qrcode(6, 'H');
@@ -348,6 +348,13 @@ function customAction(action, parameters) {
             blockChannel(parameters);
             showToast('TizenTube', t('toasts.channelBlocked', { name: parameters.name || parameters.id }));
             break;
+        case 'BLOCK_PLAYING_CHANNEL': {
+            const channel = channelFromVideoData(document.querySelector('.html5-video-player')?.getVideoData?.());
+            if (!channel) break;
+            blockChannel(channel);
+            showToast('TizenTube', t('toasts.channelBlocked', { name: channel.name || channel.id }));
+            break;
+        }
         case 'FEEDBACK_REASON':
             sendFeedbackToken(parameters.token)
                 .then(() => {
