@@ -2,7 +2,6 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import vm from 'node:vm';
-import { parseTimestamps } from '../ui/chapters.js';
 
 const bundle = new vm.Script(readFileSync(
     process.env.TIZENTUBE_TEST_BUNDLE || new URL('../../dist/userScript.js', import.meta.url),
@@ -96,14 +95,3 @@ test('guide responses with a non-section entry after the first section survive t
     assert.equal(guide.items[0].guideSectionRenderer.items.length, 1);
 });
 
-test('chapter timestamps: m:ss and h:mm:ss are both parsed to the right time', () => {
-    const chapters = parseTimestamps([
-        '0:00 Intro',
-        '12:34 Middle',
-        '1:02:30 Long section',
-        '10:05:09 Very long',
-        'not a timestamp',
-    ].join('\n'));
-    assert.deepEqual(chapters.map(c => c.time), [0, 754000, 3750000, 36309000]);
-    assert.deepEqual(chapters.map(c => c.name), ['Intro', 'Middle', 'Long section', 'Very long']);
-});

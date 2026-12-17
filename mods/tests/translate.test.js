@@ -21,7 +21,7 @@ test('t() never throws: unknown keys return the key, unknown placeholders stay, 
 });
 
 test('every t(...) key used in the source exists in English', () => {
-    const files = ['resolveCommand.js', 'ui/ytUI.js', 'ui/customYTSettings.js', 'ui/chapters.js', 'ui/ui.js', 'ui/settings.js', 'ui/speedUI.js',
+    const files = ['resolveCommand.js', 'ui/ytUI.js', 'ui/customYTSettings.js', 'ui/ui.js', 'ui/settings.js', 'ui/speedUI.js',
         'ui/sidebarModification.js', 'ui/customUI.js', 'features/sponsorblock.js', 'features/adblock.js', 'features/updateDownload.js',
         'features/moreSubtitles.js', 'features/playbackExtras.js', 'features/updater.js'];
     const missing = [];

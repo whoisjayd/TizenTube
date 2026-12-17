@@ -367,12 +367,6 @@ export default {
         "screenOff": "Turn off screen",
         "endsAt": "Ends {{time}}",
         "likes": "{{likes}} likes, {{dislikes}} dislikes",
-        "chapters": {
-            "title": "Chapters",
-            "enterNudge": "To view chapters, press the up arrow button",
-            "navNudge": "Navigate between chapters",
-            "navNudgeA11y": "Press the left or right arrow button to navigate between chapters"
-        },
         "queue": {
             "title": "Queued Videos",
             "clear": "Clear Queue"

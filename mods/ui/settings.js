@@ -309,11 +309,6 @@ export default function modernUI(update, parameters) {
                     icon: 'VIDEO_QUALITY',
                     value: 'enableHqThumbnails'
                 },
-                /*{
-                    name: 'Chapters',
-                    icon: 'BOOKMARK_BORDER',
-                    value: 'enableChapters'
-                },*/
                 {
                     name: t('settings.options.misc.options.longPress'),
                     value: 'enableLongPress'
