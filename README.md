@@ -34,6 +34,7 @@ Install steps, proxy packages and the developer-mode IP are in the [installation
 - Sidebar Refresh entry (off by default): reloads the app, and only runs when you press OK on it, never when you scroll past
 - PIN lock (off until you set a PIN in Misc): asks for a 4-digit PIN every time the app starts and keeps the video paused until it is entered. Five wrong tries cost a 30 second wait. It keeps casual users out; it does not protect against someone who can read the TV's storage, and the PIN is never part of a settings backup
 - Caption rules (off by default): pick caption languages in order of preference (human captions before auto-generated ones), optionally translate when nothing matches, and your own caption choice on a video is never overridden
+- Remove finished videos from Watch Later automatically (off by default): when a video you started from Watch Later ends, it is taken out of the list and a notice appears
 - Progress-bar colour and a true-black background
 - End time, dislike counts, sleep timer
 - Settings backup as a QR code, restorable at launch

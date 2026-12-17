@@ -173,6 +173,7 @@ export default {
                     },
                     "hideWatchedVideos": "Hide Watched Videos",
                     "sidebarRefresh": "Refresh Button in Sidebar",
+                    "autoRemoveWatchLater": "Remove Finished Videos from Watch Later",
                     "trueBlackBackground": "True Black Background",
                     "resetSpeedEachVideo": "Reset Speed For Each Video",
                     "rememberSpeedPerChannel": "Remember Speed Per Channel",
@@ -425,6 +426,7 @@ export default {
         "hiddenVideosCleared": "Hidden videos cleared. They reappear after the page refreshes.",
         "channelBlocked": "{{name}} blocked. Its videos disappear after the page refreshes.",
         "videoQueueCleared": "Video queue cleared.",
+        "removedFromWatchLater": "Removed from Watch Later.",
         "sleepTimerDone": "Sleep timer finished. Playback is paused.",
         "feedbackSent": "Feedback sent.",
         "sidebarContentsUpdated": {

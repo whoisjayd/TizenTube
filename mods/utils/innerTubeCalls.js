@@ -129,7 +129,26 @@ function sendFeedbackToken(feedbackToken) {
     });
 }
 
+// Take one video out of the signed-in user's Watch Later playlist ("WL").
+function removeFromWatchLater(videoId) {
+    const mappings = Object.values(window._yttv).find(a => a && a.mappings);
+    const KabukiInnerTubeClient = mappings.get('KabukiInnerTubeClient');
+
+    const request = {
+        path: '/youtubei/v1/browse/edit_playlist',
+        payload: {
+            playlistId: 'WL',
+            actions: [{ action: 'ACTION_REMOVE_VIDEO_BY_VIDEO_ID', removedVideoId: videoId }]
+        }
+    };
+
+    return new Promise((resolve, reject) => {
+        KabukiInnerTubeClient.fetch(request).subscribe(resolve, reject);
+    });
+}
+
 export {
+    removeFromWatchLater,
     requestNextAndNavigateChannel,
     getGuide,
     findFeedbackToken,
