@@ -191,3 +191,16 @@ test('turning Shorts off also removes them from grid views, and keeps them when 
     const { context: on } = page({ enableShorts: true });
     assert.equal(parse(on, grid()).continuationContents.gridContinuation.items.length, 2);
 });
+
+test('malformed grid items and secondary-nav tabs never abort processing', () => {
+    const { context, errors } = page({ enableShorts: false, sortSubscriptionsByAlphabet: true });
+    const result = parse(context, {
+        contents: { tvBrowseRenderer: { content: { tvSecondaryNavRenderer: { sections: [
+            null,
+            { tvSecondaryNavSectionRenderer: { tabs: [null, {}, { tabRenderer: { title: 'b' } }, { tabRenderer: { title: 'a' } }] } },
+        ] } } } },
+        continuationContents: { gridContinuation: { items: [null, {}, tile('HHHHHHHHHHH')] } },
+    });
+    assert.equal(result.continuationContents.gridContinuation.items.length, 3, 'only Shorts are dropped');
+    assert.deepEqual(errors, []);
+});
