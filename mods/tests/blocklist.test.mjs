@@ -6,7 +6,7 @@ globalThis.window = { location: { hash: '#/' }, localStorage: store, dispatchEve
 globalThis.CustomEvent = class {};
 
 const { configWrite, configRead } = await import('../config.js');
-const { getChannelInfo, getVideoId, blockChannel, hideVideoLocally, removeBlocked } = await import('../utils/blocklist.js');
+const { getChannelInfo, getVideoId, blockChannel, hideVideoLocally, removeBlocked, parseKeywordCommand, addKeyword, removeKeyword } = await import('../utils/blocklist.js');
 
 const tile = (id, channel, ucId) => ({
   tileRenderer: {
@@ -78,4 +78,25 @@ test('unblocking (editing the config list) restores videos', () => {
 test('hidden video list is capped', () => {
   for (let i = 0; i < 1100; i++) hideVideoLocally('v' + i);
   assert.equal(configRead('hiddenVideos').length, 1000);
+});
+
+const titled = (id, title) => ({ tileRenderer: { style: 'TILE_STYLE_YTLR_DEFAULT', contentId: id, metadata: { tileMetadataRenderer: { title: { simpleText: title } } } } });
+
+test('keyword commands need the closing "!" and a sane length', () => {
+  assert.deepEqual(parseKeywordCommand('ttblock cats!'), { remove: false, word: 'cats' });
+  assert.deepEqual(parseKeywordCommand('ttunblock two words !'), { remove: true, word: 'two words' });
+  for (const q of ['ttblock cats', 'ttblock c!', 'ttblock !', 'tt1.abc', 'hello!', '', null, undefined]) {
+    assert.equal(parseKeywordCommand(q), null, String(q));
+  }
+});
+
+test('blocked words hide matching titles, case-insensitively, and can be removed', () => {
+  const items = [titled('a', 'Funny CATS compilation'), titled('b', 'Dogs'), { shelfRenderer: {} }];
+  assert.equal(addKeyword('  Cats '), true);
+  assert.equal(addKeyword('cats'), false, 'no duplicates');
+  assert.equal(addKeyword('x'), false, 'too short');
+  assert.deepEqual(ids(removeBlocked(items)), ['b', 'other']);
+  assert.equal(removeKeyword('CATS'), true);
+  assert.equal(removeKeyword('cats'), false);
+  assert.deepEqual(ids(removeBlocked(items)), ['a', 'b', 'other']);
 });
