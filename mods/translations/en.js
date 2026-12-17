@@ -1,4 +1,5 @@
-{
+// All user-facing text. English is the only language.
+export default {
     "__contributors": [
         "reisxd"
     ],
@@ -424,4 +425,4 @@
             "subtitle": "That backup code or link could not be read."
         }
     }
-}
+};

@@ -1,6 +1,6 @@
 import { configRead } from '../config.js';
 import { showModal, buttonItem, overlayPanelItemListRenderer } from './ytUI.js';
-import { t } from 'i18next';
+import { t } from '../translations/t.js';
 import { getSpeedForCurrentChannel } from '../utils/channelSpeed.js';
 
 const interval = setInterval(() => {

@@ -1,7 +1,7 @@
 // TizenTube Subtitle Localization Mod
 // Automatically adds user's local language to subtitle auto-translate menu if not present
 
-import { t } from 'i18next';
+import { t } from '../translations/t.js';
 import { configRead } from "../config.js";
 import { onLoad } from "../utils/onLoad.js";
 import languages from "../translations/language-names.js";

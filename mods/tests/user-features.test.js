@@ -152,8 +152,8 @@ test('ignore short SponsorBlock segments filters by length and keeps highlights'
     }
 });
 
-test('new settings all have English strings and safe defaults', () => {
-    const en = JSON.parse(readFileSync(new URL('../translations/resources/en.json', import.meta.url), 'utf8'));
+test('new settings all have English strings and safe defaults', async () => {
+    const en = (await import('../translations/en.js')).default;
     const ui = en.settings.options.uiSettings.options;
     assert.ok(ui.trueBlackBackground && ui.rememberSpeedPerChannel);
     assert.ok(ui.progressBarColor.title && ui.progressBarColor.subtitle);
