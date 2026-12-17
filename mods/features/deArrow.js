@@ -113,7 +113,7 @@ export function deArrowItem(item) {
   const apply = data => {
     try {
       if (data) applyBranding(item, videoID, data);
-    } catch (e) { }
+    } catch { }
   };
   if (branding.has(videoID)) apply(branding.get(videoID));
   else fetchBranding(videoID).then(apply);
@@ -143,7 +143,7 @@ function prefetchFor(xhr) {
   let ids = [];
   try {
     if (xhr.responseType === '' || xhr.responseType === 'text') ids = idsFromText(xhr.responseText);
-  } catch (e) { }
+  } catch { }
   const wait = deArrowWaitMs();
   if (!ids.length || wait === 0) {
     for (let i = 0; i < ids.length; i++) fetchBranding(ids[i]);

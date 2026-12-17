@@ -32,7 +32,7 @@ function apply(player) {
   let tracks;
   try {
     tracks = player.getOption('captions', 'tracklist');
-  } catch (_) {
+  } catch {
     return;
   }
   // The track list can arrive after the video starts; the tracklist-changed event calls back here.

@@ -98,6 +98,7 @@ All of these are off until you switch them on, unless a note says otherwise. Ope
 | Option | Where | What it does |
 | --- | --- | --- |
 | Hide Watched Videos | User Interface Settings | Hides videos you watched to 95% or more from home, search, subscriptions, recommendations and watch-next. Partly watched videos stay. A page of a grid that is entirely hidden may not load more items by itself. |
+| Hide Live Streams, Hide Videos Under 4 Minutes | User Interface Settings | Hides live and upcoming streams, or videos shorter than 4 minutes, from the same lists. Uses the time badge on each tile; tiles without one stay visible. |
 | Refresh Button in Sidebar | User Interface Settings | Adds a Refresh entry last in the sidebar. It reloads the app, and only when you press OK on it. |
 | Remove Finished Videos from Watch Later | User Interface Settings | When a video you started from Watch Later ends, it is removed from the list. |
 | Caption Rules | User Interface Settings | Pick caption languages in order. Human captions are tried for every language before auto-generated ones. Optionally translate when nothing matches, turn captions off when the spoken language is one you listed, and skip music "- Topic" channels or videos under a minute. Your own caption choice on a video is never overridden. Needs a player that offers caption track control. |

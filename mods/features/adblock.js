@@ -4,6 +4,7 @@ import { previewLimits } from '../utils/deviceBudget.js';
 import { showToast, timelyAction, longPressData, MenuServiceItemRenderer, ShelfRenderer, TileRenderer, ButtonRenderer } from '../ui/ytUI.js';
 import { findFeedbackToken } from '../utils/innerTubeCalls.js';
 import { deArrowItem } from './deArrow.js';
+import { removeByType } from '../utils/contentFilter.js';
 import { getVideoId, getChannelInfo, removeBlocked } from '../utils/blocklist.js';
 import { PatchSettings } from '../ui/customYTSettings.js';
 import { t } from '../translations/t.js';
@@ -361,7 +362,7 @@ JSON.stringify = function (value, replacer, space) {
   if (ctx && !ctx.isInlinePlaybackNoAd) {
     try {
       ctx.isInlinePlaybackNoAd = true;
-    } catch (e) {
+    } catch {
       const patched = Object.assign({}, value, {
         playbackContext: Object.assign({}, value.playbackContext, {
           contentPlaybackContext: Object.assign({}, ctx, { isInlinePlaybackNoAd: true })
@@ -674,9 +675,12 @@ function watchedPercent(item) {
   return percent > 0 ? percent : 0;
 }
 
-// Blocked channels, hidden videos and (when enabled) completely watched videos.
+// Blocked channels, hidden videos, hidden video types and (when enabled) completely watched videos.
 function hideVideo(items) {
-  const visible = removeBlocked(items);
+  const visible = removeByType(removeBlocked(items), {
+    hideLive: configRead('hideLiveVideos'),
+    hideShort: configRead('hideShortVideos'),
+  });
   if (!Array.isArray(visible) || !configRead('enableHideWatchedVideos')) return visible;
   return visible.filter((item) => watchedPercent(item) < FULLY_WATCHED_PERCENT);
 }

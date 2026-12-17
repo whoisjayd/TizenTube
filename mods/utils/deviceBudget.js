@@ -24,7 +24,7 @@ export function classifyDevice(nav, perf) {
             if (major <= 4) level = Math.min(level, 0);
             else if (major === 5) level = Math.min(level, 1);
         }
-    } catch (e) { }
+    } catch { }
     return level === 0 ? 'lean' : level === 1 ? 'balanced' : 'full';
 }
 
@@ -105,6 +105,6 @@ export function applyRuntimeBudget(root, budget = getDeviceBudget()) {
         switches.enableOnScrollLinearAnimation = true;
         switches.enableListAnimations = true;
         if (tectonic.clientData) tectonic.clientData.legacyApplicationQuality = 'full-animation';
-    } catch (e) { }
+    } catch { }
     return budget;
 }

@@ -63,6 +63,8 @@ export const defaultConfig = {
   enableSwapMPWithPIP: false,
   enablePreviews: true,
   enableHideWatchedVideos: false,
+  hideLiveVideos: false,
+  hideShortVideos: false,
   enableHideEndScreenCards: false,
   enableYouThereRenderer: true,
   lastAnnouncementCheck: 0,
@@ -174,7 +176,7 @@ export const configChangeEmitter = {
     this.listeners[type].forEach(cb => {
       try {
         cb.call(this, event)
-      } catch (_) {}
+      } catch {}
     });
   }
 };
