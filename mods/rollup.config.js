@@ -33,7 +33,7 @@ export default {
             preferBuiltins: false,
         }),
         commonjs({
-            include: [/node_modules/, /mods/],
+            include: /node_modules/,
             transformMixedEsModules: true,
         }),
         getBabelOutputPlugin({
@@ -47,6 +47,8 @@ export default {
         terser({
             ecma: '5',
             mangle: true,
+            compress: { passes: 2 },
+            format: { comments: false },
         }),
         replace({
             '\uFFFF': '\u0000',

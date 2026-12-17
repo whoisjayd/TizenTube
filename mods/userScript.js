@@ -3,7 +3,6 @@ if (window.location.hostname === 'localhost') {
     initPatches();
 }
 import "./features/userAgentSpoofing.js";
-import "whatwg-fetch";
 import "core-js/proposals/object-getownpropertydescriptors";
 
 import "./features/launchRestore.js";
