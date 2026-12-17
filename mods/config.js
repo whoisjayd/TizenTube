@@ -35,6 +35,7 @@ export const defaultConfig = {
   enableLongPress: true,
   enableShorts: true,
   showSidebarRefresh: false,
+  pinHash: '',
   dontCheckUpdateUntil: 0,
   enableWhoIsWatchingMenu: false,
   permanentlyEnableWhoIsWatchingMenu: false,

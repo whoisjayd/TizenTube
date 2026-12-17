@@ -31,6 +31,8 @@ Install steps, proxy packages and the developer-mode IP are in the [installation
 - Picture-in-picture, voice search, block channels
 - Hide Shorts everywhere: shelves and grid views such as Subscriptions
 - Hide fully watched videos everywhere (off by default): home, search, subscriptions, recommendations and watch-next hide videos you finished (95% or more); partly watched videos stay
+- Sidebar Refresh entry (off by default): reloads the app, and only runs when you press OK on it, never when you scroll past
+- PIN lock (off until you set a PIN in Misc): asks for a 4-digit PIN every time the app starts and keeps the video paused until it is entered. Five wrong tries cost a 30 second wait. It keeps casual users out; it does not protect against someone who can read the TV's storage, and the PIN is never part of a settings backup
 - Progress-bar colour and a true-black background
 - End time, dislike counts, sleep timer
 - Settings backup as a QR code, restorable at launch
