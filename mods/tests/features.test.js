@@ -177,3 +177,17 @@ test('preferred video codec: default keeps every format, a chosen codec filters 
     assert.deepEqual(Array.from(formats, f => f.mimeType?.split(';')[0]), ['video/webm', 'audio/mp4', undefined]);  // formats with no mimeType are kept, never filtered out
     assert.deepEqual(vp9Errors, [], 'a format without mimeType must not abort processing');
 });
+
+test('turning Shorts off also removes them from grid views, and keeps them when on', () => {
+    const short = { tileRenderer: { onSelectCommand: { reelWatchEndpoint: { videoId: 'SSSSSSSSSSS' } } } };
+    const grid = () => ({ continuationContents: { gridContinuation: { items: [short, tile('GGGGGGGGGGG')] } } });
+
+    const { context: off, errors } = page({ enableShorts: false });
+    const items = parse(off, grid()).continuationContents.gridContinuation.items;
+    assert.equal(items.length, 1);
+    assert.equal(items[0].tileRenderer.contentId, 'GGGGGGGGGGG');
+    assert.deepEqual(errors, []);
+
+    const { context: on } = page({ enableShorts: true });
+    assert.equal(parse(on, grid()).continuationContents.gridContinuation.items.length, 2);
+});
