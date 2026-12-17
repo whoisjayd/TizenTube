@@ -6,6 +6,22 @@ import resolveCommand from '../resolveCommand.js';
 
 const qrcodes = {};
 
+// [translation key, icon, endpoint] for each page the app can open on startup.
+const LAUNCH_PAGES = [
+    ['search', 'SEARCH', { searchEndpoint: { query: '' } }],
+    ['home', 'WHAT_TO_WATCH', { browseEndpoint: { browseId: 'FEtopics' } }],
+    ['sports', 'TROPHY', { browseEndpoint: { browseId: 'FEtopics_sports' } }],
+    ['news', 'NEWS', { browseEndpoint: { browseId: 'FEtopics_news' } }],
+    ['music', 'YOUTUBE_MUSIC', { browseEndpoint: { browseId: 'FEtopics_music' } }],
+    ['podcasts', 'BROADCAST', { browseEndpoint: { browseId: 'FEtopics_podcasts' } }],
+    ['moviesAndTv', 'CLAPPERBOARD', { browseEndpoint: { browseId: 'FEtopics_movies' } }],
+    ['gaming', 'GAMING', { browseEndpoint: { browseId: 'FEtopics_gaming' } }],
+    ['live', 'LIVE', { browseEndpoint: { browseId: 'FEtopics_live' } }],
+    ['subscriptions', 'SUBSCRIPTIONS', { browseEndpoint: { browseId: 'FEsubscriptions' } }],
+    ['library', 'TAB_LIBRARY', { browseEndpoint: { browseId: 'FElibrary' } }],
+    ['more', 'TAB_MORE', { browseEndpoint: { browseId: 'FEtopics_more' } }],
+];
+
 export default function modernUI(update, parameters) {
     const settings = [
         {
@@ -812,104 +828,12 @@ export default function modernUI(update, parameters) {
                         title: t('settings.options.uiSettings.options.launchToOnStartup.title'),
                         subtitle: t('settings.options.uiSettings.options.launchToOnStartup.subtitle')
                     },
-                    options: [
-                        {
-                            name: t('settings.options.uiSettings.options.categories.search'),
-                            icon: 'SEARCH',
-                            key: 'launchToOnStartup',
-                            value: JSON.stringify({
-                                searchEndpoint: { query: '' }
-                            })
-                        },
-                        {
-                            name: t('settings.options.uiSettings.options.categories.home'),
-                            icon: 'WHAT_TO_WATCH',
-                            key: 'launchToOnStartup',
-                            value: JSON.stringify({
-                                browseEndpoint: { browseId: 'FEtopics' }
-                            })
-                        },
-                        {
-                            name: t('settings.options.uiSettings.options.categories.sports'),
-                            icon: 'TROPHY',
-                            key: 'launchToOnStartup',
-                            value: JSON.stringify({
-                                browseEndpoint: { browseId: 'FEtopics_sports' }
-                            })
-                        },
-                        {
-                            name: t('settings.options.uiSettings.options.categories.news'),
-                            icon: 'NEWS',
-                            key: 'launchToOnStartup',
-                            value: JSON.stringify({
-                                browseEndpoint: { browseId: 'FEtopics_news' }
-                            })
-                        },
-                        {
-                            name: t('settings.options.uiSettings.options.categories.music'),
-                            icon: 'YOUTUBE_MUSIC',
-                            key: 'launchToOnStartup',
-                            value: JSON.stringify({
-                                browseEndpoint: { browseId: 'FEtopics_music' }
-                            })
-                        },
-                        {
-                            name: t('settings.options.uiSettings.options.categories.podcasts'),
-                            icon: 'BROADCAST',
-                            key: 'launchToOnStartup',
-                            value: JSON.stringify({
-                                browseEndpoint: { browseId: 'FEtopics_podcasts' }
-                            })
-                        },
-                        {
-                            name: t('settings.options.uiSettings.options.categories.moviesAndTv'),
-                            icon: 'CLAPPERBOARD',
-                            key: 'launchToOnStartup',
-                            value: JSON.stringify({
-                                browseEndpoint: { browseId: 'FEtopics_movies' }
-                            })
-                        },
-                        {
-                            name: t('settings.options.uiSettings.options.categories.gaming'),
-                            icon: 'GAMING',
-                            key: 'launchToOnStartup',
-                            value: JSON.stringify({
-                                browseEndpoint: { browseId: 'FEtopics_gaming' }
-                            })
-                        },
-                        {
-                            name: t('settings.options.uiSettings.options.categories.live'),
-                            icon: 'LIVE',
-                            key: 'launchToOnStartup',
-                            value: JSON.stringify({
-                                browseEndpoint: { browseId: 'FEtopics_live' }
-                            })
-                        },
-                        {
-                            name: t('settings.options.uiSettings.options.categories.subscriptions'),
-                            icon: 'SUBSCRIPTIONS',
-                            key: 'launchToOnStartup',
-                            value: JSON.stringify({
-                                browseEndpoint: { browseId: 'FEsubscriptions' }
-                            })
-                        },
-                        {
-                            name: t('settings.options.uiSettings.options.categories.library'),
-                            icon: 'TAB_LIBRARY',
-                            key: 'launchToOnStartup',
-                            value: JSON.stringify({
-                                browseEndpoint: { browseId: 'FElibrary' }
-                            })
-                        },
-                        {
-                            name: t('settings.options.uiSettings.options.categories.more'),
-                            icon: 'TAB_MORE',
-                            key: 'launchToOnStartup',
-                            value: JSON.stringify({
-                                browseEndpoint: { browseId: 'FEtopics_more' }
-                            })
-                        }
-                    ]
+                    options: LAUNCH_PAGES.map(([category, icon, endpoint]) => ({
+                        name: t(`settings.options.uiSettings.options.categories.${category}`),
+                        icon,
+                        key: 'launchToOnStartup',
+                        value: JSON.stringify(endpoint)
+                    }))
                 },
                 {
                     name: t('settings.options.uiSettings.options.sortSubscriptionsByAlphabet'),
