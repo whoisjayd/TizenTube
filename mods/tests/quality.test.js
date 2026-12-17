@@ -114,10 +114,12 @@ function element() {
 function page(config = {}) {
     const document = {
         ...eventTarget(), readyState: 'complete', documentElement: element(), head: element(), body: element(),
-        createElement: element, querySelector: () => null, getElementById: () => null,
+        createElement: element,
+        createTextNode: () => ({ nodeType: 3 }), querySelector: () => null, getElementById: () => null,
     };
     const observers = [];
     const context = vm.createContext({
+        DOMException, // browsers have it; core-js's DOMException polyfill builds on the native one
         ...eventTarget(), document,
         navigator: { language: 'en-US', userAgent: 'Tizen' },
         location: { hostname: 'www.youtube.com', href: 'https://www.youtube.com/tv', hash: '' },
@@ -126,7 +128,7 @@ function page(config = {}) {
         setTimeout() {}, setInterval() {}, clearTimeout() {}, clearInterval() {}, fetch() {},
         MutationObserver: class {
             constructor() { this.attached = 0; this.disconnected = 0; observers.push(this); }
-            observe() { this.attached++; }
+            observe(target) { if (target && target.nodeType === 3) return; this.attached++; } // text nodes are core-js's own microtask trick, not PiP
             disconnect() { this.disconnected++; }
         },
         Element: class {},

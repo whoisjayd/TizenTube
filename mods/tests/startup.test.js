@@ -43,6 +43,8 @@ function page(stage, storedActions, config = {}) {
         head: stage === 'empty' ? null : element(),
         body: ['empty', 'head'].includes(stage) ? null : element(),
         createElement: element,
+        // core-js's Promise polyfill (Chrome 47 target) schedules microtasks with a text node.
+        createTextNode: () => ({ nodeType: 3 }),
         querySelector: () => null,
         getElementById: () => null,
     };
@@ -52,6 +54,7 @@ function page(stage, storedActions, config = {}) {
     const storage = { 'ytaf-configuration': JSON.stringify(config) };
     if (storedActions !== undefined) storage[actionsKey] = storedActions;
     const context = vm.createContext({
+        DOMException, // browsers have it; core-js's DOMException polyfill builds on the native one
         ...eventTarget(),
         document,
         navigator: { language: 'en-US', userAgent: 'Tizen' },
@@ -66,6 +69,7 @@ function page(stage, storedActions, config = {}) {
         MutationObserver: class {
             observe(target) {
                 assert.ok(target, 'MutationObserver needs a DOM node');
+                if (target.nodeType === 3) return; // core-js's own microtask trick, not a feature observer
                 observations.push(target);
             }
         },

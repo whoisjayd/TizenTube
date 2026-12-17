@@ -41,12 +41,15 @@ function page(config = {}, extras = {}) {
         head: element(),
         body: extras.noBody ? null : element(),
         createElement: element,
+        // core-js's Promise polyfill (Chrome 47 target) schedules microtasks with a text node.
+        createTextNode: () => ({}),
         querySelector: () => null,
         getElementById: () => null,
     };
     const fetched = [];
     const errors = [];
     const context = vm.createContext({
+        DOMException, // browsers have it; core-js's DOMException polyfill builds on the native one
         ...eventTarget(),
         atob, // browsers have these; a bare vm context does not
         btoa,
