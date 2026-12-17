@@ -30,6 +30,10 @@ Install from this repo's Releases:
 
 The player reports 2.2.0, the same version as Samsung. The home-screen name stays TizenTube. The app then loads this repository's userscript. A later release updates inside the app when its tag is newer than 2.2.0.
 
+## Language
+
+tube's own screens, menus and messages are in English only. The other 31 interface languages from the original were removed, along with the i18next library that loaded them. This keeps the script about half the size and makes it start faster and use less memory on TVs with little RAM. YouTube itself, including its menus, titles and subtitles, still follows the language set in your YouTube account. Only the text tube adds (settings, toasts and the like) is English. The subtitle language names offered by the extra-subtitles feature are unchanged.
+
 ## Next version
 
 Bump one field, `version` in `package.json`. It has to stay one digit per part (`2.2.1`, not `2.10.0`) because the Android manifest still has a fixed-width version. Then:
