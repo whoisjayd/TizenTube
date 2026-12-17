@@ -32,7 +32,6 @@ export const defaultConfig = {
   sponsorBlockMinSegmentSeconds: 0,
   enableFixedUI: (window.h5vcc) ? false : true,
   enableHqThumbnails: false,
-  enableChapters: true,
   enableLongPress: true,
   enableShorts: true,
   dontCheckUpdateUntil: 0,
@@ -165,7 +164,7 @@ export const configChangeEmitter = {
     this.listeners[type].forEach(cb => {
       try {
         cb.call(this, event)
-      } catch (_) {};
+      } catch (_) {}
     });
   }
 };

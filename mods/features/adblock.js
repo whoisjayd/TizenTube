@@ -1,8 +1,6 @@
 import { configRead, cloneJSON } from '../config.js';
 import { applyFormatPreferences } from '../utils/formatPreferences.js';
 import { previewLimits } from '../utils/deviceBudget.js';
-import Chapters from '../ui/chapters.js';
-import resolveCommand from '../resolveCommand.js';
 import { showToast, timelyAction, longPressData, MenuServiceItemRenderer, ShelfRenderer, TileRenderer, ButtonRenderer } from '../ui/ytUI.js';
 import { findFeedbackToken } from '../utils/innerTubeCalls.js';
 import { deArrowItem } from './deArrow.js';
@@ -226,25 +224,6 @@ function processInnertube(r) {
         ));
       }
     }
-    /*
-   
-    Chapters are disabled due to the API removing description data which was used to generate chapters
-   
-    if (r?.contents?.singleColumnWatchNextResults?.results?.results?.contents && configRead('enableChapters')) {
-      const chapterData = Chapters(r);
-      r.frameworkUpdates.entityBatchUpdate.mutations.push(chapterData);
-      resolveCommand({
-        "clickTrackingParams": "null",
-        "loadMarkersCommand": {
-          "visibleOnLoadKeys": [
-            chapterData.entityKey
-          ],
-          "entityKeys": [
-            chapterData.entityKey
-          ]
-        }
-      });
-    }*/
 
     // Manual SponsorBlock Skips
 
