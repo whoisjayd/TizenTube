@@ -6,6 +6,7 @@ globalThis.window = { location: { hash: '#/' }, localStorage: store, dispatchEve
 globalThis.CustomEvent = class {};
 
 const { configWrite, configRead } = await import('../config.js');
+const blocklist = await import('../utils/blocklist.js');
 const { getChannelInfo, getVideoId, blockChannel, hideVideoLocally, removeBlocked, parseKeywordCommand, addKeyword, removeKeyword } = await import('../utils/blocklist.js');
 
 const tile = (id, channel, ucId) => ({
@@ -99,4 +100,12 @@ test('blocked words hide matching titles, case-insensitively, and can be removed
   assert.equal(removeKeyword('CATS'), true);
   assert.equal(removeKeyword('cats'), false);
   assert.deepEqual(ids(removeBlocked(items)), ['a', 'b', 'other']);
+});
+
+test('the playing channel comes from the player video data', () => {
+  const { channelFromVideoData } = blocklist;
+  assert.deepEqual(channelFromVideoData({ author: ' Some Name ', ucid: 'UCabc' }), { id: 'UCabc', name: 'Some Name' });
+  assert.deepEqual(channelFromVideoData({ author: 'Name', ucid: 'notachannel' }), { id: null, name: 'Name' });
+  assert.equal(channelFromVideoData({}), null);
+  assert.equal(channelFromVideoData(undefined), null);
 });

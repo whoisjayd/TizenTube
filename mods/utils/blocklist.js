@@ -75,6 +75,14 @@ export function parseKeywordCommand(query) {
   return match ? { remove: Boolean(match[1]), word: match[2] } : null;
 }
 
+// The channel of the video that is playing, from the player's own video data.
+export function channelFromVideoData(videoData) {
+  const name = String(videoData?.author ?? '').trim();
+  const rawId = videoData?.ucid ?? videoData?.channelId ?? videoData?.channel_id;
+  const id = typeof rawId === 'string' && rawId.startsWith('UC') ? rawId : null;
+  return name || id ? { id, name } : null;
+}
+
 export function getTitle(item) {
   return textOf(item?.tileRenderer?.metadata?.tileMetadataRenderer?.title
     ?? item?.lockupViewModel?.metadata?.lockupMetadataViewModel?.title);

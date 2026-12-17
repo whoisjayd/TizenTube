@@ -469,6 +469,11 @@ export default function modernUI(update, parameters) {
                             value: 'enableSpeedControlsButton'
                         },
                         {
+                            name: t('settings.options.videoPlayer.options.patching.options.showBlockChannelBtn'),
+                            icon: 'BLOCK',
+                            value: 'enablePlayerBlockChannel'
+                        },
+                        {
                             name: t('settings.options.videoPlayer.options.patching.options.addMPBtn'),
                             icon: 'CLEAR_COOKIES',
                             value: 'enableMPButton'

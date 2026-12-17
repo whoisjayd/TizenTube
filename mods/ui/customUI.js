@@ -126,6 +126,25 @@ function applyPatches() {
             }
         }
 
+        if (engagementActionButton && configRead('enablePlayerBlockChannel')) {
+            const origEngagementActionButton = inst[engagementActionButton];
+            inst[engagementActionButton] = function () {
+                const res = origEngagementActionButton.apply(this, arguments);
+                res.find(item => item.type === 'TRANSPORT_CONTROLS_BUTTON_TYPE_BLOCK_CHANNEL') || res.push({
+                    type: 'TRANSPORT_CONTROLS_BUTTON_TYPE_BLOCK_CHANNEL',
+                    button: {
+                        buttonRenderer: ButtonRenderer(
+                            false,
+                            t('player.blockChannel'),
+                            'BLOCK',
+                            { customAction: { action: 'BLOCK_PLAYING_CHANNEL' } }
+                        )
+                    }
+                });
+                return res;
+            }
+        }
+
         if (engagementActionButton && !configRead('enableSuperThanksButton')) {
             const origEngagementActionButton = inst[engagementActionButton];
             inst[engagementActionButton] = function () {
