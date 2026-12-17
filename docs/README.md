@@ -45,6 +45,7 @@ The app injects `dist/userScript.js` from this repository. It does not download 
 
 Download the APK from this repo's Releases and sideload it.
 
+- `cobalt-universal.apk` runs on both 32-bit and 64-bit devices, so you don't have to know which you have. It is about 205 MB, so pick a single-ABI APK below on a TV with little free storage. It is built by merging the two upstream builds (`scripts/merge-abis.js`), which differ only in a few dex bookkeeping bytes. I could check the archive and signature but not run it on a TV.
 - `cobalt-arm64.apk` for 64-bit devices. This is the one for almost every Android TV, Google TV and Fire TV from the last several years.
 - `cobalt-arm.apk` for 32-bit devices.
 

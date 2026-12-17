@@ -46,10 +46,12 @@ jobs:
           curl -fsSL -o .tmp/src-arm64.apk https://github.com/reisxd/TizenTubeCobalt/releases/download/v2.0.3/cobalt-arm64.apk
           node scripts/patch-cobalt-apk.js .tmp/src-arm.apk .tmp/cobalt-arm.apk
           node scripts/patch-cobalt-apk.js .tmp/src-arm64.apk .tmp/cobalt-arm64.apk
-          java -jar .tmp/uber-apk-signer.jar -a .tmp/cobalt-arm.apk .tmp/cobalt-arm64.apk --allowResign \
+          node scripts/merge-abis.js .tmp/cobalt-arm64.apk .tmp/cobalt-arm.apk .tmp/cobalt-universal.apk
+          java -jar .tmp/uber-apk-signer.jar -a .tmp/cobalt-arm.apk .tmp/cobalt-arm64.apk .tmp/cobalt-universal.apk --allowResign \
             --ks signing/tube.keystore --ksAlias tube --ksPass tubeapk --ksKeyPass tubeapk -o .tmp/signed
           cp .tmp/signed/cobalt-arm-aligned-signed.apk release/cobalt-arm.apk
           cp .tmp/signed/cobalt-arm64-aligned-signed.apk release/cobalt-arm64.apk
+          cp .tmp/signed/cobalt-universal-aligned-signed.apk release/cobalt-universal.apk
 
       - name: Pack the module both TVs load
         run: |
@@ -98,6 +100,7 @@ jobs:
           body: |
             tube is a maintained version of the original TizenTube. Same userscript for Samsung Tizen and Android / smart TVs. The app on the TV is named tube.
 
+            - `cobalt-universal.apk` — one APK for every Android TV, 32-bit and 64-bit (about 205 MB; use a single-ABI APK below if storage is tight)
             - `cobalt-arm64.apk` — Android TV, Google TV, Fire TV and other 64-bit smart TVs
             - `cobalt-arm.apk` — 32-bit smart TVs
             - `TizenTube-userScript.js` — the userscript those APKs load

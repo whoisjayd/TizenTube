@@ -25,6 +25,7 @@ Uninstall the original TizenTube Cobalt app first. This build is signed with a d
 
 Install from this repo's Releases:
 
+- `cobalt-universal.apk` on any TV (it holds both the 32-bit and 64-bit builds and is much larger)
 - `cobalt-arm64.apk` on a 64-bit TV
 - `cobalt-arm.apk` on a 32-bit TV
 
