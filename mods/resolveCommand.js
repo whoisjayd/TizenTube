@@ -3,6 +3,7 @@ import { configWrite, configRead } from './config.js';
 import { enablePip } from './features/pictureInPicture.js';
 import modernUI, { optionShow } from './ui/settings.js';
 import { speedSettings } from './ui/speedUI.js';
+import { insertAfterCurrent } from './utils/queueInsert.js';
 import { showToast, buttonItem, showModal, QrCodeRenderer, overlayPanelItemListRenderer, overlayMessageRenderer } from './ui/ytUI.js';
 import checkForUpdates from './features/updater.js';
 import { startUpdate } from './features/updateDownload.js';
@@ -13,6 +14,19 @@ import qrcode from 'qrcode-generator';
 import { exportSettings } from './utils/settingsBackup.js';
 import showGuideSettings from './ui/sidebarModification.js';
 import { blockChannel, hideVideoLocally } from './utils/blocklist.js';
+
+function showShareQr(videoId) {
+    const qr = qrcode(6, 'H');
+    qr.addData(`https://www.youtube.com/watch?v=${videoId}`);
+    qr.make();
+    const qrDataUrl = qr.createImgTag(8, 8).match(/src="([^"]+)"/)[1];
+    showModal({
+        title: t('player.share.title'),
+    }, overlayPanelItemListRenderer([
+        overlayMessageRenderer(t('player.share.qrCodeScanMessage')),
+        QrCodeRenderer(qrDataUrl)
+    ]), 'tt-share-modal');
+}
 
 export default function resolveCommand(cmd, _) {
     // resolveCommand function is pretty OP, it can do from opening modals, changing client settings and way more.
@@ -279,6 +293,19 @@ function customAction(action, parameters) {
             window.queuedVideos.videos.push(parameters);
             showToast('TizenTube', t('toasts.videoAddedToQueue'));
             break;
+        case 'PLAY_NEXT': {
+            const current = document.querySelector('.html5-video-player')?.getVideoData?.()?.video_id;
+            window.queuedVideos.videos = insertAfterCurrent(window.queuedVideos.videos, current, parameters);
+            showToast('TizenTube', t('toasts.playNextAdded'));
+            break;
+        }
+        case 'HIDE_VIDEO':
+            hideVideoLocally(parameters.videoId);
+            showToast('TizenTube', t('toasts.videoHidden'));
+            break;
+        case 'SHARE_VIDEO':
+            showShareQr(parameters.videoId);
+            break;
         case 'CLEAR_QUEUE':
             window.queuedVideos.videos = [];
             showToast('TizenTube', t('toasts.videoQueueCleared'));
@@ -325,24 +352,7 @@ function customAction(action, parameters) {
                 .catch(err => console.error('TizenTube: failed to send feedback:', err));
             break;
         case 'SHARE':
-            const videoPlayer = document.querySelector('.html5-video-player');
-            const videoData = videoPlayer.getVideoData();
-            const videoId = videoData.video_id;
-            const shareUrl = `https://www.youtube.com/watch?v=${videoId}`;
-
-            const qr = qrcode(6, 'H');
-            qr.addData(shareUrl);
-            qr.make();
-
-            const qrDataImgTag = qr.createImgTag(8, 8);
-            const qrDataUrl = qrDataImgTag.match(/src="([^"]+)"/)[1];
-
-            showModal({
-                title: t('player.share.title'),
-            }, overlayPanelItemListRenderer([
-                overlayMessageRenderer(t('player.share.qrCodeScanMessage')),
-                QrCodeRenderer(qrDataUrl)
-            ]), 'tt-share-modal');
+            showShareQr(document.querySelector('.html5-video-player').getVideoData().video_id);
             break;
         case 'SET_PIN':
             changePin();
