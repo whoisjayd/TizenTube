@@ -1019,7 +1019,25 @@ export function optionShow(parameters, update) {
             );
         }
     } else {
-        // New handling for boolean-based options (like subtitle localization)
+        // Boolean and radio options: write the setting, then redraw this menu on the same row.
+        const reopen = (index) => ({
+            customAction: {
+                action: 'OPTIONS_SHOW',
+                parameters: {
+                    options: parameters.options,
+                    selectedIndex: index,
+                    update: parameters.options?.title ? 'customUI' : true,
+                    menuId: parameters.menuId,
+                    arrayToEdit: parameters.arrayToEdit,
+                    menuHeader: parameters.menuHeader,
+                    action: parameters.action
+                }
+            }
+        });
+        const writeSetting = (item, valueField) => ({
+            setClientSettingEndpoint: { settingDatas: [{ clientSettingEnum: { item }, ...valueField }] }
+        });
+
         let index = 0;
         for (const option of parameters.options) {
             if (!option) continue;
@@ -1030,6 +1048,27 @@ export function optionShow(parameters, update) {
             }
             const isRadioChoice = option.key !== null && option.key !== undefined;
             const currentVal = option.value === null ? undefined : configRead(isRadioChoice ? option.key : option.value);
+            let commands;
+            if (option.value === null) {
+                commands = [{
+                    customAction: {
+                        action: 'OPTIONS_SHOW',
+                        parameters: {
+                            options: option.options,
+                            selectedIndex: 0,
+                            update: option.options?.title ? 'customUI' : false,
+                            menuId: option.menuId,
+                            arrayToEdit: option.arrayToEdit,
+                            menuHeader: option.menuHeader,
+                            action: option.action
+                        }
+                    }
+                }];
+            } else if (isRadioChoice) {
+                commands = [writeSetting(option.key, { stringValue: option.value }), reopen(index)];
+            } else {
+                commands = [writeSetting(option.value, { boolValue: !currentVal }), reopen(index)];
+            }
             buttons.push(
                 buttonItem(
                     { title: option.name, subtitle: option.subtitle },
@@ -1037,76 +1076,7 @@ export function optionShow(parameters, update) {
                         icon: option.icon ? option.icon : 'CHEVRON_DOWN',
                         secondaryIcon: isRadioChoice ? currentVal === option.value ? 'RADIO_BUTTON_CHECKED' : 'RADIO_BUTTON_UNCHECKED' : option.value === null ? 'CHEVRON_RIGHT' : currentVal ? 'CHECK_BOX' : 'CHECK_BOX_OUTLINE_BLANK'
                     },
-                    option.value === null ? [
-                        {
-                            customAction: {
-                                action: 'OPTIONS_SHOW',
-                                parameters: {
-                                    options: option.options,
-                                    selectedIndex: 0,
-                                    update: option.options?.title ? 'customUI' : false,
-                                    menuId: option.menuId,
-                                    arrayToEdit: option.arrayToEdit,
-                                    menuHeader: option.menuHeader,
-                                    action: option.action
-                                }
-                            }
-                        }
-                    ] : option.key !== null && option.key !== undefined ? [
-                        {
-                            setClientSettingEndpoint: {
-                                settingDatas: [
-                                    {
-                                        clientSettingEnum: {
-                                            item: option.key
-                                        },
-                                        stringValue: option.value
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            customAction: {
-                                action: 'OPTIONS_SHOW',
-                                parameters: {
-                                    options: parameters.options,
-                                    selectedIndex: index,
-                                    update: parameters.options?.title ? 'customUI' : true,
-                                    menuId: parameters.menuId,
-                                    arrayToEdit: parameters.arrayToEdit,
-                                    menuHeader: parameters.menuHeader,
-                                    action: parameters.action
-                                }
-                            }
-                        }
-                    ] : [
-                        {
-                            setClientSettingEndpoint: {
-                                settingDatas: [
-                                    {
-                                        clientSettingEnum: {
-                                            item: option.value
-                                        },
-                                        boolValue: !currentVal
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            customAction: {
-                                action: 'OPTIONS_SHOW',
-                                parameters: {
-                                    options: parameters.options,
-                                    selectedIndex: index,
-                                    update: parameters.options?.title ? 'customUI' : true,
-                                    menuId: parameters.menuId,
-                                    arrayToEdit: parameters.arrayToEdit,
-                                    menuHeader: parameters.menuHeader,
-                                    action: parameters.action
-                                }
-                            }
-                        }
-                    ]
+                    commands
                 )
             );
             index++;
