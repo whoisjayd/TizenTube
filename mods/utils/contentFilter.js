@@ -50,3 +50,9 @@ export function removeByType(items, { hideLive = false, hideShort = false } = {}
     return !(hideShort && seconds > 0 && seconds < SHORT_VIDEO_SECONDS);
   });
 }
+
+// The TV app's home page is the "what to watch" browse page, or the bare address before one loads.
+export function isHomeHash(hash) {
+  const h = String(hash || '');
+  return h === '' || h === '#' || h === '#/' || /FEwhat_to_watch/i.test(h);
+}
