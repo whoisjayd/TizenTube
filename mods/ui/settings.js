@@ -682,6 +682,16 @@ export default function modernUI(update, parameters) {
                     value: 'enableHideWatchedVideos'
                 },
                 {
+                    name: t('settings.options.uiSettings.options.hideLiveVideos'),
+                    icon: 'VISIBILITY_OFF',
+                    value: 'hideLiveVideos'
+                },
+                {
+                    name: t('settings.options.uiSettings.options.hideShortVideos'),
+                    icon: 'VISIBILITY_OFF',
+                    value: 'hideShortVideos'
+                },
+                {
                     name: t('captionRules.title'),
                     icon: 'CLOSED_CAPTIONING',
                     value: null,

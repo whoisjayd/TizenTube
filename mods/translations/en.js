@@ -172,6 +172,8 @@ export default {
                         "clear": "Show all hidden videos again"
                     },
                     "hideWatchedVideos": "Hide Watched Videos",
+                    "hideLiveVideos": "Hide Live Streams",
+                    "hideShortVideos": "Hide Videos Under 4 Minutes",
                     "sidebarRefresh": "Refresh Button in Sidebar",
                     "autoRemoveWatchLater": "Remove Finished Videos from Watch Later",
                     "trueBlackBackground": "True Black Background",

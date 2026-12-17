@@ -27,7 +27,7 @@ export function getComprehensiveLanguageList() {
             }
         });
         return map;
-    } catch (e) {
+    } catch {
         const fallback = {};
         LANGUAGE_CODES.forEach((c) => (fallback[c] = c));
         return fallback;

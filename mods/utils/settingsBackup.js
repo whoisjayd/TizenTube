@@ -49,7 +49,7 @@ export function importSettings(code) {
     const text = String(code || '').replace(/\s+/g, '');
     if (!text.startsWith(PREFIX)) return result;
     parsed = JSON.parse(fromBase64Url(text.slice(PREFIX.length)));
-  } catch (_) {
+  } catch {
     return result;
   }
   if (!isPlainObject(parsed)) return result;
@@ -74,7 +74,7 @@ export function readLaunchCode(loc) {
   if (!match) return null;
   try {
     return decodeURIComponent(match[1]);
-  } catch (_) {
+  } catch {
     return null;
   }
 }

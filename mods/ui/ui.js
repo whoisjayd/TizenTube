@@ -132,7 +132,7 @@ function execute_once_dom_loaded() {
       configWrite('routeColor', evt.target.value);
       updateStyle();
     });
-  } catch (e) { }
+  } catch { }
 
   var eventHandler = (evt) => {
     // We handle key events ourselves.
@@ -190,7 +190,7 @@ function execute_once_dom_loaded() {
             uiContainer.style.display = 'none';
             uiContainer.blur();
           }
-        } catch (e) { }
+        } catch { }
       }
       return false;
     } else if (evt.keyCode === 404) {
@@ -263,6 +263,6 @@ function execute_once_dom_loaded() {
         }
       });
       observer.observe(document.body, { attributes: true, childList: false, subtree: false });
-    } catch (e) { }
+    } catch { }
   }
 }
