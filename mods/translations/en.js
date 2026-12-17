@@ -324,6 +324,14 @@ export default {
             }
         }
     },
+    "captionRules": {
+        "title": "Caption Rules",
+        "auto": "Turn On Captions Automatically",
+        "languages": "Caption Languages (in priority order)",
+        "languagesSubtitle": "Select languages in the order you prefer them",
+        "allowAuto": "Use Auto-Generated Captions",
+        "translate": "Translate When Nothing Matches"
+    },
     "pin": {
         "enter": "Enter PIN",
         "wrong": "Wrong PIN",
