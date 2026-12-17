@@ -66,6 +66,7 @@ const defaultConfig = {
   preferredAudioCodec: 'any',
   preferredAudioQuality: 'auto',
   maxVideoResolution: 'auto',
+  formatPriority: 'codec',
   preferHighFrameRate: false,
   launchToOnStartup: null,
   reloadHomeOnStartup: true,

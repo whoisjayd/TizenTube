@@ -131,6 +131,12 @@
                         "subtitle": "Limit the highest resolution offered to the player. Ignored if no lower resolution exists",
                         "auto": "No limit"
                     },
+                    "formatPriority": {
+                        "title": "Codec or Resolution First",
+                        "subtitle": "Choose what wins when the preferred video codec is missing at the highest resolution",
+                        "codec": "Codec first",
+                        "resolution": "Resolution first"
+                    },
                     "preferHighFrameRate": "Prefer 60 FPS",
                     "afr": "Auto Frame Rate",
                     "afrPauseDuration": {

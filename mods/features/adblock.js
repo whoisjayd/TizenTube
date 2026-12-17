@@ -78,7 +78,8 @@ function processInnertube(r) {
         audioCodec: configRead('preferredAudioCodec'),
         audioQuality: configRead('preferredAudioQuality'),
         maxResolution: configRead('maxVideoResolution'),
-        preferHighFrameRate: configRead('preferHighFrameRate')
+        preferHighFrameRate: configRead('preferHighFrameRate'),
+        priority: configRead('formatPriority')
       });
     }
 

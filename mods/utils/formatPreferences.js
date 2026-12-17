@@ -42,6 +42,17 @@ function filterVideoCodec(formats, codec) {
   return formats.filter((f) => !isVideo(f) || mimeOf(f).includes(codec));
 }
 
+// Resolution-first variant: inside each resolution the codec is preferred, but a resolution the
+// codec does not offer keeps its other formats, so the codec can never lower the picture quality.
+function filterVideoCodecPerResolution(formats, codec) {
+  if (!codec || codec === 'any') return formats;
+  const offered = {};
+  for (const f of formats) {
+    if (isVideo(f) && mimeOf(f).includes(codec)) offered[getResolution(f)] = true;
+  }
+  return formats.filter((f) => !isVideo(f) || !offered[getResolution(f)] || mimeOf(f).includes(codec));
+}
+
 function filterMaxResolution(formats, max) {
   const cap = Number(max);
   if (!(cap > 0)) return formats;
@@ -93,12 +104,16 @@ function filterAudio(formats, codec, quality) {
 /**
  * @param {Array} formats streamingData.adaptiveFormats
  * @param {{videoCodec?: string, audioCodec?: string, audioQuality?: string,
- *          maxResolution?: string|number, preferHighFrameRate?: boolean}} prefs
+ *          maxResolution?: string|number, preferHighFrameRate?: boolean,
+ *          priority?: 'codec'|'resolution'}} prefs
+ * priority 'codec' (default) restricts video to the codec whenever any format has it;
+ * 'resolution' keeps every resolution and only applies the codec where it is offered.
  */
 export function applyFormatPreferences(formats, prefs) {
   if (!Array.isArray(formats) || formats.length === 0 || !prefs) return formats;
 
-  let result = filterVideoCodec(formats, prefs.videoCodec);
+  const codecFilter = prefs.priority === 'resolution' ? filterVideoCodecPerResolution : filterVideoCodec;
+  let result = codecFilter(formats, prefs.videoCodec);
   result = filterMaxResolution(result, prefs.maxResolution);
   if (prefs.preferHighFrameRate) result = filterHighFrameRate(result);
   result = filterAudio(result, prefs.audioCodec, prefs.audioQuality);

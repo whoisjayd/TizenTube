@@ -554,6 +554,23 @@ export default function modernUI(update, parameters) {
                     })
                 },
                 {
+                    name: t('settings.options.videoPlayer.options.formatPriority.title'),
+                    icon: 'VIDEO_QUALITY',
+                    value: null,
+                    menuId: 'tt-format-priority',
+                    menuHeader: {
+                        title: t('settings.options.videoPlayer.options.formatPriority.title'),
+                        subtitle: t('settings.options.videoPlayer.options.formatPriority.subtitle'),
+                    },
+                    options: ['codec', 'resolution'].map((priority) => {
+                        return {
+                            name: t(`settings.options.videoPlayer.options.formatPriority.${priority}`),
+                            key: 'formatPriority',
+                            value: priority
+                        }
+                    })
+                },
+                {
                     name: t('settings.options.videoPlayer.options.preferHighFrameRate'),
                     icon: 'SLOW_MOTION_VIDEO',
                     value: 'preferHighFrameRate'
