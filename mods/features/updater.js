@@ -1,6 +1,6 @@
 // TizenTube Cobalt Update Checker
 
-import { buttonItem, showModal, showToast, overlayPanelItemListRenderer, scrollPaneRenderer, overlayMessageRenderer } from '../ui/ytUI.js';
+import { buttonItem, showModal, showToast, overlayPanelItemListRenderer, overlayMessageRenderer } from '../ui/ytUI.js';
 import { configRead } from '../config.js';
 import { t } from '../translations/t.js';
 import { compareVersions, getCompatibleApkUrl } from '../utils/updateRelease.js';

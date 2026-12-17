@@ -17,7 +17,7 @@ function execute_once_dom_loaded_speed() {
     });
 
     const eventHandler = (evt) => {
-        if (evt.keyCode == 406 || evt.keyCode == 191) {
+        if (evt.keyCode === 406 || evt.keyCode === 191) {
             evt.preventDefault();
             evt.stopPropagation();
             if (evt.type === 'keydown') {
@@ -25,7 +25,7 @@ function execute_once_dom_loaded_speed() {
                 return false;
             }
             return true;
-        };
+        }
     }
 
     // Red, Green, Yellow, Blue

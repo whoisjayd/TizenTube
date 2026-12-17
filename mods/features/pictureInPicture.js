@@ -112,7 +112,7 @@ function pipToFullscreen() {
     };
     resolveCommand(command);
     window.isPipPlaying = false;
-};
+}
 
 const originalClasses = {
     ytlrSearchVoice: {

@@ -7,7 +7,7 @@ export function setCurrentChannelId(channelId) {
   if (typeof channelId === 'string' && channelId) window.__ttCurrentChannelId = channelId;
 }
 
-export function getCurrentChannelId() {
+function getCurrentChannelId() {
   return window.__ttCurrentChannelId || null;
 }
 

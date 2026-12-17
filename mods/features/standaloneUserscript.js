@@ -52,7 +52,6 @@ export default function () {
                     };
 
                     if (input.body && !input.bodyUsed) {
-                        const requestClone = input.clone();
                         return input.clone().arrayBuffer().then(function (buffer) {
                             modifiedOptions.body = buffer;
 

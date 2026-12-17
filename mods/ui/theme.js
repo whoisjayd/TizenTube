@@ -49,7 +49,7 @@ function updateStyle() {
     } else {
         style.textContent = css;
     }
-};
+}
 
 if (document.head) {
     document.head.appendChild(style);

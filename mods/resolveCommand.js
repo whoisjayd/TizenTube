@@ -24,14 +24,6 @@ export default function resolveCommand(cmd, _) {
     }
 }
 
-export function findFunction(funcName) {
-    for (const key in window._yttv) {
-        if (window._yttv[key] && window._yttv[key][funcName] && typeof window._yttv[key][funcName] === 'function') {
-            return window._yttv[key][funcName];
-        }
-    }
-}
-
 // Patch resolveCommand to be able to change TizenTube settings
 
 // The sidebar's Shorts entry carries a reelWatchEndpoint that the client runs as soon as
