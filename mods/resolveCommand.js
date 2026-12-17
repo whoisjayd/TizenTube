@@ -1,3 +1,4 @@
+import { changePin, removePin } from './features/pinLock.js';
 import { configWrite, configRead } from './config.js';
 import { enablePip } from './features/pictureInPicture.js';
 import modernUI, { optionShow } from './ui/settings.js';
@@ -342,6 +343,12 @@ function customAction(action, parameters) {
                 overlayMessageRenderer(t('player.share.qrCodeScanMessage')),
                 QrCodeRenderer(qrDataUrl)
             ]), 'tt-share-modal');
+            break;
+        case 'SET_PIN':
+            changePin();
+            break;
+        case 'REMOVE_PIN':
+            removePin();
             break;
         case 'SHOW_SETTINGS_BACKUP': {
             const code = exportSettings();

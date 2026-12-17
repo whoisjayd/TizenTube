@@ -318,6 +318,16 @@ export default function modernUI(update, parameters) {
                     { icon: 'SETTINGS' },
                     [{ customAction: { action: 'SHOW_SETTINGS_BACKUP' } }]
                 ),
+                buttonItem(
+                    { title: t('pin.set.title'), subtitle: t('pin.set.subtitle') },
+                    { icon: 'LOCK' },
+                    [{ customAction: { action: 'SET_PIN' } }]
+                ),
+                buttonItem(
+                    { title: t('pin.remove.title'), subtitle: t('pin.remove.subtitle') },
+                    { icon: 'LOCK_OPEN' },
+                    [{ customAction: { action: 'REMOVE_PIN' } }]
+                ),
                 {
                     name: t('settings.options.misc.options.shorts'),
                     icon: 'YOUTUBE_SHORTS_FILL_24',

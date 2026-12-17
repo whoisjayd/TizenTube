@@ -324,6 +324,25 @@ export default {
             }
         }
     },
+    "pin": {
+        "enter": "Enter PIN",
+        "wrong": "Wrong PIN",
+        "wait": "Too many tries. Wait {{seconds}} seconds.",
+        "choose": "Choose a 4-digit PIN",
+        "repeat": "Repeat the PIN",
+        "mismatch": "The PINs did not match. Nothing changed.",
+        "saved": "PIN set. It is asked for every time the app starts.",
+        "removed": "PIN removed.",
+        "current": "Enter the current PIN",
+        "set": {
+            "title": "Set PIN",
+            "subtitle": "Ask for a 4-digit PIN every time the app starts"
+        },
+        "remove": {
+            "title": "Remove PIN",
+            "subtitle": "Stop asking for a PIN"
+        }
+    },
     "sidebar": {
         "refresh": "Refresh"
     },

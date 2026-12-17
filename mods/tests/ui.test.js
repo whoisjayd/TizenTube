@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import vm from 'node:vm';
+import sha256 from '../tiny-sha256.js';
 
 const bundle = new vm.Script(readFileSync(
     process.env.TIZENTUBE_TEST_BUNDLE || new URL('../../dist/userScript.js', import.meta.url),
@@ -15,6 +16,9 @@ function eventTarget() {
             if (!listeners.has(type)) listeners.set(type, []);
             listeners.get(type).push(listener);
         },
+        removeEventListener(type, listener) {
+            listeners.set(type, (listeners.get(type) || []).filter((l) => l !== listener));
+        },
         dispatch(type, event) {
             for (const listener of listeners.get(type) || []) listener(event);
         },
@@ -27,13 +31,14 @@ function element() {
         style: {},
         children: [],
         classList: { contains: () => false, add() {}, remove() {}, toggle() {} },
-        appendChild(child) { this.children.push(child); },
+        appendChild(child) { child.parentNode = this; this.children.push(child); },
+        removeChild(child) { this.children = this.children.filter((c) => c !== child); child.parentNode = null; },
         setAttribute() {},
     };
 }
 
 // A fully loaded page, same shape as the one in startup.test.js.
-function page(config = {}, extras = {}) {
+function page(config = {}, extras = {}, documentExtras = {}) {
     const document = {
         ...eventTarget(),
         readyState: 'complete',
@@ -45,6 +50,8 @@ function page(config = {}, extras = {}) {
         createTextNode: () => ({}),
         querySelector: () => null,
         getElementById: () => null,
+        getElementsByTagName: () => [],
+        ...documentExtras,
     };
     const context = vm.createContext({
         DOMException, // browsers have it; core-js's DOMException polyfill builds on the native one
@@ -154,5 +161,71 @@ test('held sidebar commands (Shorts, Refresh) wait for OK and are dropped by any
         flush();
         assert.equal(ran.length, 1, 'OK runs it once');
         assert.equal(ran[0], command);
+    }
+});
+
+// ---- PIN lock ------------------------------------------------------------------------------------------
+const pinHash = (pin, salt = 'abc123') => `${salt}:${sha256(`${salt}:${pin}`)}`;
+const keyEvent = (keyCode, type = 'keydown') => ({ type, keyCode, prevented: 0, stopped: 0, preventDefault() { this.prevented++; }, stopImmediatePropagation() { this.stopped++; } });
+
+function lockedPage(pin = '1234') {
+    const paused = [];
+    const video = { paused: false, pause() { this.paused = true; paused.push(1); } };
+    const context = page({ pinHash: pinHash(pin) }, { setInterval() { return 1; } }, { getElementsByTagName: () => [video] });
+    return { context, video, overlays: () => context.document.body.children.filter((c) => c.id === 'tizentube-pin') };
+}
+const press = (context, digits) => {
+    const events = [];
+    for (const d of digits) {
+        const e = keyEvent(48 + Number(d));
+        context.dispatch('keydown', e);
+        events.push(e);
+    }
+    return events;
+};
+
+test('PIN lock: no PIN set means no overlay at all', () => {
+    const context = page({});
+    assert.equal(context.document.body.children.filter((c) => c.id === 'tizentube-pin').length, 0);
+});
+
+test('PIN lock: shows at startup, swallows every key, and opens only for the right PIN', () => {
+    const { context, overlays } = lockedPage('1234');
+    assert.equal(overlays().length, 1);
+
+    const other = keyEvent(37);
+    context.dispatch('keydown', other);
+    assert.equal(other.stopped, 1, 'arrow keys never reach the app');
+    const up = keyEvent(13, 'keyup');
+    context.dispatch('keyup', up);
+    assert.equal(up.stopped, 1);
+
+    press(context, '9999');
+    assert.equal(overlays().length, 1, 'still locked after a wrong PIN');
+
+    const events = press(context, '1234');
+    assert.ok(events.every((e) => e.stopped === 1));
+    assert.equal(overlays().length, 0, 'unlocked');
+    const after = keyEvent(39);
+    context.dispatch('keydown', after);
+    assert.equal(after.stopped, 0, 'keys flow to the app again');
+});
+
+test('PIN lock: five wrong tries force a wait, even the right PIN is refused during it', () => {
+    const { context, overlays } = lockedPage('1234');
+    for (let i = 0; i < 5; i++) press(context, '0000');
+    press(context, '1234');
+    assert.equal(overlays().length, 1, 'locked out');
+});
+
+test('PIN lock: the video is held paused while locked', () => {
+    const { video } = lockedPage('1234');
+    assert.equal(video.paused, true);
+});
+
+test('PIN lock: a stored value that is not a salted hash does not lock the app', () => {
+    for (const bad of ['', 'plain', 'abc:123', null, 5]) {
+        const context = page({ pinHash: bad });
+        assert.equal(context.document.body.children.filter((c) => c.id === 'tizentube-pin').length, 0, String(bad));
     }
 });
