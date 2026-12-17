@@ -5,7 +5,7 @@ import { showToast, timelyAction, longPressData, MenuServiceItemRenderer, ShelfR
 import { findFeedbackToken } from '../utils/innerTubeCalls.js';
 import { deArrowItem } from './deArrow.js';
 import { removeByType } from '../utils/contentFilter.js';
-import { getVideoId, getChannelInfo, removeBlocked } from '../utils/blocklist.js';
+import { getVideoId, getChannelInfo, removeBlocked, parseKeywordCommand, addKeyword, removeKeyword } from '../utils/blocklist.js';
 import { PatchSettings } from '../ui/customYTSettings.js';
 import { t } from '../translations/t.js';
 import { setCurrentChannelId } from '../utils/channelSpeed.js';
@@ -343,6 +343,12 @@ function restoreFromSearch(query) {
   // Cheap prefix test first: this runs for every serialized request that has a query.
   if (query.length < 4 || (query.charAt(0) !== 't' && query.charAt(0) !== 'T')) return;
   try {
+    const keyword = parseKeywordCommand(query);
+    if (keyword) {
+      const changed = keyword.remove ? removeKeyword(keyword.word) : addKeyword(keyword.word);
+      if (changed) showToast('TizenTube', t(keyword.remove ? 'toasts.keywordUnblocked' : 'toasts.keywordBlocked', { word: keyword.word.trim().toLowerCase() }));
+      return;
+    }
     restoreFromQuery(query, {
       fetchText: (url) => window.fetch(url).then((r) => r.text()),
       notify: (ok, result) => showToast(
@@ -615,6 +621,15 @@ function addFeedbackMenuItems(item, menuItems) {
     for (const feedbackItem of feedbackMenuItems(panel, getVideoId(item), channel)) {
       menuItems.push(feedbackItem);
     }
+  }
+  if (configRead('longPressExtras')) {
+    const videoId = getVideoId(item);
+    const action = (name, parameters) => ({ clickTrackingParams: null, playlistEditEndpoint: { customAction: { action: name, parameters } } });
+    menuItems.push(
+      MenuServiceItemRenderer(t('videoMenu.playNext'), action('PLAY_NEXT', cloneJSON(item))),
+      MenuServiceItemRenderer(t('videoMenu.shareQr'), action('SHARE_VIDEO', { videoId })),
+      MenuServiceItemRenderer(t('videoMenu.hideVideo'), action('HIDE_VIDEO', { videoId }))
+    );
   }
   if (channel) {
     menuItems.push(MenuServiceItemRenderer(t('videoMenu.blockChannel'), {

@@ -23,6 +23,31 @@ const LAUNCH_PAGES = [
     ['more', 'TAB_MORE', { browseEndpoint: { browseId: 'FEtopics_more' } }],
 ];
 
+// A "checked entries are blocked, uncheck to unblock" menu for a config array, or a short note when it is empty.
+function blockedList(configKey, menuId, label) {
+    const text = (part) => t(`settings.options.uiSettings.options.${configKey}.${part}`);
+    const items = configRead(configKey);
+    const title = text('title');
+    const subtitle = text('subtitle');
+    if (!items.length) {
+        return {
+            name: title,
+            icon: 'BLOCK',
+            value: null,
+            options: { title, subtitle, content: scrollPaneRenderer([overlayMessageRenderer(text('none'))]) }
+        };
+    }
+    return {
+        name: title,
+        icon: 'BLOCK',
+        value: null,
+        menuId,
+        arrayToEdit: configKey,
+        menuHeader: { title, subtitle },
+        options: items.map((key) => ({ name: label(key), icon: 'BLOCK', value: key }))
+    };
+}
+
 export default function modernUI(update, parameters) {
     const settings = [
         {
@@ -619,39 +644,8 @@ export default function modernUI(update, parameters) {
                 subtitle: t('settings.options.uiSettings.subtitle')
             },
             options: [
-                (() => {
-                    const blockedChannels = configRead('blockedChannels');
-                    const names = configRead('blockedChannelNames');
-                    const title = t('settings.options.uiSettings.options.blockedChannels.title');
-                    const subtitle = t('settings.options.uiSettings.options.blockedChannels.subtitle');
-                    if (!blockedChannels.length) {
-                        return {
-                            name: title,
-                            icon: 'BLOCK',
-                            value: null,
-                            options: {
-                                title,
-                                subtitle,
-                                content: scrollPaneRenderer([
-                                    overlayMessageRenderer(t('settings.options.uiSettings.options.blockedChannels.none'))
-                                ])
-                            }
-                        };
-                    }
-                    return {
-                        name: title,
-                        icon: 'BLOCK',
-                        value: null,
-                        menuId: 'tt-blocked-channels',
-                        arrayToEdit: 'blockedChannels',
-                        menuHeader: { title, subtitle },
-                        options: blockedChannels.map((key) => ({
-                            name: names[key] || key.replace(/^(id|name):/, ''),
-                            icon: 'BLOCK',
-                            value: key
-                        }))
-                    };
-                })(),
+                blockedList('blockedChannels', 'tt-blocked-channels', (key) => configRead('blockedChannelNames')[key] || key.replace(/^(id|name):/, '')),
+                blockedList('blockedKeywords', 'tt-blocked-keywords', (word) => word),
                 {
                     name: t('settings.options.uiSettings.options.hiddenVideos.title'),
                     icon: 'VISIBILITY_OFF',
@@ -680,6 +674,11 @@ export default function modernUI(update, parameters) {
                     name: t('settings.options.uiSettings.options.hideWatchedVideos'),
                     icon: 'VISIBILITY_OFF',
                     value: 'enableHideWatchedVideos'
+                },
+                {
+                    name: t('settings.options.uiSettings.options.longPressExtras'),
+                    icon: 'SETTINGS',
+                    value: 'longPressExtras'
                 },
                 {
                     name: t('settings.options.uiSettings.options.hideLiveVideos'),

@@ -164,6 +164,11 @@ export default {
                         "subtitle": "Checked channels are hidden. Uncheck a channel to unblock it.",
                         "none": "No channels are blocked. Use \"Block channel\" in a video's menu to add one."
                     },
+                    "blockedKeywords": {
+                        "title": "Blocked Words",
+                        "subtitle": "Videos with a checked word in the title are hidden. Uncheck a word to remove it.",
+                        "none": "No words are blocked. Type \"ttblock word!\" into the search box to add one."
+                    },
                     "hiddenVideos": {
                         "title": "Hidden Videos",
                         "subtitle": "Videos hidden with \"Not interested\" are kept in a local list.",
@@ -172,6 +177,7 @@ export default {
                         "clear": "Show all hidden videos again"
                     },
                     "hideWatchedVideos": "Hide Watched Videos",
+                    "longPressExtras": "More Long-Press Options",
                     "hideLiveVideos": "Hide Live Streams",
                     "hideShortVideos": "Hide Videos Under 4 Minutes",
                     "sidebarRefresh": "Refresh Button in Sidebar",
@@ -416,6 +422,9 @@ export default {
         "notInterested": "Not interested",
         "dontRecommendChannel": "Don't recommend channel",
         "blockChannel": "Block channel",
+        "playNext": "Play next",
+        "shareQr": "Share link (QR code)",
+        "hideVideo": "Hide this video",
         "play": "Play",
         "saveToWatchLater": "Save to Watch Later",
         "removeFromWatchLater": "Remove from Watch Later",
@@ -430,6 +439,9 @@ export default {
         "channelNotRecommended": "Channel won't be recommended anymore.",
         "hiddenVideosCleared": "Hidden videos cleared. They reappear after the page refreshes.",
         "channelBlocked": "{{name}} blocked. Its videos disappear after the page refreshes.",
+        "playNextAdded": "This video plays next.",
+        "keywordBlocked": "Videos with \"{{word}}\" in the title are hidden after the page refreshes.",
+        "keywordUnblocked": "\"{{word}}\" is no longer blocked.",
         "videoQueueCleared": "Video queue cleared.",
         "removedFromWatchLater": "Removed from Watch Later.",
         "sleepTimerDone": "Sleep timer finished. Playback is paused.",

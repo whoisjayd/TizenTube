@@ -63,6 +63,7 @@ export const defaultConfig = {
   enableSwapMPWithPIP: false,
   enablePreviews: true,
   enableHideWatchedVideos: false,
+  longPressExtras: false,
   hideLiveVideos: false,
   hideShortVideos: false,
   enableHideEndScreenCards: false,
@@ -105,6 +106,7 @@ export const defaultConfig = {
   hideRelatedVideosPlayer: false,
   blockedChannels: [],
   blockedChannelNames: {},
+  blockedKeywords: [],
   hiddenVideos: [],
 };
 
