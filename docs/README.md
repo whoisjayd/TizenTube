@@ -4,6 +4,19 @@
 
 Releases: https://github.com/whoisjayd/TizenTube/releases
 
+## Which file do I need?
+
+| Your TV | Easiest | Older or smaller alternatives (still published) |
+| --- | --- | --- |
+| Android TV, Google TV, Fire TV, other smart TVs | `cobalt-universal.apk` (one file for 32-bit and 64-bit) | `cobalt-arm64.apk` (64-bit), `cobalt-arm.apk` (32-bit) |
+| Samsung 2021 or newer (Tizen 6+) | `TizenTubeCobalt.wgt` | `TizenTubeCobaltTizenTubeProxyAddress.wgt`, or the TizenBrew module |
+| Samsung 2017 to 2020 (Tizen 3 to 5.5) | `TizenTubeOld.wgt` | the TizenBrew module |
+| Any Samsung, no signing tools | TizenBrew module `whoisjayd/TizenTube` | none |
+
+Why Samsung still has two `.wgt` files: the TV reads the package settings once, when the app is installed. A newer TV needs the native Cobalt settings, and an older TV refuses a package that has them. One file cannot carry both, so the old and the new package stay apart. The Android universal APK does not have this problem, because Android picks the matching native library by itself when the APK is installed.
+
+If the combined `cobalt-universal.apk` gives you trouble (it will not install, storage is full, or it crashes), use the single-purpose APK for your TV instead. They are the same player and the same userscript.
+
 ## Samsung TV with TizenBrew
 
 Works on Tizen 3 (2017) and later.
@@ -45,13 +58,13 @@ The app injects `dist/userScript.js` from this repository. It does not download 
 
 Download the APK from this repo's Releases and sideload it.
 
-- `cobalt-universal.apk` runs on both 32-bit and 64-bit devices, so you don't have to know which you have. It is about 205 MB, so pick a single-ABI APK below on a TV with little free storage. It is built by merging the two upstream builds (`scripts/merge-abis.js`), which differ only in a few dex bookkeeping bytes. I could check the archive and signature but not run it on a TV.
+- `cobalt-universal.apk` runs on both 32-bit and 64-bit devices, so you do not have to know which you have. It is about 205 MB, so pick a single-ABI APK below on a TV with little free storage. The release workflow builds it by putting the 32-bit and 64-bit native libraries of the two APKs into one package (`scripts/merge-abis.js`). The merge refuses to continue if anything other than the native libraries and the build checksum of one dex file differs. The result is signed with the same key as the other APKs, so it updates them and they update it. It has been checked as an archive and signature, but not installed on a real TV yet.
 - `cobalt-arm64.apk` for 64-bit devices. This is the one for almost every Android TV, Google TV and Fire TV from the last several years.
 - `cobalt-arm.apk` for 32-bit devices.
 
 The player package is `io.gh.reisxd.tizentube.cobalt` and it reports version 2.2.0, the same version as the Samsung app. It loads the userscript from this repository, not from the upstream npm package. The signature is this fork's, so uninstall an official TizenTube Cobalt install before installing this one. The name on the Android home screen stays TizenTube.
 
-The in-app updater reads this repository's latest release and installs `cobalt-arm64.apk` or `cobalt-arm.apk` when the release tag is newer than 2.2.0.
+The in-app updater reads this repository's latest release and installs the `cobalt-arm64.apk` or `cobalt-arm.apk` that matches the TV when the release tag is newer than 2.2.0. That works over a universal install too, because all of the APKs share one signature.
 
 `TizenTube-module.zip` in the same release is the TizenBrew package (`package.json`, `dist/userScript.js`, `dist/service.js`) if you install from a file instead of GitHub.
 
@@ -59,7 +72,7 @@ The in-app updater reads this repository's latest release and installs `cobalt-a
 
 Settings live in the TV's local storage, so a factory reset, reinstall or new TV starts from the defaults.
 
-**Back up.** Open the tube settings, then **Misc → Back Up Settings**. The screen shows a QR code and the same text as a code starting with `tt1.`. Scan it with a phone or copy the text and keep it somewhere safe. The code holds only the settings you changed. It leaves out per-device state such as update reminders and caption key backups.
+**Back up.** Open the tube settings, then **Miscellaneous Settings → Back Up Settings**. The screen shows a QR code and the same text as a code starting with `tt1.`. Scan it with a phone or copy the text and keep it somewhere safe. The code holds only the settings you changed. It leaves out per-device state such as update reminders and caption key backups.
 
 **Restore from the TV.** Open Search and submit one of these:
 
@@ -77,3 +90,18 @@ Where the parameter is forwarded:
 - Android and other Cobalt builds: the DIAL launch payload is normally appended to the page address, but this has not been tested on a device.
 
 Very large backups (many blocked channels) can exceed what a launch URL accepts. If a restore does nothing, check that the whole code was passed.
+
+## Options added in this version
+
+All of these are off until you switch them on, unless a note says otherwise. Open the tube settings to find them.
+
+| Option | Where | What it does |
+| --- | --- | --- |
+| Hide Watched Videos | User Interface Settings | Hides videos you watched to 95% or more from home, search, subscriptions, recommendations and watch-next. Partly watched videos stay. A page of a grid that is entirely hidden may not load more items by itself. |
+| Refresh Button in Sidebar | User Interface Settings | Adds a Refresh entry last in the sidebar. It reloads the app, and only when you press OK on it. |
+| Remove Finished Videos from Watch Later | User Interface Settings | When a video you started from Watch Later ends, it is removed from the list. |
+| Caption Rules | User Interface Settings | Pick caption languages in order. Human captions are tried for every language before auto-generated ones. Optionally translate when nothing matches. Your own caption choice on a video is never overridden. Needs a player that offers caption track control. |
+| Set PIN / Remove PIN | Miscellaneous Settings | Asks for a 4-digit PIN each time the app starts. Five wrong tries cost 30 seconds. The video stays paused until unlocked. It keeps casual users out and is not strong protection. The PIN is never part of a settings backup. Changing or removing it asks for the current PIN. |
+| Shorts | Miscellaneous Settings | On by default. Switch off to hide Shorts in shelves, grids and the sidebar. |
+
+On the first start of a fresh install, tube picks the best defaults for the TV (for example previews stay off on a TV with little memory). Existing installs keep their settings.

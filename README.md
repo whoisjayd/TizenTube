@@ -21,7 +21,24 @@ The GitHub module name stays `whoisjayd/TizenTube`. That is the install id. The 
 
 The Samsung app and the Android/smart-TV build run the same `dist/userScript.js`. Android remotes use Back (`4`) and D-pad center (`23`). Picture-in-picture uses the Cobalt `h5vcc` bridge when the device has it.
 
-Install steps, proxy packages and the developer-mode IP are in the [installation guide](./docs/README.md).
+### Not sure which file to pick?
+
+- **Android TV, Google TV, Fire TV, other smart TVs:** try `cobalt-universal.apk`. It is one file for both 32-bit and 64-bit TVs. If it is too big for the TV's storage, or it does not install, use the older single-purpose files instead: `cobalt-arm64.apk` (most TVs) or `cobalt-arm.apk` (32-bit). They are still published with every release.
+- **Samsung, 2021 or newer (Tizen 6+):** `TizenTubeCobalt.wgt`. Use the `...TizenTubeProxyAddress.wgt` variant only if the standalone app shows a network error.
+- **Samsung, 2017 to 2020 (Tizen 3 to 5.5):** `TizenTubeOld.wgt`, or the TizenBrew module, which works on every Samsung year.
+- **A Samsung `.wgt` cannot be one file for every year.** Samsung decides at install time, from fixed package settings, whether the app is a native Cobalt app or a web app, so the two stay separate.
+
+Every install method from older releases keeps working. Nothing was removed from the release page. Install steps, proxy packages and the developer-mode IP are in the [installation guide](./docs/README.md).
+
+### What has been tested
+
+| Where | Tested how |
+| --- | --- |
+| Chrome 47 (Tizen 3 engine) and Chrome 69 (Tizen 5 engine) | Real browsers: the script loads, restores settings from a launch parameter and from the search box, strips ads and runs the PIN lock with real key events |
+| Current Chromium (newer TVs, Cobalt engines) | Real browser, same checks without page errors |
+| All Node tests (`cd mods && npm test`) | Over 140 tests with fake pages, including the ES2015 syntax guard and a stripped-down old engine |
+| Samsung packaging steps (service build, proxy and old-TV config variants) | Built and the three `config.xml` variants checked |
+| A real TV, a real Android device, Chrome 56 (Tizen 4) | **Not tested.** Chrome 56 builds crash at start on the test machine. The script is compiled for Chrome 47, which Chrome 69 also ran |
 
 ## Features
 
@@ -32,12 +49,12 @@ Install steps, proxy packages and the developer-mode IP are in the [installation
 - Hide Shorts everywhere: shelves and grid views such as Subscriptions
 - Hide fully watched videos everywhere (off by default): home, search, subscriptions, recommendations and watch-next hide videos you finished (95% or more); partly watched videos stay
 - Sidebar Refresh entry (off by default): reloads the app, and only runs when you press OK on it, never when you scroll past
-- PIN lock (off until you set a PIN in Misc): asks for a 4-digit PIN every time the app starts and keeps the video paused until it is entered. Five wrong tries cost a 30 second wait. It keeps casual users out; it does not protect against someone who can read the TV's storage, and the PIN is never part of a settings backup
+- PIN lock (off until you set a PIN in Miscellaneous Settings): asks for a 4-digit PIN every time the app starts and keeps the video paused until it is entered. Five wrong tries cost a 30 second wait. It keeps casual users out; it does not protect against someone who can read the TV's storage, and the PIN is never part of a settings backup
 - Caption rules (off by default): pick caption languages in order of preference (human captions before auto-generated ones), optionally translate when nothing matches, and your own caption choice on a video is never overridden
 - Remove finished videos from Watch Later automatically (off by default): when a video you started from Watch Later ends, it is taken out of the list and a notice appears
 - Progress-bar colour and a true-black background
 - End time, dislike counts, sleep timer
-- Settings backup as a QR code, restorable at launch
+- Settings backup as a QR code, restorable at launch and from the search box
 - OLED care: hide the YouTube logo, and shift the clock off the same pixels
 
 Previews, DeArrow and the layout stay on when their settings are on, including 1 GB boxes. The device budget only limits cache size and how many requests run at once.

@@ -25,11 +25,11 @@ Uninstall the original TizenTube Cobalt app first. This build is signed with a d
 
 Install from this repo's Releases:
 
-- `cobalt-universal.apk` on any TV (it holds both the 32-bit and 64-bit builds and is much larger)
+- `cobalt-universal.apk` on any TV (it holds both the 32-bit and 64-bit builds and is much larger). It is the easy choice when you do not know which one your TV needs
 - `cobalt-arm64.apk` on a 64-bit TV
 - `cobalt-arm.apk` on a 32-bit TV
 
-The player reports 2.2.0, the same version as Samsung. The home-screen name stays TizenTube. The app then loads this repository's userscript. A later release updates inside the app when its tag is newer than 2.2.0.
+The older single-purpose APKs (`cobalt-arm64.apk`, `cobalt-arm.apk`) and both Samsung packages stay available on every release, so you can keep using the method you already know. The player reports 2.2.0, the same version as Samsung. The home-screen name stays TizenTube. The app then loads this repository's userscript. A later release updates inside the app when its tag is newer than 2.2.0.
 
 ## Language
 

@@ -100,6 +100,8 @@ jobs:
           body: |
             tube is a maintained version of the original TizenTube. Same userscript for Samsung Tizen and Android / smart TVs. The app on the TV is named tube.
 
+            Not sure which file? Android and smart TVs: `cobalt-universal.apk`. Samsung 2021 or newer: `TizenTubeCobalt.wgt`. Samsung 2017 to 2020: `TizenTubeOld.wgt`. The older, smaller APKs and all Samsung packages stay available below if the combined one does not suit your TV.
+
             - `cobalt-universal.apk` — one APK for every Android TV, 32-bit and 64-bit (about 205 MB; use a single-ABI APK below if storage is tight)
             - `cobalt-arm64.apk` — Android TV, Google TV, Fire TV and other 64-bit smart TVs
             - `cobalt-arm.apk` — 32-bit smart TVs
