@@ -359,7 +359,7 @@ function customAction(action, parameters) {
                 backupQr.addData(code);
                 backupQr.make();
                 lines.unshift(QrCodeRenderer(backupQr.createImgTag(4, 4).match(/src="([^"]+)"/)[1]));
-            } catch (_) {
+            } catch {
                 // Too much data for one QR code: the text below still holds the whole backup.
             }
             showModal({ title: t('settings.options.backup.title') }, overlayPanelItemListRenderer(lines), 'tt-settings-backup-modal');
