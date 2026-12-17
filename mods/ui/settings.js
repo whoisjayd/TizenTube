@@ -1,3 +1,4 @@
+import { getComprehensiveLanguageList } from '../utils/languages.js';
 import { configRead } from '../config.js';
 import { showModal, buttonItem, overlayPanelItemListRenderer, scrollPaneRenderer, overlayMessageRenderer, QrCodeRenderer } from './ytUI.js';
 import qrcode from 'qrcode-generator';
@@ -679,6 +680,25 @@ export default function modernUI(update, parameters) {
                     name: t('settings.options.uiSettings.options.hideWatchedVideos'),
                     icon: 'VISIBILITY_OFF',
                     value: 'enableHideWatchedVideos'
+                },
+                {
+                    name: t('captionRules.title'),
+                    icon: 'CLOSED_CAPTIONING',
+                    value: null,
+                    menuId: 'tt-caption-rules',
+                    options: [
+                        { name: t('captionRules.auto'), value: 'captionAutoSelect' },
+                        {
+                            name: t('captionRules.languages'),
+                            subtitle: t('captionRules.languagesSubtitle'),
+                            value: null,
+                            arrayToEdit: 'captionLanguages',
+                            menuId: 'tt-caption-languages',
+                            options: Object.entries(getComprehensiveLanguageList()).map(([code, name]) => ({ name, value: code }))
+                        },
+                        { name: t('captionRules.allowAuto'), value: 'captionAllowAuto' },
+                        { name: t('captionRules.translate'), value: 'captionTranslateFallback' }
+                    ]
                 },
                 {
                     name: t('settings.options.uiSettings.options.sidebarRefresh'),

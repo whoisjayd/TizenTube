@@ -229,3 +229,88 @@ test('PIN lock: a stored value that is not a salted hash does not lock the app',
         assert.equal(context.document.body.children.filter((c) => c.id === 'tizentube-pin').length, 0, String(bad));
     }
 });
+
+// ---- Caption auto-select -------------------------------------------------------------------------------
+function captionPlayer(config, tracks, { videoId = 'v1' } = {}) {
+    const handlers = {};
+    const set = [];
+    const player = {
+        ...element(),
+        addEventListener(type, fn) { (handlers[type] ||= []).push(fn); },
+        getVideoData: () => ({ video_id: player.videoId }),
+        getPlayerStateObject: () => ({}),
+        getAvailableQualityLevels: () => [],
+        setPlaybackQualityRange() {},
+        getPlaybackQuality: () => 'auto',
+        getOption: (module, option) => (module === 'captions' && option === 'tracklist' ? player.tracks : undefined),
+        setOption: (module, option, value) => { set.push([module, option, value]); },
+        videoId,
+        tracks,
+    };
+    const context = page(config, { setTimeout() { return 1; } }, {
+        querySelector: (selector) => (selector === '.html5-video-player' ? player : null),
+    });
+    const fire = (type) => (handlers[type] || []).forEach((fn) => fn());
+    return { player, set, fire, context };
+}
+const ccConfig = { captionAutoSelect: true, captionLanguages: ['hu', 'en'] };
+
+test('captions auto-select: off by default', () => {
+    const { set, fire } = captionPlayer({}, [{ languageCode: 'hu' }]);
+    fire('onStateChange');
+    assert.equal(set.length, 0);
+});
+
+test('captions auto-select: picks the first matching language once per video', () => {
+    const { set, fire, player } = captionPlayer(ccConfig, [{ languageCode: 'en' }, { languageCode: 'hu' }]);
+    fire('onStateChange');
+    fire('onStateChange');
+    fire('onCaptionsTrackListChanged');
+    assert.equal(set.length, 1);
+    assert.deepEqual(set[0].slice(0, 2), ['captions', 'track']);
+    assert.equal(set[0][2].languageCode, 'hu');
+
+    player.videoId = 'v2';
+    fire('onStateChange');
+    assert.equal(set.length, 2, 'the next video is handled again');
+});
+
+test('captions auto-select: waits for the track list, and never throws without one', () => {
+    const { set, fire, player } = captionPlayer(ccConfig, undefined);
+    assert.doesNotThrow(() => fire('onStateChange'));
+    player.tracks = [];
+    fire('onStateChange');
+    assert.equal(set.length, 0);
+    player.tracks = [{ languageCode: 'en' }];
+    fire('onCaptionsTrackListChanged');
+    assert.equal(set.length, 1);
+});
+
+test('captions auto-select: a change the viewer makes stops the rules for that video', () => {
+    const { set, fire, player } = captionPlayer(ccConfig, undefined);
+    fire('onStateChange');
+    fire('captionssettingschanged'); // not caused by us: the viewer picked something
+    player.tracks = [{ languageCode: 'hu' }];
+    fire('onCaptionsTrackListChanged');
+    assert.equal(set.length, 0);
+});
+
+test('captions auto-select: our own change is not mistaken for the viewer', () => {
+    const { set, fire, player } = captionPlayer(ccConfig, [{ languageCode: 'hu' }]);
+    fire('onStateChange');
+    fire('captionssettingschanged'); // fired by our own setOption
+    player.videoId = 'v2';
+    fire('onStateChange');
+    assert.equal(set.length, 2);
+});
+
+test('captions auto-select: translation fallback and a player without the option API', () => {
+    const { set, fire } = captionPlayer({ ...ccConfig, captionTranslateFallback: true }, [{ languageCode: 'fr' }]);
+    fire('onStateChange');
+    assert.equal(set[0][2].translationLanguage.languageCode, 'hu');
+
+    const bare = captionPlayer(ccConfig, [{ languageCode: 'hu' }]);
+    delete bare.player.getOption;
+    assert.doesNotThrow(() => bare.fire('onStateChange'));
+    assert.equal(bare.set.length, 0);
+});
