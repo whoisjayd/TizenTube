@@ -83,34 +83,27 @@ function processInnertube(r) {
     }
 
     // Drop "masthead" ad from home screen
-    if (
-      r?.contents?.tvBrowseRenderer?.content?.tvSurfaceContentRenderer?.content
-        ?.sectionListRenderer?.contents
-    ) {
+    const homeSections = r?.contents?.tvBrowseRenderer?.content?.tvSurfaceContentRenderer?.content
+      ?.sectionListRenderer;
+    if (homeSections?.contents) {
       if (!signinReminderEnabled) {
-        r.contents.tvBrowseRenderer.content.tvSurfaceContentRenderer.content.sectionListRenderer.contents =
-          r.contents.tvBrowseRenderer.content.tvSurfaceContentRenderer.content.sectionListRenderer.contents.filter(
-            (elm) => !elm.feedNudgeRenderer
-          );
+        homeSections.contents = homeSections.contents.filter((elm) => !elm.feedNudgeRenderer);
       }
 
       if (adBlockEnabled) {
-        r.contents.tvBrowseRenderer.content.tvSurfaceContentRenderer.content.sectionListRenderer.contents =
-          r.contents.tvBrowseRenderer.content.tvSurfaceContentRenderer.content.sectionListRenderer.contents.filter(
-            (elm) => !elm.adSlotRenderer
-          );
+        homeSections.contents = homeSections.contents.filter((elm) => !elm.adSlotRenderer);
 
-        for (const shelve of r.contents.tvBrowseRenderer.content.tvSurfaceContentRenderer.content.sectionListRenderer.contents) {
-          if (shelve.shelfRenderer && shelve.shelfRenderer.content?.horizontalListRenderer?.items) {
-            shelve.shelfRenderer.content.horizontalListRenderer.items =
-              shelve.shelfRenderer.content.horizontalListRenderer.items.filter(
-                (item) => !item.adSlotRenderer
-              );
+        for (const shelve of homeSections.contents) {
+          const items = shelve.shelfRenderer?.content?.horizontalListRenderer?.items;
+          if (items) {
+            shelve.shelfRenderer.content.horizontalListRenderer.items = items.filter(
+              (item) => !item.adSlotRenderer
+            );
           }
         }
       }
 
-      processShelves(r.contents.tvBrowseRenderer.content.tvSurfaceContentRenderer.content.sectionListRenderer.contents);
+      processShelves(homeSections.contents);
     }
 
     if (
@@ -175,12 +168,14 @@ function processInnertube(r) {
       r.continuationContents.gridContinuation.items = removeBlocked(r.continuationContents.gridContinuation.items);
     }
 
-    if (r?.contents?.tvBrowseRenderer?.content?.tvSecondaryNavRenderer?.sections) {
-      for (let i = 0; i < r.contents.tvBrowseRenderer.content.tvSecondaryNavRenderer.sections.length; i++) {
-        const section = r.contents.tvBrowseRenderer.content.tvSecondaryNavRenderer.sections[i].tvSecondaryNavSectionRenderer;
+    const secondaryNavSections = r?.contents?.tvBrowseRenderer?.content?.tvSecondaryNavRenderer?.sections;
+    if (secondaryNavSections) {
+      const sortTabs = configRead('sortSubscriptionsByAlphabet');
+      for (const navSection of secondaryNavSections) {
+        const section = navSection.tvSecondaryNavSectionRenderer;
         if (!section || !section.tabs) continue;
 
-        if (configRead('sortSubscriptionsByAlphabet')) {
+        if (sortTabs) {
           section.tabs.sort((a, b) => {
             if (a.tabRenderer.selected && !b.tabRenderer.selected) return -1;
             if (!a.tabRenderer.selected && b.tabRenderer.selected) return 1;
@@ -188,14 +183,10 @@ function processInnertube(r) {
           });
         }
 
-        for (let j = 0; j < section.tabs.length; j++) {
-          const tab = section.tabs[j];
+        for (const tab of section.tabs) {
           const content = tab.tabRenderer.content?.tvSurfaceContentRenderer?.content;
           if (content?.sectionListRenderer?.contents) {
-            const index = section.tabs.indexOf(tab);
-            const clone = content.sectionListRenderer.contents;
-            processShelves(clone);
-            section.tabs[index].tabRenderer.content.tvSurfaceContentRenderer.content.sectionListRenderer.contents = clone;
+            processShelves(content.sectionListRenderer.contents);
           }
           if (content?.gridRenderer?.items) {
             addLongPress(content.gridRenderer.items);
@@ -205,18 +196,19 @@ function processInnertube(r) {
       }
     }
 
-    if (r?.contents?.singleColumnWatchNextResults?.pivot?.sectionListRenderer) {
+    const watchNext = r?.contents?.singleColumnWatchNextResults?.pivot?.sectionListRenderer;
+    if (watchNext) {
       if (configRead('hideRelatedVideosPlayer')) {
-        r.contents.singleColumnWatchNextResults.pivot.sectionListRenderer.contents = [{}]
-        r.contents.singleColumnWatchNextResults.pivot.sectionListRenderer.continuations = []
+        watchNext.contents = [{}]
+        watchNext.continuations = []
       }
       if (!signinReminderEnabled) {
-        r.contents.singleColumnWatchNextResults.pivot.sectionListRenderer.contents =
-          r.contents.singleColumnWatchNextResults.pivot.sectionListRenderer.contents.filter(
+        watchNext.contents =
+          watchNext.contents.filter(
             (elm) => !elm.alertWithActionsRenderer
           );
       }
-      processShelves(r.contents.singleColumnWatchNextResults.pivot.sectionListRenderer.contents, false);
+      processShelves(watchNext.contents, false);
       if (window.queuedVideos.videos.length > 0) {
         const queuedVideosClone = window.queuedVideos.videos.slice();
         queuedVideosClone.unshift(TileRenderer(
@@ -226,7 +218,7 @@ function processInnertube(r) {
               action: 'CLEAR_QUEUE'
             }
           }));
-        r.contents.singleColumnWatchNextResults.pivot.sectionListRenderer.contents.unshift(ShelfRenderer(
+        watchNext.contents.unshift(ShelfRenderer(
           t('player.queue.title'),
           queuedVideosClone,
           // Queued videos are whole {tileRenderer|lockupViewModel} items, so contentId is nested.
@@ -424,6 +416,12 @@ if (window.Response?.prototype?.json) {
 }
 
 
+function isShortItem(item) {
+  return item.tileRenderer?.tvhtml5ShelfRendererType === 'TVHTML5_TILE_RENDERER_TYPE_SHORTS'
+    || item.lockupViewModel?.contentType === 'LOCKUP_CONTENT_TYPE_SHORT'
+    || !!item.tileRenderer?.onSelectCommand?.reelWatchEndpoint;
+}
+
 function processShelves(shelves, shouldAddPreviews = true) {
   const allowShorts = configRead('enableShorts');
   const disableEnlarge = configRead('disableEnlargingThumbnails');
@@ -447,16 +445,8 @@ function processShelves(shelves, shouldAddPreviews = true) {
           shelves.splice(shelves.indexOf(shelve), 1);
           continue;
         }
-        const items = shelve.shelfRenderer.content.horizontalListRenderer.items;
-        const kept = [];
-        for (let i = 0; i < items.length; i++) {
-          const item = items[i];
-          if (item.tileRenderer?.tvhtml5ShelfRendererType === 'TVHTML5_TILE_RENDERER_TYPE_SHORTS') continue;
-          if (item.lockupViewModel?.contentType === 'LOCKUP_CONTENT_TYPE_SHORT') continue;
-          if (item.tileRenderer?.onSelectCommand?.reelWatchEndpoint) continue;
-          kept.push(item);
-        }
-        shelve.shelfRenderer.content.horizontalListRenderer.items = kept;
+        shelve.shelfRenderer.content.horizontalListRenderer.items =
+          shelve.shelfRenderer.content.horizontalListRenderer.items.filter((item) => !isShortItem(item));
       }
     }
   }
