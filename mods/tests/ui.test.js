@@ -237,7 +237,8 @@ function captionPlayer(config, tracks, { videoId = 'v1' } = {}) {
     const player = {
         ...element(),
         addEventListener(type, fn) { (handlers[type] ||= []).push(fn); },
-        getVideoData: () => ({ video_id: player.videoId }),
+        getVideoData: () => ({ video_id: player.videoId, author: player.author }),
+        getDuration: () => player.duration ?? 0,
         getPlayerStateObject: () => ({}),
         getAvailableQualityLevels: () => [],
         setPlaybackQualityRange() {},
@@ -373,4 +374,39 @@ test('Watch Later cleanup: a failed request never throws, and a missing client i
     const noClient = watchLaterPage({ autoRemoveWatchLater: true });
     noClient.context._yttv.app.get = () => { throw new Error('no client'); };
     assert.doesNotThrow(() => noClient.fire());
+});
+
+test('captions: off when the spoken language is one the viewer listed', () => {
+    const cfg = { ...ccConfig, captionOffWhenNative: true };
+    const { set, fire } = captionPlayer(cfg, [{ languageCode: 'hu', kind: 'asr' }, { languageCode: 'en' }]);
+    fire('onStateChange');
+    assert.equal(set.length, 1);
+    assert.equal(JSON.stringify(set[0]), '["captions","track",{}]');
+});
+
+test('captions: native-audio rule is off by default and ignores human tracks', () => {
+    const a = captionPlayer(ccConfig, [{ languageCode: 'hu', kind: 'asr' }, { languageCode: 'en' }]);
+    a.fire('onStateChange');
+    assert.equal(a.set[0][2].languageCode, 'en', 'rule off: normal pick (human before auto)');
+    const b = captionPlayer({ ...ccConfig, captionOffWhenNative: true }, [{ languageCode: 'de', kind: 'asr' }, { languageCode: 'en' }]);
+    b.fire('onStateChange');
+    assert.equal(b.set[0][2].languageCode, 'en', 'foreign audio still gets captions');
+});
+
+test('captions: music Topic channels and short videos can be skipped', () => {
+    const music = captionPlayer({ ...ccConfig, captionSkipMusic: true }, [{ languageCode: 'hu' }]);
+    music.player.author = 'Some Artist - Topic';
+    music.fire('onStateChange');
+    assert.equal(music.set.length, 0);
+    const short = captionPlayer({ ...ccConfig, captionSkipShorts: true }, [{ languageCode: 'hu' }]);
+    short.player.duration = 30;
+    short.fire('onStateChange');
+    assert.equal(short.set.length, 0);
+    const longer = captionPlayer({ ...ccConfig, captionSkipShorts: true }, [{ languageCode: 'hu' }]);
+    longer.player.duration = 600;
+    longer.fire('onStateChange');
+    assert.equal(longer.set.length, 1);
+    const unknown = captionPlayer({ ...ccConfig, captionSkipShorts: true }, [{ languageCode: 'hu' }]);
+    unknown.fire('onStateChange');
+    assert.equal(unknown.set.length, 1, 'unknown duration is not treated as short');
 });

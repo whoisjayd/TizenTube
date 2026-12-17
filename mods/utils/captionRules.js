@@ -33,3 +33,20 @@ export function pickCaptionTrack(tracks, languages, { allowAuto = true, translat
   }
   return null;
 }
+
+// Auto-generated captions are made in the language that is spoken, so such a track in a language
+// the viewer listed means they can follow the audio and need no captions.
+export function isSpokenLanguageWanted(tracks, languages) {
+  if (!Array.isArray(tracks) || !Array.isArray(languages)) return false;
+  const wanted = languages.map(baseOf);
+  return tracks.some((t) => isAuto(t) && wanted.includes(baseOf(t.languageCode)));
+}
+
+const SHORT_SECONDS = 60;
+
+// video = { author, duration }. Music uploads by YouTube's own "<Artist> - Topic" channels have lyrics or none.
+export function isExcludedVideo(video, { skipMusic = false, skipShorts = false } = {}) {
+  if (skipMusic && /\s-\sTopic$/i.test(String(video?.author || '').trim())) return true;
+  const seconds = Number(video?.duration);
+  return skipShorts && seconds > 0 && seconds <= SHORT_SECONDS;
+}

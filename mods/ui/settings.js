@@ -697,7 +697,10 @@ export default function modernUI(update, parameters) {
                             options: Object.entries(getComprehensiveLanguageList()).map(([code, name]) => ({ name, value: code }))
                         },
                         { name: t('captionRules.allowAuto'), value: 'captionAllowAuto' },
-                        { name: t('captionRules.translate'), value: 'captionTranslateFallback' }
+                        { name: t('captionRules.translate'), value: 'captionTranslateFallback' },
+                        { name: t('captionRules.offWhenNative'), value: 'captionOffWhenNative' },
+                        { name: t('captionRules.skipMusic'), value: 'captionSkipMusic' },
+                        { name: t('captionRules.skipShorts'), value: 'captionSkipShorts' }
                     ]
                 },
                 {

@@ -1,7 +1,7 @@
 import { configRead } from '../config.js';
 import { EVENTS } from '../utils/Captions.js';
 import { onPlayer } from '../utils/Player.js';
-import { pickCaptionTrack } from '../utils/captionRules.js';
+import { pickCaptionTrack, isSpokenLanguageWanted, isExcludedVideo } from '../utils/captionRules.js';
 
 // Our own setOption fires a settings-changed event too; ignore events for this long afterwards.
 const OWN_CHANGE_MS = 1500;
@@ -9,6 +9,15 @@ const OWN_CHANGE_MS = 1500;
 let currentVideo = null;
 let handled = false;
 let ownChangeUntil = 0;
+
+function setTrack(player, track) {
+  ownChangeUntil = Date.now() + OWN_CHANGE_MS;
+  try {
+    player.setOption('captions', 'track', track);
+  } catch (err) {
+    console.warn('[CaptionAuto] could not select a track', err);
+  }
+}
 
 function apply(player) {
   if (!configRead('captionAutoSelect') || typeof player.getOption !== 'function' || typeof player.setOption !== 'function') return;
@@ -30,17 +39,19 @@ function apply(player) {
   if (!Array.isArray(tracks) || !tracks.length) return;
   handled = true;
 
-  const track = pickCaptionTrack(tracks, configRead('captionLanguages'), {
+  const languages = configRead('captionLanguages');
+  const video = { author: player.getVideoData?.()?.author, duration: player.getDuration?.() };
+  if (isExcludedVideo(video, { skipMusic: configRead('captionSkipMusic'), skipShorts: configRead('captionSkipShorts') })) return;
+  if (configRead('captionOffWhenNative') && isSpokenLanguageWanted(tracks, languages)) {
+    setTrack(player, {});
+    return;
+  }
+
+  const track = pickCaptionTrack(tracks, languages, {
     allowAuto: configRead('captionAllowAuto'),
     translateFallback: configRead('captionTranslateFallback'),
   });
-  if (!track) return;
-  ownChangeUntil = Date.now() + OWN_CHANGE_MS;
-  try {
-    player.setOption('captions', 'track', track);
-  } catch (err) {
-    console.warn('[CaptionAuto] could not select a track', err);
-  }
+  if (track) setTrack(player, track);
 }
 
 onPlayer((player) => {
