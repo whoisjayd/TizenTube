@@ -53,3 +53,19 @@ The player package is `io.gh.reisxd.tizentube.cobalt` and it reports version 2.2
 The in-app updater reads this repository's latest release and installs `cobalt-arm64.apk` or `cobalt-arm.apk` when the release tag is newer than 2.2.0.
 
 `TizenTube-module.zip` in the same release is the TizenBrew package (`package.json`, `dist/userScript.js`, `dist/service.js`) if you install from a file instead of GitHub.
+
+## Back up and restore settings
+
+Settings live in the TV's local storage, so a factory reset, reinstall or new TV starts from the defaults.
+
+**Back up.** Open the tube settings, then **Misc → Back Up Settings**. The screen shows a QR code and the same text as a code starting with `tt1.`. Scan it with a phone or copy the text and keep it somewhere safe. The code holds only the settings you changed. It leaves out per-device state such as update reminders and caption key backups.
+
+**Restore.** Launch tube with the launch parameter `ttSettings=<code>`. The parameter is read once at startup, applied, and removed from the address. Anything that is not a known setting of the right type is ignored, so a damaged or foreign code cannot break the app. Restart tube after restoring so every feature picks up the new values.
+
+Where the parameter is forwarded:
+
+- Standalone app (`TizenTube*.wgt`): the launch arguments are appended to the YouTube TV address, so the parameter arrives. This is the supported path.
+- TizenBrew module: TizenBrew opens the module's fixed `websiteURL`. I found no evidence that it appends launch arguments, so restore may not work there. Use the standalone app, or restore on another TV and check.
+- Android and other Cobalt builds: the DIAL launch payload is normally appended to the page address, but this has not been tested on a device.
+
+Very large backups (many blocked channels) can exceed what a launch URL accepts. If a restore does nothing, check that the whole code was passed.

@@ -31,6 +31,7 @@ Install steps, proxy packages and the developer-mode IP are in the [installation
 - Hide Shorts everywhere: shelves and grid views such as Subscriptions
 - Progress-bar colour and a true-black background
 - End time, dislike counts, sleep timer
+- Settings backup as a QR code, restorable at launch
 - OLED care: hide the YouTube logo, and shift the clock off the same pixels
 
 Previews, DeArrow and the layout stay on when their settings are on, including 1 GB boxes. The device budget only limits cache size and how many requests run at once.

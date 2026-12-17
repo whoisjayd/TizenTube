@@ -307,6 +307,11 @@
                     "title": "Could not start update",
                     "subtitle": "Please try again."
                 }
+            },
+            "backup": {
+                "title": "Back Up Settings",
+                "subtitle": "Show a code that restores your settings on any TV",
+                "instructions": "Scan the QR code or copy the code below and keep it. To restore, launch tube with the parameter ttSettings=<code> (see the install guide)."
             }
         },
         "ttSettings": {

@@ -9,6 +9,7 @@ import { t } from 'i18next';
 import { rememberSpeedForCurrentChannel } from './utils/channelSpeed.js';
 import { requestNextAndNavigateChannel, getFeedbackPanelTokens, sendFeedbackToken } from './utils/innerTubeCalls.js';
 import qrcode from 'qrcode-npm';
+import { exportSettings } from './utils/settingsBackup.js';
 import showGuideSettings from './ui/sidebarModification.js';
 import { blockChannel, hideVideoLocally } from './utils/blocklist.js';
 
@@ -345,6 +346,21 @@ function customAction(action, parameters) {
                 QrCodeRenderer(qrDataUrl)
             ]), 'tt-share-modal');
             break;
+        case 'SHOW_SETTINGS_BACKUP': {
+            const code = exportSettings();
+            const lines = [overlayMessageRenderer(t('settings.options.backup.instructions')), overlayMessageRenderer(code)];
+            try {
+                // Type 0 lets the QR library pick the smallest size that fits.
+                const backupQr = qrcode.qrcode(0, 'L');
+                backupQr.addData(code);
+                backupQr.make();
+                lines.unshift(QrCodeRenderer(backupQr.createImgTag(4, 4).match(/src="([^"]+)"/)[1]));
+            } catch (_) {
+                // Too much data for one QR code: the text below still holds the whole backup.
+            }
+            showModal({ title: t('settings.options.backup.title') }, overlayPanelItemListRenderer(lines), 'tt-settings-backup-modal');
+            break;
+        }
         case 'SHOW_GUIDE_BUTTONS':
             showGuideSettings('SHOW_GUIDE_BUTTONS', parameters);
             break;
