@@ -79,4 +79,10 @@ function toggleClock(value) {
     }
 }
 
-toggleClock(configRead('enableClock'));
+// Injectors that run at document start execute this before <body> exists, and a throw here would stop every
+// module imported after the clock from starting. toggleClock is idempotent, so a second call is harmless.
+if (document.body) {
+    toggleClock(configRead('enableClock'));
+} else {
+    document.addEventListener('DOMContentLoaded', () => toggleClock(configRead('enableClock')));
+}

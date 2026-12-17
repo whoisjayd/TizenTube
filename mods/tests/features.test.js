@@ -39,7 +39,7 @@ function page(config = {}, extras = {}) {
         readyState: 'complete',
         documentElement: element(),
         head: element(),
-        body: element(),
+        body: extras.noBody ? null : element(),
         createElement: element,
         querySelector: () => null,
         getElementById: () => null,
@@ -249,4 +249,14 @@ test('searching normally is untouched; typing a backup code into search restores
     assert.equal(stringify({ query: backup }), JSON.stringify({ query: backup }), 'the request itself still goes out unchanged');
     assert.equal(JSON.parse(context.localStorage['ytaf-configuration']).enableClock, true);
     assert.deepEqual(errors, []);
+});
+
+test('the clock waits for <body> when the script is injected at document start', () => {
+    const { context, errors } = page({ enableClock: true }, { noBody: true });
+    assert.deepEqual(errors, [], 'starting without a body must not throw');
+    const document = context.document;
+    document.body = element();
+    document.dispatch('DOMContentLoaded');
+    assert.equal(document.body.children.length, 1, 'the clock is added once the body exists');
+    assert.equal(document.body.children[0].id, 'tizentube-clock');
 });
