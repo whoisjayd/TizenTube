@@ -334,7 +334,9 @@
     },
     "welcomeMsg": {
         "title": "tube",
-        "subtitle": "Maintained version of the original TizenTube. Open tube settings to change anything."
+        "subtitle": "Maintained version of the original TizenTube. Open tube settings to change anything.",
+        "tunedTitle": "Tuned for your TV",
+        "tunedSubtitle": "Video previews are off to keep this TV smooth. You can turn them on in tube settings."
     },
     "sponsorblock": {
         "segments": {

@@ -1,7 +1,7 @@
 /*global navigate*/
 import '../spatial-navigation-polyfill.js';
 import css from './ui.css';
-import { configRead, configWrite } from '../config.js';
+import { configRead, configWrite, appliedRecommendations } from '../config.js';
 import { applyRuntimeBudget, isBackKey, isSelectKey } from '../utils/deviceBudget.js';
 import updateStyle from './theme.js';
 import { showToast } from './ytUI.js';
@@ -220,6 +220,9 @@ function execute_once_dom_loaded() {
     setTimeout(() => {
       showToast(t('welcomeMsg.title'), t('welcomeMsg.subtitle'));
     }, 2000);
+  }
+  if (appliedRecommendations.length) {
+    setTimeout(() => showToast(t('welcomeMsg.tunedTitle'), t('welcomeMsg.tunedSubtitle')), 6000);
   }
 
   if (configRead('reloadHomeOnStartup')) {

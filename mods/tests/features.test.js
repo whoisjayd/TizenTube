@@ -57,7 +57,7 @@ function page(config = {}, extras = {}) {
             deviceMemory: extras.deviceMemory,
         },
         location: { hostname: 'www.youtube.com', href: 'https://www.youtube.com/tv', hash: '' },
-        localStorage: { 'ytaf-configuration': JSON.stringify(config) },
+        localStorage: extras.freshInstall ? {} : { 'ytaf-configuration': JSON.stringify(config) },
         console: { log() {}, info() {}, warn() {}, error(...args) { errors.push(args); } },
         setTimeout() {},
         setInterval() {},
@@ -259,4 +259,19 @@ test('the clock waits for <body> when the script is injected at document start',
     document.dispatch('DOMContentLoaded');
     assert.equal(document.body.children.length, 1, 'the clock is added once the body exists');
     assert.equal(document.body.children[0].id, 'tizentube-clock');
+});
+
+test('a brand-new install on a lean TV starts with previews off; existing and larger TVs keep the defaults', () => {
+    const stored = (ctx) => ctx.localStorage['ytaf-configuration'];
+
+    const { context: lean } = page({}, { freshInstall: true, deviceMemory: 0.5 });
+    assert.equal(JSON.parse(stored(lean)).enablePreviews, false, 'lean fresh install');
+
+    const { context: roomy } = page({}, { freshInstall: true, deviceMemory: 4 });
+    assert.equal(stored(roomy), undefined, 'a larger TV is left entirely on the defaults');
+
+    const { context: existing } = page({}, { deviceMemory: 0.5 });
+    assert.equal(stored(existing), '{}', 'an existing install is never changed');
+    const { context: existingPreviews } = page({ enablePreviews: true }, { deviceMemory: 0.5 });
+    assert.equal(JSON.parse(stored(existingPreviews)).enablePreviews, true);
 });
