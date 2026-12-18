@@ -9,7 +9,9 @@ export const GOOGLE_CODES = { zh: 'zh-CN', zt: 'zh-TW', pb: 'pt', nb: 'no' };
 export const googleCode = (code) => GOOGLE_CODES[code] || code;
 
 export const DEFAULT_WORKER_URL = 'https://gt.wru.workers.dev';
-export const MAX_BATCH = 50;
+// Strings per request. 10 is safe for any worker (Cloudflare allows 50 subrequests per invocation and a worker that retries
+// across mirrors uses several per string). With workers/gt-worker.js set TRANSLATE_BATCH=40 for far fewer requests.
+export const MAX_BATCH = 10;
 export const USER_AGENT = 'tube-translate-ci (+https://github.com/whoisjayd/TizenTube)';
 
 // A single result is { output: { translated } }; a batch may come back as an array under output/results/translations whose
@@ -60,6 +62,7 @@ export function workerBackend(options) {
   const key = o.key !== undefined ? o.key : process.env.GT_SECRET;
   const spacing = o.spacingMs === undefined ? 300 : o.spacingMs;
   const retries = o.retries === undefined ? 3 : o.retries;
+  const batchSize = Math.max(1, Math.min(50, o.batchSize || parseInt(process.env.TRANSLATE_BATCH, 10) || MAX_BATCH));
   const log = o.log || (() => {});
   let batchWorks = true; // turned off for the run if the worker's batch answer cannot be understood
   let last = 0;
@@ -109,8 +112,8 @@ export function workerBackend(options) {
 
   return async function translate(code, texts) {
     const out = new Array(texts.length);
-    for (let start = 0; start < texts.length; start += MAX_BATCH) {
-      const slice = texts.slice(start, start + MAX_BATCH);
+    for (let start = 0; start < texts.length; start += batchSize) {
+      const slice = texts.slice(start, start + batchSize);
       let results = null;
       if (batchWorks) {
         results = await viaBatch(code, slice);

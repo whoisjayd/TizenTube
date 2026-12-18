@@ -47,6 +47,8 @@ jobs:
           # Optional: only needed if the worker is locked with GT_SECRET. TRANSLATE_WORKER_URL can point at another worker.
           GT_SECRET: ${{ secrets.GT_SECRET }}
           TRANSLATE_WORKER_URL: ${{ vars.TRANSLATE_WORKER_URL }}
+          # Strings per request. Default 10 works with any worker; 40 with workers/gt-worker.js.
+          TRANSLATE_BATCH: ${{ vars.TRANSLATE_BATCH }}
         run: |
           ARGS=""
           [ "${{ inputs.force }}" = "true" ] && ARGS="$ARGS --force"
