@@ -5,49 +5,137 @@ on:
     branches: [main]
   pull_request:
 
+# Everything is read-only unless a job asks for more.
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  build-test:
+  test:
+    name: Test (Node ${{ matrix.node }})
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22]
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: ${{ matrix.node }}
           cache: npm
           cache-dependency-path: |
             mods/package-lock.json
             service/package-lock.json
 
-      - name: Build and test userscript
+      - name: Build and test the userscript
         working-directory: mods
         run: |
           npm ci
           npm run build
-          node --experimental-vm-modules --test tests/*.test.js
+          node --experimental-vm-modules --test tests/*.test.js tests/*.test.mjs
 
-      - name: Build DIAL service
+      - name: Check dist carries the package version
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          grep -q "\"$VERSION\"" dist/userScript.js || { echo "dist/userScript.js was not built for $VERSION"; exit 1; }
+
+      - name: Check the language files
+        if: matrix.node == 22
+        run: |
+          node scripts/lang.mjs --check
+          node scripts/lang-src.mjs --check
+
+      - name: Check the bundle size budget
+        run: node scripts/check-size.mjs
+
+      - name: Build the DIAL service
         working-directory: service
         run: |
           npm ci
           npx rollup -c rollup.config.js
           grep -q "whoisjayd/TizenTube" ../dist/service.js
 
+      - name: Check workflow files
+        if: matrix.node == 22
+        run: |
+          pip install --quiet pyyaml
+          python3 - <<'PY'
+          import glob, yaml
+          for f in glob.glob('.github/workflows/*.y*ml') + ['.github/dependabot.yml']:
+              yaml.safe_load(open(f))
+              print('ok', f)
+          PY
+
+      # Reviewers and contributors can try the exact build a pull request produces.
+      - name: Keep the built files
+        if: matrix.node == 22
+        uses: actions/upload-artifact@v4
+        with:
+          name: dist-${{ github.sha }}
+          path: dist/
+          retention-days: 14
+
+  publish-dist:
+    name: Publish dist and purge CDN
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            mods/package-lock.json
+            service/package-lock.json
+
+      - name: Rebuild
+        run: |
+          (cd mods && npm ci && npm run build)
+          (cd service && npm ci && npx rollup -c rollup.config.js)
+
       # TizenBrew loads dist/ straight from the repository, so keep it in sync with the sources.
       - name: Commit rebuilt dist
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           if [ -n "$(git status --porcelain dist)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add dist
             git commit -m "build: update dist [skip ci]"
+            git pull --rebase origin main
             git push
           fi
+
+      # TizenBrew loads package.json and dist/ through jsDelivr, which keeps branch files for up to 12 hours.
+      # Purging after the dist commit makes a TV pick up the new build right away instead of the next day.
+      # (The dist commit above is pushed with GITHUB_TOKEN, which starts no other workflow, so this runs here.)
+      - name: Purge jsDelivr cache
+        continue-on-error: true
+        run: |
+          FILES="package.json dist/userScript.js dist/service.js"
+          for f in lang/*.json; do [ -f "$f" ] && FILES="$FILES $f"; done
+          # The purge API refuses oversized bodies (HTTP 422), so send the branch URLs in batches of 15.
+          set -- $FILES
+          while [ $# -gt 0 ]; do
+            PATHS=""; N=0
+            while [ $# -gt 0 ] && [ $N -lt 15 ]; do PATHS="$PATHS\"/gh/whoisjayd/TizenTube@main/$1\","; shift; N=$((N+1)); done
+            for attempt in 1 2 3; do
+              if curl -fsS -X POST https://purge.jsdelivr.net/ -H 'Content-Type: application/json' -d "{\"path\":[${PATHS%,}]}" > /dev/null; then break; fi
+              echo "::warning::jsDelivr purge attempt $attempt failed"; sleep 20
+            done
+          done
+          sleep 15
+          LIVE=$(curl -fsS "https://cdn.jsdelivr.net/gh/whoisjayd/TizenTube@main/package.json" | node -pe "JSON.parse(require('fs').readFileSync(0,'utf8')).version")
+          WANT=$(node -p "require('./package.json').version")
+          echo "jsDelivr serves $LIVE, repository has $WANT"

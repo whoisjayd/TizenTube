@@ -1,0 +1,39 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    groups:
+      actions: { patterns: ['*'] }
+  - package-ecosystem: npm
+    directory: /mods
+    schedule: { interval: weekly }
+    # Babel 8 and Rollup 5 are held back on purpose, see docs/RELEASING.md.
+    ignore:
+      - dependency-name: '@babel/*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: rollup
+        update-types: ['version-update:semver-major']
+    groups:
+      mods-minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: npm
+    directory: /service
+    schedule: { interval: weekly }
+    # Major versions of the TV service's dependencies (Express 5, node-fetch 3, Babel 8) need a manual port and a test on a TV.
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
+    groups:
+      service-minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: npm
+    directory: /standalone/service
+    schedule: { interval: weekly }
+    # Major versions of the TV service's dependencies (Express 5, node-fetch 3, Babel 8) need a manual port and a test on a TV.
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
+    groups:
+      standalone-minor-and-patch:
+        update-types: [minor, patch]

@@ -50410,7 +50410,7 @@ var dialServer = new dial.Server({
   expressApp: app,
   port: PORT,
   prefix: "/dial",
-  manufacturer: 'Reis Can',
+  manufacturer: 'whoisjayd (fork of TizenTube by Reis Can)',
   modelName: 'TizenBrew',
   friendlyName: "TizenTube (".concat(tizen.systeminfo.getCapability('http://tizen.org/system/model_name'), ")"),
   uuid: uuid.v5(tizen.systeminfo.getCapability('http://tizen.org/system/tizenid'), '4bcbc514-bdd6-4163-8215-316526fd1d9b'),
