@@ -24,11 +24,11 @@ The signer tool and the source APKs are cached between runs. A release still pub
 
 | Workflow | Runs on | Does |
 | --- | --- | --- |
-| `ci.yaml` | push to `main`, pull requests | Builds and tests on Node 20 and 22, checks that `dist` carries the package version, enforces the size budget, builds the DIAL service, validates the workflow files, and checks the language files. On `main` it also commits a rebuilt `dist/` and purges the jsDelivr cache. |
+| `ci.yaml` | push to `main`, pull requests | Builds and tests on Node 22.23.5, checks that `dist` carries the package version, enforces the size budget, builds the DIAL service, validates the workflow files, and checks the language files. On `main` it also commits a rebuilt `dist/` and purges the jsDelivr cache. |
 | `build-release.yaml` | version tags | Builds and attaches the release files above. |
 | `codeql.yaml` | push, pull requests, weekly | Code scanning. |
 | `upstream-sync.yaml` | Mondays | Opens a pull request when the original TizenTube moves. |
-| `dependabot.yml` | weekly | Updates for Actions and the three npm projects. Babel and Rollup major versions are ignored. |
+| `dependabot.yml` | weekly | Updates for Actions and the three npm projects, majors included. Every version is pinned exactly. |
 
 ## Why TizenBrew can show old features
 
@@ -51,7 +51,9 @@ Rebuild `dist/` after a merge. Keep both sides of `mods/tests/startup.test.js` w
 
 ## Dependencies
 
-Dependencies are at the latest releases that work together. Babel 8 and Rollup 5 are held back: `@rollup/plugin-babel` needs Babel 7, and Rollup 5 produced a bundle with a missing helpers global. Rollup 4 with Babel 7 is verified on real Chrome 47 and 69. Re-check on both before bumping Express or any build tool.
+Everything is pinned to an exact version: `package.json` files carry no `^` or `~` (`.npmrc` sets `save-exact`), workflows use full action tags (for example `actions/checkout@v7.0.1`), Node is `22.23.5` (`.nvmrc`, `engines`, CI), the runner is `ubuntu-24.04`, and the global tools in the release job are `@vercel/ncc@0.45.1` and `tizen.js` at a commit. Dependabot proposes each bump as a pull request; merge it only when CI is green.
+
+Babel 8 and Rollup 5 are in use. `@rollup/plugin-babel` does not support them, so `mods/rollup.config.js` runs two small Babel passes of its own: one over our modules (polyfills from `babel-plugin-polyfill-corejs3`, helpers from `@babel/runtime`) and one over the finished bundle. The DIAL service lowers its bundle the same way. In `standalone/service`, `node-fetch` was replaced by `utils/httpFetch.js` because its current releases are ESM-only and the TV's Node cannot load them. Express 5 and the other major bumps are covered by tests and a smoke run, but not yet by a run on a TV: check Chrome 47 and 69 and a real TV before releasing.
 
 ## Sponsors and credit
 
