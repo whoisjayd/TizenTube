@@ -8,13 +8,7 @@ async function build() {
         minify: false
     });
 
-    const fixedCode = code.replace(
-        /if\s*\(\/.*?\/i?\.exec\(urlStr\)\)\s*\{\s*urlStr\s*=\s*new\s+URL\(urlStr\)\.toString\(\);\s*\}/g,
-        ''
-    ).replace(
-        /(method:\s*request\.method,)/,
-        "$1 maxHeaderSize: 5*1024*1024,"
-    );
+    const fixedCode = code;
 
     const outDir = path.join(__dirname, 'dist');
     if (!fs.existsSync(outDir)) fs.mkdirSync(outDir);

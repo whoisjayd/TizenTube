@@ -1,0 +1,25 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    groups:
+      actions: { patterns: ['*'] }
+  - package-ecosystem: npm
+    directory: /mods
+    schedule: { interval: weekly }
+    groups:
+      mods-minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: npm
+    directory: /service
+    schedule: { interval: weekly }
+    groups:
+      service-minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: npm
+    directory: /standalone/service
+    schedule: { interval: weekly }
+    groups:
+      standalone-minor-and-patch:
+        update-types: [minor, patch]
