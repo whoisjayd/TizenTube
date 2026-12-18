@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.4.1 - 2026-12-18
+
+### Fixed
+- The TizenBrew service and the standalone `.wgt` service hung on the loading screen on a TV, because the 2.4.0 build used Express 5 and a newer `chrome-remote-interface`, which the old Node of a TV cannot run. Both are back on the versions from 2.3.0.
+- The `.wgt` grew by about 2 MB because of oversized app icons. They are compressed and scaled to 512 px and 960x540 px (about 90 KB in total instead of 2.2 MB), and the standalone service bundle is minified (3.8 MB to 2.3 MB).
+
 ## 2.4.0 - 2026-12-18
 
 ### Added

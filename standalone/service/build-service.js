@@ -5,7 +5,7 @@ const { XMLParser, XMLBuilder } = require('fast-xml-parser');
 
 async function build() {
     const { code } = await ncc(path.join(__dirname, 'transpiled/index.js'), {
-        minify: false
+        minify: true
     });
 
     const fixedCode = code;
