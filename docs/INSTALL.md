@@ -25,7 +25,7 @@ Works on Tizen 3 (2017) and later.
 2. Add a GitHub module: `whoisjayd/TizenTube`.
 3. Launch it.
 
-TizenBrew loads the module through the jsDelivr CDN, which can serve an old copy for up to 12 hours. If the TV shows the new version number but the old features, remove the module and add it again as `whoisjayd/TizenTube@v2.3.0`, using the version you want. A pinned version is fetched fresh. tube also shows a notice at startup when a newer version has been published than the one running.
+TizenBrew loads the module through the jsDelivr CDN, which can serve an old copy for up to 12 hours. If the TV shows the new version number but the old features, remove the module and add it again as `whoisjayd/TizenTube@v2.4.0`, using the version you want. A pinned version is fetched fresh. tube also shows a notice at startup when a newer version has been published than the one running.
 
 TizenBrew reads `dist/userScript.js` and `dist/service.js` from this repository. You do not need a `.wgt` for this path.
 
@@ -37,7 +37,7 @@ Use [Apps2Samsung](https://github.com/Apps2Samsung/Apps2Samsung/releases) on a c
 2. Turn **Developer mode** on. Set **Host PC IP** to the computer or phone that will install the app. On a right-to-left language, enter the IP backwards (`192.168.1.5` becomes `5.1.168.192`).
 3. Hold the power button until the TV shows the startup logo.
 4. In Apps2Samsung, pick the TV (or type its IP).
-5. Download the package that matches the TV from this repo's Releases:
+5. Either add this repository as a source (**Settings → Installing → Your sources**, paste `https://github.com/whoisjayd/TizenTube`) and install tube from the list, or download the package that matches the TV from this repo's Releases:
    - `TizenTubeCobalt.wgt` — Tizen 6 (2021) and later.
    - `TizenTubeCobaltTizenTubeProxyAddress.wgt` — same TVs, when `127.0.0.2` does not resolve. Your DNS must point the name `tizentube` at the TV's static IP.
    - `TizenTubeOld.wgt` — Tizen 3, 4, 5 and 5.5.
