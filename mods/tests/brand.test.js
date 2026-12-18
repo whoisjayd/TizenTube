@@ -10,7 +10,26 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const read = (p) => readFileSync(join(root, p), 'utf8');
 
 test('the top-level menu runs from playing, to blocking, to the app, to the project; unknown entries go last and gaps are skipped', () => {
-    const ids = ['support', 'about', 'updates', 'device', 'appearance', 'dearrow', 'unknown', null, 'quality', 'links', 'language', 'recache', 'sponsorblock', 'captions', 'adblock', 'playback', 'feed', 'security'];
+    const ids = [
+        'support',
+        'about',
+        'updates',
+        'device',
+        'appearance',
+        'dearrow',
+        'unknown',
+        null,
+        'quality',
+        'links',
+        'language',
+        'recache',
+        'sponsorblock',
+        'captions',
+        'adblock',
+        'playback',
+        'feed',
+        'security',
+    ];
     const ordered = orderSettings(ids.map((id) => (id ? { id } : null))).map((s) => s.id);
     assert.deepEqual(ordered, [...SETTINGS_ORDER, 'unknown']);
     assert.equal(new Set(SETTINGS_ORDER).size, SETTINGS_ORDER.length);

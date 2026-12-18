@@ -49,12 +49,7 @@ export const MENUS = [
     {
         id: 'captions',
         icon: 'CLOSED_CAPTIONING',
-        items: [
-            'tt-caption-rules',
-            'enableShowUserLanguage',
-            'enableShowOtherLanguages',
-            'enableCaptionStylePersistence',
-        ],
+        items: ['tt-caption-rules', 'enableShowUserLanguage', 'enableShowOtherLanguages', 'enableCaptionStylePersistence'],
     },
     {
         id: 'feed',

@@ -1,4 +1,4 @@
-import { getComprehensiveLanguageList } from '../utils/languages.js';
+import { getComprehensiveLanguageList } from '../utils/captionLanguages.js';
 import { configRead } from '../config.js';
 import { showModal, buttonItem, overlayPanelItemListRenderer, scrollPaneRenderer, overlayMessageRenderer, QrCodeRenderer } from './ytUI.js';
 import { qrDataUrl, targetSize } from '../utils/qr.js';

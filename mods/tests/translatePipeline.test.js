@@ -15,7 +15,7 @@ import {
     translateKeys,
     unflatten,
     unmask,
-} from '../../scripts/lib/langpipeline.mjs';
+} from '../../scripts/lib/translationPlan.mjs';
 
 const repo = fileURLToPath(new URL('../../', import.meta.url));
 
@@ -193,14 +193,14 @@ test('every published language file matches English: known keys only, same place
 });
 
 test('language codes map to Google spellings', async () => {
-    const { googleCode } = await import('../../scripts/lib/worker.mjs');
+    const { googleCode } = await import('../../scripts/lib/translateWorker.mjs');
     assert.equal(googleCode('zt'), 'zh-TW');
     assert.equal(googleCode('pb'), 'pt');
     assert.equal(googleCode('fr'), 'fr');
 });
 
 test('the worker backend sends batches of 50, reads several reply shapes, and falls back to one-by-one when it cannot', async () => {
-    const { extractBatch, extractTexts, workerBackend, MAX_BATCH, USER_AGENT } = await import('../../scripts/lib/worker.mjs');
+    const { extractBatch, extractTexts, workerBackend, MAX_BATCH, USER_AGENT } = await import('../../scripts/lib/translateWorker.mjs');
     assert.equal(MAX_BATCH, 10);
     assert.deepEqual(extractTexts({ ok: true, output: { translated: 'Hallo' } }, 1), ['Hallo']);
     assert.deepEqual(extractTexts({ ok: true, results: [{ output: { translated: 'a' } }, { translated: 'b' }] }, 2), ['a', 'b']);
@@ -307,7 +307,7 @@ test('the worker backend sends batches of 50, reads several reply shapes, and fa
 });
 
 test('a string the worker fails inside a batch is retried on its own and the rest are kept', async () => {
-    const { workerBackend } = await import('../../scripts/lib/worker.mjs');
+    const { workerBackend } = await import('../../scripts/lib/translateWorker.mjs');
     const calls = [];
     const fetchFn = async (url, init) => {
         calls.push(init.method === 'POST' ? 'batch' : decodeURIComponent(url.split('&q=')[1]));

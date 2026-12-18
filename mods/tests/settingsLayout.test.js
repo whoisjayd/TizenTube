@@ -10,7 +10,7 @@ const source = readFileSync(new URL('../ui/settings.js', import.meta.url), 'utf8
 // The settings that are built inside the four pooled menus, found by their key the same way keyOf() finds them.
 function pooledKeys() {
     const start = source.indexOf("id: 'misc'");
-    const end = source.indexOf("window.h5vcc && window.h5vcc.tizentube ?", start);
+    const end = source.indexOf('window.h5vcc && window.h5vcc.tizentube ?', start);
     const body = source.slice(start, end);
     const keys = new Set();
     for (const match of body.matchAll(/^ {20}value: '([A-Za-z]+)'/gm)) keys.add(match[1]);
@@ -50,12 +50,25 @@ test('buildMenus keeps the listed order, drops empty menus and never loses an un
         { id: 'b', icon: 'Y', items: ['nothing-here'] },
         { id: 'c', icon: 'Z', items: ['btn'] },
     ];
-    const pool = [{ value: 'one' }, { value: null, menuId: 'two' }, tag('btn', { n: 1 }), { value: 'stray' }, { value: null, name: 'unkeyed' }, null];
+    const pool = [
+        { value: 'one' },
+        { value: null, menuId: 'two' },
+        tag('btn', { n: 1 }),
+        { value: 'stray' },
+        { value: null, name: 'unkeyed' },
+        null,
+    ];
     const { menus: built, unplaced } = buildMenus(pool, (id) => ({ name: id, subtitle: id }), menus);
-    assert.deepEqual(built.map((m) => m.id), ['a', 'c']);
+    assert.deepEqual(
+        built.map((m) => m.id),
+        ['a', 'c']
+    );
     assert.deepEqual(built[0].options.map(keyOf), ['two', 'one']);
     assert.deepEqual(unplaced, ['stray']);
-    assert.deepEqual(built[1].options.map((o) => o.name || o.value || o.n), [1, 'stray', 'unkeyed']);
+    assert.deepEqual(
+        built[1].options.map((o) => o.name || o.value || o.n),
+        [1, 'stray', 'unkeyed']
+    );
     assert.ok(!Object.keys(pool[2]).includes('id'), 'the tag stays out of the JSON');
     assert.equal(JSON.stringify(pool[2]), '{"n":1}');
 });

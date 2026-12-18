@@ -1,6 +1,6 @@
 # Install
 
-**tube** is a maintained version of the original [TizenTube](https://github.com/reisxd/TizenTube). On the TV the app is named tube. Samsung TVs get a TizenBrew module or a `.wgt`. Android TV, Google TV, Fire TV and other smart TVs get the same userscript from the same release.
+How to put tube on a TV. Samsung TVs use a TizenBrew module or a `.wgt` package. Android TV, Google TV, Fire TV and other smart TVs use an APK. All of them run the same userscript.
 
 Releases: https://github.com/whoisjayd/TizenTube/releases
 
@@ -23,7 +23,9 @@ Works on Tizen 3 (2017) and later.
 
 1. Install [TizenBrew](https://github.com/reisxd/TizenBrew).
 2. Add a GitHub module: `whoisjayd/TizenTube`.
-3. Launch it. If an old copy is cached, remove the module, add it again and restart TizenBrew.
+3. Launch it.
+
+TizenBrew loads the module through the jsDelivr CDN, which can serve an old copy for up to 12 hours. If the TV shows the new version number but the old features, remove the module and add it again as `whoisjayd/TizenTube@v2.3.0`, using the version you want. A pinned version is fetched fresh. tube also shows a notice at startup when a newer version has been published than the one running.
 
 TizenBrew reads `dist/userScript.js` and `dist/service.js` from this repository. You do not need a `.wgt` for this path.
 
@@ -58,7 +60,7 @@ The app injects `dist/userScript.js` from this repository. It does not download 
 
 Download the APK from this repo's Releases and sideload it.
 
-- `cobalt-universal.apk` runs on both 32-bit and 64-bit devices, so you do not have to know which you have. It is about 205 MB, so pick a single-ABI APK below on a TV with little free storage. The release workflow builds it by putting the 32-bit and 64-bit native libraries of the two APKs into one package (`scripts/merge-abis.js`). The merge refuses to continue if anything other than the native libraries and the build checksum of one dex file differs. The result is signed with the same key as the other APKs, so it updates them and they update it. It has been checked as an archive and signature, but not installed on a real TV yet.
+- `cobalt-universal.apk` runs on both 32-bit and 64-bit devices, so you do not have to know which you have. It is about 205 MB, so pick a single-ABI APK below on a TV with little free storage. The release workflow builds it by putting the 32-bit and 64-bit native libraries of the two APKs into one package (`scripts/merge-abis.js`). The merge refuses to continue if anything other than the native libraries and the build checksum of one dex file differs. The result is signed with the same key as the other APKs, so it updates them and they update it. It has been checked as an archive and signature but has not been installed on a physical TV.
 - `cobalt-arm64.apk` for 64-bit devices. This is the one for almost every Android TV, Google TV and Fire TV from the last several years.
 - `cobalt-arm.apk` for 32-bit devices.
 
@@ -72,7 +74,7 @@ The in-app updater reads this repository's latest release and installs the `coba
 
 Settings live in the TV's local storage, so a factory reset, reinstall or new TV starts from the defaults.
 
-**Back up.** Open the tube settings, then **Miscellaneous Settings → Back Up Settings**. The screen shows a QR code and the same text as a code starting with `tt1.`. Scan it with a phone or copy the text and keep it somewhere safe. The code holds only the settings you changed. It leaves out per-device state such as update reminders and caption key backups.
+**Back up.** Open the tube settings, then **This TV → Back Up Settings**. The screen shows a QR code and the same text as a code starting with `tt1.`. Scan it with a phone or copy the text and keep it somewhere safe. The code holds only the settings you changed. It leaves out per-device state such as update reminders and caption key backups, and never the PIN. If the settings are too big for one QR code, the screen shows the text code alone.
 
 **Restore from the TV.** Open Search and submit one of these:
 
@@ -86,31 +88,9 @@ A toast says how many settings were applied, or that the code could not be read.
 Where the parameter is forwarded:
 
 - Standalone app (`TizenTube*.wgt`): the launch arguments are appended to the YouTube TV address, so the parameter arrives. This is the supported path.
-- TizenBrew module: TizenBrew opens the module's fixed `websiteURL`. I found no evidence that it appends launch arguments, so restore may not work there. Use the standalone app, or restore on another TV and check.
+- TizenBrew module: TizenBrew opens the module's fixed `websiteURL` and, as far as is known, does not append launch arguments, so a launch-parameter restore may not work there. Use the search-box restore instead.
 - Android and other Cobalt builds: the DIAL launch payload is normally appended to the page address, but this has not been tested on a device.
 
 Very large backups (many blocked channels) can exceed what a launch URL accepts. If a restore does nothing, check that the whole code was passed.
 
-## Options added in this version
-
-All of these are off until you switch them on, unless a note says otherwise. Open the tube settings to find them.
-
-| Option | Where | What it does |
-| --- | --- | --- |
-| Hide Watched Videos | User Interface Settings | Hides videos you watched to 95% or more from home, search, subscriptions, recommendations and watch-next. Partly watched videos stay. A page of a grid that is entirely hidden may not load more items by itself. |
-| Hide Live Streams, Hide Videos Under 4 Minutes | User Interface Settings | Hides live and upcoming streams, or videos shorter than 4 minutes, from the same lists. Uses the time badge on each tile; tiles without one stay visible. |
-| Blocked Words | User Interface Settings | Hides videos whose title has a word you blocked. Type `ttblock word!` into the search box to add one and `ttunblock word!` to remove it (the closing `!` stops half-typed words from being saved). Words are listed in the same menu, where you can uncheck them. |
-| More Long-Press Options | User Interface Settings | Adds Play next, Share link (QR code), Hide this video, Subscribe and Unsubscribe to the long-press menu of a video, plus Remove from history on the History page (it reuses the removal token that page already carries). Subscribe needs the channel id and a signed-in account. |
-| Show Block Channel Button | Video Player Settings, Video Player Patching | Adds a Block Channel button to the player controls. It blocks the channel of the video that is playing; its videos then disappear from lists after the next refresh. Off by default. |
-| Hide Shorts On Home Page Only | User Interface Settings | Keeps Shorts everywhere except the home page. Only matters when Shorts are enabled. |
-| Pause When App Goes To Background | User Interface Settings | Pauses the video when the TV switches input or sends the app to the background. Depends on the TV reporting that change to the page. |
-| Resume Videos Where I Left Off (On This TV) | User Interface Settings | Saves your position every 15 seconds in the TV's own storage and resumes there next time (last 100 videos). Does nothing when the app already resumed the video. Not shared with other devices. |
-| Yellow Button Cycles Playback Speed | User Interface Settings | Yellow remote button switches between 1x, 1.25x, 1.5x and 2x. The blue button still opens the full speed menu. |
-| Rewind And Fast-Forward Buttons | User Interface Settings | Sets how many seconds the remote's rewind and fast-forward buttons skip (5, 10, 30 or 60). Default leaves them alone. |
-| Refresh Button in Sidebar | User Interface Settings | Adds a Refresh entry last in the sidebar. It reloads the app, and only when you press OK on it. |
-| Remove Finished Videos from Watch Later | User Interface Settings | When a video you started from Watch Later ends, it is removed from the list. |
-| Caption Rules | User Interface Settings | Pick caption languages in order. Human captions are tried for every language before auto-generated ones. Optionally translate when nothing matches, turn captions off when the spoken language is one you listed, and skip music "- Topic" channels or videos under a minute. Your own caption choice on a video is never overridden. Needs a player that offers caption track control. |
-| Set PIN / Remove PIN | Miscellaneous Settings | Asks for a 4-digit PIN each time the app starts. Five wrong tries cost 30 seconds. The video stays paused until unlocked. It keeps casual users out and is not strong protection. The PIN is never part of a settings backup. Changing or removing it asks for the current PIN. |
-| Shorts | Miscellaneous Settings | On by default. Switch off to hide Shorts in shelves, grids and the sidebar. |
-
-On the first start of a fresh install, tube picks the best defaults for the TV (for example previews stay off on a TV with little memory). Existing installs keep their settings.
+On the first start of a fresh install, tube picks defaults that suit the TV (previews stay off on a TV with little memory, for example). Existing installs keep their settings. What each setting does is in [SETTINGS.md](./SETTINGS.md).

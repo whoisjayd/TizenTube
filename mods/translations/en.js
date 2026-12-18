@@ -107,7 +107,7 @@ export default {
                         "subtitle": "Pause playback after a while. Works on Samsung and Android TV.",
                         "off": "Off"
                     },
-                    "ttWelcomeMsg": "Show TT Welcome Message",
+                    "ttWelcomeMsg": "Show Welcome Message",
                     "guestSignInReminder": "Show Guest Sign In Reminder",
                     "reloadHomeOnStartup": "Reload Home on Startup"
                 }
@@ -307,13 +307,13 @@ export default {
                             "clockBurnInShift": "Shift Clock to Reduce OLED Burn-in"
                         }
                     },
-                    "disableEnlargingThumbnails": "Disable Enlarged Thumbnails",
-                    "enableShrinkingThumbnails": "Enable Shrinked Thumbnails"
+                    "disableEnlargingThumbnails": "Do Not Enlarge Thumbnails on Focus",
+                    "enableShrinkingThumbnails": "Shrink Thumbnails"
                 }
             },
             "updater": {
-                "title": "TizenTube Cobalt Updater",
-                "menuSubtitle": "Manage TizenTube Cobalt updates",
+                "title": "tube Updater",
+                "menuSubtitle": "Manage tube updates",
                 "versionSubtitle": "Current version: {{version}}",
                 "options": {
                     "checkForUpdates": "Check for updates",
@@ -321,7 +321,7 @@ export default {
                 },
                 "updateAvailable": {
                     "title": "Update Available",
-                    "subtitle": "A new version of TizenTube Cobalt is available: {{latestVersion}}, current: {{currentVersion}}"
+                    "subtitle": "A new version of tube is available: {{latestVersion}}, current: {{currentVersion}}"
                 },
                 "releaseDate": "Release Date: {{date}}",
                 "updateNow": {
@@ -333,12 +333,12 @@ export default {
                     "subtitle": "Check for updates later."
                 },
                 "upToDate": {
-                    "title": "TizenTube is up to date",
-                    "subtitle": "You are using the latest version ({{version}}) of TizenTube Cobalt."
+                    "title": "tube is up to date",
+                    "subtitle": "You are using the latest version ({{version}}) of tube."
                 },
                 "noCompatibleApk": "No compatible update APK is available for this device.",
                 "checkFailed": {
-                    "title": "TizenTube update check failed",
+                    "title": "tube update check failed",
                     "subtitle": "Could not check for updates."
                 },
                 "downloading": {
@@ -410,7 +410,7 @@ export default {
     },
     "welcomeMsg": {
         "title": "tube",
-        "subtitle": "Maintained version of the original TizenTube. Open tube settings to change anything.",
+        "subtitle": "A maintained fork of TizenTube. Open tube settings to change anything.",
         "tunedTitle": "Tuned for your TV",
         "tunedSubtitle": "Video previews are off to keep this TV smooth. You can turn them on in tube settings."
     },

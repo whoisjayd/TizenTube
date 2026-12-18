@@ -1,4 +1,4 @@
-import languages from '../translations/language-names.js';
+import languages from '../translations/languageNames.js';
 
 // Languages YouTube can auto-translate captions into, shared by the caption features.
 export const LANGUAGE_CODES = [

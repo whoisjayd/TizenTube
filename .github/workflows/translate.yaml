@@ -10,8 +10,8 @@ on:
       - mods/translations/en.js
       - mods/translations/languages.js
       - scripts/translate.mjs
-      - scripts/lib/worker.mjs
-      - scripts/lib/langpipeline.mjs
+      - scripts/lib/translateWorker.mjs
+      - scripts/lib/translationPlan.mjs
       - lang/overrides/**
   workflow_dispatch:
     inputs:

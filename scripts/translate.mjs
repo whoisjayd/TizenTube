@@ -11,8 +11,8 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { workerBackend } from './lib/worker.mjs';
-import { applyOverrides, flatten, plan, translateKeys, unflatten } from './lib/langpipeline.mjs';
+import { workerBackend } from './lib/translateWorker.mjs';
+import { applyOverrides, flatten, plan, translateKeys, unflatten } from './lib/translationPlan.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 

@@ -2,7 +2,7 @@ import { configRead, configWrite } from '../config.js';
 import { showToast } from '../ui/ytUI.js';
 import { t } from '../translations/t.js';
 import { APP_VERSION } from '../translations/i18n.js';
-import { newerVersion, isDue, REMOTE_PACKAGE_URL } from '../utils/versionDrift.js';
+import { newerVersion, isDue, REMOTE_PACKAGE_URL } from '../utils/staleBuild.js';
 
 // Once every 12 hours, a few seconds after start: is the repository ahead of the build this TV is running?
 // raw.githubusercontent.com is cached for minutes, not hours, so it shows what jsDelivr has not served yet.

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { CHECK_EVERY_MS, isDue, newerVersion } from '../utils/versionDrift.js';
+import { CHECK_EVERY_MS, isDue, newerVersion } from '../utils/staleBuild.js';
 
 test('a newer repository version is reported, an equal or older one is not', () => {
     assert.equal(newerVersion('2.3.0', '2.3.1'), '2.3.1');

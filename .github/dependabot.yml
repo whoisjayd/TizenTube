@@ -8,7 +8,7 @@ updates:
   - package-ecosystem: npm
     directory: /mods
     schedule: { interval: weekly }
-    # Babel 8 and Rollup 5 are held back on purpose, see docs/MAINTAINING.md.
+    # Babel 8 and Rollup 5 are held back on purpose, see docs/RELEASING.md.
     ignore:
       - dependency-name: '@babel/*'
         update-types: ['version-update:semver-major']

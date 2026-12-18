@@ -3,7 +3,7 @@ if (window.location.hostname === 'localhost') {
     initPatches();
 }
 import "./features/userAgentSpoofing.js";
-import "./translations/init.js";
+import "./translations/languageStartup.js";
 import "core-js/proposals/object-getownpropertydescriptors";
 
 import "./features/launchRestore.js";
@@ -21,7 +21,7 @@ import "./features/captionStylePersistence.js";
 import "./features/captionAutoSelect.js";
 import "./features/watchLaterCleanup.js";
 import "./features/updater.js";
-import "./features/versionDrift.js";
+import "./features/staleBuildNotice.js";
 import "./features/pictureInPicture.js";
 import "./features/preferredVideoQuality.js";
 import "./features/videoQueuing.js";
