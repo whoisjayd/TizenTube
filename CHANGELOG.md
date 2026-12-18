@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 2.4.0 - 2026-12-18
 
 ### Added
 - Interface languages: 47 languages besides English, downloaded once and cached on the TV, with a **Language** menu and a **Re-cache translations** button. A copy is refreshed after an update or when the English text changes.
