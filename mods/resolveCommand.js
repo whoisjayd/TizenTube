@@ -5,27 +5,25 @@ import modernUI, { optionShow } from './ui/settings.js';
 import { speedSettings } from './ui/speedUI.js';
 import { insertAfterCurrent } from './utils/queueInsert.js';
 import { showToast, buttonItem, showModal, QrCodeRenderer, overlayPanelItemListRenderer, overlayMessageRenderer } from './ui/ytUI.js';
-import checkForUpdates from './features/updater.js';
+import checkForUpdates from './features/updates.js';
 import { startUpdate } from './features/updateDownload.js';
 import { t } from './translations/t.js';
+import { recache, resolveLanguage, deviceLocale } from './translations/i18n.js';
+import { nativeName } from './translations/languages.js';
 import { rememberSpeedForCurrentChannel } from './utils/channelSpeed.js';
 import { requestNextAndNavigateChannel, getFeedbackPanelTokens, sendFeedbackToken, setSubscription } from './utils/innerTubeCalls.js';
-import qrcode from 'qrcode-generator';
 import { exportSettings } from './utils/settingsBackup.js';
+import { qrDataUrl, targetSize } from './utils/qr.js';
+import { formatCode } from './utils/backupLayout.js';
 import showGuideSettings from './ui/sidebarModification.js';
 import { blockChannel, hideVideoLocally, channelFromVideoData } from './utils/blocklist.js';
 
 function showShareQr(videoId) {
-    const qr = qrcode(6, 'H');
-    qr.addData(`https://www.youtube.com/watch?v=${videoId}`);
-    qr.make();
-    const qrDataUrl = qr.createImgTag(8, 8).match(/src="([^"]+)"/)[1];
-    showModal({
-        title: t('player.share.title'),
-    }, overlayPanelItemListRenderer([
-        overlayMessageRenderer(t('player.share.qrCodeScanMessage')),
-        QrCodeRenderer(qrDataUrl)
-    ]), 'tt-share-modal');
+    const link = `https://www.youtube.com/watch?v=${videoId}`;
+    const url = qrDataUrl(link, { level: 'M', size: targetSize(window.innerWidth, window.innerHeight) });
+    const items = [overlayMessageRenderer(t('player.share.qrCodeScanMessage'))];
+    items.push(url ? QrCodeRenderer(url) : overlayMessageRenderer(link));
+    showModal({ title: t('player.share.title') }, overlayPanelItemListRenderer(items), 'tt-share-modal');
 }
 
 export default function resolveCommand(cmd, _) {
@@ -272,6 +270,9 @@ function customAction(action, parameters) {
         case 'UPDATE_REMIND_LATER':
             configWrite('dontCheckUpdateUntil', parameters);
             break;
+        case 'UPDATE_SKIP_VERSION':
+            configWrite('skipUpdateVersion', String(parameters));
+            break;
         case 'UPDATE_DOWNLOAD':
             startUpdate(parameters);
             break;
@@ -346,6 +347,20 @@ function customAction(action, parameters) {
                 showToast('TizenTube', t('toasts.channelBlocked', { name: parameters.channel.name || parameters.channel.id }));
             }
             break;
+        case 'RECACHE_LANGUAGE': {
+            const code = resolveLanguage(configRead('language'), deviceLocale());
+            if (code === 'en') {
+                showToast('TizenTube', t('toasts.languageEnglish'));
+                break;
+            }
+            const name = nativeName(code);
+            recache(configRead('language')).then((result) => {
+                showToast('TizenTube', result.ok && result.source === 'network'
+                    ? t('toasts.languageRecached', { name, count: result.count })
+                    : t('toasts.languageRecacheFailed', { name }));
+            }, () => showToast('TizenTube', t('toasts.languageRecacheFailed', { name })));
+            break;
+        }
         case 'CLEAR_HIDDEN_VIDEOS':
             configWrite('hiddenVideos', []);
             showToast('TizenTube', t('toasts.hiddenVideosCleared'));
@@ -384,16 +399,12 @@ function customAction(action, parameters) {
             break;
         case 'SHOW_SETTINGS_BACKUP': {
             const code = exportSettings();
-            const lines = [overlayMessageRenderer(t('settings.options.backup.instructions')), overlayMessageRenderer(code)];
-            try {
-                // Type 0 lets the QR library pick the smallest size that fits.
-                const backupQr = qrcode(0, 'L');
-                backupQr.addData(code);
-                backupQr.make();
-                lines.unshift(QrCodeRenderer(backupQr.createImgTag(4, 4).match(/src="([^"]+)"/)[1]));
-            } catch {
-                // Too much data for one QR code: the text below still holds the whole backup.
-            }
+            // Order: QR code, one short instruction, then the code in short lines so nothing is wider than the panel.
+            const lines = [];
+            const qrUrl = qrDataUrl(code, { level: 'L', size: targetSize(window.innerWidth, window.innerHeight) });
+            if (qrUrl) lines.push(QrCodeRenderer(qrUrl));
+            lines.push(overlayMessageRenderer(t(qrUrl ? 'settings.options.backup.instructions' : 'settings.options.backup.instructionsNoQr')));
+            for (const line of formatCode(code)) lines.push(overlayMessageRenderer(line));
             showModal({ title: t('settings.options.backup.title') }, overlayPanelItemListRenderer(lines), 'tt-settings-backup-modal');
             break;
         }

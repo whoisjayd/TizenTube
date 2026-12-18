@@ -10,6 +10,7 @@ import resolveCommand, { patchResolveCommand } from '../resolveCommand.js';
 import { pipToFullscreen } from '../features/pictureInPicture.js';
 import getCommandExecutor from './customCommandExecution.js';
 import { t } from '../translations/t.js';
+import { APP_VERSION } from '../translations/i18n.js';
 
 // It just works, okay?
 const interval = setInterval(() => {
@@ -218,7 +219,7 @@ function execute_once_dom_loaded() {
   document.addEventListener('keyup', eventHandler, true);
   if (configRead('showWelcomeToast')) {
     setTimeout(() => {
-      showToast(t('welcomeMsg.title'), t('welcomeMsg.subtitle'));
+      showToast(t('welcomeMsg.title'), t('welcomeMsg.subtitle', { version: APP_VERSION }));
     }, 2000);
   }
   if (appliedRecommendations.length) {

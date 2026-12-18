@@ -1,9 +1,13 @@
-import { getComprehensiveLanguageList } from '../utils/languages.js';
+import { getComprehensiveLanguageList } from '../utils/captionLanguages.js';
 import { configRead } from '../config.js';
 import { showModal, buttonItem, overlayPanelItemListRenderer, scrollPaneRenderer, overlayMessageRenderer, QrCodeRenderer } from './ytUI.js';
-import qrcode from 'qrcode-generator';
+import { qrDataUrl, targetSize } from '../utils/qr.js';
 import { t } from '../translations/t.js';
 import resolveCommand from '../resolveCommand.js';
+import { LANGUAGES, nativeName } from '../translations/languages.js';
+import { resolveLanguage, deviceLocale, cacheInfo, APP_VERSION } from '../translations/i18n.js';
+import { orderSettings } from './settingsOrder.js';
+import { MENUS, buildMenus, tag } from './settingsLayout.js';
 
 const qrcodes = {};
 
@@ -31,6 +35,7 @@ function blockedList(configKey, menuId, label) {
     const subtitle = text('subtitle');
     if (!items.length) {
         return {
+            id: menuId,
             name: title,
             icon: 'BLOCK',
             value: null,
@@ -48,9 +53,30 @@ function blockedList(configKey, menuId, label) {
     };
 }
 
+// The language the setting resolves to right now ("Automatic" follows the TV/YouTube locale).
+function activeLanguage() {
+    return resolveLanguage(configRead('language'), deviceLocale());
+}
+
+function languageLabel() {
+    const code = activeLanguage();
+    return code === 'en' ? 'English' : nativeName(code);
+}
+
+function recacheSubtitle() {
+    const code = activeLanguage();
+    const info = code === 'en' ? null : cacheInfo(code);
+    if (!info || !info.at) return t('settings.options.language.recache.never');
+    return t('settings.options.language.recache.lastUpdated', { date: new Date(info.at).toLocaleDateString() });
+}
+
+
 export default function modernUI(update, parameters) {
+    const hasInstaller = Boolean(window.h5vcc && window.h5vcc.tizentube);
+    const runningVersion = hasInstaller ? window.h5vcc.tizentube.GetVersion() : APP_VERSION;
     const settings = [
         {
+            id: 'support',
             name: t('settings.supportTT.title'),
             icon: 'MONEY_HEART',
             value: null,
@@ -68,6 +94,24 @@ export default function modernUI(update, parameters) {
             }
         },
         {
+            id: 'about',
+            name: t('settings.options.about.title'),
+            icon: 'INFO',
+            value: null,
+            subtitle: t('settings.options.about.subtitle', { version: APP_VERSION }),
+            options: {
+                title: t('settings.options.about.title'),
+                subtitle: t('settings.options.about.subtitle', { version: APP_VERSION }),
+                content: scrollPaneRenderer([
+                    overlayMessageRenderer(t('settings.options.about.fork')),
+                    overlayMessageRenderer(t('settings.options.about.license')),
+                    overlayMessageRenderer(t('settings.options.about.source')),
+                    overlayMessageRenderer(t('settings.options.about.sponsor'))
+                ])
+            }
+        },
+        {
+            id: 'links',
             name: t('settings.options.socialMedia.title'),
             icon: 'PRIVACY_UNLISTED',
             value: null,
@@ -77,42 +121,20 @@ export default function modernUI(update, parameters) {
                     link: 'https://github.com/whoisjayd/TizenTube',
                 },
                 {
-                    name: 'YouTube',
-                    link: 'https://www.youtube.com/@tizenbrew',
-                },
-                {
-                    name: 'Discord',
-                    link: 'https://discord.gg/m2P7v8Y2qR',
-                },
-                {
-                    name: `Telegram (${t('settings.options.socialMedia.announcements')})`,
-                    link: 'https://t.me/tizentubecobaltofficial',
-                },
-                {
-                    name: `Telegram (${t('settings.options.socialMedia.group')})`,
-                    link: 'https://t.me/tizentubeofficial',
-                },
-                {
-                    name: t('settings.options.socialMedia.website'),
-                    link: 'https://tizentube.6513006.xyz',
-                },
-                {
-                    name: 'Buy Me A Coffee',
-                    link: 'https://www.buymeacoffee.com/reisxd',
+                    name: t('settings.options.socialMedia.issues'),
+                    link: 'https://github.com/whoisjayd/TizenTube/issues',
                 },
                 {
                     name: t('settings.options.socialMedia.githubSponsors'),
-                    link: 'https://github.com/sponsors/reisxd',
+                    link: 'https://github.com/sponsors/whoisjayd',
+                },
+                {
+                    name: t('settings.options.socialMedia.original'),
+                    link: 'https://github.com/reisxd/TizenTube',
                 }
             ].map((option) => {
                 if (!qrcodes[option.name]) {
-                    const qr = qrcode(6, 'H');
-                    qr.addData(option.link);
-                    qr.make();
-
-                    const qrDataImgTag = qr.createImgTag(8, 8);
-                    const qrDataUrl = qrDataImgTag.match(/src="([^"]+)"/)[1];
-                    qrcodes[option.name] = qrDataUrl;
+                    qrcodes[option.name] = qrDataUrl(option.link, { level: 'M', size: targetSize(window.innerWidth, window.innerHeight) });
                 }
                 return {
                     name: option.name,
@@ -123,18 +145,53 @@ export default function modernUI(update, parameters) {
                         subtitle: option.link,
                         content: overlayPanelItemListRenderer([
                             overlayMessageRenderer(t('settings.options.socialMedia.qrCodeScanMessage', { name: option.name })),
-                            QrCodeRenderer(qrcodes[option.name])
+                            qrcodes[option.name] ? QrCodeRenderer(qrcodes[option.name]) : overlayMessageRenderer(option.link)
                         ])
                     }
                 }
             })
         },
         {
+            id: 'language',
+            name: t('settings.options.language.title'),
+            icon: 'TRANSLATE',
+            value: null,
+            subtitle: t('settings.options.language.current', { name: languageLabel() }),
+            menuId: 'tt-language',
+            menuHeader: {
+                title: t('settings.options.language.title'),
+                subtitle: t('settings.options.language.subtitle')
+            },
+            options: [['auto', t('settings.options.language.auto')], ['en', 'English']]
+                .concat(LANGUAGES.map(([code, name]) => [code, name]))
+                .map(([code, name]) => ({ name, key: 'language', value: code }))
+        },
+        {
+            id: 'recache',
+            name: t('settings.options.language.recache.title'),
+            icon: 'REFRESH',
+            value: null,
+            subtitle: recacheSubtitle(),
+            menuHeader: {
+                title: t('settings.options.language.recache.title'),
+                subtitle: t('settings.options.language.recache.subtitle')
+            },
+            options: [
+                buttonItem(
+                    { title: t('settings.options.language.recache.title') },
+                    { icon: 'REFRESH' },
+                    [{ customAction: { action: 'RECACHE_LANGUAGE' } }]
+                )
+            ]
+        },
+        {
+            id: 'adblock',
             name: t('settings.options.adBlock'),
             icon: 'DOLLAR_SIGN',
             value: 'enableAdBlock'
         },
         {
+            id: 'sponsorblock',
             name: t('settings.options.sponsorblock.title'),
             icon: 'MONEY_HAND',
             value: null,
@@ -263,6 +320,7 @@ export default function modernUI(update, parameters) {
             ]
         },
         {
+            id: 'dearrow',
             name: t('settings.options.dearrow.title'),
             icon: 'VISIBILITY_OFF',
             value: null,
@@ -285,6 +343,7 @@ export default function modernUI(update, parameters) {
             ]
         },
         {
+            id: 'misc',
             name: t('settings.options.misc.title'),
             icon: 'SETTINGS',
             value: null,
@@ -339,20 +398,29 @@ export default function modernUI(update, parameters) {
                     name: t('settings.options.misc.options.longPress'),
                     value: 'enableLongPress'
                 },
-                buttonItem(
-                    { title: t('settings.options.backup.title'), subtitle: t('settings.options.backup.subtitle') },
-                    { icon: 'SETTINGS' },
-                    [{ customAction: { action: 'SHOW_SETTINGS_BACKUP' } }]
+                tag(
+                    'backup',
+                    buttonItem(
+                        { title: t('settings.options.backup.title'), subtitle: t('settings.options.backup.subtitle') },
+                        { icon: 'SETTINGS' },
+                        [{ customAction: { action: 'SHOW_SETTINGS_BACKUP' } }]
+                    )
                 ),
-                buttonItem(
-                    { title: t('pin.set.title'), subtitle: t('pin.set.subtitle') },
-                    { icon: 'LOCK' },
-                    [{ customAction: { action: 'SET_PIN' } }]
+                tag(
+                    'pinSet',
+                    buttonItem(
+                        { title: t('pin.set.title'), subtitle: t('pin.set.subtitle') },
+                        { icon: 'LOCK' },
+                        [{ customAction: { action: 'SET_PIN' } }]
+                    )
                 ),
-                buttonItem(
-                    { title: t('pin.remove.title'), subtitle: t('pin.remove.subtitle') },
-                    { icon: 'LOCK_OPEN' },
-                    [{ customAction: { action: 'REMOVE_PIN' } }]
+                tag(
+                    'pinRemove',
+                    buttonItem(
+                        { title: t('pin.remove.title'), subtitle: t('pin.remove.subtitle') },
+                        { icon: 'LOCK_OPEN' },
+                        [{ customAction: { action: 'REMOVE_PIN' } }]
+                    )
                 ),
                 {
                     name: t('settings.options.misc.options.shorts'),
@@ -410,6 +478,7 @@ export default function modernUI(update, parameters) {
             ]
         },
         {
+            id: 'subtitles',
             name: t('settings.options.subtitles.title'),
             icon: 'TRANSLATE',
             value: null,
@@ -429,6 +498,7 @@ export default function modernUI(update, parameters) {
             ]
         },
         {
+            id: 'video',
             name: t('settings.options.videoPlayer.title'),
             icon: 'VIDEO_YOUTUBE',
             value: null,
@@ -641,6 +711,7 @@ export default function modernUI(update, parameters) {
             ]
         },
         {
+            id: 'interface',
             name: t('settings.options.uiSettings.title'),
             icon: 'SETTINGS',
             value: null,
@@ -854,6 +925,7 @@ export default function modernUI(update, parameters) {
                     value: 'rememberSpeedPerChannel'
                 },
                 {
+                    id: 'sidebarItems',
                     name: t('settings.options.uiSettings.options.disableSidebarContents.title'),
                     icon: 'MENU',
                     value: null,
@@ -865,6 +937,7 @@ export default function modernUI(update, parameters) {
                     }
                 },
                 {
+                    id: 'sidebarOrder',
                     name: t('settings.options.uiSettings.options.sortSidebarContents.title'),
                     icon: 'MENU',
                     value: null,
@@ -949,41 +1022,46 @@ export default function modernUI(update, parameters) {
                 }
             ]
         },
-        window.h5vcc && window.h5vcc.tizentube ?
-            {
-                name: t('settings.options.updater.title'),
-                icon: 'SYSTEM_UPDATE',
-                value: null,
-                menuHeader: {
-                    title: t('settings.options.updater.title'),
-                    subtitle: t('settings.options.updater.menuSubtitle')
-                },
-                subtitle:  t('settings.options.updater.versionSubtitle', { version: window.h5vcc.tizentube.GetVersion() }),
-                options: [
-                    buttonItem(
-                        { title: t('settings.options.updater.options.checkForUpdates') },
-                        { icon: 'SYSTEM_UPDATE' },
-                        [
-                            {
-                                customAction: {
-                                    action: 'CHECK_FOR_UPDATES',
-                                }
-                            }
-                        ]
-                    ),
-                    {
-                        name: t('settings.options.updater.options.checkForUpdatesOnStartup'),
-                        icon: 'SYSTEM_UPDATE',
-                        value: 'enableUpdater'
-                    }
-                ]
-            } : null
+        {
+            id: 'updates',
+            name: t('settings.options.updater.title'),
+            icon: 'SYSTEM_UPDATE',
+            value: null,
+            menuHeader: {
+                title: t('settings.options.updater.title'),
+                subtitle: t('settings.options.updater.menuSubtitle')
+            },
+            subtitle: t('settings.options.updater.versionSubtitle', { version: runningVersion }),
+            options: [
+                buttonItem(
+                    { title: t('settings.options.updater.options.checkForUpdates') },
+                    { icon: 'SYSTEM_UPDATE' },
+                    [{ customAction: { action: 'CHECK_FOR_UPDATES' } }]
+                ),
+                // The release installer exists on Android/Cobalt only; other builds check the repository's version instead.
+                {
+                    name: t('settings.options.updater.options.checkForUpdatesOnStartup'),
+                    icon: 'SYSTEM_UPDATE',
+                    value: hasInstaller ? 'enableUpdater' : 'enableVersionCheck'
+                }
+            ]
+        }
     ];
+
+    // 'misc', 'interface', 'video' and 'subtitles' only hold their settings here. The menus the user sees are made from them
+    // by topic in settingsLayout.js.
+    const pooled = ['misc', 'interface', 'video', 'subtitles'];
+    const pool = settings.filter((item) => item && pooled.includes(item.id)).flatMap((item) => item.options);
+    const grouped = buildMenus(pool, (id) => ({
+        name: t(`settings.groups.${id}.title`),
+        subtitle: t(`settings.groups.${id}.subtitle`),
+    }));
+    const menus = settings.filter((item) => !(item && pooled.includes(item.id))).concat(grouped.menus);
 
     const buttons = [];
 
     let index = 0;
-    for (const setting of settings) {
+    for (const setting of orderSettings(menus)) {
         if (!setting) continue;
         const currentVal = setting.value ? configRead(setting.value) : null;
         buttons.push(
@@ -1039,7 +1117,7 @@ export default function modernUI(update, parameters) {
     showModal(
         {
             title: t('settings.ttSettings.title'),
-            subtitle: t('settings.ttSettings.madeByText')
+            subtitle: t('settings.ttSettings.madeByText', { version: APP_VERSION })
         },
         overlayPanelItemListRenderer(buttons, parameters && parameters.length > 0 ? parameters[0] : 0),
         'tt-settings',

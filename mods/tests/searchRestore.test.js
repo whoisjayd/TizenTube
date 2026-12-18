@@ -18,7 +18,8 @@ test('only exact restore commands are recognised, ordinary searches never are', 
         assert.deepEqual(search.parseRestoreQuery(' tt1.abc_-9 '), { code: 'tt1.abc_-9' });
         assert.deepEqual(search.parseRestoreQuery('ttrestore https://example.com/a.txt'), { url: 'https://example.com/a.txt' });
         assert.deepEqual(search.parseRestoreQuery('TTRESTORE   http://x.y/z'), { url: 'http://x.y/z' });
-        for (const q of ['tt1', 'tt1.', 'tt1.a b', 'cats', 'tt1.abc!', 'ttrestore', 'ttrestore ftp://x', 'ttrestore https://a b', 'my tt1.abc', '', null, undefined, 5]) {
+        assert.deepEqual(search.parseRestoreQuery('tt1.abc def\n ghi'), { code: 'tt1.abcdefghi' }, 'the code is shown in groups, so spaces are ignored');
+        for (const q of ['tt1', 'tt1.', 'cats', 'tt1.abc!', 'ttrestore', 'ttrestore ftp://x', 'ttrestore https://a b', 'my tt1.abc', '', null, undefined, 5]) {
             assert.equal(search.parseRestoreQuery(q), null, String(q));
         }
     } finally { restore(); }
