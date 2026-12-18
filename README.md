@@ -1,12 +1,33 @@
-# tube
+<h1 align="center">tube</h1>
 
 <p align="center">
-    <img width="420" src=".github/assets/logo.svg" alt="tube">
+    <img width="560" src=".github/assets/logo.svg" alt="tube">
 </p>
 
-tube is a YouTube userscript for TV. One build runs on Samsung Tizen TVs (through TizenBrew or as a standalone app) and on Android TV, Google TV, Fire TV and other smart TVs. It blocks ads, skips sponsor segments, restores dislike counts, and adds a long list of playback and layout options.
+<p align="center">
+    <b>A cleaner YouTube on your TV.</b><br>
+    Ad blocking, SponsorBlock, DeArrow and a long list of playback and layout options,<br>
+    for Samsung Tizen, Android TV, Google TV and Fire TV.
+</p>
 
-It is a maintained fork of [TizenTube](https://github.com/reisxd/TizenTube) by Reis Can (reisxd). The original license (GPL-3.0) and copyright notices are kept; see [NOTICE](./NOTICE) and [GRATITUDE.md](./GRATITUDE.md). The GitHub module id stays `whoisjayd/TizenTube`, the app on the TV is called **tube**, and the current version is 2.3.0.
+<p align="center">
+    <a href="https://github.com/whoisjayd/TizenTube/releases"><img alt="Release" src="https://img.shields.io/github/v/release/whoisjayd/TizenTube?color=3B82F6&label=release"></a>
+    <a href="https://github.com/whoisjayd/TizenTube/actions/workflows/ci.yaml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/whoisjayd/TizenTube/ci.yaml?branch=main&label=CI"></a>
+    <a href="./LICENSE"><img alt="License: GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-2DD4BF"></a>
+    <a href="https://github.com/sponsors/whoisjayd"><img alt="Sponsor" src="https://img.shields.io/badge/sponsor-whoisjayd-EC4899?logo=githubsponsors&logoColor=white"></a>
+</p>
+
+<p align="center">
+    <a href="#install">Install</a> ·
+    <a href="#what-it-does">Features</a> ·
+    <a href="./docs/SETTINGS.md">Settings</a> ·
+    <a href="./docs/INSTALL.md">Full install guide</a> ·
+    <a href="#support-the-project">Sponsor</a>
+</p>
+
+---
+
+tube is a maintained fork of [TizenTube](https://github.com/reisxd/TizenTube) by Reis Can (reisxd), and keeps its GPL-3.0 license and copyright notices ([NOTICE](./NOTICE), [GRATITUDE.md](./GRATITUDE.md)). One userscript runs on every supported TV. The GitHub module id is `whoisjayd/TizenTube`, the app on the TV is called **tube**, and the current version is 2.3.0.
 
 ## Install
 
@@ -30,7 +51,7 @@ TizenBrew can keep an old copy for up to half a day. If the TV does not show new
 - **Appearance:** true-black background, progress-bar color, clock, screen dimming and burn-in care for OLED TVs.
 - **Access:** an optional PIN lock at startup.
 - **Settings backup:** a QR code or short text code that restores every setting on another TV.
-- **Languages:** menus and messages in about 45 languages, downloaded once and cached on the TV.
+- **Languages:** menus and messages in English plus 47 other languages, downloaded once and cached on the TV.
 
 Every option, grouped the way the settings menu is, is listed in [docs/SETTINGS.md](./docs/SETTINGS.md).
 

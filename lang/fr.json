@@ -1,5 +1,5 @@
 {
-  "__enHash": "8b0c9737",
+  "__enHash": "c24c18c5",
   "captionRules": {
     "allowAuto": "Utiliser les captions générées automatiquement",
     "auto": "Activer automatiquement les légendes",
@@ -62,6 +62,36 @@
     "withTizenTube": "avec tube"
   },
   "settings": {
+    "groups": {
+      "appearance": {
+        "subtitle": "Couleurs, horloge, vignettes et entretien de l'écran",
+        "title": "Apparence"
+      },
+      "captions": {
+        "subtitle": "Quelles légendes afficher et à quoi elles ressemblent",
+        "title": "Légendes"
+      },
+      "device": {
+        "subtitle": "Minuterie de mise en veille, sauvegarde des paramètres et message de bienvenue",
+        "title": "Ce téléviseur"
+      },
+      "feed": {
+        "subtitle": "Qu'est-ce qui apparaît, qu'est-ce qui est masqué et où l'application démarre",
+        "title": "Accueil, flux et barre latérale"
+      },
+      "playback": {
+        "subtitle": "Vitesse, recherche, reprise et écran du joueur",
+        "title": "Lecture et lecteur"
+      },
+      "quality": {
+        "subtitle": "Résolution, codecs et fréquence d'images",
+        "title": "Qualité vidéo"
+      },
+      "security": {
+        "subtitle": "Verrouillage par code PIN, qui regarde et rappels de connexion",
+        "title": "Confidentialité et accès"
+      }
+    },
     "options": {
       "about": {
         "fork": "tube est un fork maintenu de TizenTube par Reis Can (reisxd), https://github.com/reisxd/TizenTube. Merci pour le travail original.",
@@ -115,7 +145,7 @@
             "subtitle": "Pas de lecture après un moment. Fonctionne sur Samsung et Android TV.",
             "title": "Temps de sommeil"
           },
-          "ttWelcomeMsg": "Afficher le message de bienvenue TT",
+          "ttWelcomeMsg": "Afficher le message de bienvenue",
           "videoPreviews": "Activer les aperçus vidéo",
           "whosWatching": {
             "options": {
@@ -219,12 +249,12 @@
             "title": "Horloge"
           },
           "disableChannelsOnSidebar": "Désactiver les canaux sur la barre latérale",
-          "disableEnlargingThumbnails": "Désactiver les vignettes agrandies",
+          "disableEnlargingThumbnails": "Ne pas agrandir les vignettes lors de la mise au point",
           "disableSidebarContents": {
             "subtitle": "Sélectionnez le contenu de la barre latérale à désactiver",
             "title": "Désactiver la barre latérale"
           },
-          "enableShrinkingThumbnails": "Activer les vignettes affaiblies",
+          "enableShrinkingThumbnails": "Réduire les vignettes",
           "hiddenVideos": {
             "clear": "Afficher à nouveau toutes les vidéos cachées",
             "count_one": "{{count}} vidéo cachée",
@@ -305,13 +335,13 @@
       "updater": {
         "checkFailed": {
           "subtitle": "Impossible de vérifier les mises à jour.",
-          "title": "La vérification de mise à jour TizenTube a échoué"
+          "title": "échec de la vérification de la mise à jour du tube"
         },
         "downloading": {
           "subtitle": "Ouverture du gestionnaire de téléchargement et d'installation.",
           "title": "Préparation de la mise à jour"
         },
-        "menuSubtitle": "Gérer les mises à jour TizenTube Cobalt",
+        "menuSubtitle": "Gérer les mises à jour des tubes",
         "noCompatibleApk": "Aucune mise à jour compatible APK n'est disponible pour cet appareil.",
         "options": {
           "checkForUpdates": "Vérifier les mises à jour",
@@ -326,13 +356,13 @@
           "subtitle": "Veuillez réessayer.",
           "title": "Impossible de démarrer la mise à jour"
         },
-        "title": "TizenTube Cobalt Mise à jour",
+        "title": "Tube de mise à jour",
         "upToDate": {
-          "subtitle": "Vous utilisez la dernière version ({{version}}) de TizenTube Cobalt.",
-          "title": "TizenTube est à jour"
+          "subtitle": "Vous utilisez la dernière version ({{version}}) de tube.",
+          "title": "le tube est à jour"
         },
         "updateAvailable": {
-          "subtitle": "Une nouvelle version de TizenTube Cobalt est disponible : {{latestVersion}}, à jour : {{currentVersion}}",
+          "subtitle": "Une nouvelle version de tube est disponible : {{latestVersion}}, actuelle : {{currentVersion}}",
           "title": "Mise à jour disponible"
         },
         "updateNow": {
@@ -416,7 +446,7 @@
       "title": "Tube de soutien"
     },
     "ttSettings": {
-      "madeByText": "Un fork maintenu de TizenTube par Reis Can",
+      "madeByText": "Version {{version}}. Un fork maintenu de TizenTube par Reis Can.",
       "summary": "Paramètres d'ouverture du tube",
       "title": "Paramètres du tube"
     }
@@ -498,7 +528,7 @@
     "videoOptions": "Options vidéo"
   },
   "welcomeMsg": {
-    "subtitle": "Version maintenue de l'original TizenTube. Ouvrez les réglages du tube pour tout changer.",
+    "subtitle": "Version {{version}}. Ouvrez les paramètres du tube pour changer quoi que ce soit.",
     "title": "tube",
     "tunedSubtitle": "Les prévisualisations vidéo sont désactivées pour garder cette télévision lisse. Vous pouvez les activer dans les réglages de tube.",
     "tunedTitle": "Tué pour votre télé"

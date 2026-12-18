@@ -1,6 +1,6 @@
 # Translations
 
-tube's own screens, menus and messages (not YouTube's) are available in about 45 languages. English is part of the script. Every other language is a separate file that the TV downloads the first time it is needed, so the script stays small and starts fast.
+tube's own screens, menus and messages (not YouTube's) are available in 47 languages besides English. English is part of the script. Every other language is a separate file that the TV downloads the first time it is needed, so the script stays small and starts fast.
 
 ## For users
 

@@ -359,7 +359,7 @@ export default {
         },
         "ttSettings": {
             "title": "tube settings",
-            "madeByText": "A maintained fork of TizenTube by Reis Can",
+            "madeByText": "Version {{version}}. A maintained fork of TizenTube by Reis Can.",
             "summary": "Open tube settings"
         },
         "supportTT": {
@@ -410,7 +410,7 @@ export default {
     },
     "welcomeMsg": {
         "title": "tube",
-        "subtitle": "A maintained fork of TizenTube. Open tube settings to change anything.",
+        "subtitle": "Version {{version}}. Open tube settings to change anything.",
         "tunedTitle": "Tuned for your TV",
         "tunedSubtitle": "Video previews are off to keep this TV smooth. You can turn them on in tube settings."
     },

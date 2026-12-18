@@ -3,7 +3,7 @@
 ## Unreleased
 
 ### Added
-- Interface languages: about 45 languages, downloaded once and cached on the TV, with a **Language** menu and a **Re-cache translations** button. A copy is refreshed after an update or when the English text changes.
+- Interface languages: 47 languages besides English, downloaded once and cached on the TV, with a **Language** menu and a **Re-cache translations** button. A copy is refreshed after an update or when the English text changes.
 - **About tube** screen with the version, license and credit to the original project.
 - A notice at startup when a newer version has been published than the one running.
 - GitHub Sponsors (`whoisjayd`), `NOTICE` and `GRATITUDE.md`.

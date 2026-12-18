@@ -33,7 +33,7 @@ The older single-purpose APKs and both Samsung packages stay on every release, s
 
 ## What changed for you
 
-- **Languages.** tube's own menus and messages are available in about 45 languages again. Pick one under **Language** in the settings, or leave it on Automatic. See [docs/TRANSLATIONS.md](./docs/TRANSLATIONS.md).
+- **Languages.** tube's own menus and messages are available in 47 languages besides English again. Pick one under **Language** in the settings, or leave it on Automatic. See [docs/TRANSLATIONS.md](./docs/TRANSLATIONS.md).
 - **Settings menu.** The long Miscellaneous, User Interface and Video Player menus are regrouped by topic: Video quality, Playback and player, Captions, Home feeds and sidebar, Appearance, Privacy and access, This TV. Settings keep their values; only their place moved. Where each one went is in [docs/SETTINGS.md](./docs/SETTINGS.md).
 - **Backup.** The settings backup screen lives under **This TV** and fits any screen size. A large backup that does not fit in one QR code is shown as text.
 - **Updates.** tube tells you at startup if a newer version has been published than the one the TV is running.
