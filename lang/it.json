@@ -174,7 +174,7 @@
           "preferredAudioQuality": {
             "title": "Qualità audio",
             "subtitle": "«Massima» riproduce sempre la traccia audio con il bitrate migliore e non scende mai",
-            "auto": "Auto",
+            "auto": "Automatico",
             "highest": "Massima"
           },
           "maxVideoResolution": {
@@ -188,14 +188,14 @@
             "codec": "Prima il codec",
             "resolution": "Prima la risoluzione"
           },
-          "preferHighFrameRate": "Preferisci 60 FPS",
+          "preferHighFrameRate": "Preferisci 60 fotogrammi al secondo",
           "afr": "Frequenza dei fotogrammi automatica",
           "afrPauseDuration": {
             "title": "Durata della pausa per la frequenza automatica",
             "subtitle": "Imposta la durata (in secondi) della pausa della riproduzione quando si regola la frequenza dei fotogrammi"
           },
           "codecAny": "Qualsiasi",
-          "qualityAuto": "Auto",
+          "qualityAuto": "Automatico",
           "hideRelatedVideosPlayer": "Nascondi i video correlati"
         }
       },
@@ -305,7 +305,7 @@
             "podcasts": "Podcast",
             "moviesAndTv": "Film e TV",
             "live": "Dal vivo",
-            "gaming": "Giochi",
+            "gaming": "Videogiochi",
             "subscriptions": "Iscrizioni",
             "library": "Libreria",
             "more": "Altro",

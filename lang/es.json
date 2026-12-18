@@ -174,7 +174,7 @@
           "preferredAudioQuality": {
             "title": "Calidad de audio",
             "subtitle": "«Máxima» reproduce siempre la pista de audio con mejor tasa de bits y nunca baja",
-            "auto": "Auto",
+            "auto": "Automático",
             "highest": "Máxima"
           },
           "maxVideoResolution": {
@@ -188,14 +188,14 @@
             "codec": "Primero el códec",
             "resolution": "Primero la resolución"
           },
-          "preferHighFrameRate": "Preferir 60 FPS",
+          "preferHighFrameRate": "Preferir 60 fotogramas por segundo",
           "afr": "Velocidad de fotogramas automática",
           "afrPauseDuration": {
             "title": "Duración de la pausa de velocidad de fotogramas automática",
             "subtitle": "Define la duración (en segundos) de la pausa de la reproducción al ajustar la velocidad de fotogramas"
           },
           "codecAny": "Cualquiera",
-          "qualityAuto": "Auto",
+          "qualityAuto": "Automático",
           "hideRelatedVideosPlayer": "Ocultar vídeos relacionados"
         }
       },

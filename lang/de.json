@@ -174,7 +174,7 @@
           "preferredAudioQuality": {
             "title": "Audioqualität",
             "subtitle": "„Höchste“ spielt immer die Tonspur mit der besten Bitrate und schaltet nie herunter",
-            "auto": "Auto",
+            "auto": "Automatisch",
             "highest": "Höchste"
           },
           "maxVideoResolution": {
@@ -188,14 +188,14 @@
             "codec": "Codec zuerst",
             "resolution": "Auflösung zuerst"
           },
-          "preferHighFrameRate": "60 FPS bevorzugen",
+          "preferHighFrameRate": "60 Bilder pro Sekunde bevorzugen",
           "afr": "Automatische Bildrate",
           "afrPauseDuration": {
             "title": "Pausendauer der automatischen Bildrate",
             "subtitle": "Dauer (in Sekunden), für die die Wiedergabe beim Ändern der Bildrate angehalten wird"
           },
           "codecAny": "Beliebig",
-          "qualityAuto": "Auto",
+          "qualityAuto": "Automatisch",
           "hideRelatedVideosPlayer": "Ähnliche Videos ausblenden"
         }
       },
@@ -305,7 +305,7 @@
             "podcasts": "Podcasts",
             "moviesAndTv": "Filme und Serien",
             "live": "Live",
-            "gaming": "Gaming",
+            "gaming": "Spiele",
             "subscriptions": "Abos",
             "library": "Mediathek",
             "more": "Mehr",

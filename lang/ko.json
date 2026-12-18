@@ -1,543 +1,545 @@
 {
   "__enHash": "c4c7df14",
-  "captionRules": {
-    "allowAuto": "Auto-Generated Captions 사용",
-    "auto": "자동으로 Captions에 돌기",
-    "languages": "Caption 언어 (지속 순서에서)",
-    "languagesSubtitle": "당신이 그들을 선호하는 순서에 언어 선택",
-    "offWhenNative": "오디오가 내 언어에있을 때 캡션을 끄십시오",
-    "skipMusic": "음악 토픽 채널",
-    "skipShorts": "Skip Videos 아래의 1 분",
-    "title": "캡션 규칙",
-    "translate": "아무것도 일치 할 때 번역"
-  },
   "common": {
-    "back": "이름 *"
-  },
-  "pin": {
-    "choose": "4자리 PIN 선택",
-    "current": "현재 PIN 입력",
-    "enter": "PIN 입력",
-    "mismatch": "PIN은 일치하지 않았다. 아무것도 변경.",
-    "remove": {
-      "subtitle": "PIN 요청",
-      "title": "PIN 제거"
-    },
-    "removed": "PIN 제거.",
-    "repeat": "PIN 반복",
-    "saved": "PIN 세트. 앱이 시작될 때마다 물었다.",
-    "set": {
-      "subtitle": "앱이 시작되는 4자리 PIN에 대해",
-      "title": "세트 PIN"
-    },
-    "wait": "너무 많은 승리. 대기 {{seconds}} 초.",
-    "wrong": "잘못된 PIN"
-  },
-  "player": {
-    "blockChannel": "블록 채널",
-    "endsAt": "종료 {{time}}",
-    "likes": "{{likes}} 처럼, {{dislikes}} 싫어",
-    "miniPlayer": "소형 선수",
-    "next": "이름 *",
-    "pictureInPicture": "그림에서",
-    "playbackSpeed": {
-      "button": "속도 제어",
-      "fixStuttering": "스퍼터링 수정 (1.0001x)",
-      "title": "Playback 속도"
-    },
-    "previous": "이름 *",
-    "queue": {
-      "clear": "구름 많음",
-      "title": "Queued 영화"
-    },
-    "screenOff": "연락처",
-    "share": {
-      "button": "지원하다",
-      "qrCodeScanMessage": "아래 QR 코드를 스캔하여 이 비디오를 공유합니다.",
-      "title": "지원하다"
-    },
-    "subtitles": {
-      "otherLanguages": "다른 언어"
-    },
-    "withTizenTube": "관으로"
+    "back": "뒤로"
   },
   "settings": {
     "groups": {
-      "appearance": {
-        "subtitle": "색상, 시계, 썸네일 및 스크린 관리",
-        "title": "이름 *"
-      },
-      "captions": {
-        "subtitle": "어떤 캡션을 표시하고 그들이 보는 방법",
-        "title": "회사 소개"
-      },
-      "device": {
-        "subtitle": "Sleep timer, 설정 백업 및 환영 메시지",
-        "title": "이 TV"
-      },
-      "feed": {
-        "subtitle": "어떤 쇼, 숨겨지은 것 및 앱이 시작되는 곳",
-        "title": "홈, 피드 및 사이드 바"
+      "quality": {
+        "title": "동영상 화질",
+        "subtitle": "해상도, 코덱, 프레임 속도"
       },
       "playback": {
-        "subtitle": "속도, 찾고, 이력서 및 플레이어 화면",
-        "title": "재생 및 선수"
+        "title": "재생 및 플레이어",
+        "subtitle": "속도, 탐색, 이어 보기, 플레이어 화면"
       },
-      "quality": {
-        "subtitle": "해결책, 코덱 및 구조 비율",
-        "title": "영상 질"
+      "captions": {
+        "title": "자막",
+        "subtitle": "표시할 자막과 모양"
+      },
+      "feed": {
+        "title": "홈, 피드, 사이드바",
+        "subtitle": "표시할 항목, 숨길 항목, 앱 시작 위치"
+      },
+      "appearance": {
+        "title": "화면 모양",
+        "subtitle": "색상, 시계, 썸네일, 화면 보호"
       },
       "security": {
-        "subtitle": "PIN 자물쇠, 누가 보고 서명에서 알림",
-        "title": "개인정보 및 접근"
+        "title": "개인정보 및 접근",
+        "subtitle": "PIN 잠금, 시청자 선택, 로그인 알림"
+      },
+      "device": {
+        "title": "이 TV",
+        "subtitle": "취침 타이머, 설정 백업, 환영 메시지"
       }
     },
     "options": {
       "about": {
-        "fork": "튜브는 Reis Can (reisxd), https://github.com/reisxd/TizenTube에 의해 TizenTube의 유지 포크입니다. 감사합니다.",
-        "license": "GNU General Public License v3.0의 무료 소프트웨어. 원본 저작권 고지는 유지되고, 라이센스 및 참고를 참조하십시오.",
-        "source": "소스 코드와 문제: https://github.com/whoisjayd/TizenTube",
-        "sponsor": "유지 보수를 후원: https://github.com/sponsors/whoisjayd",
+        "title": "tube 정보",
         "subtitle": "버전 {{version}}",
-        "title": "관에 관하여"
-      },
-      "adBlock": "광고 블록",
-      "backup": {
-        "instructions": "QR 코드를 스캔하거나 아래 코드를 작성합니다. 복원하려면 검색 상자에 입력하고 검색하십시오. 공간은 무시됩니다. ttrestore을 입력하고 붙은 텍스트 파일에 링크 할 수도 있습니다.",
-        "instructionsNoQr": "설정은 하나의 QR 코드를 위해 너무 커집니다. 아래 코드를 작성합니다. 복원하려면 검색 상자에 입력하고 검색하십시오. 공간은 무시됩니다. ttrestore을 입력하고 붙은 텍스트 파일에 링크 할 수도 있습니다.",
-        "subtitle": "모든 TV에서 설정을 복원하는 코드보기",
-        "title": "백업 설정"
-      },
-      "dearrow": {
-        "options": {
-          "enableDA": "사용 DeArrow",
-          "enableDAThumbnails": "사용 가능한 DeArrow Thumbnails"
-        },
-        "title": "DeArrow 설정"
-      },
-      "language": {
-        "auto": "제품정보",
-        "current": "현재: {{name}}",
-        "recache": {
-          "lastUpdated": "저장 {{date}}",
-          "never": "이 장치에서 아직 저장되지 않음",
-          "subtitle": "이 언어를 다시 다운로드하고 저장된 복사를 대체합니다.",
-          "title": "재 캐시 번역"
-        },
-        "subtitle": "관의 자신의 메뉴 및 메시지에 대한 언어. YouTube는 YouTube 계정을 따릅니다.",
-        "title": "* 이름"
-      },
-      "misc": {
-        "options": {
-          "endScreenCards": "Hide End Screen 카드",
-          "fixUI": "수정 UI",
-          "guestSignInReminder": "Reminder에서 게스트 로그인",
-          "hideYouTubeLogo": "YouTube 로고 숨기기",
-          "hqThumbnails": "고품질 Thumbnails 사용",
-          "longPress": "Enable 긴 압박 활동",
-          "paidPromoOverlay": "Enable '결제된 프로모션 포함' 오버레이",
-          "reloadHomeOnStartup": "홈으로 돌아가기",
-          "shorts": "옵션 정보",
-          "showDislikes": "같은 표시와 싫어하는 조사",
-          "showVideoEndTime": "Video Ends의 시간 표시",
-          "sleepTimer": {
-            "off": "이름 *",
-            "subtitle": "잠시 후 일시 재생. 삼성 및 안드로이드 TV에서 작동합니다.",
-            "title": "잠 타이머"
-          },
-          "ttWelcomeMsg": "공지사항",
-          "videoPreviews": "Enable Video 미리보기",
-          "whosWatching": {
-            "options": {
-              "enableWW": "메뉴 보기",
-              "enableWWOnExit": "App Exit에서 메뉴를 시청할 수 있는",
-              "permaEnableWW": "자주 묻는 질문"
-            },
-            "title": "누가 보는 메뉴"
-          },
-          "youThereRenderer": "Enable '당신은 아직도 보고?' Renderer"
-        },
-        "title": "기타 설정"
+        "fork": "tube는 Reis Can(reisxd)의 TizenTube를 이어받아 유지 관리하는 포크입니다. https://github.com/reisxd/TizenTube 원작에 감사드립니다.",
+        "license": "GNU General Public License v3.0에 따른 자유 소프트웨어입니다. 원래의 저작권 고지는 그대로 유지되며, LICENSE와 NOTICE를 참고하세요.",
+        "source": "소스 코드 및 문제 신고: https://github.com/whoisjayd/TizenTube",
+        "sponsor": "유지 관리 후원하기: https://github.com/sponsors/whoisjayd"
       },
       "socialMedia": {
+        "title": "링크 및 후원",
+        "qrCodeScanMessage": "아래 QR 코드를 스캔하면 {{name}} 페이지로 이동할 수 있습니다.",
         "announcements": "공지사항",
-        "githubSponsors": "GitHub에 대한 후원",
-        "group": "이름 *",
-        "issues": "자주 묻는 질문",
-        "original": "원래 TizenTube 로 Reis Can",
-        "qrCodeScanMessage": "아래 QR 코드를 스캔하여 {{name}} 페이지를 방문할 수 있습니다.",
-        "title": "링크 및 스폰서",
-        "website": "웹 사이트"
+        "group": "그룹",
+        "website": "웹사이트",
+        "githubSponsors": "GitHub에서 후원",
+        "issues": "문제 신고",
+        "original": "Reis Can의 원본 TizenTube"
       },
+      "language": {
+        "title": "언어",
+        "subtitle": "tube의 메뉴와 메시지에 사용할 언어입니다. YouTube는 YouTube 계정 설정을 따릅니다.",
+        "auto": "자동",
+        "current": "현재: {{name}}",
+        "recache": {
+          "title": "번역 다시 받기",
+          "subtitle": "이 언어를 다시 내려받아 저장된 사본을 교체합니다.",
+          "lastUpdated": "{{date}}에 저장됨",
+          "never": "이 기기에 아직 저장되지 않음"
+        }
+      },
+      "adBlock": "광고 차단",
       "sponsorblock": {
+        "title": "SponsorBlock 설정",
         "options": {
+          "enableSB": "SponsorBlock 사용",
+          "manualSkip": "SponsorBlock 구간 수동 건너뛰기",
+          "segments": "구간",
           "categories": {
-            "filler": "탕사/조크 세그먼트",
-            "highlights": "자주 묻는 질문",
-            "interaction": "상호작용 Reminder Segments",
-            "intro": "연락처",
-            "music_offtopic": "팟캐스트",
-            "outro": "연락처",
-            "preview": "Skip 미리보기/레캡 세그먼트",
-            "selfpromo": "자기 추진 세그먼트",
-            "sponsor": "스폰서 Segments"
+            "sponsor": "스폰서 구간 건너뛰기",
+            "intro": "인트로 건너뛰기",
+            "outro": "엔딩 건너뛰기",
+            "interaction": "상호작용 요청 건너뛰기",
+            "selfpromo": "자체 홍보 건너뛰기",
+            "preview": "미리보기 및 요약 건너뛰기",
+            "filler": "잡담 및 농담 건너뛰기",
+            "music_offtopic": "주제와 무관한 음악 건너뛰기",
+            "highlights": "하이라이트 사용"
           },
-          "enableSB": "사용 SponsorBlock",
-          "manualSkip": "수동 SponsorBlock 세그먼트 Skip",
+          "showSBToasts": "SponsorBlock 알림 표시",
           "minSegmentLength": {
-            "off": "오프 (skip 모두)",
-            "subtitle": "이보다 짧은 세그먼트를 건너지 마십시오.",
-            "title": "Ignore 짧은 세그먼트"
+            "title": "짧은 구간 무시",
+            "subtitle": "이 값보다 짧은 구간은 건너뛰지 않기",
+            "off": "끄기(모두 건너뛰기)"
+          }
+        }
+      },
+      "dearrow": {
+        "title": "DeArrow 설정",
+        "options": {
+          "enableDA": "DeArrow 사용",
+          "enableDAThumbnails": "DeArrow 썸네일 사용"
+        }
+      },
+      "misc": {
+        "title": "기타 설정",
+        "options": {
+          "endScreenCards": "종료 화면 카드 숨기기",
+          "youThereRenderer": "'계속 시청하시겠습니까?' 화면 사용",
+          "paidPromoOverlay": "'유료 프로모션 포함' 표시 사용",
+          "whosWatching": {
+            "title": "'누가 시청 중인가요?' 메뉴",
+            "options": {
+              "enableWW": "'누가 시청 중인가요?' 메뉴 사용",
+              "permaEnableWW": "'누가 시청 중인가요?' 메뉴 항상 사용",
+              "enableWWOnExit": "앱 종료 시 '누가 시청 중인가요?' 메뉴 사용"
+            }
           },
-          "segments": "이름 *",
-          "showSBToasts": "SponsorBlock 토스트"
-        },
-        "title": "SponsorBlock 설정"
+          "fixUI": "UI 수정",
+          "hqThumbnails": "고화질 썸네일 사용",
+          "longPress": "길게 누르기 동작 사용",
+          "shorts": "쇼츠 사용",
+          "videoPreviews": "동영상 미리보기 사용",
+          "showVideoEndTime": "동영상이 끝나는 시각 표시",
+          "showDislikes": "좋아요 및 싫어요 수 표시",
+          "hideYouTubeLogo": "YouTube 로고 숨기기",
+          "sleepTimer": {
+            "title": "취침 타이머",
+            "subtitle": "일정 시간이 지나면 재생을 일시중지합니다. 삼성 및 Android TV에서 작동합니다.",
+            "off": "끄기"
+          },
+          "ttWelcomeMsg": "환영 메시지 표시",
+          "guestSignInReminder": "게스트 로그인 알림 표시",
+          "reloadHomeOnStartup": "시작 시 홈 새로고침"
+        }
       },
       "subtitles": {
+        "title": "자막 설정",
         "options": {
-          "persistCaptionStyle": "Caption 작풍을 기억하십시오",
+          "showLocalSubtitle": "로컬 자막 표시",
           "showHiddenSubtitles": "숨겨진 자막 표시",
-          "showLocalSubtitle": "현지 자막보기"
-        },
-        "title": "Subtitle 설정"
-      },
-      "time": {
-        "minute": "{{count}} 분",
-        "minutes": "{{count}} 분",
-        "second": "{{count}} 초",
-        "seconds": "{{count}} 초"
-      },
-      "uiSettings": {
-        "options": {
-          "autoRemoveWatchLater": "나중에 Watch에서 완성 된 동영상 제거",
-          "blockedChannels": {
-            "none": "채널이 차단되지 않습니다. 비디오 메뉴에서 \"블록 채널\"을 사용하여 하나를 추가합니다.",
-            "subtitle": "확인된 채널은 숨겨진. 차단할 수 없는 채널을 체크하십시오.",
-            "title": "블록 채널"
-          },
-          "blockedKeywords": {
-            "none": "단어가 차단되지 않습니다. \"ttblock word!\"를 검색 상자에 입력하여 하나를 추가하십시오.",
-            "subtitle": "제목에 체크 된 단어가있는 비디오는 숨겨져 있습니다. 제거 할 단어를 체크 아웃.",
-            "title": "비밀번호"
-          },
-          "categories": {
-            "gaming": "주요 특징",
-            "home": "(주)",
-            "library": "관련 기사",
-            "live": "한국어",
-            "more": "더 보기",
-            "moviesAndTv": "영화 & TV",
-            "music": "·",
-            "news": "(주)",
-            "podcasts": "팟캐스트",
-            "search": "제품정보",
-            "searchResults": "검색 결과",
-            "shorts": "이름 *",
-            "sports": "·",
-            "subscriptions": "이름 *"
-          },
-          "clock": {
-            "options": {
-              "clockBurnInShift": "OLED Burn-in을 줄이기 위한 Shift Clock",
-              "clockHideWhenVideoPlaying": "Hide Clock 비디오 재생",
-              "clockShowSeconds": "시계에 두 번째 표시",
-              "enableClock": "사용 방법",
-              "isClock12HourFormat": "시계를 위한 12 시간 체재를 사용하십시오"
-            },
-            "subtitle": "화면에 시계 표시",
-            "title": "시계"
-          },
-          "disableChannelsOnSidebar": "Sidebar에 Disable 채널",
-          "disableEnlargingThumbnails": "초점에 큰 엄지나일을하지 마십시오",
-          "disableSidebarContents": {
-            "subtitle": "사이드바 컨텐츠를 선택하여 비활성화",
-            "title": "Disable 사이드바 내용"
-          },
-          "enableShrinkingThumbnails": "수축 Thumbnails",
-          "hiddenVideos": {
-            "clear": "다시 모든 숨겨진 동영상보기",
-            "count_one": "{{count}} 비디오 숨겨진",
-            "count_other": "{{count}} 동영상",
-            "subtitle": "\"Not Interest\"로 숨겨진 비디오는 현지 목록에 보관됩니다.",
-            "title": "관련된 동영상"
-          },
-          "hideLiveVideos": "라이브 스트림 숨기기",
-          "hideShortVideos": "4 분 이내에 비디오를 숨기기",
-          "hideShortsOnHome": "홈 페이지에 숨기기",
-          "hideWatchedVideos": "숨기기 동영상",
-          "launchToOnStartup": {
-            "subtitle": "기본 페이지 튜브를 선택하여 시작",
-            "title": "시작 시작"
-          },
-          "longPressExtras": "더 긴 압박 선택권",
-          "pauseWhenHidden": "앱이 배경으로 이동할 때 일시 중지",
-          "progressBarColor": {
-            "colors": {
-              "blue": "이름 *",
-              "cyan": "담당자: Cyan",
-              "default": "기본 정보",
-              "green": "(주)그린",
-              "orange": "담당자: Ms.",
-              "pink": "핑크",
-              "purple": "뚱 베어",
-              "red": "이름 *",
-              "white": "이름 *",
-              "yellow": "황색"
-            },
-            "subtitle": "영상 진도 막대기의 색깔을 선택하십시오",
-            "title": "진보적인 막대기 색깔"
-          },
-          "rememberSpeedPerChannel": "채널 당 속도 기억",
-          "resetSpeedEachVideo": "각 영상을 위한 재설정 속도",
-          "resumeLocally": "왼쪽 동영상 (이 TV에서)",
-          "screenDimming": {
-            "options": {
-              "dimmingOpacity": {
-                "subtitle": "화면 디밍을위한 불투명 레벨 설정",
-                "title": "Dimming 향기"
-              },
-              "dimmingTimeout": {
-                "subtitle": "inactivity timeout 설정 (초) 화면 디엠 전에",
-                "title": "연락처"
-              },
-              "enableScreenDimming": "Enable 스크린 흐리게 하기"
-            },
-            "title": "스크린 Dimming"
-          },
-          "seekButtons": {
-            "off": "기본 정보",
-            "subtitle": "먼의 재바람과 단면 버튼 건너뛰기.",
-            "title": "Rewind와 빠른 단추"
-          },
-          "sidebarRefresh": "Sidebar의 새로 고침 버튼",
-          "sortSidebarContents": {
-            "addToSidebar": "Sidebar에 채널 추가",
-            "moveDown": {
-              "subtitle": "이 아이템을 사이드바로 이동",
-              "title": "맨 위로"
-            },
-            "moveUp": {
-              "subtitle": "이 아이템을 사이드바로 이동",
-              "title": "맨 위로"
-            },
-            "removeFromSidebar": "Sidebar에서 채널을 제거",
-            "subtitle": "Reorder sidebar 내용의 기본 설정",
-            "title": "검색 폼"
-          },
-          "sortSubscriptionsByAlphabet": "알파벳순",
-          "speedCycleKey": "노란색 버튼 사이클 재생 속도",
-          "trueBlackBackground": "True Black 배경"
-        },
-        "subtitle": "당신의 liking에 UI를 사용자 정의",
-        "title": "사용자 인터페이스 설정"
-      },
-      "updater": {
-        "checkFailed": {
-          "subtitle": "업데이트 할 수 없습니다.",
-          "title": "관 갱신 체크 실패"
-        },
-        "downloading": {
-          "subtitle": "다운로드 및 설치 관리자를 엽니 다.",
-          "title": "자주 묻는 질문"
-        },
-        "howTo": {
-          "pin": "이제는 모듈을 TizenBrew에 제거하고 whoisjayd/TizenTube@v{{version}}로 다시 추가하십시오. 저장된 사본은 12 시간 이내에 자체로 만료됩니다.",
-          "restart": "관을 닫고 다시 엽니다. 이 화면이 돌아 오는 경우, TV는 여전히 오래된 버전의 저장된 복사본을 사용합니다."
-        },
-        "menuSubtitle": "관의 새 버전 확인",
-        "noCompatibleApk": "호환되지 않은 업데이트 APK는이 장치에 사용할 수 있습니다.",
-        "options": {
-          "checkForUpdates": "자주 묻는 질문",
-          "checkForUpdatesOnStartup": "시작에 대한 업데이트"
-        },
-        "releaseDate": "릴리스 날짜: {{date}}",
-        "remindLater": {
-          "subtitle": "자주 묻는 질문",
-          "title": "나중에 다시"
-        },
-        "skipVersion": {
-          "subtitle": "이 버전에 대해 다시 묻지 마십시오. 더 새로운 것은 여전히 발표 될 것입니다.",
-          "title": "Skip 버전 {{version}}"
-        },
-        "startFailed": {
-          "subtitle": "다시 시도하십시오.",
-          "title": "갱신을 시작할 수 없습니다"
-        },
-        "title": "관 Updater",
-        "upToDate": {
-          "subtitle": "튜브의 최신 버전 ({{version}})을 사용하고 있습니다.",
-          "title": "관은 날짜까지 입니다"
-        },
-        "updateAvailable": {
-          "subtitle": "관의 새로운 버전은 유효합니다: {{latestVersion}}, 현재: {{currentVersion}}",
-          "title": "자주 묻는 질문"
-        },
-        "updateNow": {
-          "subtitle": "새 버전을 다운로드하고 설치합니다.",
-          "subtitleSize": "새 버전 다운로드 ({{size}}) 설치.",
-          "title": "업데이트"
-        },
-        "versionSubtitle": "현재 버전: {{version}}"
+          "persistCaptionStyle": "자막 스타일 기억"
+        }
       },
       "videoPlayer": {
+        "title": "동영상 플레이어 설정",
+        "subtitle": "동영상 플레이어 기능 맞춤설정",
         "options": {
-          "afr": "자동 프레임 속도",
-          "afrPauseDuration": {
-            "subtitle": "기간 설정 (초에서) 일시 정지 비디오 재생을 조정할 때 프레임 속도",
-            "title": "자동 프레임 속도 일시 중지"
-          },
-          "codecAny": "이름 *",
-          "formatPriority": {
-            "codec": "코덱 첫째",
-            "resolution": "해결책 첫번째",
-            "subtitle": "선호되는 비디오 코덱이 가장 높은 해상도로 누락될 때 어떤 승리를 선택하십시오.",
-            "title": "Codec 또는 해결책 첫째로"
-          },
-          "hideRelatedVideosPlayer": "관련된 동영상",
-          "maxVideoResolution": {
-            "auto": "제한 없음",
-            "subtitle": "플레이어에게 가장 높은 해상도를 제한합니다. 낮은 해상도가 존재하지 않는 경우 Ignored",
-            "title": "최대 해결책"
-          },
           "patching": {
+            "title": "플레이어 UI 수정",
             "options": {
+              "enableVPUIPatching": "플레이어 UI 수정 사용",
+              "previousNextBtns": "이전 및 다음 버튼 사용",
+              "showSuperThxBtn": "Super Thanks 버튼 표시",
+              "showAIAskBtn": "질문 버튼 표시",
+              "showSpeedCtrlBtn": "속도 조절 버튼 표시",
+              "showBlockChannelBtn": "채널 차단 버튼 표시",
               "addMPBtn": "미니 플레이어 버튼 표시",
-              "enableVPUIPatching": "Enable Video Player UI 패치",
-              "previousNextBtns": "이전 및 다음 버튼 활성화",
-              "showAIAskBtn": "자주 묻는 질문",
-              "showBlockChannelBtn": "전시 구획 채널 단추",
-              "showSpeedCtrlBtn": "쇼 속도 제어 버튼",
-              "showSuperThxBtn": "슈퍼 감사 버튼",
-              "swapMPWithPIP": "스왑 미니 플레이어 버튼 PiP 버튼"
-            },
-            "title": "패치 비디오 플레이어 UI"
-          },
-          "preferHighFrameRate": "프리퍼 60 FPS",
-          "preferredAudioCodec": {
-            "subtitle": "선호되는 오디오 코덱을 선택하십시오. 비디오를 제공하지 않는 경우 폭포 다시 자동으로",
-            "title": "Preferred 오디오 코덱"
-          },
-          "preferredAudioQuality": {
-            "auto": "제품정보",
-            "highest": "가장 핫한",
-            "subtitle": "가장 높은 단지 최고의 비트레이트 오디오 트랙을 재생하고 결코 아래로 전환하지",
-            "title": "오디오 품질"
-          },
-          "preferredVideoCodec": {
-            "subtitle": "Playback에 선호하는 비디오 코덱 선택",
-            "title": "Preferred 비디오 코덱"
+              "swapMPWithPIP": "미니 플레이어 버튼을 화면 속 화면 버튼으로 교체"
+            }
           },
           "preferredVideoQuality": {
-            "subtitle": "playback가 시작될 때 선호하는 다음 제일 영상 질을 선택하십시오",
-            "title": "Preferred 비디오 품질"
+            "title": "선호 동영상 화질",
+            "subtitle": "재생을 시작할 때 적용할 선호 화질 또는 그다음으로 좋은 화질을 선택하세요"
           },
-          "qualityAuto": "제품정보",
           "speedSettings": {
-            "subtitle": "영상 재생 속도 조정을 위한 속도 증가를 놓으십시오",
-            "title": "속도 설정 Increments"
-          }
+            "title": "속도 조절 단위",
+            "subtitle": "재생 속도를 조절할 때의 단위를 설정하세요"
+          },
+          "preferredVideoCodec": {
+            "title": "선호 동영상 코덱",
+            "subtitle": "재생에 사용할 선호 동영상 코덱을 선택하세요"
+          },
+          "preferredAudioCodec": {
+            "title": "선호 오디오 코덱",
+            "subtitle": "선호 오디오 코덱을 선택하세요. 동영상이 지원하지 않으면 자동으로 다른 코덱을 사용합니다"
+          },
+          "preferredAudioQuality": {
+            "title": "오디오 음질",
+            "subtitle": "'최고'는 항상 가장 높은 비트레이트의 오디오 트랙을 재생하며 낮추지 않습니다",
+            "auto": "자동",
+            "highest": "최고"
+          },
+          "maxVideoResolution": {
+            "title": "최대 해상도",
+            "subtitle": "플레이어에 제공되는 가장 높은 해상도를 제한합니다. 더 낮은 해상도가 없으면 무시됩니다",
+            "auto": "제한 없음"
+          },
+          "formatPriority": {
+            "title": "코덱 또는 해상도 우선",
+            "subtitle": "가장 높은 해상도에서 선호 동영상 코덱이 없을 때 무엇을 우선할지 선택하세요",
+            "codec": "코덱 우선",
+            "resolution": "해상도 우선"
+          },
+          "preferHighFrameRate": "초당 60프레임 우선",
+          "afr": "자동 프레임 속도",
+          "afrPauseDuration": {
+            "title": "자동 프레임 속도 일시중지 시간",
+            "subtitle": "프레임 속도를 조정할 때 재생을 일시중지할 시간(초)을 설정하세요"
+          },
+          "codecAny": "모두",
+          "qualityAuto": "자동",
+          "hideRelatedVideosPlayer": "관련 동영상 숨기기"
+        }
+      },
+      "time": {
+        "second": "{{count}}초",
+        "seconds": "{{count}}초",
+        "minute": "{{count}}분",
+        "minutes": "{{count}}분"
+      },
+      "uiSettings": {
+        "title": "사용자 인터페이스 설정",
+        "subtitle": "UI를 원하는 대로 맞춤설정하세요",
+        "options": {
+          "blockedChannels": {
+            "title": "차단한 채널",
+            "subtitle": "체크된 채널은 숨겨집니다. 체크를 해제하면 차단이 풀립니다.",
+            "none": "차단한 채널이 없습니다. 동영상 메뉴에서 '채널 차단'을 사용해 추가하세요."
+          },
+          "blockedKeywords": {
+            "title": "차단한 단어",
+            "subtitle": "제목에 체크된 단어가 포함된 동영상은 숨겨집니다. 체크를 해제하면 단어가 삭제됩니다.",
+            "none": "차단한 단어가 없습니다. 검색창에 'ttblock 단어!'를 입력해 추가하세요."
+          },
+          "hiddenVideos": {
+            "title": "숨긴 동영상",
+            "subtitle": "'관심 없음'으로 숨긴 동영상은 로컬 목록에 저장됩니다.",
+            "count_one": "동영상 {{count}}개 숨김",
+            "count_other": "동영상 {{count}}개 숨김",
+            "clear": "숨긴 동영상 모두 다시 표시"
+          },
+          "hideWatchedVideos": "시청한 동영상 숨기기",
+          "longPressExtras": "길게 누르기 추가 옵션",
+          "hideShortsOnHome": "홈 페이지에서만 쇼츠 숨기기",
+          "resumeLocally": "이 TV에서 보던 곳부터 이어서 재생",
+          "speedCycleKey": "노란색 버튼으로 재생 속도 전환",
+          "seekButtons": {
+            "title": "되감기 및 빨리 감기 버튼",
+            "subtitle": "리모컨의 되감기와 빨리 감기 버튼으로 이동하는 길이입니다.",
+            "off": "기본값"
+          },
+          "pauseWhenHidden": "앱이 백그라운드로 가면 일시중지",
+          "hideLiveVideos": "실시간 스트림 숨기기",
+          "hideShortVideos": "4분 미만 동영상 숨기기",
+          "sidebarRefresh": "사이드바 새로고침 버튼",
+          "autoRemoveWatchLater": "시청을 마친 동영상을 '나중에 볼 동영상'에서 삭제",
+          "trueBlackBackground": "완전한 검은색 배경",
+          "resetSpeedEachVideo": "동영상마다 속도 초기화",
+          "rememberSpeedPerChannel": "채널별로 속도 기억",
+          "progressBarColor": {
+            "title": "진행 표시줄 색상",
+            "subtitle": "동영상 진행 표시줄의 색상을 선택하세요",
+            "colors": {
+              "default": "기본값",
+              "red": "빨강",
+              "orange": "주황",
+              "yellow": "노랑",
+              "green": "초록",
+              "cyan": "청록",
+              "blue": "파랑",
+              "purple": "보라",
+              "pink": "분홍",
+              "white": "흰색"
+            }
+          },
+          "screenDimming": {
+            "title": "화면 어둡게 하기",
+            "options": {
+              "enableScreenDimming": "화면 어둡게 하기 사용",
+              "dimmingTimeout": {
+                "title": "어두워지기까지 시간",
+                "subtitle": "화면이 어두워지기 전까지 조작이 없는 시간(초)을 설정하세요"
+              },
+              "dimmingOpacity": {
+                "title": "어두운 정도",
+                "subtitle": "화면을 어둡게 할 때의 불투명도를 설정하세요"
+              }
+            }
+          },
+          "disableSidebarContents": {
+            "title": "사이드바 항목 사용 안 함",
+            "subtitle": "사용하지 않을 사이드바 항목을 선택하세요"
+          },
+          "sortSidebarContents": {
+            "title": "사이드바 항목 정렬",
+            "subtitle": "사이드바 항목을 원하는 순서로 정렬하세요",
+            "moveUp": {
+              "title": "위로 이동",
+              "subtitle": "사이드바에서 이 항목을 위로 이동합니다"
+            },
+            "moveDown": {
+              "title": "아래로 이동",
+              "subtitle": "사이드바에서 이 항목을 아래로 이동합니다"
+            },
+            "addToSidebar": "사이드바에 채널 추가",
+            "removeFromSidebar": "사이드바에서 채널 제거"
+          },
+          "launchToOnStartup": {
+            "title": "시작 시 열 페이지",
+            "subtitle": "시작할 때 tube가 기본으로 여는 페이지를 선택하세요"
+          },
+          "categories": {
+            "search": "검색",
+            "home": "홈",
+            "sports": "스포츠",
+            "news": "뉴스",
+            "music": "음악",
+            "podcasts": "팟캐스트",
+            "moviesAndTv": "영화 및 TV",
+            "live": "라이브",
+            "gaming": "게임",
+            "subscriptions": "구독",
+            "library": "보관함",
+            "more": "더보기",
+            "shorts": "쇼츠",
+            "searchResults": "검색 결과"
+          },
+          "sortSubscriptionsByAlphabet": "구독을 가나다순으로 정렬",
+          "disableChannelsOnSidebar": "사이드바에서 채널 사용 안 함",
+          "clock": {
+            "title": "시계",
+            "subtitle": "화면에 시계를 표시합니다",
+            "options": {
+              "enableClock": "시계 사용",
+              "isClock12HourFormat": "시계에 12시간제 사용",
+              "clockShowSeconds": "시계에 초 표시",
+              "clockHideWhenVideoPlaying": "동영상 재생 중 시계 숨기기",
+              "clockBurnInShift": "OLED 번인을 줄이기 위해 시계 위치 이동"
+            }
+          },
+          "disableEnlargingThumbnails": "포커스 시 썸네일 확대 안 함",
+          "enableShrinkingThumbnails": "썸네일 축소"
+        }
+      },
+      "updater": {
+        "title": "tube 업데이트",
+        "menuSubtitle": "tube의 새 버전을 확인합니다",
+        "versionSubtitle": "현재 버전: {{version}}",
+        "options": {
+          "checkForUpdates": "업데이트 확인",
+          "checkForUpdatesOnStartup": "시작 시 업데이트 확인"
         },
-        "subtitle": "사용자 정의 비디오 플레이어 기능",
-        "title": "Video Player 설정"
+        "updateAvailable": {
+          "title": "업데이트 가능",
+          "subtitle": "tube의 새 버전이 있습니다: {{latestVersion}} (현재: {{currentVersion}})"
+        },
+        "releaseDate": "출시일: {{date}}",
+        "updateNow": {
+          "title": "지금 업데이트",
+          "subtitle": "새 버전을 내려받아 설치합니다.",
+          "subtitleSize": "새 버전({{size}})을 내려받아 설치합니다."
+        },
+        "skipVersion": {
+          "title": "{{version}} 버전 건너뛰기",
+          "subtitle": "이 버전에 대해 다시 묻지 않습니다. 더 새로운 버전은 계속 알려 드립니다."
+        },
+        "howTo": {
+          "restart": "tube를 닫았다가 다시 여세요. 이 화면이 다시 나타나면 TV가 아직 이전 버전의 저장된 사본을 사용 중인 것입니다.",
+          "pin": "바로 받으려면 TizenBrew에서 모듈을 삭제한 뒤 whoisjayd/TizenTube@v{{version}}(으)로 다시 추가하세요. 저장된 사본은 12시간 안에 저절로 만료됩니다."
+        },
+        "remindLater": {
+          "title": "나중에 알림",
+          "subtitle": "나중에 업데이트를 확인합니다."
+        },
+        "upToDate": {
+          "title": "tube가 최신 버전입니다",
+          "subtitle": "tube의 최신 버전({{version}})을 사용하고 있습니다."
+        },
+        "noCompatibleApk": "이 기기에 맞는 업데이트 APK가 없습니다.",
+        "checkFailed": {
+          "title": "tube 업데이트 확인 실패",
+          "subtitle": "업데이트를 확인하지 못했습니다."
+        },
+        "downloading": {
+          "title": "업데이트 준비 중",
+          "subtitle": "다운로드 및 설치 관리자를 여는 중입니다."
+        },
+        "startFailed": {
+          "title": "업데이트를 시작하지 못했습니다",
+          "subtitle": "다시 시도해 주세요."
+        }
+      },
+      "backup": {
+        "title": "설정 백업",
+        "subtitle": "어떤 TV에서든 설정을 복원할 수 있는 코드를 표시합니다",
+        "instructions": "QR 코드를 스캔하거나 아래 코드를 적어 두세요. 복원하려면 검색창에 코드를 입력하고 검색하세요. 공백은 무시됩니다. ttrestore와 코드가 담긴 텍스트 파일의 링크를 입력해도 됩니다.",
+        "instructionsNoQr": "설정이 너무 커서 QR 코드 하나에 담을 수 없습니다. 아래 코드를 적어 두세요. 복원하려면 검색창에 코드를 입력하고 검색하세요. 공백은 무시됩니다. ttrestore와 코드가 담긴 텍스트 파일의 링크를 입력해도 됩니다."
       }
     },
-    "supportTT": {
-      "content": {
-        "1": "관은 자유롭고, 열려있는 근원이고 아무 광고도 없습니다. Reis Can (reisxd)에 의해 TizenTube의 유지 보수 된 포크입니다.",
-        "2": "1. 명세 프로젝트: https://github.com/whoisjayd/TizenTube",
-        "3": "2. 명세 다른 사람들과 튜브를 공유하고 GitHub에 문제가보고하십시오.",
-        "4": "유지 보수를 지원하려면 다음을 후원할 수 있습니다.",
-        "5": "- GitHub 스폰서: https://github.com/sponsors/whoisjayd",
-        "6": "감사합니다. 원본 저자의 일은 대략 스크린에서 신용됩니다."
-      },
-      "subtitle": "관은 자유롭고 열려있는 근원입니다",
-      "title": "지원 관"
-    },
     "ttSettings": {
-      "madeByText": "버전 {{version}} Reis Can의 TizenTube의 유지 관리 포크.",
-      "summary": "열린 관 조정",
-      "title": "관 설정"
+      "title": "tube 설정",
+      "madeByText": "버전 {{version}}. Reis Can의 TizenTube를 이어받아 유지 관리하는 포크입니다.",
+      "summary": "tube 설정 열기"
+    },
+    "supportTT": {
+      "title": "tube 후원하기",
+      "subtitle": "tube는 무료 오픈 소스입니다",
+      "content": {
+        "1": "tube는 무료 오픈 소스이며 광고가 없습니다. Reis Can(reisxd)의 TizenTube를 이어받아 유지 관리하는 포크입니다.",
+        "2": "1. 프로젝트에 별을 눌러 주세요: https://github.com/whoisjayd/TizenTube",
+        "3": "2. tube를 다른 사람에게 알리고, 문제는 GitHub에서 신고해 주세요.",
+        "4": "유지 관리를 후원하고 싶다면 스폰서가 될 수 있습니다:",
+        "5": "- GitHub Sponsors: https://github.com/sponsors/whoisjayd",
+        "6": "감사합니다. 원작자의 작업은 'tube 정보' 화면에 소개되어 있습니다."
+      }
+    }
+  },
+  "captionRules": {
+    "title": "자막 규칙",
+    "auto": "자막 자동으로 켜기",
+    "languages": "자막 언어(우선순위 순)",
+    "languagesSubtitle": "선호하는 순서대로 언어를 선택하세요",
+    "allowAuto": "자동 생성 자막 사용",
+    "translate": "일치하는 자막이 없으면 번역",
+    "offWhenNative": "오디오가 내 언어일 때 자막 끄기",
+    "skipMusic": "음악 주제 채널 건너뛰기",
+    "skipShorts": "1분 미만 동영상 건너뛰기"
+  },
+  "pin": {
+    "enter": "PIN 입력",
+    "wrong": "PIN이 올바르지 않습니다",
+    "wait": "시도 횟수가 너무 많습니다. {{seconds}}초 후에 다시 시도하세요.",
+    "choose": "4자리 PIN을 선택하세요",
+    "repeat": "PIN을 다시 입력하세요",
+    "mismatch": "PIN이 일치하지 않습니다. 변경된 내용이 없습니다.",
+    "saved": "PIN이 설정되었습니다. 앱을 시작할 때마다 입력해야 합니다.",
+    "removed": "PIN이 삭제되었습니다.",
+    "current": "현재 PIN을 입력하세요",
+    "set": {
+      "title": "PIN 설정",
+      "subtitle": "앱을 시작할 때마다 4자리 PIN 요구"
+    },
+    "remove": {
+      "title": "PIN 삭제",
+      "subtitle": "PIN 요구 안 함"
     }
   },
   "sidebar": {
-    "refresh": "지원하다"
+    "refresh": "새로고침"
+  },
+  "welcomeMsg": {
+    "title": "tube",
+    "subtitle": "버전 {{version}}. tube 설정을 열어 무엇이든 바꿀 수 있습니다.",
+    "tunedTitle": "내 TV에 맞게 조정됨",
+    "tunedSubtitle": "이 TV를 부드럽게 유지하기 위해 동영상 미리보기가 꺼져 있습니다. tube 설정에서 켤 수 있습니다."
   },
   "sponsorblock": {
     "segments": {
-      "filler": "뚱 베어",
-      "interaction": "회사 소개",
-      "intro": "관련 기사",
-      "music_offtopic": "non-music 부분",
-      "outro": "뚱 베어",
-      "poi_highlight": "기타 제품",
-      "preview": "recap 또는 미리보기",
-      "selfpromo": "자기 추진",
-      "sponsor": "스폰서 부문"
+      "sponsor": "스폰서 구간",
+      "intro": "인트로",
+      "outro": "엔딩",
+      "interaction": "상호작용 요청",
+      "selfpromo": "자체 홍보",
+      "preview": "요약 또는 미리보기",
+      "filler": "잡담",
+      "music_offtopic": "음악이 아닌 부분",
+      "poi_highlight": "하이라이트"
     },
     "toasts": {
-      "notSkipping": "{{segment}}를 건너 뛰기 ( {{count}} 번 건너 뛰기)",
-      "skipToHighlight": "공지사항"
+      "skipping": "건너뛰는 중: {{segment}}",
+      "notSkipping": "{{segment}}을(를) 건너뛰지 않음({{count}}번 건너뜀)",
+      "skip": "건너뛰기: {{segment}}",
+      "skipToHighlight": "하이라이트로 이동"
     }
   },
-  "toasts": {
-    "channelBlocked": "{{name}} 차단. 그 동영상은 페이지를 새로 고침 후 사라졌다.",
-    "channelNotRecommended": "채널은 더 이상 추천되지 않습니다.",
-    "feedbackSent": "보내지는 의견.",
-    "hiddenVideosCleared": "숨겨진 동영상 cleared. 그들은 페이지를 새로 고침 한 후 다시.",
-    "keywordBlocked": "제목의 \"{{word}}\"과 비디오는 페이지를 새로 고침 한 후 숨겨져 있습니다.",
-    "keywordUnblocked": "\"{{word}}\"은 더 이상 차단되지 않습니다.",
-    "languageEnglish": "영어는 내장되어 있으므로 다운로드 할 수 없습니다.",
-    "languageRecacheFailed": "다운로드 할 수 없습니다 {{name}}. 연결 확인 저장된 사본은 여전히 사용 중입니다.",
-    "languageRecached": "{{name}} 번역 업데이트 ({{count}} 문자열).",
-    "playNextAdded": "이 비디오는 다음합니다.",
-    "removeFromHistoryFailed": "역사에서 그것을 제거 할 수 없습니다.",
-    "removedFromHistory": "역사에서 제거.",
-    "removedFromWatchLater": "나중에 시계에서 제거.",
-    "settingsRestoreFailed": {
-      "subtitle": "그 백업 코드 또는 링크는 읽을 수 없습니다.",
-      "title": "관련 상품"
+  "player": {
+    "blockChannel": "채널 차단",
+    "playbackSpeed": {
+      "title": "재생 속도",
+      "button": "속도 조절",
+      "fixStuttering": "끊김 해결 (1.0001x)"
     },
-    "settingsRestored": {
-      "subtitle": "{{count}} 설정 적용. 모든 것을 사용할 수 있습니다.",
-      "title": "설정 복원"
+    "miniPlayer": "미니 플레이어",
+    "pictureInPicture": "화면 속 화면",
+    "previous": "이전",
+    "next": "다음",
+    "withTizenTube": "tube로 재생",
+    "share": {
+      "title": "공유",
+      "button": "공유",
+      "qrCodeScanMessage": "아래 QR 코드를 스캔해 이 동영상을 공유하세요."
     },
-    "sidebarContentsUpdated": {
-      "subtitle": "sidebar 내용이 업데이트되었습니다.",
-      "title": "Sidebar 컨텐츠 업데이트"
+    "screenOff": "화면 끄기",
+    "endsAt": "{{time}}에 종료",
+    "likes": "좋아요 {{likes}}개, 싫어요 {{dislikes}}개",
+    "queue": {
+      "title": "대기열의 동영상",
+      "clear": "대기열 비우기"
     },
-    "sleepTimerDone": "잠 타이머는 완료했습니다. 재생은 일시 중지됩니다.",
-    "speedChanged": "재생 속도 {{speed}}x",
-    "staleBuild": "tube {{latest}}가 나왔지만 이 TV는 여전히 {{current}}를 실행하고 있습니다. 모듈 캐시는 12 시간까지 걸릴 수 있습니다. restart TizenBrew, 또는 whoisjayd/TizenTube@v{{latest}}로 모듈을 추가하십시오.",
-    "subscribed": "{{name}}에 가입하십시오.",
-    "subscriptionFailed": "구독을 변경할 수 없습니다. 로그인 하시겠습니까?",
-    "unsubscribed": "{{name}}에서 취소.",
-    "videoAddedToQueue": "queue에 비디오 추가.",
-    "videoHidden": "비디오 숨겨진. 페이지를 새로 고침 한 후 사라집니다.",
-    "videoQueueCleared": "비디오 queue는 명확했습니다."
+    "subtitles": {
+      "otherLanguages": "다른 언어"
+    }
   },
   "videoMenu": {
-    "addToQueue": "추가하기 Queue",
-    "blockChannel": "블록 채널",
-    "dontRecommendChannel": "채널을 추천하지 마십시오",
+    "notInterested": "관심 없음",
+    "dontRecommendChannel": "채널 추천 안 함",
+    "blockChannel": "채널 차단",
+    "playNext": "다음에 재생",
+    "shareQr": "링크 공유(QR 코드)",
+    "hideVideo": "이 동영상 숨기기",
+    "removeFromHistory": "기록에서 삭제",
+    "subscribe": "채널 구독",
+    "unsubscribe": "채널 구독 취소",
+    "play": "재생",
+    "saveToWatchLater": "'나중에 볼 동영상'에 저장",
+    "removeFromWatchLater": "'나중에 볼 동영상'에서 삭제",
+    "saveToPlaylist": "재생목록에 저장",
+    "addToQueue": "대기열에 추가",
     "goToChannel": "채널로 이동",
-    "hideVideo": "이 비디오를 숨기기",
-    "notInterested": "이름 *",
-    "play": "뚱 베어",
-    "playNext": "다음 것",
-    "removeFromHistory": "역사에서 제거",
-    "removeFromWatchLater": "나중에 Watch에서 제거",
-    "saveToPlaylist": "Playlist에 저장",
-    "saveToWatchLater": "자주 묻는 질문",
-    "shareQr": "링크 공유 (QR 코드)",
-    "subscribe": "채널에 가입",
-    "unsubscribe": "채널에서 구독",
-    "videoOptions": "Video 옵션"
+    "videoOptions": "동영상 옵션"
   },
-  "welcomeMsg": {
-    "subtitle": "버전 {{version}} 모든 것을 바꿀 수 있는 관 조정을 여십시오.",
-    "title": "뚱 베어",
-    "tunedSubtitle": "비디오 미리보기는이 TV를 부드럽게 유지하는 것입니다. 당신은 튜브 설정에서 그들을 켤 수 있습니다.",
-    "tunedTitle": "TV를 위해 조정"
+  "toasts": {
+    "staleBuild": "tube {{latest}}이(가) 출시되었지만 이 TV는 아직 {{current}}을(를) 사용 중입니다. 모듈 캐시는 최대 12시간 남아 있을 수 있습니다. TizenBrew를 다시 시작하거나 whoisjayd/TizenTube@v{{latest}}(으)로 모듈을 추가하면 바로 업데이트됩니다.",
+    "languageRecached": "{{name}} 번역이 업데이트되었습니다({{count}}개 문구).",
+    "languageRecacheFailed": "{{name}}을(를) 내려받지 못했습니다. 연결을 확인하세요. 저장된 사본을 계속 사용합니다.",
+    "languageEnglish": "영어는 기본 내장이므로 내려받을 것이 없습니다.",
+    "videoAddedToQueue": "동영상을 대기열에 추가했습니다.",
+    "videoHidden": "동영상을 숨겼습니다. 페이지를 새로고침하면 사라집니다.",
+    "channelNotRecommended": "이 채널은 더 이상 추천되지 않습니다.",
+    "hiddenVideosCleared": "숨긴 동영상을 초기화했습니다. 페이지를 새로고침하면 다시 나타납니다.",
+    "channelBlocked": "{{name}} 채널을 차단했습니다. 페이지를 새로고침하면 이 채널의 동영상이 사라집니다.",
+    "removedFromHistory": "기록에서 삭제했습니다.",
+    "removeFromHistoryFailed": "기록에서 삭제하지 못했습니다.",
+    "subscribed": "{{name}} 채널을 구독했습니다.",
+    "unsubscribed": "{{name}} 채널 구독을 취소했습니다.",
+    "subscriptionFailed": "구독을 변경하지 못했습니다. 로그인되어 있나요?",
+    "speedChanged": "재생 속도 {{speed}}x",
+    "playNextAdded": "이 동영상이 다음에 재생됩니다.",
+    "keywordBlocked": "제목에 '{{word}}'이(가) 포함된 동영상은 페이지를 새로고침하면 숨겨집니다.",
+    "keywordUnblocked": "'{{word}}' 차단이 해제되었습니다.",
+    "videoQueueCleared": "동영상 대기열을 비웠습니다.",
+    "removedFromWatchLater": "'나중에 볼 동영상'에서 삭제했습니다.",
+    "sleepTimerDone": "취침 타이머가 끝났습니다. 재생이 일시중지되었습니다.",
+    "feedbackSent": "의견을 보냈습니다.",
+    "sidebarContentsUpdated": {
+      "title": "사이드바 업데이트됨",
+      "subtitle": "사이드바 항목이 업데이트되었습니다."
+    },
+    "settingsRestored": {
+      "title": "설정이 복원되었습니다",
+      "subtitle": "설정 {{count}}개를 적용했습니다. 모든 곳에 반영하려면 다시 시작하세요."
+    },
+    "settingsRestoreFailed": {
+      "title": "복원 실패",
+      "subtitle": "해당 백업 코드 또는 링크를 읽을 수 없습니다."
+    }
   }
 }

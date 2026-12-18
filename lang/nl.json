@@ -174,7 +174,7 @@
           "preferredAudioQuality": {
             "title": "Audiokwaliteit",
             "subtitle": "Met 'Hoogste' wordt altijd het audiospoor met de beste bitrate afgespeeld en nooit lager geschakeld",
-            "auto": "Auto",
+            "auto": "Automatisch",
             "highest": "Hoogste"
           },
           "maxVideoResolution": {
@@ -188,14 +188,14 @@
             "codec": "Eerst codec",
             "resolution": "Eerst resolutie"
           },
-          "preferHighFrameRate": "60 FPS voorkeur geven",
+          "preferHighFrameRate": "60 beelden per seconde voorkeur geven",
           "afr": "Automatische framerate",
           "afrPauseDuration": {
             "title": "Pauzeduur voor automatische framerate",
             "subtitle": "Stel de duur (in seconden) in dat het afspelen pauzeert bij het aanpassen van de framerate"
           },
           "codecAny": "Elke",
-          "qualityAuto": "Auto",
+          "qualityAuto": "Automatisch",
           "hideRelatedVideosPlayer": "Gerelateerde video's verbergen"
         }
       },
@@ -305,7 +305,7 @@
             "podcasts": "Podcasts",
             "moviesAndTv": "Films en tv",
             "live": "Live",
-            "gaming": "Gaming",
+            "gaming": "Games",
             "subscriptions": "Abonnementen",
             "library": "Bibliotheek",
             "more": "Meer",
@@ -467,7 +467,7 @@
       "button": "Snelheidsregeling",
       "fixStuttering": "Haperingen verhelpen (1,0001x)"
     },
-    "miniPlayer": "Minispeler",
+    "miniPlayer": "Mini-speler",
     "pictureInPicture": "Beeld-in-beeld",
     "previous": "Vorige",
     "next": "Volgende",

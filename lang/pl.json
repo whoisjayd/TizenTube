@@ -174,7 +174,7 @@
           "preferredAudioQuality": {
             "title": "Jakość dźwięku",
             "subtitle": "„Najwyższa” zawsze odtwarza ścieżkę dźwiękową o najlepszej przepływności i nigdy jej nie obniża",
-            "auto": "Auto",
+            "auto": "Automatycznie",
             "highest": "Najwyższa"
           },
           "maxVideoResolution": {
@@ -188,14 +188,14 @@
             "codec": "Najpierw kodek",
             "resolution": "Najpierw rozdzielczość"
           },
-          "preferHighFrameRate": "Preferuj 60 kl./s",
+          "preferHighFrameRate": "Preferuj 60 klatek na sekundę",
           "afr": "Automatyczna liczba klatek",
           "afrPauseDuration": {
             "title": "Czas pauzy automatycznej liczby klatek",
             "subtitle": "Ustaw czas (w sekundach) wstrzymania odtwarzania przy zmianie liczby klatek"
           },
           "codecAny": "Dowolny",
-          "qualityAuto": "Auto",
+          "qualityAuto": "Automatycznie",
           "hideRelatedVideosPlayer": "Ukryj powiązane filmy"
         }
       },

@@ -1,545 +1,545 @@
 {
   "__enHash": "c4c7df14",
-  "captionRules": {
-    "allowAuto": "自動生成されたキャプションを使用する",
-    "auto": "自動的にキャプションをオンにして下さい",
-    "languages": "キャプション言語(優先オーダー)",
-    "languagesSubtitle": "好みの順番で言語を選択",
-    "offWhenNative": "オーディオが私の言語にいるときにキャプションをオフにする",
-    "skipMusic": "音楽トピックチャネルをスキップする",
-    "skipShorts": "ビデオを1分以内にスキップする",
-    "title": "キャプションルール",
-    "translate": "何もマッチしないときの翻訳"
-  },
   "common": {
-    "back": "バックナンバー"
-  },
-  "pin": {
-    "choose": "4桁のPINを選択",
-    "current": "現在のPINを入力してください",
-    "enter": "PINを入力してください",
-    "mismatch": "PINは一致しなかった。 何も変更されません。",
-    "remove": {
-      "subtitle": "PINを求める停止",
-      "title": "PINを削除"
-    },
-    "removed": "PIN は取り除かれます。",
-    "repeat": "PINを繰り返して下さい",
-    "saved": "PINセット。 アプリが始まるたびにリクエストされます。",
-    "set": {
-      "subtitle": "アプリが起動するたびに4桁のPINを求める",
-      "title": "PINの設定"
-    },
-    "wait": "あまりにも多くのトライ。 {{seconds}}秒待ってください。",
-    "wrong": "間違ったPIN"
-  },
-  "player": {
-    "blockChannel": "ブロックチャネル",
-    "endsAt": "終了 {{time}}",
-    "likes": "{{likes}} は好きで、{{dislikes}} は嫌い",
-    "miniPlayer": "ミニプレイヤー",
-    "next": "次へ",
-    "pictureInPicture": "映像",
-    "playbackSpeed": {
-      "button": "速度制御",
-      "fixStuttering": "固定 (1.0001x)",
-      "title": "再生速度"
-    },
-    "previous": "新着情報",
-    "queue": {
-      "clear": "クリアキュー",
-      "title": "キューイング ビデオ"
-    },
-    "screenOff": "画面をオフにする",
-    "share": {
-      "button": "シェア",
-      "qrCodeScanMessage": "この動画を共有するには、以下のQRコードをスキャンしてください。",
-      "title": "シェア"
-    },
-    "subtitles": {
-      "otherLanguages": "その他の言語"
-    },
-    "withTizenTube": "管を使って"
+    "back": "戻る"
   },
   "settings": {
     "groups": {
-      "appearance": {
-        "subtitle": "色、時計、サムネイル、スクリーンケア",
-        "title": "インフォメーション"
-      },
-      "captions": {
-        "subtitle": "どのキャプションを表示し、それらがどのように見えるか",
-        "title": "キャプション"
-      },
-      "device": {
-        "subtitle": "睡眠タイマー、設定バックアップ、ウェルカムメッセージ",
-        "title": "テレビ"
-      },
-      "feed": {
-        "subtitle": "何が現れるか、隠されているもの、そしてアプリが始まる場所",
-        "title": "ホーム, フィードとサイドバー"
+      "quality": {
+        "title": "動画の画質",
+        "subtitle": "解像度、コーデック、フレームレート"
       },
       "playback": {
-        "subtitle": "スピード、検索、再開、プレーヤー画面",
-        "title": "プレイバックとプレーヤー"
+        "title": "再生とプレーヤー",
+        "subtitle": "速度、シーク、再開、プレーヤー画面"
       },
-      "quality": {
-        "subtitle": "決断、コーデックおよびフレーム率",
-        "title": "ビデオ品質"
+      "captions": {
+        "title": "字幕",
+        "subtitle": "表示する字幕とその見た目"
+      },
+      "feed": {
+        "title": "ホーム、フィード、サイドバー",
+        "subtitle": "表示する内容、非表示の内容、アプリの開始画面"
+      },
+      "appearance": {
+        "title": "外観",
+        "subtitle": "色、時計、サムネイル、画面保護"
       },
       "security": {
-        "subtitle": "PINロック、見ている人やサインインリマインダー",
-        "title": "プライバシーとアクセス"
+        "title": "プライバシーとアクセス",
+        "subtitle": "PINロック、視聴者の選択、ログインのお知らせ"
+      },
+      "device": {
+        "title": "このテレビ",
+        "subtitle": "スリープタイマー、設定のバックアップ、ウェルカムメッセージ"
       }
     },
     "options": {
       "about": {
-        "fork": "管はReis Can(reisxd)、https://github.com/reisxd/TizenTubeによってTizenTubeの維持されたフォークです。 誠に有難うございます。",
-        "license": "GNU General Public License v3.0 に基づく無料のソフトウェア。 元の著作権表示は保存され、表示および通知を参照してください。",
-        "source": "ソースコードと問題: https://github.com/whoisjayd/TizenTube",
-        "sponsor": "メンテナンスのスポンサー:https://github.com/スポンサー/whoisjayd",
+        "title": "tubeについて",
         "subtitle": "バージョン {{version}}",
-        "title": "チューブについて"
-      },
-      "adBlock": "広告ブロック",
-      "backup": {
-        "instructions": "QRコードをスキャンするか、下のコードを書いてください。 復元するには、検索ボックスに入力し、検索します。 スペースは無視されます。 また、ttrestore と、それを保持するテキストファイルへのリンクを入力することもできます。",
-        "instructionsNoQr": "1つのQRコードで設定が大きすぎます。 下のコードを記述します。 復元するには、検索ボックスに入力し、検索します。 スペースは無視されます。 また、ttrestore と、それを保持するテキストファイルへのリンクを入力することもできます。",
-        "subtitle": "任意のテレビで設定を復元するコードを表示する",
-        "title": "バックアップ設定"
-      },
-      "dearrow": {
-        "options": {
-          "enableDA": "DeArrow を有効にする",
-          "enableDAThumbnails": "DeArrow サムネイルを有効にする"
-        },
-        "title": "DeArrow 設定"
-      },
-      "language": {
-        "auto": "オートマチック",
-        "current": "今: {{name}}",
-        "recache": {
-          "lastUpdated": "保存 {{date}}",
-          "never": "このデバイスに保存されていない",
-          "subtitle": "この言語を再度ダウンロードし、保存したコピーを置き換えます。",
-          "title": "翻訳の再キャッシュ"
-        },
-        "subtitle": "チューブのメニューとメッセージの言語。 YouTube は YouTube のアカウントに従います。",
-        "title": "用語集"
-      },
-      "misc": {
-        "options": {
-          "endScreenCards": "エンドスクリーンカードを隠す",
-          "fixUI": "Fix UI",
-          "guestSignInReminder": "Reminderでゲストサインを表示する",
-          "hideYouTubeLogo": "YouTube のロゴを隠す",
-          "hqThumbnails": "高品質サムネイルを有効にする",
-          "longPress": "長いプレスアクションを有効にする",
-          "paidPromoOverlay": "「有料プロモーションを含む」オーバーレイを有効にする",
-          "reloadHomeOnStartup": "スタートアップでホームをリロード",
-          "shorts": "ショートカットを有効にする",
-          "showDislikes": "同様に表示し、カウントを嫌う",
-          "showVideoEndTime": "ビデオ終了時刻を表示する",
-          "sleepTimer": {
-            "off": "オフ",
-            "subtitle": "しばらくしてから再生します。 サムスンとAndroid TVで動作します。",
-            "title": "睡眠タイマー"
-          },
-          "ttWelcomeMsg": "ウェルカムメッセージを表示",
-          "videoPreviews": "ビデオプレビューを有効にする",
-          "whosWatching": {
-            "options": {
-              "enableWW": "誰が観るメニューを有効にする",
-              "enableWWOnExit": "誰がAppの出口でメニューを見ることを可能にします",
-              "permaEnableWW": "ウォッチングメニューの有効化"
-            },
-            "title": "メニューを見る"
-          },
-          "youThereRenderer": "「まだ見ているの?」レンダリングを有効にする"
-        },
-        "title": "その他の設定"
+        "fork": "tubeは、Reis Can（reisxd）によるTizenTubeを引き継いで保守しているフォークです。https://github.com/reisxd/TizenTube 元の作品に感謝します。",
+        "license": "GNU General Public License v3.0 に基づくフリーソフトウェアです。元の著作権表示は保持されています。LICENSE と NOTICE をご覧ください。",
+        "source": "ソースコードと問題の報告: https://github.com/whoisjayd/TizenTube",
+        "sponsor": "保守を支援する: https://github.com/sponsors/whoisjayd"
       },
       "socialMedia": {
-        "announcements": "お知らせ",
-        "githubSponsors": "スポンサー GitHub",
-        "group": "グループ",
-        "issues": "問題報告",
-        "original": "Reis CanのオリジナルTizenTube",
-        "qrCodeScanMessage": "以下のQRコードをスキャンして、{{name}}ページにアクセスすることができます。",
         "title": "リンクとスポンサー",
-        "website": "サイトマップ"
+        "qrCodeScanMessage": "下のQRコードを読み取ると、{{name}}のページを開けます。",
+        "announcements": "お知らせ",
+        "group": "グループ",
+        "website": "ウェブサイト",
+        "githubSponsors": "GitHubで支援する",
+        "issues": "問題を報告",
+        "original": "Reis Canによる元のTizenTube"
       },
+      "language": {
+        "title": "言語",
+        "subtitle": "tubeのメニューとメッセージの言語です。YouTubeはYouTubeアカウントの設定に従います。",
+        "auto": "自動",
+        "current": "現在: {{name}}",
+        "recache": {
+          "title": "翻訳を再取得",
+          "subtitle": "この言語を再ダウンロードして、保存済みのコピーを置き換えます。",
+          "lastUpdated": "{{date}} に保存",
+          "never": "このデバイスにはまだ保存されていません"
+        }
+      },
+      "adBlock": "広告ブロック",
       "sponsorblock": {
+        "title": "SponsorBlockの設定",
         "options": {
-          "categories": {
-            "filler": "タンジェント/ジョークセグメントをスキップ",
-            "highlights": "ハイライトを有効にする",
-            "interaction": "断続的なリマインダーの区分をスキップして下さい",
-            "intro": "スキップイントロセグメント",
-            "music_offtopic": "オフトピックの音楽セグメントをスキップ",
-            "outro": "Outroセグメントをスキップ",
-            "preview": "プレビュー/リキャップセグメントをスキップ",
-            "selfpromo": "セルフプロモーションセグメントをスキップ",
-            "sponsor": "スポンサーセグメントをスキップ"
-          },
-          "enableSB": "SponsorBlock を有効にする",
-          "manualSkip": "マニュアル SponsorBlock セグメント スキップ",
-          "minSegmentLength": {
-            "off": "オフ(すべてスキップ)",
-            "subtitle": "これよりも短いセグメントをスキップしないでください",
-            "title": "無視の短い区分"
-          },
+          "enableSB": "SponsorBlockを有効にする",
+          "manualSkip": "SponsorBlockのセグメントを手動でスキップ",
           "segments": "セグメント",
-          "showSBToasts": "SponsorBlock トーストを表示する"
-        },
-        "title": "SponsorBlock 設定"
+          "categories": {
+            "sponsor": "スポンサーのセグメントをスキップ",
+            "intro": "イントロをスキップ",
+            "outro": "エンディングをスキップ",
+            "interaction": "操作の呼びかけをスキップ",
+            "selfpromo": "自己宣伝をスキップ",
+            "preview": "プレビューやおさらいをスキップ",
+            "filler": "脱線や冗談をスキップ",
+            "music_offtopic": "話題と関係のない音楽をスキップ",
+            "highlights": "ハイライトを有効にする"
+          },
+          "showSBToasts": "SponsorBlockの通知を表示",
+          "minSegmentLength": {
+            "title": "短いセグメントを無視",
+            "subtitle": "これより短いセグメントはスキップしない",
+            "off": "オフ（すべてスキップ）"
+          }
+        }
+      },
+      "dearrow": {
+        "title": "DeArrowの設定",
+        "options": {
+          "enableDA": "DeArrowを有効にする",
+          "enableDAThumbnails": "DeArrowのサムネイルを有効にする"
+        }
+      },
+      "misc": {
+        "title": "その他の設定",
+        "options": {
+          "endScreenCards": "終了画面のカードを非表示",
+          "youThereRenderer": "「視聴を続けますか？」の表示を有効にする",
+          "paidPromoOverlay": "「有料プロモーションを含みます」の表示を有効にする",
+          "whosWatching": {
+            "title": "「視聴しているのは誰？」メニュー",
+            "options": {
+              "enableWW": "「視聴しているのは誰？」メニューを有効にする",
+              "permaEnableWW": "「視聴しているのは誰？」メニューを常に有効にする",
+              "enableWWOnExit": "アプリ終了時に「視聴しているのは誰？」メニューを有効にする"
+            }
+          },
+          "fixUI": "UIを修正",
+          "hqThumbnails": "高画質のサムネイルを有効にする",
+          "longPress": "長押し操作を有効にする",
+          "shorts": "ショートを有効にする",
+          "videoPreviews": "動画のプレビューを有効にする",
+          "showVideoEndTime": "動画の終了時刻を表示",
+          "showDislikes": "高評価と低評価の数を表示",
+          "hideYouTubeLogo": "YouTubeのロゴを非表示",
+          "sleepTimer": {
+            "title": "スリープタイマー",
+            "subtitle": "しばらくすると再生を一時停止します。SamsungとAndroid TVで動作します。",
+            "off": "オフ"
+          },
+          "ttWelcomeMsg": "ウェルカムメッセージを表示",
+          "guestSignInReminder": "ゲスト向けのログインのお知らせを表示",
+          "reloadHomeOnStartup": "起動時にホームを再読み込み"
+        }
       },
       "subtitles": {
+        "title": "字幕の設定",
         "options": {
-          "persistCaptionStyle": "キャプションスタイルを忘れないでください",
-          "showHiddenSubtitles": "隠された字幕を表示する",
-          "showLocalSubtitle": "ローカル字幕を表示する"
-        },
-        "title": "字幕設定"
-      },
-      "time": {
-        "minute": "{{count}} 分",
-        "minutes": "{{count}} 分",
-        "second": "{{count}} 秒",
-        "seconds": "{{count}}秒"
-      },
-      "uiSettings": {
-        "options": {
-          "autoRemoveWatchLater": "完了した動画を後で見る",
-          "blockedChannels": {
-            "none": "チャネルはブロックされません。 動画メニューの「ブロックチャンネル」で1つ追加します。",
-            "subtitle": "チェックされたチャンネルは隠されています。 チャンネルをオフにしてブロック解除します。",
-            "title": "ブロックされたチャネル"
-          },
-          "blockedKeywords": {
-            "none": "単語をブロックしません。 \"ttblock word!\" を検索ボックスに入力して追加します。",
-            "subtitle": "タイトルでチェックした単語の動画が隠されています。 削除する単語をオフにします。",
-            "title": "ブロックされた単語"
-          },
-          "categories": {
-            "gaming": "ゲーム",
-            "home": "ホーム >",
-            "library": "ライブラリー",
-            "live": "ライブ",
-            "more": "ニュース",
-            "moviesAndTv": "映画&テレビ",
-            "music": "ミュージック",
-            "news": "ニュース",
-            "podcasts": "ポッドキャスト",
-            "search": "インフォメーション",
-            "searchResults": "検索結果",
-            "shorts": "ショートパンツ",
-            "sports": "スポーツ",
-            "subscriptions": "サブスクリプション"
-          },
-          "clock": {
-            "options": {
-              "clockBurnInShift": "OLEDバーンインを減らすためのシフトクロック",
-              "clockHideWhenVideoPlaying": "ビデオが再生している間時計を隠す",
-              "clockShowSeconds": "時計の秒を表示",
-              "enableClock": "クロックを有効にする",
-              "isClock12HourFormat": "クロック用の12-Hourフォーマットを使用する"
-            },
-            "subtitle": "画面に時計を表示",
-            "title": "クロック"
-          },
-          "disableChannelsOnSidebar": "サイドバーのチャネルを無効にする",
-          "disableEnlargingThumbnails": "焦点にサムネイルを拡大しないでください",
-          "disableSidebarContents": {
-            "subtitle": "サイドバーのコンテンツを選択して無効にします",
-            "title": "無効なサイドバーコンテンツ"
-          },
-          "enableShrinkingThumbnails": "シュリンクサムネイル",
-          "hiddenVideos": {
-            "clear": "隠しビデオをすべて表示する",
-            "count_one": "{{count}} 隠しビデオ",
-            "count_other": "{{count}} 隠しビデオ",
-            "subtitle": "ローカルリストに「興味がない」と隠されている動画が保存されます。",
-            "title": "隠された動画"
-          },
-          "hideLiveVideos": "ライブストリームを隠す",
-          "hideShortVideos": "ビデオを4分以内に隠す",
-          "hideShortsOnHome": "ショートページを非表示にする",
-          "hideWatchedVideos": "監視動画を隠す",
-          "launchToOnStartup": {
-            "subtitle": "起動時にデフォルトページチューブが開きます",
-            "title": "スタートアップへの進出"
-          },
-          "longPressExtras": "長いプレスオプション",
-          "pauseWhenHidden": "アプリがバックグラウンドに行くときのポーズ",
-          "progressBarColor": {
-            "colors": {
-              "blue": "ブルージュ",
-              "cyan": "シアン",
-              "default": "デフォルト",
-              "green": "グリーン",
-              "orange": "オレンジ",
-              "pink": "ピンク",
-              "purple": "パープル",
-              "red": "レッド",
-              "white": "ホワイト",
-              "yellow": "イエロー"
-            },
-            "subtitle": "ビデオ進行バーの色を選択します。",
-            "title": "進歩棒色"
-          },
-          "rememberSpeedPerChannel": "チャネルごとの速度を覚えて下さい",
-          "resetSpeedEachVideo": "各ビデオのための調整の速度",
-          "resumeLocally": "退去したまま動画を再開(このテレビでは)",
-          "screenDimming": {
-            "options": {
-              "dimmingOpacity": {
-                "subtitle": "スクリーンの薄暗くなることのための不透明度のレベルを置いて下さい",
-                "title": "Opacityを薄暗くすること"
-              },
-              "dimmingTimeout": {
-                "subtitle": "画面ダイムの前に、非アクティブタイムアウト(秒単位)を設定",
-                "title": "調光タイムアウト"
-              },
-              "enableScreenDimming": "スクリーン調光を有効にする"
-            },
-            "title": "スクリーンの薄暗くなる"
-          },
-          "seekButtons": {
-            "off": "デフォルト",
-            "subtitle": "リモートの巻き戻しボタンと高速フォワードボタンがスキップされるまで。",
-            "title": "巻き戻しと高速フォワードボタン"
-          },
-          "sidebarRefresh": "Sidebarでボタンをリフレッシュ",
-          "sortSidebarContents": {
-            "addToSidebar": "サイドバーにチャンネルを追加",
-            "moveDown": {
-              "subtitle": "サイドバーにこのアイテムを移動",
-              "title": "移動ダウン"
-            },
-            "moveUp": {
-              "subtitle": "サイドバーにこのアイテムを移動",
-              "title": "移動する"
-            },
-            "removeFromSidebar": "サイドバーからチャネルを削除",
-            "subtitle": "サイドバーの内容を好みに並べ替える",
-            "title": "サイドバーのコンテンツをソートする"
-          },
-          "sortSubscriptionsByAlphabet": "アルファベット順にサブスクリプションをソートする",
-          "speedCycleKey": "黄色いボタン周期のプレーバックの速度",
-          "trueBlackBackground": "真の黒の背景"
-        },
-        "subtitle": "UIを好みに合わせてカスタマイズ",
-        "title": "ユーザーインターフェイスの設定"
-      },
-      "updater": {
-        "checkFailed": {
-          "subtitle": "更新は確認できません。",
-          "title": "チューブ更新チェック失敗"
-        },
-        "downloading": {
-          "subtitle": "ダウンロードとインストールマネージャを開きます。",
-          "title": "更新の準備"
-        },
-        "howTo": {
-          "pin": "これでモジュールを TizenBrew で削除し、 whoisjayd/TizenTube@v{{version}} として再び追加します。 保存されたコピーは12時間以内に期限が切れます。",
-          "restart": "管を閉め、再度開きます。 この画面が戻っていれば、テレビは古いバージョンの保存されたコピーを使っています。"
-        },
-        "menuSubtitle": "新しいバージョンのチューブをチェック",
-        "noCompatibleApk": "互換性のないアップデートAPKは、このデバイスのために利用可能です.",
-        "options": {
-          "checkForUpdates": "アップデートの確認",
-          "checkForUpdatesOnStartup": "スタートアップのアップデートをチェック"
-        },
-        "releaseDate": "リリース日:{{date}}",
-        "remindLater": {
-          "subtitle": "アップデートの詳細は後をご確認ください。",
-          "title": "後で私を思い出させる"
-        },
-        "skipVersion": {
-          "subtitle": "このバージョンについてもう一度質問しないでください。 新しくなりましたらお知らせします。",
-          "title": "バージョンをスキップする {{version}}"
-        },
-        "startFailed": {
-          "subtitle": "お問い合わせ",
-          "title": "アップデートを開始できません"
-        },
-        "title": "管のUpdater",
-        "upToDate": {
-          "subtitle": "チューブの最新バージョン({{version}})を使用しています。",
-          "title": "管は最新です"
-        },
-        "updateAvailable": {
-          "subtitle": "チューブの新しいバージョンが利用可能です: {{latestVersion}}, 現在の: {{currentVersion}}",
-          "title": "利用できる更新"
-        },
-        "updateNow": {
-          "subtitle": "新しいバージョンをダウンロードしてインストールします。",
-          "subtitleSize": "新しいバージョン({{size}})をダウンロードしてインストールします。",
-          "title": "今すぐ更新"
-        },
-        "versionSubtitle": "現在のバージョン: {{version}}"
+          "showLocalSubtitle": "ローカルの字幕を表示",
+          "showHiddenSubtitles": "非表示の字幕を表示",
+          "persistCaptionStyle": "字幕のスタイルを記憶"
+        }
       },
       "videoPlayer": {
+        "title": "動画プレーヤーの設定",
+        "subtitle": "動画プレーヤーの機能をカスタマイズ",
         "options": {
-          "afr": "自動フレーム率",
-          "afrPauseDuration": {
-            "subtitle": "フレームレートを調整する際にビデオ再生を一時停止する時間(秒単位)を設定します",
-            "title": "自動フレーム率のPauseの持続期間"
-          },
-          "codecAny": "その他",
-          "formatPriority": {
-            "codec": "Codec 最初の",
-            "resolution": "決断 最初に",
-            "subtitle": "推奨ビデオコーデックが最高解像度で欠落しているときに勝つものを選択してください",
-            "title": "コーデックまたは決断 最初に"
-          },
-          "hideRelatedVideosPlayer": "関連動画を隠す",
-          "maxVideoResolution": {
-            "auto": "制限なし",
-            "subtitle": "プレイヤーに提供される最高の解像度を制限します。 低解像度が存在しない場合無視",
-            "title": "最高の決断"
-          },
           "patching": {
+            "title": "プレーヤーUIを変更",
             "options": {
-              "addMPBtn": "ミニプレーヤーボタンを表示する",
-              "enableVPUIPatching": "Video Player UIパッチを有効にする",
-              "previousNextBtns": "前ボタンと次ボタンを有効にする",
-              "showAIAskBtn": "応答ボタンを表示する",
-              "showBlockChannelBtn": "ブロックチャネルボタンを表示する",
-              "showSpeedCtrlBtn": "速度制御ボタンを表示する",
-              "showSuperThxBtn": "スーパーThanksボタンを表示する",
-              "swapMPWithPIP": "PiPボタン付きスワップミニプレーヤーボタン"
-            },
-            "title": "パッチビデオプレーヤーUI"
-          },
-          "preferHighFrameRate": "プレファー60 FPS",
-          "preferredAudioCodec": {
-            "subtitle": "好みのオーディオコーデックを選択します。 ビデオが提供しない場合、自動的にフォールズバック",
-            "title": "推奨オーディオコーデック"
-          },
-          "preferredAudioQuality": {
-            "auto": "オートマチック",
-            "highest": "最も高い",
-            "subtitle": "最高のビットレートオーディオトラックを再生し、スイッチダウンしません",
-            "title": "可聴周波質"
-          },
-          "preferredVideoCodec": {
-            "subtitle": "再生するビデオコーデックを選択します。",
-            "title": "推奨ビデオコーデック"
+              "enableVPUIPatching": "プレーヤーUIの変更を有効にする",
+              "previousNextBtns": "前へ・次へボタンを有効にする",
+              "showSuperThxBtn": "Super Thanksボタンを表示",
+              "showAIAskBtn": "質問ボタンを表示",
+              "showSpeedCtrlBtn": "速度調整ボタンを表示",
+              "showBlockChannelBtn": "チャンネルをブロックボタンを表示",
+              "addMPBtn": "ミニプレーヤーボタンを表示",
+              "swapMPWithPIP": "ミニプレーヤーボタンをピクチャーインピクチャーボタンに入れ替え"
+            }
           },
           "preferredVideoQuality": {
-            "subtitle": "再生開始時に適用される優先または次の最高のビデオ品質を選択してください",
-            "title": "優先されたビデオ品質"
+            "title": "優先する動画の画質",
+            "subtitle": "再生開始時に適用する優先の画質、または次に良い画質を選びます"
           },
-          "qualityAuto": "オートマチック",
           "speedSettings": {
-            "subtitle": "ビデオ再生速度の調整のための速度の増分を設定します",
-            "title": "速度の設定のincrements"
-          }
+            "title": "速度の刻み幅",
+            "subtitle": "再生速度を調整するときの刻み幅を設定します"
+          },
+          "preferredVideoCodec": {
+            "title": "優先する動画コーデック",
+            "subtitle": "再生に使う優先の動画コーデックを選びます"
+          },
+          "preferredAudioCodec": {
+            "title": "優先する音声コーデック",
+            "subtitle": "優先する音声コーデックを選びます。動画が対応していない場合は自動的に別のものを使います"
+          },
+          "preferredAudioQuality": {
+            "title": "音声の品質",
+            "subtitle": "「最高」は常に最高ビットレートの音声トラックを再生し、下げることはありません",
+            "auto": "自動",
+            "highest": "最高"
+          },
+          "maxVideoResolution": {
+            "title": "最大解像度",
+            "subtitle": "プレーヤーに提供する最高解像度を制限します。これより低い解像度がない場合は無視されます",
+            "auto": "制限なし"
+          },
+          "formatPriority": {
+            "title": "コーデックと解像度のどちらを優先",
+            "subtitle": "最高解像度で優先の動画コーデックがないとき、どちらを優先するかを選びます",
+            "codec": "コーデックを優先",
+            "resolution": "解像度を優先"
+          },
+          "preferHighFrameRate": "60フレーム/秒を優先",
+          "afr": "自動フレームレート",
+          "afrPauseDuration": {
+            "title": "自動フレームレートの一時停止時間",
+            "subtitle": "フレームレートを調整するときに再生を一時停止する時間（秒）を設定します"
+          },
+          "codecAny": "指定なし",
+          "qualityAuto": "自動",
+          "hideRelatedVideosPlayer": "関連動画を非表示"
+        }
+      },
+      "time": {
+        "second": "{{count}}秒",
+        "seconds": "{{count}}秒",
+        "minute": "{{count}}分",
+        "minutes": "{{count}}分"
+      },
+      "uiSettings": {
+        "title": "ユーザーインターフェースの設定",
+        "subtitle": "UIを好みに合わせてカスタマイズ",
+        "options": {
+          "blockedChannels": {
+            "title": "ブロックしたチャンネル",
+            "subtitle": "チェックしたチャンネルは非表示になります。チェックを外すとブロックを解除します。",
+            "none": "ブロックしているチャンネルはありません。追加するには、動画のメニューで「チャンネルをブロック」を使います。"
+          },
+          "blockedKeywords": {
+            "title": "ブロックしたワード",
+            "subtitle": "タイトルにチェックしたワードを含む動画は非表示になります。チェックを外すとワードを削除します。",
+            "none": "ブロックしているワードはありません。追加するには、検索ボックスに「ttblock ワード!」と入力します。"
+          },
+          "hiddenVideos": {
+            "title": "非表示にした動画",
+            "subtitle": "「興味なし」で非表示にした動画は、ローカルのリストに保存されます。",
+            "count_one": "{{count}}件の動画を非表示",
+            "count_other": "{{count}}件の動画を非表示",
+            "clear": "非表示の動画をすべて再表示"
+          },
+          "hideWatchedVideos": "視聴済みの動画を非表示",
+          "longPressExtras": "長押しのその他のオプション",
+          "hideShortsOnHome": "ホームページのショートのみ非表示",
+          "resumeLocally": "このテレビで前回の続きから動画を再開",
+          "speedCycleKey": "黄色のボタンで再生速度を切り替え",
+          "seekButtons": {
+            "title": "巻き戻しと早送りのボタン",
+            "subtitle": "リモコンの巻き戻し・早送りボタンで進む長さです。",
+            "off": "既定"
+          },
+          "pauseWhenHidden": "アプリがバックグラウンドに移ったら一時停止",
+          "hideLiveVideos": "ライブ配信を非表示",
+          "hideShortVideos": "4分未満の動画を非表示",
+          "sidebarRefresh": "サイドバーの更新ボタン",
+          "autoRemoveWatchLater": "視聴済みの動画を「後で見る」から削除",
+          "trueBlackBackground": "真っ黒の背景",
+          "resetSpeedEachVideo": "動画ごとに速度をリセット",
+          "rememberSpeedPerChannel": "チャンネルごとに速度を記憶",
+          "progressBarColor": {
+            "title": "進行状況バーの色",
+            "subtitle": "動画の進行状況バーの色を選びます",
+            "colors": {
+              "default": "既定",
+              "red": "赤",
+              "orange": "オレンジ",
+              "yellow": "黄",
+              "green": "緑",
+              "cyan": "シアン",
+              "blue": "青",
+              "purple": "紫",
+              "pink": "ピンク",
+              "white": "白"
+            }
+          },
+          "screenDimming": {
+            "title": "画面の減光",
+            "options": {
+              "enableScreenDimming": "画面の減光を有効にする",
+              "dimmingTimeout": {
+                "title": "減光までの時間",
+                "subtitle": "画面を暗くするまでの無操作時間（秒）を設定します"
+              },
+              "dimmingOpacity": {
+                "title": "減光の濃さ",
+                "subtitle": "画面の減光の不透明度を設定します"
+              }
+            }
+          },
+          "disableSidebarContents": {
+            "title": "サイドバーの項目を無効にする",
+            "subtitle": "無効にするサイドバーの項目を選びます"
+          },
+          "sortSidebarContents": {
+            "title": "サイドバーの項目を並べ替え",
+            "subtitle": "サイドバーの項目を好みの順に並べ替えます",
+            "moveUp": {
+              "title": "上へ移動",
+              "subtitle": "サイドバーでこの項目を上へ移動します"
+            },
+            "moveDown": {
+              "title": "下へ移動",
+              "subtitle": "サイドバーでこの項目を下へ移動します"
+            },
+            "addToSidebar": "チャンネルをサイドバーに追加",
+            "removeFromSidebar": "チャンネルをサイドバーから削除"
+          },
+          "launchToOnStartup": {
+            "title": "起動時に開くページ",
+            "subtitle": "起動時にtubeが既定で開くページを選びます"
+          },
+          "categories": {
+            "search": "検索",
+            "home": "ホーム",
+            "sports": "スポーツ",
+            "news": "ニュース",
+            "music": "音楽",
+            "podcasts": "ポッドキャスト",
+            "moviesAndTv": "映画とテレビ",
+            "live": "ライブ",
+            "gaming": "ゲーム",
+            "subscriptions": "登録チャンネル",
+            "library": "ライブラリ",
+            "more": "その他",
+            "shorts": "ショート",
+            "searchResults": "検索結果"
+          },
+          "sortSubscriptionsByAlphabet": "登録チャンネルを五十音順に並べ替え",
+          "disableChannelsOnSidebar": "サイドバーのチャンネルを無効にする",
+          "clock": {
+            "title": "時計",
+            "subtitle": "画面に時計を表示します",
+            "options": {
+              "enableClock": "時計を有効にする",
+              "isClock12HourFormat": "時計を12時間表示にする",
+              "clockShowSeconds": "時計に秒を表示",
+              "clockHideWhenVideoPlaying": "動画の再生中は時計を非表示",
+              "clockBurnInShift": "OLEDの焼き付きを減らすため時計をずらす"
+            }
+          },
+          "disableEnlargingThumbnails": "フォーカス時にサムネイルを拡大しない",
+          "enableShrinkingThumbnails": "サムネイルを縮小"
+        }
+      },
+      "updater": {
+        "title": "tubeのアップデーター",
+        "menuSubtitle": "tubeの新しいバージョンを確認します",
+        "versionSubtitle": "現在のバージョン: {{version}}",
+        "options": {
+          "checkForUpdates": "アップデートを確認",
+          "checkForUpdatesOnStartup": "起動時にアップデートを確認"
         },
-        "subtitle": "ビデオプレーヤーの特徴をカスタマイズして下さい",
-        "title": "ビデオプレーヤーの設定"
+        "updateAvailable": {
+          "title": "アップデートがあります",
+          "subtitle": "tubeの新しいバージョンがあります: {{latestVersion}}（現在: {{currentVersion}}）"
+        },
+        "releaseDate": "リリース日: {{date}}",
+        "updateNow": {
+          "title": "今すぐ更新",
+          "subtitle": "新しいバージョンをダウンロードしてインストールします。",
+          "subtitleSize": "新しいバージョン（{{size}}）をダウンロードしてインストールします。"
+        },
+        "skipVersion": {
+          "title": "バージョン {{version}} をスキップ",
+          "subtitle": "このバージョンについては今後確認しません。より新しいバージョンは引き続きお知らせします。"
+        },
+        "howTo": {
+          "restart": "tubeを閉じてもう一度開いてください。この画面が再び表示される場合、テレビはまだ古いバージョンの保存済みコピーを使っています。",
+          "pin": "すぐに入手するには、TizenBrewでモジュールを削除し、whoisjayd/TizenTube@v{{version}} として追加し直してください。保存済みのコピーは12時間以内に自然に期限切れになります。"
+        },
+        "remindLater": {
+          "title": "後で通知",
+          "subtitle": "アップデートを後で確認します。"
+        },
+        "upToDate": {
+          "title": "tubeは最新です",
+          "subtitle": "tubeの最新バージョン（{{version}}）を使用しています。"
+        },
+        "noCompatibleApk": "このデバイスに対応するアップデートAPKはありません。",
+        "checkFailed": {
+          "title": "tubeのアップデート確認に失敗しました",
+          "subtitle": "アップデートを確認できませんでした。"
+        },
+        "downloading": {
+          "title": "アップデートを準備中",
+          "subtitle": "ダウンロードとインストールのマネージャーを開いています。"
+        },
+        "startFailed": {
+          "title": "アップデートを開始できませんでした",
+          "subtitle": "もう一度お試しください。"
+        }
+      },
+      "backup": {
+        "title": "設定をバックアップ",
+        "subtitle": "どのテレビでも設定を復元できるコードを表示します",
+        "instructions": "QRコードを読み取るか、下のコードを書き留めてください。復元するには、コードを検索ボックスに入力して検索します。スペースは無視されます。ttrestore に続けて、コードが書かれたテキストファイルへのリンクを入力することもできます。",
+        "instructionsNoQr": "設定が大きすぎて1つのQRコードに収まりません。下のコードを書き留めてください。復元するには、コードを検索ボックスに入力して検索します。スペースは無視されます。ttrestore に続けて、コードが書かれたテキストファイルへのリンクを入力することもできます。"
       }
     },
-    "supportTT": {
-      "content": {
-        "1": "管は自由、オープンソースであり、広告がありません。 Reis Can(reisxd)によるTizenTubeの維持されたフォークです。",
-        "2": "1。 プロジェクトをスター: https://github.com/whoisjayd/TizenTube",
-        "3": "2。 他の人とチューブを共有し、GitHubの問題を報告します。",
-        "4": "メンテナンスのサポートをご希望の方は、以下のサポートを行ってください。",
-        "5": "- GitHub スポンサー: https://github.com/スポンサー/whoisjayd",
-        "6": "ありがとうございます。 原作者の作品は、About画面でクレジットされます。"
-      },
-      "subtitle": "管は自由で、オープンソースです",
-      "title": "サポート管"
-    },
     "ttSettings": {
-      "madeByText": "バージョン {{version}}. Reis CanのTizenTubeの維持されたフォーク。",
-      "summary": "チューブ設定を開く",
-      "title": "チューブ設定"
+      "title": "tubeの設定",
+      "madeByText": "バージョン {{version}}。Reis CanによるTizenTubeを引き継いで保守しているフォークです。",
+      "summary": "tubeの設定を開く"
+    },
+    "supportTT": {
+      "title": "tubeを支援する",
+      "subtitle": "tubeは無料のオープンソースです",
+      "content": {
+        "1": "tubeは無料のオープンソースで、広告はありません。Reis Can（reisxd）によるTizenTubeを引き継いで保守しているフォークです。",
+        "2": "1. プロジェクトにスターを付ける: https://github.com/whoisjayd/TizenTube",
+        "3": "2. tubeを他の人に紹介し、問題はGitHubで報告してください。",
+        "4": "保守を支援していただける場合は、スポンサーになれます:",
+        "5": "- GitHub Sponsors: https://github.com/sponsors/whoisjayd",
+        "6": "ありがとうございます。元の作者の仕事は「tubeについて」の画面で紹介しています。"
+      }
+    }
+  },
+  "captionRules": {
+    "title": "字幕のルール",
+    "auto": "字幕を自動でオンにする",
+    "languages": "字幕の言語（優先順）",
+    "languagesSubtitle": "好みの順に言語を選びます",
+    "allowAuto": "自動生成の字幕を使う",
+    "translate": "一致するものがないときは翻訳する",
+    "offWhenNative": "音声が自分の言語のときは字幕をオフにする",
+    "skipMusic": "音楽トピックのチャンネルをスキップ",
+    "skipShorts": "1分未満の動画をスキップ"
+  },
+  "pin": {
+    "enter": "PINを入力",
+    "wrong": "PINが違います",
+    "wait": "試行回数が多すぎます。{{seconds}}秒お待ちください。",
+    "choose": "4桁のPINを選んでください",
+    "repeat": "PINをもう一度入力",
+    "mismatch": "PINが一致しませんでした。何も変更されていません。",
+    "saved": "PINを設定しました。アプリを起動するたびに入力を求められます。",
+    "removed": "PINを削除しました。",
+    "current": "現在のPINを入力",
+    "set": {
+      "title": "PINを設定",
+      "subtitle": "アプリを起動するたびに4桁のPINを求める"
+    },
+    "remove": {
+      "title": "PINを削除",
+      "subtitle": "PINを求めない"
     }
   },
   "sidebar": {
-    "refresh": "リフレッシュ"
+    "refresh": "更新"
+  },
+  "welcomeMsg": {
+    "title": "tube",
+    "subtitle": "バージョン {{version}}。tubeの設定を開くと、何でも変更できます。",
+    "tunedTitle": "お使いのテレビ向けに調整済み",
+    "tunedSubtitle": "このテレビを快適に保つため、動画のプレビューはオフになっています。tubeの設定でオンにできます。"
   },
   "sponsorblock": {
     "segments": {
-      "filler": "ログイン",
-      "interaction": "インタラクションリマインダー",
+      "sponsor": "スポンサーのセグメント",
       "intro": "イントロ",
-      "music_offtopic": "非音楽的な部分",
-      "outro": "アウトロ",
-      "poi_highlight": "ハイライト",
-      "preview": "リキャップまたはプレビュー",
-      "selfpromo": "セルフプロモーション",
-      "sponsor": "スポンサーセグメント"
+      "outro": "エンディング",
+      "interaction": "操作の呼びかけ",
+      "selfpromo": "自己宣伝",
+      "preview": "おさらいまたはプレビュー",
+      "filler": "脱線",
+      "music_offtopic": "音楽以外の部分",
+      "poi_highlight": "ハイライト"
     },
     "toasts": {
-      "notSkipping": "{{segment}} をスキップしない ({{count}} 時間をスキップする)",
-      "skip": "スキップ {{segment}}",
-      "skipToHighlight": "ハイライトへのスキップ",
-      "skipping": "スキップ {{segment}}"
+      "skipping": "スキップ中: {{segment}}",
+      "notSkipping": "{{segment}}はスキップしません（{{count}}回スキップ済み）",
+      "skip": "スキップ: {{segment}}",
+      "skipToHighlight": "ハイライトへ移動"
     }
   },
-  "toasts": {
-    "channelBlocked": "{{name}}ブロック。 ページがリフレッシュした後に動画が消えます。",
-    "channelNotRecommended": "チャンネルはもうお勧めしません。",
-    "feedbackSent": "フィードバックが送信されました。",
-    "hiddenVideosCleared": "隠されたビデオはクリアしました。 ページのリフレッシュ後に再登場。",
-    "keywordBlocked": "タイトルの「{{word}}」の動画は、ページがリフレッシュした後に隠されます。",
-    "keywordUnblocked": "\"{{word}}\" はブロックされなくなりました。",
-    "languageEnglish": "英語ではビルドされているので、ダウンロードすることができません。",
-    "languageRecacheFailed": "{{name}}をダウンロードできません。 接続を確認してください。 保存したコピーは、使用中のままです。",
-    "languageRecached": "{{name}} 翻訳更新 ({{count}} 文字列)。",
-    "playNextAdded": "次の動画を再生します。",
-    "removeFromHistoryFailed": "履歴から削除することはできません。",
-    "removedFromHistory": "履歴から削除",
-    "removedFromWatchLater": "後で時計から削除します。",
-    "settingsRestoreFailed": {
-      "subtitle": "バックアップコードやリンクは読み込めません。",
-      "title": "失敗した復元"
+  "player": {
+    "blockChannel": "チャンネルをブロック",
+    "playbackSpeed": {
+      "title": "再生速度",
+      "button": "速度調整",
+      "fixStuttering": "カクつきを修正 (1.0001x)"
     },
-    "settingsRestored": {
-      "subtitle": "{{count}} 設定が適用されます。 どこでも使い始めます。",
-      "title": "設定復元"
+    "miniPlayer": "ミニプレーヤー",
+    "pictureInPicture": "ピクチャーインピクチャー",
+    "previous": "前へ",
+    "next": "次へ",
+    "withTizenTube": "tubeで",
+    "share": {
+      "title": "共有",
+      "button": "共有",
+      "qrCodeScanMessage": "下のQRコードを読み取って、この動画を共有します。"
     },
-    "sidebarContentsUpdated": {
-      "subtitle": "サイドバーのコンテンツを更新しました。",
-      "title": "Sidebar コンテンツの更新"
+    "screenOff": "画面をオフにする",
+    "endsAt": "{{time}}に終了",
+    "likes": "高評価 {{likes}}、低評価 {{dislikes}}",
+    "queue": {
+      "title": "キューの動画",
+      "clear": "キューをクリア"
     },
-    "sleepTimerDone": "睡眠のタイマーは終わりました。 プレイバックはパユースです。",
-    "speedChanged": "再生速度 {{speed}}x",
-    "staleBuild": "チューブ {{latest}} が出てきますが、このテレビは {{current}} を実行しています。 モジュールキャッシュは最大12時間かかります。 TizenBrew を再起動するか、モジュールを whoisjayd/TizenTube@v{{latest}} として追加して更新します。",
-    "subscribed": "{{name}}を購読します。",
-    "subscriptionFailed": "サブスクリプションの変更はできません。 サインイン",
-    "unsubscribed": "{{name}} からの退会。",
-    "videoAddedToQueue": "キューに追加したビデオ。",
-    "videoHidden": "ビデオ隠し。 ページのリフレッシュ後に消えます。",
-    "videoQueueCleared": "ビデオキューはクリアされます。"
+    "subtitles": {
+      "otherLanguages": "その他の言語"
+    }
   },
   "videoMenu": {
-    "addToQueue": "キューに追加",
-    "blockChannel": "ブロックチャネル",
-    "dontRecommendChannel": "チャンネルをお勧めしないでください",
-    "goToChannel": "チャネルに行く",
-    "hideVideo": "この動画を隠す",
-    "notInterested": "お問い合わせ",
-    "play": "プレイ",
-    "playNext": "次回プレイ",
+    "notInterested": "興味なし",
+    "dontRecommendChannel": "このチャンネルをおすすめしない",
+    "blockChannel": "チャンネルをブロック",
+    "playNext": "次に再生",
+    "shareQr": "リンクを共有（QRコード）",
+    "hideVideo": "この動画を非表示",
     "removeFromHistory": "履歴から削除",
-    "removeFromWatchLater": "後で時計から削除する",
-    "saveToPlaylist": "プレイリストに保存",
-    "saveToWatchLater": "後で見るために保存",
-    "shareQr": "共有リンク(QRコード)",
-    "subscribe": "チャンネル登録",
-    "unsubscribe": "チャンネルからの退会",
-    "videoOptions": "ビデオオプション"
+    "subscribe": "チャンネルを登録",
+    "unsubscribe": "チャンネル登録を解除",
+    "play": "再生",
+    "saveToWatchLater": "「後で見る」に保存",
+    "removeFromWatchLater": "「後で見る」から削除",
+    "saveToPlaylist": "再生リストに保存",
+    "addToQueue": "キューに追加",
+    "goToChannel": "チャンネルへ移動",
+    "videoOptions": "動画のオプション"
   },
-  "welcomeMsg": {
-    "subtitle": "バージョン {{version}}. 何も変更するためにチューブの設定を開きます。",
-    "title": "チューブ",
-    "tunedSubtitle": "ビデオプレビューは、このテレビを滑らかに保つためにオフです。 チューブの設定でそれらをオンにします。",
-    "tunedTitle": "あなたのテレビのために調整"
+  "toasts": {
+    "staleBuild": "tube {{latest}} が公開されていますが、このテレビはまだ {{current}} を使っています。モジュールのキャッシュは最大12時間残ることがあります。TizenBrewを再起動するか、whoisjayd/TizenTube@v{{latest}} としてモジュールを追加すると、すぐに更新できます。",
+    "languageRecached": "{{name}}の翻訳を更新しました（{{count}}件）。",
+    "languageRecacheFailed": "{{name}}をダウンロードできませんでした。接続を確認してください。保存済みのコピーを引き続き使用します。",
+    "languageEnglish": "英語は組み込み済みなので、ダウンロードするものはありません。",
+    "videoAddedToQueue": "動画をキューに追加しました。",
+    "videoHidden": "動画を非表示にしました。ページの更新後に消えます。",
+    "channelNotRecommended": "このチャンネルは今後おすすめされません。",
+    "hiddenVideosCleared": "非表示の動画をクリアしました。ページの更新後に再表示されます。",
+    "channelBlocked": "{{name}}をブロックしました。ページの更新後にこのチャンネルの動画が消えます。",
+    "removedFromHistory": "履歴から削除しました。",
+    "removeFromHistoryFailed": "履歴から削除できませんでした。",
+    "subscribed": "{{name}}を登録しました。",
+    "unsubscribed": "{{name}}の登録を解除しました。",
+    "subscriptionFailed": "登録を変更できませんでした。ログインしていますか？",
+    "speedChanged": "再生速度 {{speed}}x",
+    "playNextAdded": "この動画を次に再生します。",
+    "keywordBlocked": "タイトルに「{{word}}」を含む動画は、ページの更新後に非表示になります。",
+    "keywordUnblocked": "「{{word}}」のブロックを解除しました。",
+    "videoQueueCleared": "動画のキューをクリアしました。",
+    "removedFromWatchLater": "「後で見る」から削除しました。",
+    "sleepTimerDone": "スリープタイマーが終了しました。再生は一時停止中です。",
+    "feedbackSent": "フィードバックを送信しました。",
+    "sidebarContentsUpdated": {
+      "title": "サイドバーを更新しました",
+      "subtitle": "サイドバーの内容を更新しました。"
+    },
+    "settingsRestored": {
+      "title": "設定を復元しました",
+      "subtitle": "{{count}}件の設定を適用しました。すべてに反映するには再起動してください。"
+    },
+    "settingsRestoreFailed": {
+      "title": "復元に失敗しました",
+      "subtitle": "そのバックアップコードまたはリンクを読み取れませんでした。"
+    }
   }
 }

@@ -96,7 +96,7 @@
     },
     {
       "code": "ko",
-      "strings": 350
+      "strings": 352
     },
     {
       "code": "lt",
@@ -132,6 +132,14 @@
     },
     {
       "code": "ru",
+      "strings": 352
+    },
+    {
+      "code": "zh",
+      "strings": 352
+    },
+    {
+      "code": "zt",
       "strings": 352
     }
   ]
