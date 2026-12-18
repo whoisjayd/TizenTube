@@ -16,16 +16,16 @@ concurrency:
 jobs:
   test:
     name: Test (Node ${{ matrix.node }})
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
-        node: [20, 22]
+        node: ['22.23.5']
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: ${{ matrix.node }}
           cache: npm
@@ -46,7 +46,6 @@ jobs:
           grep -q "\"$VERSION\"" dist/userScript.js || { echo "dist/userScript.js was not built for $VERSION"; exit 1; }
 
       - name: Check the language files
-        if: matrix.node == 22
         run: |
           node scripts/lang.mjs --check
           node scripts/lang-src.mjs --check
@@ -61,8 +60,14 @@ jobs:
           npx rollup -c rollup.config.js
           grep -q "whoisjayd/TizenTube" ../dist/service.js
 
+      - name: Test the standalone service
+        working-directory: standalone/service
+        run: |
+          npm ci
+          node --test test/cobalt-certificate.test.js test/http-fetch.test.js
+          npm run build
+
       - name: Check workflow files
-        if: matrix.node == 22
         run: |
           pip install --quiet pyyaml
           python3 - <<'PY'
@@ -74,8 +79,7 @@ jobs:
 
       # Reviewers and contributors can try the exact build a pull request produces.
       - name: Keep the built files
-        if: matrix.node == 22
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: dist-${{ github.sha }}
           path: dist/
@@ -85,16 +89,16 @@ jobs:
     name: Publish dist and purge CDN
     needs: test
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7.2.0
         with:
-          node-version: 22
+          node-version: 22.23.5
           cache: npm
           cache-dependency-path: |
             mods/package-lock.json
