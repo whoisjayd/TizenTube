@@ -80,3 +80,10 @@ test('lang/src text files parse, round-trip and match the JSON files', async () 
         assert.ok(r.same, `${r.code}: lang/src/${r.code}.txt and lang/${r.code}.json differ`);
     }
 });
+
+test('every language file stays small enough to cache three at a time on a TV', () => {
+    for (const name of readdirSync(join(repo, 'lang')).filter((n) => /^[a-z]+\.json$/.test(n) && n !== 'manifest.json')) {
+        const bytes = readFileSync(join(repo, 'lang', name)).length;
+        assert.ok(bytes < 60 * 1024, `${name} is ${bytes} bytes`);
+    }
+});
