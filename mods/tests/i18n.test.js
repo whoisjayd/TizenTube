@@ -233,7 +233,7 @@ test('no storage at all is tolerated', async () => {
 });
 
 test('automatic follows the device locale; a saved choice wins; junk becomes English', () => {
-    assert.equal(resolveLanguage('auto', 'pt-BR'), 'pt');
+    assert.equal(resolveLanguage('auto', 'pt-BR'), 'pb');
     assert.equal(resolveLanguage(undefined, 'de-AT'), 'de');
     assert.equal(resolveLanguage('ja', 'en-US'), 'ja');
     assert.equal(resolveLanguage('klingon', 'de'), 'en');
