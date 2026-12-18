@@ -12,13 +12,15 @@
   "author": "whoisjayd; original TizenTube by Reis Can, YouTube WebOs contributors",
   "license": "GPL-3.0-only",
   "dependencies": {
-    "@babel/core": "^7.29.20",
-    "@babel/preset-env": "^7.29.20",
-    "@rollup/plugin-babel": "^7.2.1",
+    "@babel/core": "^8.1.8",
+    "@babel/plugin-transform-runtime": "^8.1.6",
+    "@babel/preset-env": "^8.1.5",
+    "@babel/runtime": "^8.1.8",
     "@rollup/plugin-terser": "^1.1.0",
+    "babel-plugin-polyfill-corejs3": "^1.0.0",
     "core-js": "^3.46.0",
     "qrcode-generator": "^2.0.4",
-    "rollup": "^4.71.1",
+    "rollup": "^5.0.2",
     "rollup-plugin-string": "^3.0.0"
   },
   "devDependencies": {
