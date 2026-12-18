@@ -12,7 +12,9 @@ const MAX_REMOTE_CHARS = 200000;
 export function parseRestoreQuery(query) {
   if (typeof query !== 'string') return null;
   const text = query.trim();
-  if (CODE.test(text)) return { code: text };
+  // The code is shown in groups of letters; accept it with or without the spaces.
+  const compact = /^tt1\./.test(text) ? text.replace(/\s+/g, '') : text;
+  if (CODE.test(compact)) return { code: compact };
   const link = LINK.exec(text);
   return link ? { url: link[1] } : null;
 }

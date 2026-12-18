@@ -11,9 +11,9 @@ permissions:
 
 jobs:
   sync:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
 
@@ -36,6 +36,6 @@ jobs:
               --title "Sync with upstream reisxd/TizenTube" \
               --body "Automated weekly merge of upstream main. CI must pass before merging." || true
           else
-            echo "Merge conflicts: resolve locally with docs/MAINTAINING.md."
+            echo "Merge conflicts: resolve locally with docs/RELEASING.md."
             exit 1
           fi

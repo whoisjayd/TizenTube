@@ -2,7 +2,7 @@
 
 const adbhost = require('adbhost');
 const CDP = require('chrome-remote-interface');
-const fetch = require('node-fetch');
+const fetch = require('./httpFetch');
 const userScriptSource = require('./userScriptSource.js');
 
 

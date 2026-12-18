@@ -6,7 +6,7 @@ const PREFIX = 'tt1.';
 const PARAM = 'ttSettings';
 
 // Per-device or time-based state that must not travel to another TV (or back in time).
-const EXCLUDED = new Set(['listeners', 'lastAnnouncementCheck', 'dontCheckUpdateUntil', 'captionRawKeyBackups', 'pinHash']);
+const EXCLUDED = new Set(['listeners', 'lastAnnouncementCheck', 'dontCheckUpdateUntil', 'lastUpdateCheck', 'lastVersionCheck', 'skipUpdateVersion', 'captionRawKeyBackups', 'pinHash']);
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const isPlainObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
