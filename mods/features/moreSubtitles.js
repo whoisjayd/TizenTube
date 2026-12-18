@@ -4,8 +4,8 @@
 import { t } from '../translations/t.js';
 import { configRead } from "../config.js";
 import { onLoad } from "../utils/onLoad.js";
-import languages from "../translations/language-names.js";
-import { getComprehensiveLanguageList } from "../utils/languages.js";
+import languages from "../translations/languageNames.js";
+import { getComprehensiveLanguageList } from "../utils/captionLanguages.js";
 
 // Infer the most likely language for a given ISO 3166-1 alpha-2 country code using Intl.Locale.
 // Returns { code, name } or null if unknown.
