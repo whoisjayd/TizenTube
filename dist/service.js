@@ -1,59 +1,29 @@
 'use strict';
 
-function _readOnlyError(r) { throw new TypeError('"' + r + '" is read-only'); }
-function _inherits(t, r) { if ("function" != typeof r && null !== r) throw new TypeError("Super expression must either be null or a function"); t.prototype = Object.create(r && r.prototype, { constructor: { value: t, writable: !0, configurable: !0 } }), Object.defineProperty(t, "prototype", { writable: !1 }), r && _setPrototypeOf(t, r); }
-function _callSuper(e, c, p) { return c = _getPrototypeOf(c), _possibleConstructorReturn(e, _isNativeReflectConstruct() ? Reflect.construct(c, p || [], _getPrototypeOf(e).constructor) : c.apply(e, p)); }
-function _possibleConstructorReturn(t, e) { if (e && ("object" == _typeof(e) || "function" == typeof e)) return e; if (void 0 !== e) throw new TypeError("Derived constructors may only return object or undefined"); return _assertThisInitialized(t); }
-function _assertThisInitialized(e) { if (void 0 === e) throw new ReferenceError("this hasn't been initialised - super() hasn't been called"); return e; }
-function _wrapNativeSuper(p) { var n = "function" == typeof Map ? new Map() : void 0; return _wrapNativeSuper = function _wrapNativeSuper(p) { if (null === p || !_isNativeFunction(p)) return p; if ("function" != typeof p) throw new TypeError("Super expression must either be null or a function"); if (void 0 !== n) { if (n.has(p)) return n.get(p); n.set(p, Wrapper); } function Wrapper() { return _construct(p, arguments, _getPrototypeOf(this).constructor); } return Wrapper.prototype = Object.create(p.prototype, { constructor: { value: Wrapper, enumerable: !1, writable: !0, configurable: !0 } }), _setPrototypeOf(Wrapper, p); }, _wrapNativeSuper(p); }
-function _construct(e, o, p) { if (_isNativeReflectConstruct()) return Reflect.construct.apply(null, arguments); var n = [null]; n.push.apply(n, o); var l = new (e.bind.apply(e, n))(); return p && _setPrototypeOf(l, p.prototype), l; }
-function _isNativeReflectConstruct() { try { var t = !Boolean.prototype.valueOf.call(Reflect.construct(Boolean, [], function () {})); } catch (t) {} return (_isNativeReflectConstruct = function _isNativeReflectConstruct() { return !!t; })(); }
-function _isNativeFunction(t) { try { return -1 !== Function.toString.call(t).indexOf("[native code]"); } catch (n) { return "function" == typeof t; } }
-function _setPrototypeOf(t, e) { return _setPrototypeOf = Object.setPrototypeOf ? Object.setPrototypeOf.bind() : function (t, e) { return t.__proto__ = e, t; }, _setPrototypeOf(t, e); }
-function _getPrototypeOf(t) { return _getPrototypeOf = Object.setPrototypeOf ? Object.getPrototypeOf.bind() : function (t) { return t.__proto__ || Object.getPrototypeOf(t); }, _getPrototypeOf(t); }
-function _defineProperties(r, t) { for (var o = 0; o < t.length; o++) { var i = t[o]; i.enumerable = i.enumerable || !1, i.configurable = !0, "value" in i && (i.writable = !0), Object.defineProperty(r, _toPropertyKey(i.key), i); } }
-function _createClass(e, r, t) { return r && _defineProperties(e.prototype, r), t && _defineProperties(e, t), Object.defineProperty(e, "prototype", { writable: !1 }), e; }
-function _classCallCheck(a, o) { if (!{}.isPrototypeOf.call(o.prototype, a)) throw new TypeError("Cannot call a class as a function"); }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(r) { for (var t = 1; t < arguments.length; t++) { var o = null != arguments[t] ? arguments[t] : {}; t % 2 ? ownKeys(Object(o), !0).forEach(function (t) { _defineProperty(r, t, o[t]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(r, Object.getOwnPropertyDescriptors(o)) : ownKeys(Object(o)).forEach(function (e) { Object.defineProperty(r, e, Object.getOwnPropertyDescriptor(o, e)); }); } return r; }
 function _defineProperty(r, t, o) { return (t = _toPropertyKey(t)) in r ? Object.defineProperty(r, t, { value: o, enumerable: !0, configurable: !0, writable: !0 }) : r[t] = o, r; }
 function _toPropertyKey(r) { var o = _toPrimitive(r, "string"); return "symbol" == _typeof(o) ? o : o + ""; }
 function _toPrimitive(t, e) { if ("object" != _typeof(t) && "function" != typeof t || !t) return t; for (var i, o, r = _toPrimitive.call, n = "undefined" != typeof Symbol && null != (i = t[Symbol.toPrimitive]), f = n ? 1 : 2; f--;) if ((n || "function" == typeof (i = "string" === e == !f ? t.valueOf : t.toString)) && ("object" != _typeof(o = n ? r.call(i, t, e || "default") : r.call(i, t)) && "function" != typeof o || !o)) return o; throw new TypeError(n ? "@@toPrimitive must return a primitive value." : "Cannot convert object to primitive value"); }
-function _slicedToArray(e, i) { return _iterableToArrayLimit(e, i) || _unsupportedIterableToArray(e, i) || _nonIterableRest(); }
-function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r; if (null != t) { var e, n, i, a, o = [], u = !0, f = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; u = !1; } else for (; !(u = (e = i.call(t)).done) && (o.push(e.value), o.length !== l); u = !0); } catch (r) { f = !0, n = r; } finally { try { if (!u && null != (a = t.return) && (a = a.call(t), Object(a) !== a)) return; } finally { if (f) throw n; } } return o; } }
-function _callSpread(a, e, l) { return a.apply(e, l); }
-function _toConsumableArray(t) { var m = _iterableToArray(t); return m === t ? _arrayLikeToArray(t) : m || _unsupportedIterableToArray(t) || _nonIterableSpread(); }
-function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _iterableToArray(r) { var e = "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r; if (null != e) { for (var t, o = [], a = e.call(r); !(t = a.next()).done;) o.push(t.value); return o; } }
-function _createForOfIteratorHelper(e, t) { var _n = "undefined" != typeof Symbol && e[Symbol.iterator] || e["@@iterator"]; if (!_n) { if (Array.isArray(e) || (_n = _unsupportedIterableToArray(e)) || t && e && "number" == typeof e.length) { _n && (e = _n); var o = 0, F = function F() {}; return { s: F, n: function n() { return o >= e.length ? { done: !0 } : { done: !1, value: e[o++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var a, i, u = !0; return { s: function s() { _n = _n.call(e); }, n: function n() { u = !0; var r = _n.next(); return r.done ? { done: !0 } : { value: r.value, done: u = !1 }; }, e: function e(r) { a = !0, i = r; }, f: function f() { try { if (!u) { var r = _n.return; if (null != r && (r = r.call(_n), Object(r) !== r)) throw TypeError("iterator result is not an object"); } } finally { if (a) throw i; } } }; }
-function _unsupportedIterableToArray(t, e) { if (t) { if ("string" == typeof t) return _arrayLikeToArray(t, e); var o = {}.toString.call(t).slice(8, -1); return "Object" === o && t.constructor && (o = t.constructor.name), "Map" === o || "Set" === o ? Array.from(t) : "Arguments" === o || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(o) ? _arrayLikeToArray(t, e) : void 0; } }
-function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 var require$$0$5 = require('dgram');
 var require$$1$1 = require('events');
-var require$$2$1 = require('os');
+var require$$2$2 = require('os');
 var require$$0$4 = require('util');
-var require$$0$6 = require('fs');
-var require$$1$2 = require('path');
+var require$$1$2 = require('fs');
+var require$$1$3 = require('path');
 var require$$7$1 = require('http');
 var require$$8 = require('url');
-var require$$1$3 = require('string_decoder');
+var require$$1$4 = require('string_decoder');
 var require$$4$1 = require('timers');
-var require$$1$4 = require('assert');
-var require$$1$5 = require('tty');
+var require$$1$5 = require('assert');
+var require$$0$6 = require('tty');
+var require$$4$2 = require('net');
+var require$$1$6 = require('stream');
+var require$$3$3 = require('zlib');
 var require$$0$7 = require('buffer');
-var require$$4$2 = require('node:zlib');
-var require$$1$7 = require('node:events');
-var require$$8$1 = require('node:path');
-var require$$2$2 = require('node:fs');
-var require$$3$3 = require('node:http');
+var require$$8$1 = require('querystring');
 var require$$0$8 = require('crypto');
-var require$$6$1 = require('node:querystring');
-var require$$7$2 = require('node:buffer');
-var require$$0$9 = require('node:diagnostics_channel');
-var require$$1$6 = require('node:net');
-var require$$13 = require('stream');
 var commonjsGlobal = typeof globalThis !== 'undefined' ? globalThis : typeof window !== 'undefined' ? window : typeof global !== 'undefined' ? global : typeof self !== 'undefined' ? self : {};
 function getDefaultExportFromCjs(x) {
   return x && x.__esModule && Object.prototype.hasOwnProperty.call(x, 'default') ? x['default'] : x;
@@ -94,18 +64,18 @@ var peerDial$1 = {};
 // Unique ID creation requires a high quality random # generator. In the browser we therefore
 // require the crypto API and do not support built-in fallback to lower quality random number
 // generators (like Math.random()).
-var getRandomValues;
+var getRandomValues$1;
 var rnds8$1 = new Uint8Array(16);
 function rng$1() {
   // lazy load so that environments that need to polyfill have a chance to do so
-  if (!getRandomValues) {
+  if (!getRandomValues$1) {
     // getRandomValues needs to be invoked in a context where "this" is a Crypto implementation.
-    getRandomValues = typeof crypto !== 'undefined' && crypto.getRandomValues && crypto.getRandomValues.bind(crypto);
-    if (!getRandomValues) {
+    getRandomValues$1 = typeof crypto !== 'undefined' && crypto.getRandomValues && crypto.getRandomValues.bind(crypto);
+    if (!getRandomValues$1) {
       throw new Error('crypto.getRandomValues() not supported. See https://github.com/uuidjs/uuid#getrandomvalues-not-supported');
     }
   }
-  return getRandomValues(rnds8$1);
+  return getRandomValues$1(rnds8$1);
 }
 var REGEX$1 = /^(?:[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}|00000000-0000-0000-0000-000000000000)$/i;
 function validate$1(uuid) {
@@ -498,13 +468,13 @@ function md5ii$1(a, b, c, d, x, s, t) {
   return md5cmn$1(c ^ (b | ~d), a, b, x, s, t);
 }
 var v3$1 = v35$1('v3', 0x30, md5$1);
-var randomUUID = typeof crypto !== 'undefined' && crypto.randomUUID && crypto.randomUUID.bind(crypto);
-var native = {
-  randomUUID: randomUUID
+var randomUUID$1 = typeof crypto !== 'undefined' && crypto.randomUUID && crypto.randomUUID.bind(crypto);
+var native$1 = {
+  randomUUID: randomUUID$1
 };
 function v4$1(options, buf, offset) {
-  if (native.randomUUID && !buf && !options) {
-    return native.randomUUID();
+  if (native$1.randomUUID && !buf && !options) {
+    return native$1.randomUUID();
   }
   options = options || {};
   var rnds = options.random || (options.rng || rng$1)(); // Per 4.4, set bits for version and `clock_seq_hi_and_reserved`
@@ -605,7 +575,7 @@ function version$2(uuid) {
   }
   return parseInt(uuid.slice(14, 15), 16);
 }
-var esmBrowser = /*#__PURE__*/Object.freeze({
+var esmBrowser$1 = /*#__PURE__*/Object.freeze({
   __proto__: null,
   NIL: nil$1,
   parse: parse$2,
@@ -617,7 +587,7 @@ var esmBrowser = /*#__PURE__*/Object.freeze({
   validate: validate$1,
   version: version$2
 });
-var require$$0$3 = /*@__PURE__*/getAugmentedNamespace(esmBrowser);
+var require$$0$3 = /*@__PURE__*/getAugmentedNamespace(esmBrowser$1);
 var peerSsdp$1 = {};
 
 /*******************************************************************************
@@ -649,7 +619,7 @@ function requirePeerSsdp$1() {
   hasRequiredPeerSsdp$1 = 1;
   var dgram = require$$0$5;
   var events = require$$1$1;
-  var os = require$$2$1;
+  var os = require$$2$2;
   var util = require$$0$4;
   var SSDP_ADDRESS = "239.255.255.250";
   var SSDP_PORT = 1900;
@@ -1022,7 +992,7 @@ function requirePeerSsdp() {
   return peerSsdp;
 }
 var ejs = {};
-var utils$3 = {};
+var utils$2 = {};
 
 /*
  * EJS Embedded JavaScript templates
@@ -1042,10 +1012,10 @@ var utils$3 = {};
  *
 */
 
-var hasRequiredUtils$3;
-function requireUtils$3() {
-  if (hasRequiredUtils$3) return utils$3;
-  hasRequiredUtils$3 = 1;
+var hasRequiredUtils$2;
+function requireUtils$2() {
+  if (hasRequiredUtils$2) return utils$2;
+  hasRequiredUtils$2 = 1;
   (function (exports) {
     var regExpChars = /[|\\{}()[\]^$+*?.]/g;
     var hasOwnProperty = Object.prototype.hasOwnProperty;
@@ -1261,8 +1231,8 @@ function requireUtils$3() {
       }
       return o;
     };
-  })(utils$3);
-  return utils$3;
+  })(utils$2);
+  return utils$2;
 }
 var version$1 = "3.1.10";
 var require$$3$2 = {
@@ -1318,9 +1288,9 @@ function requireEjs() {
      * @public
      */
 
-    var fs = require$$0$6;
-    var path = require$$1$2;
-    var utils = requireUtils$3();
+    var fs = require$$1$2;
+    var path = require$$1$3;
+    var utils = requireUtils$2();
     var scopeOptionWarned = false;
     /** @type {string} */
     var _VERSION_STRING = require$$3$2.version;
@@ -6600,7 +6570,7 @@ function requireSax() {
       SAXStream.prototype.write = function (data) {
         if (typeof Buffer === 'function' && typeof Buffer.isBuffer === 'function' && Buffer.isBuffer(data)) {
           if (!this._decoder) {
-            var SD = require$$1$3.StringDecoder;
+            var SD = require$$1$4.StringDecoder;
             this._decoder = new SD('utf8');
           }
           data = this._decoder.write(data);
@@ -8876,7 +8846,7 @@ function requireGate() {
   hasRequiredGate = 1;
   gate.create = create;
   var util = require$$0$4;
-  var assert = require$$1$4;
+  var assert = require$$1$5;
   var noop = function noop() {};
   function create(options) {
     return new Gate(options);
@@ -9034,9 +9004,9 @@ function requirePeerDial$1() {
   hasRequiredPeerDial$1 = 1;
   var uuid = require$$0$3;
   var ssdp = requirePeerSsdp();
-  var fs = require$$0$6;
+  var fs = require$$1$2;
   var ejs = requireEjs();
-  var os = require$$2$1;
+  var os = require$$2$2;
   var util = require$$0$4;
   var events = require$$1$1;
   var http = require$$7$1;
@@ -9576,996 +9546,6 @@ var express$1 = {
 var bodyParser = {
   exports: {}
 };
-var src = {
-  exports: {}
-};
-var browser = {
-  exports: {}
-};
-
-/**
- * Helpers.
- */
-
-var ms;
-var hasRequiredMs;
-function requireMs() {
-  if (hasRequiredMs) return ms;
-  hasRequiredMs = 1;
-  var s = 1000;
-  var m = s * 60;
-  var h = m * 60;
-  var d = h * 24;
-  var w = d * 7;
-  var y = d * 365.25;
-
-  /**
-   * Parse or format the given `val`.
-   *
-   * Options:
-   *
-   *  - `long` verbose formatting [false]
-   *
-   * @param {String|Number} val
-   * @param {Object} [options]
-   * @throws {Error} throw an error if val is not a non-empty string or a number
-   * @return {String|Number}
-   * @api public
-   */
-
-  ms = function ms(val, options) {
-    options = options || {};
-    var type = _typeof(val);
-    if (type === 'string' && val.length > 0) {
-      return parse(val);
-    } else if (type === 'number' && isFinite(val)) {
-      return options.long ? fmtLong(val) : fmtShort(val);
-    }
-    throw new Error('val is not a non-empty string or a valid number. val=' + JSON.stringify(val));
-  };
-
-  /**
-   * Parse the given `str` and return milliseconds.
-   *
-   * @param {String} str
-   * @return {Number}
-   * @api private
-   */
-
-  function parse(str) {
-    str = String(str);
-    if (str.length > 100) {
-      return;
-    }
-    var match = /^(-?(?:\d+)?\.?\d+) *(milliseconds?|msecs?|ms|seconds?|secs?|s|minutes?|mins?|m|hours?|hrs?|h|days?|d|weeks?|w|years?|yrs?|y)?$/i.exec(str);
-    if (!match) {
-      return;
-    }
-    var n = parseFloat(match[1]);
-    var type = (match[2] || 'ms').toLowerCase();
-    switch (type) {
-      case 'years':
-      case 'year':
-      case 'yrs':
-      case 'yr':
-      case 'y':
-        return n * y;
-      case 'weeks':
-      case 'week':
-      case 'w':
-        return n * w;
-      case 'days':
-      case 'day':
-      case 'd':
-        return n * d;
-      case 'hours':
-      case 'hour':
-      case 'hrs':
-      case 'hr':
-      case 'h':
-        return n * h;
-      case 'minutes':
-      case 'minute':
-      case 'mins':
-      case 'min':
-      case 'm':
-        return n * m;
-      case 'seconds':
-      case 'second':
-      case 'secs':
-      case 'sec':
-      case 's':
-        return n * s;
-      case 'milliseconds':
-      case 'millisecond':
-      case 'msecs':
-      case 'msec':
-      case 'ms':
-        return n;
-      default:
-        return undefined;
-    }
-  }
-
-  /**
-   * Short format for `ms`.
-   *
-   * @param {Number} ms
-   * @return {String}
-   * @api private
-   */
-
-  function fmtShort(ms) {
-    var msAbs = Math.abs(ms);
-    if (msAbs >= d) {
-      return Math.round(ms / d) + 'd';
-    }
-    if (msAbs >= h) {
-      return Math.round(ms / h) + 'h';
-    }
-    if (msAbs >= m) {
-      return Math.round(ms / m) + 'm';
-    }
-    if (msAbs >= s) {
-      return Math.round(ms / s) + 's';
-    }
-    return ms + 'ms';
-  }
-
-  /**
-   * Long format for `ms`.
-   *
-   * @param {Number} ms
-   * @return {String}
-   * @api private
-   */
-
-  function fmtLong(ms) {
-    var msAbs = Math.abs(ms);
-    if (msAbs >= d) {
-      return plural(ms, msAbs, d, 'day');
-    }
-    if (msAbs >= h) {
-      return plural(ms, msAbs, h, 'hour');
-    }
-    if (msAbs >= m) {
-      return plural(ms, msAbs, m, 'minute');
-    }
-    if (msAbs >= s) {
-      return plural(ms, msAbs, s, 'second');
-    }
-    return ms + ' ms';
-  }
-
-  /**
-   * Pluralization helper.
-   */
-
-  function plural(ms, msAbs, n, name) {
-    var isPlural = msAbs >= n * 1.5;
-    return Math.round(ms / n) + ' ' + name + (isPlural ? 's' : '');
-  }
-  return ms;
-}
-var common;
-var hasRequiredCommon;
-function requireCommon() {
-  if (hasRequiredCommon) return common;
-  hasRequiredCommon = 1;
-  /**
-   * This is the common logic for both the Node.js and web browser
-   * implementations of `debug()`.
-   */
-
-  function setup(env) {
-    createDebug.debug = createDebug;
-    createDebug.default = createDebug;
-    createDebug.coerce = coerce;
-    createDebug.disable = disable;
-    createDebug.enable = enable;
-    createDebug.enabled = enabled;
-    createDebug.humanize = requireMs();
-    createDebug.destroy = destroy;
-    Object.keys(env).forEach(function (key) {
-      createDebug[key] = env[key];
-    });
-
-    /**
-    * The currently active debug mode names, and names to skip.
-    */
-
-    createDebug.names = [];
-    createDebug.skips = [];
-
-    /**
-    * Map of special "%n" handling functions, for the debug "format" argument.
-    *
-    * Valid key names are a single, lower or upper-case letter, i.e. "n" and "N".
-    */
-    createDebug.formatters = {};
-
-    /**
-    * Selects a color for a debug namespace
-    * @param {String} namespace The namespace string for the debug instance to be colored
-    * @return {Number|String} An ANSI color code for the given namespace
-    * @api private
-    */
-    function selectColor(namespace) {
-      var hash = 0;
-      for (var _i1 = 0; _i1 < namespace.length; _i1++) {
-        hash = (hash << 5) - hash + namespace.charCodeAt(_i1);
-        hash |= 0; // Convert to 32bit integer
-      }
-      return createDebug.colors[Math.abs(hash) % createDebug.colors.length];
-    }
-    createDebug.selectColor = selectColor;
-
-    /**
-    * Create a debugger with the given `namespace`.
-    *
-    * @param {String} namespace
-    * @return {Function}
-    * @api public
-    */
-    function createDebug(namespace) {
-      var prevTime;
-      var enableOverride = null;
-      var namespacesCache;
-      var enabledCache;
-      function debug() {
-        for (var _len = arguments.length, args = new Array(_len), _key = 0; _key < _len; _key++) {
-          args[_key] = arguments[_key];
-        }
-        // Disabled?
-        if (!debug.enabled) {
-          return;
-        }
-        var self = debug;
-
-        // Set `diff` timestamp
-        var curr = Number(new Date());
-        var ms = curr - (prevTime || curr);
-        self.diff = ms;
-        self.prev = prevTime;
-        self.curr = curr;
-        prevTime = curr;
-        args[0] = createDebug.coerce(args[0]);
-        if (typeof args[0] !== 'string') {
-          // Anything else let's inspect with %O
-          args.unshift('%O');
-        }
-
-        // Apply any `formatters` transformations
-        var index = 0;
-        args[0] = args[0].replace(/%([a-zA-Z%])/g, function (match, format) {
-          // If we encounter an escaped % then don't increase the array index
-          if (match === '%%') {
-            return '%';
-          }
-          index++;
-          var formatter = createDebug.formatters[format];
-          if (typeof formatter === 'function') {
-            var val = args[index];
-            match = formatter.call(self, val);
-
-            // Now we need to remove `args[index]` since it's inlined in the `format`
-            args.splice(index, 1);
-            index--;
-          }
-          return match;
-        });
-
-        // Apply env-specific formatting (colors, etc.)
-        createDebug.formatArgs.call(self, args);
-        var logFn = self.log || createDebug.log;
-        logFn.apply(self, args);
-      }
-      debug.namespace = namespace;
-      debug.useColors = createDebug.useColors();
-      debug.color = createDebug.selectColor(namespace);
-      debug.extend = extend;
-      debug.destroy = createDebug.destroy; // XXX Temporary. Will be removed in the next major release.
-
-      Object.defineProperty(debug, 'enabled', {
-        enumerable: true,
-        configurable: false,
-        get: function get() {
-          if (enableOverride !== null) {
-            return enableOverride;
-          }
-          if (namespacesCache !== createDebug.namespaces) {
-            namespacesCache = createDebug.namespaces;
-            enabledCache = createDebug.enabled(namespace);
-          }
-          return enabledCache;
-        },
-        set: function set(v) {
-          enableOverride = v;
-        }
-      });
-
-      // Env-specific initialization logic for debug instances
-      if (typeof createDebug.init === 'function') {
-        createDebug.init(debug);
-      }
-      return debug;
-    }
-    function extend(namespace, delimiter) {
-      var newDebug = createDebug(this.namespace + (typeof delimiter === 'undefined' ? ':' : delimiter) + namespace);
-      newDebug.log = this.log;
-      return newDebug;
-    }
-
-    /**
-    * Enables a debug mode by namespaces. This can include modes
-    * separated by a colon and wildcards.
-    *
-    * @param {String} namespaces
-    * @api public
-    */
-    function enable(namespaces) {
-      createDebug.save(namespaces);
-      createDebug.namespaces = namespaces;
-      createDebug.names = [];
-      createDebug.skips = [];
-      var split = (typeof namespaces === 'string' ? namespaces : '').trim().replace(/\s+/g, ',').split(',').filter(Boolean);
-      var _iterator = _createForOfIteratorHelper(split),
-        _step;
-      try {
-        for (_iterator.s(); !(_step = _iterator.n()).done;) {
-          var ns = _step.value;
-          if (ns[0] === '-') {
-            createDebug.skips.push(ns.slice(1));
-          } else {
-            createDebug.names.push(ns);
-          }
-        }
-      } catch (err) {
-        _iterator.e(err);
-      } finally {
-        _iterator.f();
-      }
-    }
-
-    /**
-     * Checks if the given string matches a namespace template, honoring
-     * asterisks as wildcards.
-     *
-     * @param {String} search
-     * @param {String} template
-     * @return {Boolean}
-     */
-    function matchesTemplate(search, template) {
-      var searchIndex = 0;
-      var templateIndex = 0;
-      var starIndex = -1;
-      var matchIndex = 0;
-      while (searchIndex < search.length) {
-        if (templateIndex < template.length && (template[templateIndex] === search[searchIndex] || template[templateIndex] === '*')) {
-          // Match character or proceed with wildcard
-          if (template[templateIndex] === '*') {
-            starIndex = templateIndex;
-            matchIndex = searchIndex;
-            templateIndex++; // Skip the '*'
-          } else {
-            searchIndex++;
-            templateIndex++;
-          }
-        } else if (starIndex !== -1) {
-          // eslint-disable-line no-negated-condition
-          // Backtrack to the last '*' and try to match more characters
-          templateIndex = starIndex + 1;
-          matchIndex++;
-          searchIndex = matchIndex;
-        } else {
-          return false; // No match
-        }
-      }
-
-      // Handle trailing '*' in template
-      while (templateIndex < template.length && template[templateIndex] === '*') {
-        templateIndex++;
-      }
-      return templateIndex === template.length;
-    }
-
-    /**
-    * Disable debug output.
-    *
-    * @return {String} namespaces
-    * @api public
-    */
-    function disable() {
-      var namespaces = [].concat(_toConsumableArray(createDebug.names), _toConsumableArray(createDebug.skips.map(function (namespace) {
-        return '-' + namespace;
-      }))).join(',');
-      createDebug.enable('');
-      return namespaces;
-    }
-
-    /**
-    * Returns true if the given mode name is enabled, false otherwise.
-    *
-    * @param {String} name
-    * @return {Boolean}
-    * @api public
-    */
-    function enabled(name) {
-      var _iterator2 = _createForOfIteratorHelper(createDebug.skips),
-        _step2;
-      try {
-        for (_iterator2.s(); !(_step2 = _iterator2.n()).done;) {
-          var skip = _step2.value;
-          if (matchesTemplate(name, skip)) {
-            return false;
-          }
-        }
-      } catch (err) {
-        _iterator2.e(err);
-      } finally {
-        _iterator2.f();
-      }
-      var _iterator3 = _createForOfIteratorHelper(createDebug.names),
-        _step3;
-      try {
-        for (_iterator3.s(); !(_step3 = _iterator3.n()).done;) {
-          var ns = _step3.value;
-          if (matchesTemplate(name, ns)) {
-            return true;
-          }
-        }
-      } catch (err) {
-        _iterator3.e(err);
-      } finally {
-        _iterator3.f();
-      }
-      return false;
-    }
-
-    /**
-    * Coerce `val`.
-    *
-    * @param {Mixed} val
-    * @return {Mixed}
-    * @api private
-    */
-    function coerce(val) {
-      if (val instanceof Error) {
-        return val.stack || val.message;
-      }
-      return val;
-    }
-
-    /**
-    * XXX DO NOT USE. This is a temporary stub function.
-    * XXX It WILL be removed in the next major release.
-    */
-    function destroy() {
-      console.warn('Instance method `debug.destroy()` is deprecated and no longer does anything. It will be removed in the next major version of `debug`.');
-    }
-    createDebug.enable(createDebug.load());
-    return createDebug;
-  }
-  common = setup;
-  return common;
-}
-
-/* eslint-env browser */
-
-var hasRequiredBrowser;
-function requireBrowser() {
-  if (hasRequiredBrowser) return browser.exports;
-  hasRequiredBrowser = 1;
-  (function (module, exports) {
-    /**
-     * This is the web browser implementation of `debug()`.
-     */
-
-    exports.formatArgs = formatArgs;
-    exports.save = save;
-    exports.load = load;
-    exports.useColors = useColors;
-    exports.storage = localstorage();
-    exports.destroy = function () {
-      var warned = false;
-      return function () {
-        if (!warned) {
-          warned = true;
-          console.warn('Instance method `debug.destroy()` is deprecated and no longer does anything. It will be removed in the next major version of `debug`.');
-        }
-      };
-    }();
-
-    /**
-     * Colors.
-     */
-
-    exports.colors = ['#0000CC', '#0000FF', '#0033CC', '#0033FF', '#0066CC', '#0066FF', '#0099CC', '#0099FF', '#00CC00', '#00CC33', '#00CC66', '#00CC99', '#00CCCC', '#00CCFF', '#3300CC', '#3300FF', '#3333CC', '#3333FF', '#3366CC', '#3366FF', '#3399CC', '#3399FF', '#33CC00', '#33CC33', '#33CC66', '#33CC99', '#33CCCC', '#33CCFF', '#6600CC', '#6600FF', '#6633CC', '#6633FF', '#66CC00', '#66CC33', '#9900CC', '#9900FF', '#9933CC', '#9933FF', '#99CC00', '#99CC33', '#CC0000', '#CC0033', '#CC0066', '#CC0099', '#CC00CC', '#CC00FF', '#CC3300', '#CC3333', '#CC3366', '#CC3399', '#CC33CC', '#CC33FF', '#CC6600', '#CC6633', '#CC9900', '#CC9933', '#CCCC00', '#CCCC33', '#FF0000', '#FF0033', '#FF0066', '#FF0099', '#FF00CC', '#FF00FF', '#FF3300', '#FF3333', '#FF3366', '#FF3399', '#FF33CC', '#FF33FF', '#FF6600', '#FF6633', '#FF9900', '#FF9933', '#FFCC00', '#FFCC33'];
-
-    /**
-     * Currently only WebKit-based Web Inspectors, Firefox >= v31,
-     * and the Firebug extension (any Firefox version) are known
-     * to support "%c" CSS customizations.
-     *
-     * TODO: add a `localStorage` variable to explicitly enable/disable colors
-     */
-
-    // eslint-disable-next-line complexity
-    function useColors() {
-      // NB: In an Electron preload script, document will be defined but not fully
-      // initialized. Since we know we're in Chrome, we'll just detect this case
-      // explicitly
-      if (typeof window !== 'undefined' && window.process && (window.process.type === 'renderer' || window.process.__nwjs)) {
-        return true;
-      }
-
-      // Internet Explorer and Edge do not support colors.
-      if (typeof navigator !== 'undefined' && navigator.userAgent && navigator.userAgent.toLowerCase().match(/(edge|trident)\/(\d+)/)) {
-        return false;
-      }
-      var m;
-
-      // Is webkit? http://stackoverflow.com/a/16459606/376773
-      // document is undefined in react-native: https://github.com/facebook/react-native/pull/1632
-      // eslint-disable-next-line no-return-assign
-      return typeof document !== 'undefined' && document.documentElement && document.documentElement.style && document.documentElement.style.WebkitAppearance ||
-      // Is firebug? http://stackoverflow.com/a/398120/376773
-      typeof window !== 'undefined' && window.console && (window.console.firebug || window.console.exception && window.console.table) ||
-      // Is firefox >= v31?
-      // https://developer.mozilla.org/en-US/docs/Tools/Web_Console#Styling_messages
-      typeof navigator !== 'undefined' && navigator.userAgent && (m = navigator.userAgent.toLowerCase().match(/firefox\/(\d+)/)) && parseInt(m[1], 10) >= 31 ||
-      // Double check webkit in userAgent just in case we are in a worker
-      typeof navigator !== 'undefined' && navigator.userAgent && navigator.userAgent.toLowerCase().match(/applewebkit\/(\d+)/);
-    }
-
-    /**
-     * Colorize log arguments if enabled.
-     *
-     * @api public
-     */
-
-    function formatArgs(args) {
-      args[0] = (this.useColors ? '%c' : '') + this.namespace + (this.useColors ? ' %c' : ' ') + args[0] + (this.useColors ? '%c ' : ' ') + '+' + module.exports.humanize(this.diff);
-      if (!this.useColors) {
-        return;
-      }
-      var c = 'color: ' + this.color;
-      args.splice(1, 0, c, 'color: inherit');
-
-      // The final "%c" is somewhat tricky, because there could be other
-      // arguments passed either before or after the %c, so we need to
-      // figure out the correct index to insert the CSS into
-      var index = 0;
-      var lastC = 0;
-      args[0].replace(/%[a-zA-Z%]/g, function (match) {
-        if (match === '%%') {
-          return;
-        }
-        index++;
-        if (match === '%c') {
-          // We only are interested in the *last* %c
-          // (the user may have provided their own)
-          lastC = index;
-        }
-      });
-      args.splice(lastC, 0, c);
-    }
-
-    /**
-     * Invokes `console.debug()` when available.
-     * No-op when `console.debug` is not a "function".
-     * If `console.debug` is not available, falls back
-     * to `console.log`.
-     *
-     * @api public
-     */
-    exports.log = console.debug || console.log || function () {};
-
-    /**
-     * Save `namespaces`.
-     *
-     * @param {String} namespaces
-     * @api private
-     */
-    function save(namespaces) {
-      try {
-        if (namespaces) {
-          exports.storage.setItem('debug', namespaces);
-        } else {
-          exports.storage.removeItem('debug');
-        }
-      } catch (error) {
-        // Swallow
-        // XXX (@Qix-) should we be logging these?
-      }
-    }
-
-    /**
-     * Load `namespaces`.
-     *
-     * @return {String} returns the previously persisted debug modes
-     * @api private
-     */
-    function load() {
-      var r;
-      try {
-        r = exports.storage.getItem('debug') || exports.storage.getItem('DEBUG');
-      } catch (error) {
-        // Swallow
-        // XXX (@Qix-) should we be logging these?
-      }
-
-      // If debug isn't set in LS, and we're in Electron, try to load $DEBUG
-      if (!r && typeof process !== 'undefined' && 'env' in process) {
-        r = process.env.DEBUG;
-      }
-      return r;
-    }
-
-    /**
-     * Localstorage attempts to return the localstorage.
-     *
-     * This is necessary because safari throws
-     * when a user disables cookies/localstorage
-     * and you attempt to access it.
-     *
-     * @return {LocalStorage}
-     * @api private
-     */
-
-    function localstorage() {
-      try {
-        // TVMLKit (Apple TV JS Runtime) does not have a window object, just localStorage in the global context
-        // The Browser also has localStorage in the global context.
-        return localStorage;
-      } catch (error) {
-        // Swallow
-        // XXX (@Qix-) should we be logging these?
-      }
-    }
-    module.exports = requireCommon()(exports);
-    var formatters = module.exports.formatters;
-
-    /**
-     * Map %j to `JSON.stringify()`, since no Web Inspectors do that by default.
-     */
-
-    formatters.j = function (v) {
-      try {
-        return JSON.stringify(v);
-      } catch (error) {
-        return '[UnexpectedJSONParseError]: ' + error.message;
-      }
-    };
-  })(browser, browser.exports);
-  return browser.exports;
-}
-var node = {
-  exports: {}
-};
-var hasFlag;
-var hasRequiredHasFlag;
-function requireHasFlag() {
-  if (hasRequiredHasFlag) return hasFlag;
-  hasRequiredHasFlag = 1;
-  hasFlag = function hasFlag(flag) {
-    var argv = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : process.argv;
-    var prefix = flag.startsWith('-') ? '' : flag.length === 1 ? '-' : '--';
-    var position = argv.indexOf(prefix + flag);
-    var terminatorPosition = argv.indexOf('--');
-    return position !== -1 && (terminatorPosition === -1 || position < terminatorPosition);
-  };
-  return hasFlag;
-}
-var supportsColor_1;
-var hasRequiredSupportsColor;
-function requireSupportsColor() {
-  if (hasRequiredSupportsColor) return supportsColor_1;
-  hasRequiredSupportsColor = 1;
-  var os = require$$2$1;
-  var tty = require$$1$5;
-  var hasFlag = requireHasFlag();
-  var _process = process,
-    env = _process.env;
-  var forceColor;
-  if (hasFlag('no-color') || hasFlag('no-colors') || hasFlag('color=false') || hasFlag('color=never')) {
-    forceColor = 0;
-  } else if (hasFlag('color') || hasFlag('colors') || hasFlag('color=true') || hasFlag('color=always')) {
-    forceColor = 1;
-  }
-  if ('FORCE_COLOR' in env) {
-    if (env.FORCE_COLOR === 'true') {
-      forceColor = 1;
-    } else if (env.FORCE_COLOR === 'false') {
-      forceColor = 0;
-    } else {
-      forceColor = env.FORCE_COLOR.length === 0 ? 1 : Math.min(parseInt(env.FORCE_COLOR, 10), 3);
-    }
-  }
-  function translateLevel(level) {
-    if (level === 0) {
-      return false;
-    }
-    return {
-      level: level,
-      hasBasic: true,
-      has256: level >= 2,
-      has16m: level >= 3
-    };
-  }
-  function supportsColor(haveStream, streamIsTTY) {
-    if (forceColor === 0) {
-      return 0;
-    }
-    if (hasFlag('color=16m') || hasFlag('color=full') || hasFlag('color=truecolor')) {
-      return 3;
-    }
-    if (hasFlag('color=256')) {
-      return 2;
-    }
-    if (haveStream && !streamIsTTY && forceColor === undefined) {
-      return 0;
-    }
-    var min = forceColor || 0;
-    if (env.TERM === 'dumb') {
-      return min;
-    }
-    if (process.platform === 'win32') {
-      // Windows 10 build 10586 is the first Windows release that supports 256 colors.
-      // Windows 10 build 14931 is the first release that supports 16m/TrueColor.
-      var osRelease = os.release().split('.');
-      if (Number(osRelease[0]) >= 10 && Number(osRelease[2]) >= 10586) {
-        return Number(osRelease[2]) >= 14931 ? 3 : 2;
-      }
-      return 1;
-    }
-    if ('CI' in env) {
-      if (['TRAVIS', 'CIRCLECI', 'APPVEYOR', 'GITLAB_CI', 'GITHUB_ACTIONS', 'BUILDKITE'].some(function (sign) {
-        return sign in env;
-      }) || env.CI_NAME === 'codeship') {
-        return 1;
-      }
-      return min;
-    }
-    if ('TEAMCITY_VERSION' in env) {
-      return /^(9\.(0*[1-9]\d*)\.|\d{2,}\.)/.test(env.TEAMCITY_VERSION) ? 1 : 0;
-    }
-    if (env.COLORTERM === 'truecolor') {
-      return 3;
-    }
-    if ('TERM_PROGRAM' in env) {
-      var _version = parseInt((env.TERM_PROGRAM_VERSION || '').split('.')[0], 10);
-      switch (env.TERM_PROGRAM) {
-        case 'iTerm.app':
-          return _version >= 3 ? 3 : 2;
-        case 'Apple_Terminal':
-          return 2;
-        // No default
-      }
-    }
-    if (/-256(color)?$/i.test(env.TERM)) {
-      return 2;
-    }
-    if (/^screen|^xterm|^vt100|^vt220|^rxvt|color|ansi|cygwin|linux/i.test(env.TERM)) {
-      return 1;
-    }
-    if ('COLORTERM' in env) {
-      return 1;
-    }
-    return min;
-  }
-  function getSupportLevel(stream) {
-    var level = supportsColor(stream, stream && stream.isTTY);
-    return translateLevel(level);
-  }
-  supportsColor_1 = {
-    supportsColor: getSupportLevel,
-    stdout: translateLevel(supportsColor(true, tty.isatty(1))),
-    stderr: translateLevel(supportsColor(true, tty.isatty(2)))
-  };
-  return supportsColor_1;
-}
-
-/**
- * Module dependencies.
- */
-
-var hasRequiredNode;
-function requireNode() {
-  if (hasRequiredNode) return node.exports;
-  hasRequiredNode = 1;
-  (function (module, exports) {
-    var tty = require$$1$5;
-    var util = require$$0$4;
-
-    /**
-     * This is the Node.js implementation of `debug()`.
-     */
-
-    exports.init = init;
-    exports.log = log;
-    exports.formatArgs = formatArgs;
-    exports.save = save;
-    exports.load = load;
-    exports.useColors = useColors;
-    exports.destroy = util.deprecate(function () {}, 'Instance method `debug.destroy()` is deprecated and no longer does anything. It will be removed in the next major version of `debug`.');
-
-    /**
-     * Colors.
-     */
-
-    exports.colors = [6, 2, 3, 4, 5, 1];
-    try {
-      // Optional dependency (as in, doesn't need to be installed, NOT like optionalDependencies in package.json)
-      // eslint-disable-next-line import/no-extraneous-dependencies
-      var supportsColor = requireSupportsColor();
-      if (supportsColor && (supportsColor.stderr || supportsColor).level >= 2) {
-        exports.colors = [20, 21, 26, 27, 32, 33, 38, 39, 40, 41, 42, 43, 44, 45, 56, 57, 62, 63, 68, 69, 74, 75, 76, 77, 78, 79, 80, 81, 92, 93, 98, 99, 112, 113, 128, 129, 134, 135, 148, 149, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 178, 179, 184, 185, 196, 197, 198, 199, 200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 214, 215, 220, 221];
-      }
-    } catch (error) {
-      // Swallow - we only care if `supports-color` is available; it doesn't have to be.
-    }
-
-    /**
-     * Build up the default `inspectOpts` object from the environment variables.
-     *
-     *   $ DEBUG_COLORS=no DEBUG_DEPTH=10 DEBUG_SHOW_HIDDEN=enabled node script.js
-     */
-
-    exports.inspectOpts = Object.keys(process.env).filter(function (key) {
-      return /^debug_/i.test(key);
-    }).reduce(function (obj, key) {
-      // Camel-case
-      var prop = key.substring(6).toLowerCase().replace(/_([a-z])/g, function (_, k) {
-        return k.toUpperCase();
-      });
-
-      // Coerce string value into JS value
-      var val = process.env[key];
-      if (/^(yes|on|true|enabled)$/i.test(val)) {
-        val = true;
-      } else if (/^(no|off|false|disabled)$/i.test(val)) {
-        val = false;
-      } else if (val === 'null') {
-        val = null;
-      } else {
-        val = Number(val);
-      }
-      obj[prop] = val;
-      return obj;
-    }, {});
-
-    /**
-     * Is stdout a TTY? Colored output is enabled when `true`.
-     */
-
-    function useColors() {
-      return 'colors' in exports.inspectOpts ? Boolean(exports.inspectOpts.colors) : tty.isatty(process.stderr.fd);
-    }
-
-    /**
-     * Adds ANSI color escape codes if enabled.
-     *
-     * @api public
-     */
-
-    function formatArgs(args) {
-      var name = this.namespace,
-        useColors = this.useColors;
-      if (useColors) {
-        var c = this.color;
-        var colorCode = "\x1B[3" + (c < 8 ? c : '8;5;' + c);
-        var prefix = "  ".concat(colorCode, ";1m").concat(name, " \x1B[0m");
-        args[0] = prefix + args[0].split('\n').join('\n' + prefix);
-        args.push(colorCode + 'm+' + module.exports.humanize(this.diff) + "\x1B[0m");
-      } else {
-        args[0] = getDate() + name + ' ' + args[0];
-      }
-    }
-    function getDate() {
-      if (exports.inspectOpts.hideDate) {
-        return '';
-      }
-      return new Date().toISOString() + ' ';
-    }
-
-    /**
-     * Invokes `util.formatWithOptions()` with the specified arguments and writes to stderr.
-     */
-
-    function log() {
-      for (var _len2 = arguments.length, args = new Array(_len2), _key2 = 0; _key2 < _len2; _key2++) {
-        args[_key2] = arguments[_key2];
-      }
-      return process.stderr.write(_callSpread(util.formatWithOptions, util, [exports.inspectOpts].concat(args)) + '\n');
-    }
-
-    /**
-     * Save `namespaces`.
-     *
-     * @param {String} namespaces
-     * @api private
-     */
-    function save(namespaces) {
-      if (namespaces) {
-        process.env.DEBUG = namespaces;
-      } else {
-        // If you set a process.env field to null or undefined, it gets cast to the
-        // string 'null' or 'undefined'. Just delete instead.
-        delete process.env.DEBUG;
-      }
-    }
-
-    /**
-     * Load `namespaces`.
-     *
-     * @return {String} returns the previously persisted debug modes
-     * @api private
-     */
-
-    function load() {
-      return process.env.DEBUG;
-    }
-
-    /**
-     * Init logic for `debug` instances.
-     *
-     * Create a new `inspectOpts` object in case `useColors` is set
-     * differently for a particular `debug` instance.
-     */
-
-    function init(debug) {
-      debug.inspectOpts = {};
-      var keys = Object.keys(exports.inspectOpts);
-      for (var _i10 = 0; _i10 < keys.length; _i10++) {
-        debug.inspectOpts[keys[_i10]] = exports.inspectOpts[keys[_i10]];
-      }
-    }
-    module.exports = requireCommon()(exports);
-    var formatters = module.exports.formatters;
-
-    /**
-     * Map %o to `util.inspect()`, all on a single line.
-     */
-
-    formatters.o = function (v) {
-      this.inspectOpts.colors = this.useColors;
-      return util.inspect(v, this.inspectOpts).split('\n').map(function (str) {
-        return str.trim();
-      }).join(' ');
-    };
-
-    /**
-     * Map %O to `util.inspect()`, allowing multiple lines if needed.
-     */
-
-    formatters.O = function (v) {
-      this.inspectOpts.colors = this.useColors;
-      return util.inspect(v, this.inspectOpts);
-    };
-  })(node, node.exports);
-  return node.exports;
-}
-
-/**
- * Detect Electron renderer / nwjs process, which is node, but we should
- * treat as a browser.
- */
-
-var hasRequiredSrc;
-function requireSrc() {
-  if (hasRequiredSrc) return src.exports;
-  hasRequiredSrc = 1;
-  if (typeof process === 'undefined' || process.type === 'renderer' || process.browser === true || process.__nwjs) {
-    src.exports = requireBrowser();
-  } else {
-    src.exports = requireNode();
-  }
-  return src.exports;
-}
-var httpErrors = {
-  exports: {}
-};
 
 /*!
  * depd
@@ -10582,7 +9562,7 @@ function requireDepd() {
    * Module dependencies.
    */
 
-  var relative = require$$1$2.relative;
+  var relative = require$$1$3.relative;
 
   /**
    * Module exports.
@@ -11042,6 +10022,376 @@ function requireDepd() {
   }
   return depd_1;
 }
+var bytes = {
+  exports: {}
+};
+
+/*!
+ * bytes
+ * Copyright(c) 2012-2014 TJ Holowaychuk
+ * Copyright(c) 2015 Jed Watson
+ * MIT Licensed
+ */
+
+var hasRequiredBytes;
+function requireBytes() {
+  if (hasRequiredBytes) return bytes.exports;
+  hasRequiredBytes = 1;
+
+  /**
+   * Module exports.
+   * @public
+   */
+
+  bytes.exports = bytes$1;
+  bytes.exports.format = format;
+  bytes.exports.parse = parse;
+
+  /**
+   * Module variables.
+   * @private
+   */
+
+  var formatThousandsRegExp = /\B(?=(\d{3})+(?!\d))/g;
+  var formatDecimalsRegExp = /(?:\.0*|(\.[^0]+)0+)$/;
+  var map = {
+    b: 1,
+    kb: 1 << 10,
+    mb: 1 << 20,
+    gb: 1 << 30,
+    tb: Math.pow(1024, 4),
+    pb: Math.pow(1024, 5)
+  };
+  var parseRegExp = /^((-|\+)?(\d+(?:\.\d+)?)) *(kb|mb|gb|tb|pb)$/i;
+
+  /**
+   * Convert the given value in bytes into a string or parse to string to an integer in bytes.
+   *
+   * @param {string|number} value
+   * @param {{
+   *  case: [string],
+   *  decimalPlaces: [number]
+   *  fixedDecimals: [boolean]
+   *  thousandsSeparator: [string]
+   *  unitSeparator: [string]
+   *  }} [options] bytes options.
+   *
+   * @returns {string|number|null}
+   */
+
+  function bytes$1(value, options) {
+    if (typeof value === 'string') {
+      return parse(value);
+    }
+    if (typeof value === 'number') {
+      return format(value, options);
+    }
+    return null;
+  }
+
+  /**
+   * Format the given value in bytes into a string.
+   *
+   * If the value is negative, it is kept as such. If it is a float,
+   * it is rounded.
+   *
+   * @param {number} value
+   * @param {object} [options]
+   * @param {number} [options.decimalPlaces=2]
+   * @param {number} [options.fixedDecimals=false]
+   * @param {string} [options.thousandsSeparator=]
+   * @param {string} [options.unit=]
+   * @param {string} [options.unitSeparator=]
+   *
+   * @returns {string|null}
+   * @public
+   */
+
+  function format(value, options) {
+    if (!Number.isFinite(value)) {
+      return null;
+    }
+    var mag = Math.abs(value);
+    var thousandsSeparator = options && options.thousandsSeparator || '';
+    var unitSeparator = options && options.unitSeparator || '';
+    var decimalPlaces = options && options.decimalPlaces !== undefined ? options.decimalPlaces : 2;
+    var fixedDecimals = Boolean(options && options.fixedDecimals);
+    var unit = options && options.unit || '';
+    if (!unit || !map[unit.toLowerCase()]) {
+      if (mag >= map.pb) {
+        unit = 'PB';
+      } else if (mag >= map.tb) {
+        unit = 'TB';
+      } else if (mag >= map.gb) {
+        unit = 'GB';
+      } else if (mag >= map.mb) {
+        unit = 'MB';
+      } else if (mag >= map.kb) {
+        unit = 'KB';
+      } else {
+        unit = 'B';
+      }
+    }
+    var val = value / map[unit.toLowerCase()];
+    var str = val.toFixed(decimalPlaces);
+    if (!fixedDecimals) {
+      str = str.replace(formatDecimalsRegExp, '$1');
+    }
+    if (thousandsSeparator) {
+      str = str.split('.').map(function (s, i) {
+        return i === 0 ? s.replace(formatThousandsRegExp, thousandsSeparator) : s;
+      }).join('.');
+    }
+    return str + unitSeparator + unit;
+  }
+
+  /**
+   * Parse the string value into an integer in bytes.
+   *
+   * If no unit is given, it is assumed the value is in bytes.
+   *
+   * @param {number|string} val
+   *
+   * @returns {number|null}
+   * @public
+   */
+
+  function parse(val) {
+    if (typeof val === 'number' && !isNaN(val)) {
+      return val;
+    }
+    if (typeof val !== 'string') {
+      return null;
+    }
+
+    // Test if the string passed is valid
+    var results = parseRegExp.exec(val);
+    var floatValue;
+    var unit = 'b';
+    if (!results) {
+      // Nothing could be extracted from the given string
+      floatValue = parseInt(val, 10);
+      unit = 'b';
+    } else {
+      // Retrieve the value and the unit
+      floatValue = parseFloat(results[1]);
+      unit = results[4].toLowerCase();
+    }
+    if (isNaN(floatValue)) {
+      return null;
+    }
+    return Math.floor(map[unit] * floatValue);
+  }
+  return bytes.exports;
+}
+var contentType = {};
+
+/*!
+ * content-type
+ * Copyright(c) 2015 Douglas Christopher Wilson
+ * MIT Licensed
+ */
+
+var hasRequiredContentType;
+function requireContentType() {
+  if (hasRequiredContentType) return contentType;
+  hasRequiredContentType = 1;
+
+  /**
+   * RegExp to match *( ";" parameter ) in RFC 7231 sec 3.1.1.1
+   *
+   * parameter     = token "=" ( token / quoted-string )
+   * token         = 1*tchar
+   * tchar         = "!" / "#" / "$" / "%" / "&" / "'" / "*"
+   *               / "+" / "-" / "." / "^" / "_" / "`" / "|" / "~"
+   *               / DIGIT / ALPHA
+   *               ; any VCHAR, except delimiters
+   * quoted-string = DQUOTE *( qdtext / quoted-pair ) DQUOTE
+   * qdtext        = HTAB / SP / %x21 / %x23-5B / %x5D-7E / obs-text
+   * obs-text      = %x80-FF
+   * quoted-pair   = "\" ( HTAB / SP / VCHAR / obs-text )
+   */
+  var PARAM_REGEXP = /; *([!#$%&'*+.^_`|~0-9A-Za-z-]+) *= *("(?:[\u000b\u0020\u0021\u0023-\u005b\u005d-\u007e\u0080-\u00ff]|\\[\u000b\u0020-\u00ff])*"|[!#$%&'*+.^_`|~0-9A-Za-z-]+) */g; // eslint-disable-line no-control-regex
+  var TEXT_REGEXP = /^[\u000b\u0020-\u007e\u0080-\u00ff]+$/; // eslint-disable-line no-control-regex
+  var TOKEN_REGEXP = /^[!#$%&'*+.^_`|~0-9A-Za-z-]+$/;
+
+  /**
+   * RegExp to match quoted-pair in RFC 7230 sec 3.2.6
+   *
+   * quoted-pair = "\" ( HTAB / SP / VCHAR / obs-text )
+   * obs-text    = %x80-FF
+   */
+  var QESC_REGEXP = /\\([\u000b\u0020-\u00ff])/g; // eslint-disable-line no-control-regex
+
+  /**
+   * RegExp to match chars that must be quoted-pair in RFC 7230 sec 3.2.6
+   */
+  var QUOTE_REGEXP = /([\\"])/g;
+
+  /**
+   * RegExp to match type in RFC 7231 sec 3.1.1.1
+   *
+   * media-type = type "/" subtype
+   * type       = token
+   * subtype    = token
+   */
+  var TYPE_REGEXP = /^[!#$%&'*+.^_`|~0-9A-Za-z-]+\/[!#$%&'*+.^_`|~0-9A-Za-z-]+$/;
+
+  /**
+   * Module exports.
+   * @public
+   */
+
+  contentType.format = format;
+  contentType.parse = parse;
+
+  /**
+   * Format object to media type.
+   *
+   * @param {object} obj
+   * @return {string}
+   * @public
+   */
+
+  function format(obj) {
+    if (!obj || _typeof(obj) !== 'object') {
+      throw new TypeError('argument obj is required');
+    }
+    var parameters = obj.parameters;
+    var type = obj.type;
+    if (!type || !TYPE_REGEXP.test(type)) {
+      throw new TypeError('invalid type');
+    }
+    var string = type;
+
+    // append parameters
+    if (parameters && _typeof(parameters) === 'object') {
+      var param;
+      var params = Object.keys(parameters).sort();
+      for (var i = 0; i < params.length; i++) {
+        param = params[i];
+        if (!TOKEN_REGEXP.test(param)) {
+          throw new TypeError('invalid parameter name');
+        }
+        string += '; ' + param + '=' + qstring(parameters[param]);
+      }
+    }
+    return string;
+  }
+
+  /**
+   * Parse media type to object.
+   *
+   * @param {string|object} string
+   * @return {Object}
+   * @public
+   */
+
+  function parse(string) {
+    if (!string) {
+      throw new TypeError('argument string is required');
+    }
+
+    // support req/res-like objects as argument
+    var header = _typeof(string) === 'object' ? getcontenttype(string) : string;
+    if (typeof header !== 'string') {
+      throw new TypeError('argument string is required to be a string');
+    }
+    var index = header.indexOf(';');
+    var type = index !== -1 ? header.slice(0, index).trim() : header.trim();
+    if (!TYPE_REGEXP.test(type)) {
+      throw new TypeError('invalid media type');
+    }
+    var obj = new ContentType(type.toLowerCase());
+
+    // parse parameters
+    if (index !== -1) {
+      var key;
+      var match;
+      var value;
+      PARAM_REGEXP.lastIndex = index;
+      while (match = PARAM_REGEXP.exec(header)) {
+        if (match.index !== index) {
+          throw new TypeError('invalid parameter format');
+        }
+        index += match[0].length;
+        key = match[1].toLowerCase();
+        value = match[2];
+        if (value.charCodeAt(0) === 0x22 /* " */) {
+          // remove quotes
+          value = value.slice(1, -1);
+
+          // remove escapes
+          if (value.indexOf('\\') !== -1) {
+            value = value.replace(QESC_REGEXP, '$1');
+          }
+        }
+        obj.parameters[key] = value;
+      }
+      if (index !== header.length) {
+        throw new TypeError('invalid parameter format');
+      }
+    }
+    return obj;
+  }
+
+  /**
+   * Get content-type from req/res objects.
+   *
+   * @param {object}
+   * @return {Object}
+   * @private
+   */
+
+  function getcontenttype(obj) {
+    var header;
+    if (typeof obj.getHeader === 'function') {
+      // res-like
+      header = obj.getHeader('content-type');
+    } else if (_typeof(obj.headers) === 'object') {
+      // req-like
+      header = obj.headers && obj.headers['content-type'];
+    }
+    if (typeof header !== 'string') {
+      throw new TypeError('content-type header is missing from object');
+    }
+    return header;
+  }
+
+  /**
+   * Quote a string if necessary.
+   *
+   * @param {string} val
+   * @return {string}
+   * @private
+   */
+
+  function qstring(val) {
+    var str = String(val);
+
+    // no need to quote tokens
+    if (TOKEN_REGEXP.test(str)) {
+      return str;
+    }
+    if (str.length > 0 && !TEXT_REGEXP.test(str)) {
+      throw new TypeError('invalid parameter value');
+    }
+    return '"' + str.replace(QUOTE_REGEXP, '\\$1') + '"';
+  }
+
+  /**
+   * Class to represent a content type.
+   * @private
+   */
+  function ContentType(type) {
+    this.parameters = Object.create(null);
+    this.type = type;
+  }
+  return contentType;
+}
+var httpErrors = {
+  exports: {}
+};
 var setprototypeof;
 var hasRequiredSetprototypeof;
 function requireSetprototypeof() {
@@ -11622,179 +10972,1005 @@ function requireHttpErrors() {
 
     /**
      * Get a class name from a name identifier.
-     *
-     * @param {string} name
-     * @returns {string}
      * @private
      */
 
     function toClassName(name) {
-      return name.slice(-5) === 'Error' ? name : name + 'Error';
+      return name.substr(-5) !== 'Error' ? name + 'Error' : name;
     }
   })(httpErrors);
   return httpErrors.exports;
 }
-var bytes = {
+var src = {
+  exports: {}
+};
+var browser = {
+  exports: {}
+};
+var debug = {
   exports: {}
 };
 
+/**
+ * Helpers.
+ */
+
+var ms$1;
+var hasRequiredMs$1;
+function requireMs$1() {
+  if (hasRequiredMs$1) return ms$1;
+  hasRequiredMs$1 = 1;
+  var s = 1000;
+  var m = s * 60;
+  var h = m * 60;
+  var d = h * 24;
+  var y = d * 365.25;
+
+  /**
+   * Parse or format the given `val`.
+   *
+   * Options:
+   *
+   *  - `long` verbose formatting [false]
+   *
+   * @param {String|Number} val
+   * @param {Object} [options]
+   * @throws {Error} throw an error if val is not a non-empty string or a number
+   * @return {String|Number}
+   * @api public
+   */
+
+  ms$1 = function ms$1(val, options) {
+    options = options || {};
+    var type = _typeof(val);
+    if (type === 'string' && val.length > 0) {
+      return parse(val);
+    } else if (type === 'number' && isNaN(val) === false) {
+      return options.long ? fmtLong(val) : fmtShort(val);
+    }
+    throw new Error('val is not a non-empty string or a valid number. val=' + JSON.stringify(val));
+  };
+
+  /**
+   * Parse the given `str` and return milliseconds.
+   *
+   * @param {String} str
+   * @return {Number}
+   * @api private
+   */
+
+  function parse(str) {
+    str = String(str);
+    if (str.length > 100) {
+      return;
+    }
+    var match = /^((?:\d+)?\.?\d+) *(milliseconds?|msecs?|ms|seconds?|secs?|s|minutes?|mins?|m|hours?|hrs?|h|days?|d|years?|yrs?|y)?$/i.exec(str);
+    if (!match) {
+      return;
+    }
+    var n = parseFloat(match[1]);
+    var type = (match[2] || 'ms').toLowerCase();
+    switch (type) {
+      case 'years':
+      case 'year':
+      case 'yrs':
+      case 'yr':
+      case 'y':
+        return n * y;
+      case 'days':
+      case 'day':
+      case 'd':
+        return n * d;
+      case 'hours':
+      case 'hour':
+      case 'hrs':
+      case 'hr':
+      case 'h':
+        return n * h;
+      case 'minutes':
+      case 'minute':
+      case 'mins':
+      case 'min':
+      case 'm':
+        return n * m;
+      case 'seconds':
+      case 'second':
+      case 'secs':
+      case 'sec':
+      case 's':
+        return n * s;
+      case 'milliseconds':
+      case 'millisecond':
+      case 'msecs':
+      case 'msec':
+      case 'ms':
+        return n;
+      default:
+        return undefined;
+    }
+  }
+
+  /**
+   * Short format for `ms`.
+   *
+   * @param {Number} ms
+   * @return {String}
+   * @api private
+   */
+
+  function fmtShort(ms) {
+    if (ms >= d) {
+      return Math.round(ms / d) + 'd';
+    }
+    if (ms >= h) {
+      return Math.round(ms / h) + 'h';
+    }
+    if (ms >= m) {
+      return Math.round(ms / m) + 'm';
+    }
+    if (ms >= s) {
+      return Math.round(ms / s) + 's';
+    }
+    return ms + 'ms';
+  }
+
+  /**
+   * Long format for `ms`.
+   *
+   * @param {Number} ms
+   * @return {String}
+   * @api private
+   */
+
+  function fmtLong(ms) {
+    return plural(ms, d, 'day') || plural(ms, h, 'hour') || plural(ms, m, 'minute') || plural(ms, s, 'second') || ms + ' ms';
+  }
+
+  /**
+   * Pluralization helper.
+   */
+
+  function plural(ms, n, name) {
+    if (ms < n) {
+      return;
+    }
+    if (ms < n * 1.5) {
+      return Math.floor(ms / n) + ' ' + name;
+    }
+    return Math.ceil(ms / n) + ' ' + name + 's';
+  }
+  return ms$1;
+}
+var hasRequiredDebug;
+function requireDebug() {
+  if (hasRequiredDebug) return debug.exports;
+  hasRequiredDebug = 1;
+  (function (module, exports) {
+    /**
+     * This is the common logic for both the Node.js and web browser
+     * implementations of `debug()`.
+     *
+     * Expose `debug()` as the module.
+     */
+
+    exports = module.exports = createDebug.debug = createDebug['default'] = createDebug;
+    exports.coerce = coerce;
+    exports.disable = disable;
+    exports.enable = enable;
+    exports.enabled = enabled;
+    exports.humanize = requireMs$1();
+
+    /**
+     * The currently active debug mode names, and names to skip.
+     */
+
+    exports.names = [];
+    exports.skips = [];
+
+    /**
+     * Map of special "%n" handling functions, for the debug "format" argument.
+     *
+     * Valid key names are a single, lower or upper-case letter, i.e. "n" and "N".
+     */
+
+    exports.formatters = {};
+
+    /**
+     * Previous log timestamp.
+     */
+
+    var prevTime;
+
+    /**
+     * Select a color.
+     * @param {String} namespace
+     * @return {Number}
+     * @api private
+     */
+
+    function selectColor(namespace) {
+      var hash = 0,
+        i;
+      for (i in namespace) {
+        hash = (hash << 5) - hash + namespace.charCodeAt(i);
+        hash |= 0; // Convert to 32bit integer
+      }
+      return exports.colors[Math.abs(hash) % exports.colors.length];
+    }
+
+    /**
+     * Create a debugger with the given `namespace`.
+     *
+     * @param {String} namespace
+     * @return {Function}
+     * @api public
+     */
+
+    function createDebug(namespace) {
+      function debug() {
+        // disabled?
+        if (!debug.enabled) return;
+        var self = debug;
+
+        // set `diff` timestamp
+        var curr = +new Date();
+        var ms = curr - (prevTime || curr);
+        self.diff = ms;
+        self.prev = prevTime;
+        self.curr = curr;
+        prevTime = curr;
+
+        // turn the `arguments` into a proper Array
+        var args = new Array(arguments.length);
+        for (var i = 0; i < args.length; i++) {
+          args[i] = arguments[i];
+        }
+        args[0] = exports.coerce(args[0]);
+        if ('string' !== typeof args[0]) {
+          // anything else let's inspect with %O
+          args.unshift('%O');
+        }
+
+        // apply any `formatters` transformations
+        var index = 0;
+        args[0] = args[0].replace(/%([a-zA-Z%])/g, function (match, format) {
+          // if we encounter an escaped % then don't increase the array index
+          if (match === '%%') return match;
+          index++;
+          var formatter = exports.formatters[format];
+          if ('function' === typeof formatter) {
+            var val = args[index];
+            match = formatter.call(self, val);
+
+            // now we need to remove `args[index]` since it's inlined in the `format`
+            args.splice(index, 1);
+            index--;
+          }
+          return match;
+        });
+
+        // apply env-specific formatting (colors, etc.)
+        exports.formatArgs.call(self, args);
+        var logFn = debug.log || exports.log || console.log.bind(console);
+        logFn.apply(self, args);
+      }
+      debug.namespace = namespace;
+      debug.enabled = exports.enabled(namespace);
+      debug.useColors = exports.useColors();
+      debug.color = selectColor(namespace);
+
+      // env-specific initialization logic for debug instances
+      if ('function' === typeof exports.init) {
+        exports.init(debug);
+      }
+      return debug;
+    }
+
+    /**
+     * Enables a debug mode by namespaces. This can include modes
+     * separated by a colon and wildcards.
+     *
+     * @param {String} namespaces
+     * @api public
+     */
+
+    function enable(namespaces) {
+      exports.save(namespaces);
+      exports.names = [];
+      exports.skips = [];
+      var split = (typeof namespaces === 'string' ? namespaces : '').split(/[\s,]+/);
+      var len = split.length;
+      for (var i = 0; i < len; i++) {
+        if (!split[i]) continue; // ignore empty strings
+        namespaces = split[i].replace(/\*/g, '.*?');
+        if (namespaces[0] === '-') {
+          exports.skips.push(new RegExp('^' + namespaces.substr(1) + '$'));
+        } else {
+          exports.names.push(new RegExp('^' + namespaces + '$'));
+        }
+      }
+    }
+
+    /**
+     * Disable debug output.
+     *
+     * @api public
+     */
+
+    function disable() {
+      exports.enable('');
+    }
+
+    /**
+     * Returns true if the given mode name is enabled, false otherwise.
+     *
+     * @param {String} name
+     * @return {Boolean}
+     * @api public
+     */
+
+    function enabled(name) {
+      var i, len;
+      for (i = 0, len = exports.skips.length; i < len; i++) {
+        if (exports.skips[i].test(name)) {
+          return false;
+        }
+      }
+      for (i = 0, len = exports.names.length; i < len; i++) {
+        if (exports.names[i].test(name)) {
+          return true;
+        }
+      }
+      return false;
+    }
+
+    /**
+     * Coerce `val`.
+     *
+     * @param {Mixed} val
+     * @return {Mixed}
+     * @api private
+     */
+
+    function coerce(val) {
+      if (val instanceof Error) return val.stack || val.message;
+      return val;
+    }
+  })(debug, debug.exports);
+  return debug.exports;
+}
+
+/**
+ * This is the web browser implementation of `debug()`.
+ *
+ * Expose `debug()` as the module.
+ */
+
+var hasRequiredBrowser;
+function requireBrowser() {
+  if (hasRequiredBrowser) return browser.exports;
+  hasRequiredBrowser = 1;
+  (function (module, exports) {
+    exports = module.exports = requireDebug();
+    exports.log = log;
+    exports.formatArgs = formatArgs;
+    exports.save = save;
+    exports.load = load;
+    exports.useColors = useColors;
+    exports.storage = 'undefined' != typeof chrome && 'undefined' != typeof chrome.storage ? chrome.storage.local : localstorage();
+
+    /**
+     * Colors.
+     */
+
+    exports.colors = ['lightseagreen', 'forestgreen', 'goldenrod', 'dodgerblue', 'darkorchid', 'crimson'];
+
+    /**
+     * Currently only WebKit-based Web Inspectors, Firefox >= v31,
+     * and the Firebug extension (any Firefox version) are known
+     * to support "%c" CSS customizations.
+     *
+     * TODO: add a `localStorage` variable to explicitly enable/disable colors
+     */
+
+    function useColors() {
+      // NB: In an Electron preload script, document will be defined but not fully
+      // initialized. Since we know we're in Chrome, we'll just detect this case
+      // explicitly
+      if (typeof window !== 'undefined' && window.process && window.process.type === 'renderer') {
+        return true;
+      }
+
+      // is webkit? http://stackoverflow.com/a/16459606/376773
+      // document is undefined in react-native: https://github.com/facebook/react-native/pull/1632
+      return typeof document !== 'undefined' && document.documentElement && document.documentElement.style && document.documentElement.style.WebkitAppearance ||
+      // is firebug? http://stackoverflow.com/a/398120/376773
+      typeof window !== 'undefined' && window.console && (window.console.firebug || window.console.exception && window.console.table) ||
+      // is firefox >= v31?
+      // https://developer.mozilla.org/en-US/docs/Tools/Web_Console#Styling_messages
+      typeof navigator !== 'undefined' && navigator.userAgent && navigator.userAgent.toLowerCase().match(/firefox\/(\d+)/) && parseInt(RegExp.$1, 10) >= 31 ||
+      // double check webkit in userAgent just in case we are in a worker
+      typeof navigator !== 'undefined' && navigator.userAgent && navigator.userAgent.toLowerCase().match(/applewebkit\/(\d+)/);
+    }
+
+    /**
+     * Map %j to `JSON.stringify()`, since no Web Inspectors do that by default.
+     */
+
+    exports.formatters.j = function (v) {
+      try {
+        return JSON.stringify(v);
+      } catch (err) {
+        return '[UnexpectedJSONParseError]: ' + err.message;
+      }
+    };
+
+    /**
+     * Colorize log arguments if enabled.
+     *
+     * @api public
+     */
+
+    function formatArgs(args) {
+      var useColors = this.useColors;
+      args[0] = (useColors ? '%c' : '') + this.namespace + (useColors ? ' %c' : ' ') + args[0] + (useColors ? '%c ' : ' ') + '+' + exports.humanize(this.diff);
+      if (!useColors) return;
+      var c = 'color: ' + this.color;
+      args.splice(1, 0, c, 'color: inherit');
+
+      // the final "%c" is somewhat tricky, because there could be other
+      // arguments passed either before or after the %c, so we need to
+      // figure out the correct index to insert the CSS into
+      var index = 0;
+      var lastC = 0;
+      args[0].replace(/%[a-zA-Z%]/g, function (match) {
+        if ('%%' === match) return;
+        index++;
+        if ('%c' === match) {
+          // we only are interested in the *last* %c
+          // (the user may have provided their own)
+          lastC = index;
+        }
+      });
+      args.splice(lastC, 0, c);
+    }
+
+    /**
+     * Invokes `console.log()` when available.
+     * No-op when `console.log` is not a "function".
+     *
+     * @api public
+     */
+
+    function log() {
+      // this hackery is required for IE8/9, where
+      // the `console.log` function doesn't have 'apply'
+      return 'object' === (typeof console === "undefined" ? "undefined" : _typeof(console)) && console.log && Function.prototype.apply.call(console.log, console, arguments);
+    }
+
+    /**
+     * Save `namespaces`.
+     *
+     * @param {String} namespaces
+     * @api private
+     */
+
+    function save(namespaces) {
+      try {
+        if (null == namespaces) {
+          exports.storage.removeItem('debug');
+        } else {
+          exports.storage.debug = namespaces;
+        }
+      } catch (e) {}
+    }
+
+    /**
+     * Load `namespaces`.
+     *
+     * @return {String} returns the previously persisted debug modes
+     * @api private
+     */
+
+    function load() {
+      var r;
+      try {
+        r = exports.storage.debug;
+      } catch (e) {}
+
+      // If debug isn't set in LS, and we're in Electron, try to load $DEBUG
+      if (!r && typeof process !== 'undefined' && 'env' in process) {
+        r = process.env.DEBUG;
+      }
+      return r;
+    }
+
+    /**
+     * Enable namespaces listed in `localStorage.debug` initially.
+     */
+
+    exports.enable(load());
+
+    /**
+     * Localstorage attempts to return the localstorage.
+     *
+     * This is necessary because safari throws
+     * when a user disables cookies/localstorage
+     * and you attempt to access it.
+     *
+     * @return {LocalStorage}
+     * @api private
+     */
+
+    function localstorage() {
+      try {
+        return window.localStorage;
+      } catch (e) {}
+    }
+  })(browser, browser.exports);
+  return browser.exports;
+}
+var node = {
+  exports: {}
+};
+
+/**
+ * Module dependencies.
+ */
+
+var hasRequiredNode;
+function requireNode() {
+  if (hasRequiredNode) return node.exports;
+  hasRequiredNode = 1;
+  (function (module, exports) {
+    var tty = require$$0$6;
+    var util = require$$0$4;
+
+    /**
+     * This is the Node.js implementation of `debug()`.
+     *
+     * Expose `debug()` as the module.
+     */
+
+    exports = module.exports = requireDebug();
+    exports.init = init;
+    exports.log = log;
+    exports.formatArgs = formatArgs;
+    exports.save = save;
+    exports.load = load;
+    exports.useColors = useColors;
+
+    /**
+     * Colors.
+     */
+
+    exports.colors = [6, 2, 3, 4, 5, 1];
+
+    /**
+     * Build up the default `inspectOpts` object from the environment variables.
+     *
+     *   $ DEBUG_COLORS=no DEBUG_DEPTH=10 DEBUG_SHOW_HIDDEN=enabled node script.js
+     */
+
+    exports.inspectOpts = Object.keys(process.env).filter(function (key) {
+      return /^debug_/i.test(key);
+    }).reduce(function (obj, key) {
+      // camel-case
+      var prop = key.substring(6).toLowerCase().replace(/_([a-z])/g, function (_, k) {
+        return k.toUpperCase();
+      });
+
+      // coerce string value into JS value
+      var val = process.env[key];
+      if (/^(yes|on|true|enabled)$/i.test(val)) val = true;else if (/^(no|off|false|disabled)$/i.test(val)) val = false;else if (val === 'null') val = null;else val = Number(val);
+      obj[prop] = val;
+      return obj;
+    }, {});
+
+    /**
+     * The file descriptor to write the `debug()` calls to.
+     * Set the `DEBUG_FD` env variable to override with another value. i.e.:
+     *
+     *   $ DEBUG_FD=3 node script.js 3>debug.log
+     */
+
+    var fd = parseInt(process.env.DEBUG_FD, 10) || 2;
+    if (1 !== fd && 2 !== fd) {
+      util.deprecate(function () {}, 'except for stderr(2) and stdout(1), any other usage of DEBUG_FD is deprecated. Override debug.log if you want to use a different log function (https://git.io/debug_fd)')();
+    }
+    var stream = 1 === fd ? process.stdout : 2 === fd ? process.stderr : createWritableStdioStream(fd);
+
+    /**
+     * Is stdout a TTY? Colored output is enabled when `true`.
+     */
+
+    function useColors() {
+      return 'colors' in exports.inspectOpts ? Boolean(exports.inspectOpts.colors) : tty.isatty(fd);
+    }
+
+    /**
+     * Map %o to `util.inspect()`, all on a single line.
+     */
+
+    exports.formatters.o = function (v) {
+      this.inspectOpts.colors = this.useColors;
+      return util.inspect(v, this.inspectOpts).split('\n').map(function (str) {
+        return str.trim();
+      }).join(' ');
+    };
+
+    /**
+     * Map %o to `util.inspect()`, allowing multiple lines if needed.
+     */
+
+    exports.formatters.O = function (v) {
+      this.inspectOpts.colors = this.useColors;
+      return util.inspect(v, this.inspectOpts);
+    };
+
+    /**
+     * Adds ANSI color escape codes if enabled.
+     *
+     * @api public
+     */
+
+    function formatArgs(args) {
+      var name = this.namespace;
+      var useColors = this.useColors;
+      if (useColors) {
+        var c = this.color;
+        var prefix = "  \x1B[3" + c + ';1m' + name + ' ' + "\x1B[0m";
+        args[0] = prefix + args[0].split('\n').join('\n' + prefix);
+        args.push("\x1B[3" + c + 'm+' + exports.humanize(this.diff) + "\x1B[0m");
+      } else {
+        args[0] = new Date().toUTCString() + ' ' + name + ' ' + args[0];
+      }
+    }
+
+    /**
+     * Invokes `util.format()` with the specified arguments and writes to `stream`.
+     */
+
+    function log() {
+      return stream.write(util.format.apply(util, arguments) + '\n');
+    }
+
+    /**
+     * Save `namespaces`.
+     *
+     * @param {String} namespaces
+     * @api private
+     */
+
+    function save(namespaces) {
+      if (null == namespaces) {
+        // If you set a process.env field to null or undefined, it gets cast to the
+        // string 'null' or 'undefined'. Just delete instead.
+        delete process.env.DEBUG;
+      } else {
+        process.env.DEBUG = namespaces;
+      }
+    }
+
+    /**
+     * Load `namespaces`.
+     *
+     * @return {String} returns the previously persisted debug modes
+     * @api private
+     */
+
+    function load() {
+      return process.env.DEBUG;
+    }
+
+    /**
+     * Copied from `node/src/node.js`.
+     *
+     * XXX: It's lame that node doesn't expose this API out-of-the-box. It also
+     * relies on the undocumented `tty_wrap.guessHandleType()` which is also lame.
+     */
+
+    function createWritableStdioStream(fd) {
+      var stream;
+      var tty_wrap = process.binding('tty_wrap');
+
+      // Note stream._type is used for test-module-load-list.js
+
+      switch (tty_wrap.guessHandleType(fd)) {
+        case 'TTY':
+          stream = new tty.WriteStream(fd);
+          stream._type = 'tty';
+
+          // Hack to have stream not keep the event loop alive.
+          // See https://github.com/joyent/node/issues/1726
+          if (stream._handle && stream._handle.unref) {
+            stream._handle.unref();
+          }
+          break;
+        case 'FILE':
+          var fs = require$$1$2;
+          stream = new fs.SyncWriteStream(fd, {
+            autoClose: false
+          });
+          stream._type = 'fs';
+          break;
+        case 'PIPE':
+        case 'TCP':
+          var net = require$$4$2;
+          stream = new net.Socket({
+            fd: fd,
+            readable: false,
+            writable: true
+          });
+
+          // FIXME Should probably have an option in net.Socket to create a
+          // stream from an existing fd which is writable only. But for now
+          // we'll just add this hack and set the `readable` member to false.
+          // Test: ./node test/fixtures/echo.js < /etc/passwd
+          stream.readable = false;
+          stream.read = null;
+          stream._type = 'pipe';
+
+          // FIXME Hack to have stream not keep the event loop alive.
+          // See https://github.com/joyent/node/issues/1726
+          if (stream._handle && stream._handle.unref) {
+            stream._handle.unref();
+          }
+          break;
+        default:
+          // Probably an error on in uv_guess_handle()
+          throw new Error('Implement me. Unknown stream file type!');
+      }
+
+      // For supporting legacy API we put the FD here.
+      stream.fd = fd;
+      stream._isStdio = true;
+      return stream;
+    }
+
+    /**
+     * Init logic for `debug` instances.
+     *
+     * Create a new `inspectOpts` object in case `useColors` is set
+     * differently for a particular `debug` instance.
+     */
+
+    function init(debug) {
+      debug.inspectOpts = {};
+      var keys = Object.keys(exports.inspectOpts);
+      for (var i = 0; i < keys.length; i++) {
+        debug.inspectOpts[keys[i]] = exports.inspectOpts[keys[i]];
+      }
+    }
+
+    /**
+     * Enable namespaces listed in `process.env.DEBUG` initially.
+     */
+
+    exports.enable(load());
+  })(node, node.exports);
+  return node.exports;
+}
+
+/**
+ * Detect Electron renderer process, which is node, but we should
+ * treat as a browser.
+ */
+
+var hasRequiredSrc;
+function requireSrc() {
+  if (hasRequiredSrc) return src.exports;
+  hasRequiredSrc = 1;
+  if (typeof process !== 'undefined' && process.type === 'renderer') {
+    src.exports = requireBrowser();
+  } else {
+    src.exports = requireNode();
+  }
+  return src.exports;
+}
+
 /*!
- * bytes
- * Copyright(c) 2012-2014 TJ Holowaychuk
- * Copyright(c) 2015 Jed Watson
+ * destroy
+ * Copyright(c) 2014 Jonathan Ong
+ * Copyright(c) 2015-2022 Douglas Christopher Wilson
  * MIT Licensed
  */
 
-var hasRequiredBytes;
-function requireBytes() {
-  if (hasRequiredBytes) return bytes.exports;
-  hasRequiredBytes = 1;
+var destroy_1;
+var hasRequiredDestroy;
+function requireDestroy() {
+  if (hasRequiredDestroy) return destroy_1;
+  hasRequiredDestroy = 1;
+
+  /**
+   * Module dependencies.
+   * @private
+   */
+
+  var EventEmitter = require$$1$1.EventEmitter;
+  var ReadStream = require$$1$2.ReadStream;
+  var Stream = require$$1$6;
+  var Zlib = require$$3$3;
 
   /**
    * Module exports.
    * @public
    */
 
-  bytes.exports = bytes$1;
-  bytes.exports.format = format;
-  bytes.exports.parse = parse;
+  destroy_1 = destroy;
 
   /**
-   * Module variables.
+   * Destroy the given stream, and optionally suppress any future `error` events.
+   *
+   * @param {object} stream
+   * @param {boolean} suppress
+   * @public
+   */
+
+  function destroy(stream, suppress) {
+    if (isFsReadStream(stream)) {
+      destroyReadStream(stream);
+    } else if (isZlibStream(stream)) {
+      destroyZlibStream(stream);
+    } else if (hasDestroy(stream)) {
+      stream.destroy();
+    }
+    if (isEventEmitter(stream) && suppress) {
+      stream.removeAllListeners('error');
+      stream.addListener('error', noop);
+    }
+    return stream;
+  }
+
+  /**
+   * Destroy a ReadStream.
+   *
+   * @param {object} stream
    * @private
    */
 
-  var formatThousandsRegExp = /\B(?=(\d{3})+(?!\d))/g;
-  var formatDecimalsRegExp = /(?:\.0*|(\.[^0]+)0+)$/;
-  var map = {
-    b: 1,
-    kb: 1 << 10,
-    mb: 1 << 20,
-    gb: 1 << 30,
-    tb: Math.pow(1024, 4),
-    pb: Math.pow(1024, 5)
-  };
-  var parseRegExp = /^((-|\+)?(\d+(?:\.\d+)?)) *(kb|mb|gb|tb|pb)$/i;
-
-  /**
-   * Convert the given value in bytes into a string or parse to string to an integer in bytes.
-   *
-   * @param {string|number} value
-   * @param {{
-   *  case: [string],
-   *  decimalPlaces: [number]
-   *  fixedDecimals: [boolean]
-   *  thousandsSeparator: [string]
-   *  unitSeparator: [string]
-   *  }} [options] bytes options.
-   *
-   * @returns {string|number|null}
-   */
-
-  function bytes$1(value, options) {
-    if (typeof value === 'string') {
-      return parse(value);
+  function destroyReadStream(stream) {
+    stream.destroy();
+    if (typeof stream.close === 'function') {
+      // node.js core bug work-around
+      stream.on('open', onOpenClose);
     }
-    if (typeof value === 'number') {
-      return format(value, options);
-    }
-    return null;
   }
 
   /**
-   * Format the given value in bytes into a string.
+   * Close a Zlib stream.
    *
-   * If the value is negative, it is kept as such. If it is a float,
-   * it is rounded.
+   * Zlib streams below Node.js 4.5.5 have a buggy implementation
+   * of .close() when zlib encountered an error.
    *
-   * @param {number} value
-   * @param {object} [options]
-   * @param {number} [options.decimalPlaces=2]
-   * @param {number} [options.fixedDecimals=false]
-   * @param {string} [options.thousandsSeparator=]
-   * @param {string} [options.unit=]
-   * @param {string} [options.unitSeparator=]
-   *
-   * @returns {string|null}
-   * @public
+   * @param {object} stream
+   * @private
    */
 
-  function format(value, options) {
-    if (!Number.isFinite(value)) {
-      return null;
+  function closeZlibStream(stream) {
+    if (stream._hadError === true) {
+      var prop = stream._binding === null ? '_binding' : '_handle';
+      stream[prop] = {
+        close: function close() {
+          this[prop] = null;
+        }
+      };
     }
-    var mag = Math.abs(value);
-    var thousandsSeparator = options && options.thousandsSeparator || '';
-    var unitSeparator = options && options.unitSeparator || '';
-    var decimalPlaces = options && options.decimalPlaces !== undefined ? options.decimalPlaces : 2;
-    var fixedDecimals = Boolean(options && options.fixedDecimals);
-    var unit = options && options.unit || '';
-    if (!unit || !map[unit.toLowerCase()]) {
-      if (mag >= map.pb) {
-        unit = 'PB';
-      } else if (mag >= map.tb) {
-        unit = 'TB';
-      } else if (mag >= map.gb) {
-        unit = 'GB';
-      } else if (mag >= map.mb) {
-        unit = 'MB';
-      } else if (mag >= map.kb) {
-        unit = 'KB';
+    stream.close();
+  }
+
+  /**
+   * Destroy a Zlib stream.
+   *
+   * Zlib streams don't have a destroy function in Node.js 6. On top of that
+   * simply calling destroy on a zlib stream in Node.js 8+ will result in a
+   * memory leak. So until that is fixed, we need to call both close AND destroy.
+   *
+   * PR to fix memory leak: https://github.com/nodejs/node/pull/23734
+   *
+   * In Node.js 6+8, it's important that destroy is called before close as the
+   * stream would otherwise emit the error 'zlib binding closed'.
+   *
+   * @param {object} stream
+   * @private
+   */
+
+  function destroyZlibStream(stream) {
+    if (typeof stream.destroy === 'function') {
+      // node.js core bug work-around
+      // istanbul ignore if: node.js 0.8
+      if (stream._binding) {
+        // node.js < 0.10.0
+        stream.destroy();
+        if (stream._processing) {
+          stream._needDrain = true;
+          stream.once('drain', onDrainClearBinding);
+        } else {
+          stream._binding.clear();
+        }
+      } else if (stream._destroy && stream._destroy !== Stream.Transform.prototype._destroy) {
+        // node.js >= 12, ^11.1.0, ^10.15.1
+        stream.destroy();
+      } else if (stream._destroy && typeof stream.close === 'function') {
+        // node.js 7, 8
+        stream.destroyed = true;
+        stream.close();
       } else {
-        unit = 'B';
+        // fallback
+        // istanbul ignore next
+        stream.destroy();
       }
+    } else if (typeof stream.close === 'function') {
+      // node.js < 8 fallback
+      closeZlibStream(stream);
     }
-    var val = value / map[unit.toLowerCase()];
-    var str = val.toFixed(decimalPlaces);
-    if (!fixedDecimals) {
-      str = str.replace(formatDecimalsRegExp, '$1');
-    }
-    if (thousandsSeparator) {
-      str = str.split('.').map(function (s, i) {
-        return i === 0 ? s.replace(formatThousandsRegExp, thousandsSeparator) : s;
-      }).join('.');
-    }
-    return str + unitSeparator + unit;
   }
 
   /**
-   * Parse the string value into an integer in bytes.
-   *
-   * If no unit is given, it is assumed the value is in bytes.
-   *
-   * @param {number|string} val
-   *
-   * @returns {number|null}
-   * @public
+   * Determine if stream has destroy.
+   * @private
    */
 
-  function parse(val) {
-    if (typeof val === 'number' && !isNaN(val)) {
-      return val;
-    }
-    if (typeof val !== 'string') {
-      return null;
-    }
-
-    // Test if the string passed is valid
-    var results = parseRegExp.exec(val);
-    var floatValue;
-    var unit = 'b';
-    if (!results) {
-      // Nothing could be extracted from the given string
-      floatValue = parseInt(val, 10);
-      unit = 'b';
-    } else {
-      // Retrieve the value and the unit
-      floatValue = parseFloat(results[1]);
-      unit = results[4].toLowerCase();
-    }
-    if (isNaN(floatValue)) {
-      return null;
-    }
-    return Math.floor(map[unit] * floatValue);
+  function hasDestroy(stream) {
+    return stream instanceof Stream && typeof stream.destroy === 'function';
   }
-  return bytes.exports;
+
+  /**
+   * Determine if val is EventEmitter.
+   * @private
+   */
+
+  function isEventEmitter(val) {
+    return val instanceof EventEmitter;
+  }
+
+  /**
+   * Determine if stream is fs.ReadStream stream.
+   * @private
+   */
+
+  function isFsReadStream(stream) {
+    return stream instanceof ReadStream;
+  }
+
+  /**
+   * Determine if stream is Zlib stream.
+   * @private
+   */
+
+  function isZlibStream(stream) {
+    return stream instanceof Zlib.Gzip || stream instanceof Zlib.Gunzip || stream instanceof Zlib.Deflate || stream instanceof Zlib.DeflateRaw || stream instanceof Zlib.Inflate || stream instanceof Zlib.InflateRaw || stream instanceof Zlib.Unzip;
+  }
+
+  /**
+   * No-op function.
+   * @private
+   */
+
+  function noop() {}
+
+  /**
+   * On drain handler to clear binding.
+   * @private
+   */
+
+  // istanbul ignore next: node.js 0.8
+  function onDrainClearBinding() {
+    this._binding.clear();
+  }
+
+  /**
+   * On open handler to close stream.
+   * @private
+   */
+
+  function onOpenClose() {
+    if (typeof this.fd === 'number') {
+      // actually close down the fd
+      this.close();
+    }
+  }
+  return destroy_1;
 }
 var lib$1 = {
   exports: {}
@@ -11894,7 +12070,7 @@ function requireBomHandling() {
     return this.encoder.end();
   };
 
-  // ------------------------------------------------------------------------------
+  //------------------------------------------------------------------------------
 
   bomHandling.StripBOM = StripBOMWrapper;
   function StripBOMWrapper(decoder, options) {
@@ -11904,14 +12080,10 @@ function requireBomHandling() {
   }
   StripBOMWrapper.prototype.write = function (buf) {
     var res = this.decoder.write(buf);
-    if (this.pass || !res) {
-      return res;
-    }
+    if (this.pass || !res) return res;
     if (res[0] === BOMChar) {
       res = res.slice(1);
-      if (typeof this.options.stripBOM === "function") {
-        this.options.stripBOM();
-      }
+      if (typeof this.options.stripBOM === 'function') this.options.stripBOM();
     }
     this.pass = true;
     return res;
@@ -11920,22 +12092,6 @@ function requireBomHandling() {
     return this.decoder.end();
   };
   return bomHandling;
-}
-var mergeExports;
-var hasRequiredMergeExports;
-function requireMergeExports() {
-  if (hasRequiredMergeExports) return mergeExports;
-  hasRequiredMergeExports = 1;
-  var hasOwn = typeof Object.hasOwn === "undefined" ? Function.call.bind(Object.prototype.hasOwnProperty) : Object.hasOwn;
-  function mergeModules(target, module) {
-    for (var key in module) {
-      if (hasOwn(module, key)) {
-        target[key] = module[key];
-      }
-    }
-  }
-  mergeExports = mergeModules;
-  return mergeExports;
 }
 var encodings = {};
 var internal;
@@ -11976,21 +12132,17 @@ function requireInternal() {
     _internal: InternalCodec
   };
 
-  // ------------------------------------------------------------------------------
+  //------------------------------------------------------------------------------
 
   function InternalCodec(codecOptions, iconv) {
     this.enc = codecOptions.encodingName;
     this.bomAware = codecOptions.bomAware;
-    if (this.enc === "base64") {
-      this.encoder = InternalEncoderBase64;
-    } else if (this.enc === "utf8") {
-      this.encoder = InternalEncoderUtf8;
-    } else if (this.enc === "cesu8") {
+    if (this.enc === "base64") this.encoder = InternalEncoderBase64;else if (this.enc === "cesu8") {
       this.enc = "utf8"; // Use utf8 for decoding.
       this.encoder = InternalEncoderCesu8;
 
       // Add decoder for versions of Node not supporting CESU-8
-      if (Buffer.from("eda0bdedb2a9", "hex").toString() !== "💩") {
+      if (Buffer.from('eda0bdedb2a9', 'hex').toString() !== '💩') {
         this.decoder = InternalDecoderCesu8;
         this.defaultCharUnicode = iconv.defaultCharUnicode;
       }
@@ -11999,24 +12151,19 @@ function requireInternal() {
   InternalCodec.prototype.encoder = InternalEncoder;
   InternalCodec.prototype.decoder = InternalDecoder;
 
-  // ------------------------------------------------------------------------------
+  //------------------------------------------------------------------------------
 
   // We use node.js internal decoder. Its signature is the same as ours.
-  var StringDecoder = require$$1$3.StringDecoder;
+  var StringDecoder = require$$1$4.StringDecoder;
+  if (!StringDecoder.prototype.end)
+    // Node v0.8 doesn't have this method.
+    StringDecoder.prototype.end = function () {};
   function InternalDecoder(options, codec) {
-    this.decoder = new StringDecoder(codec.enc);
+    StringDecoder.call(this, codec.enc);
   }
-  InternalDecoder.prototype.write = function (buf) {
-    if (!Buffer.isBuffer(buf)) {
-      buf = Buffer.from(buf);
-    }
-    return this.decoder.write(buf);
-  };
-  InternalDecoder.prototype.end = function () {
-    return this.decoder.end();
-  };
+  InternalDecoder.prototype = StringDecoder.prototype;
 
-  // ------------------------------------------------------------------------------
+  //------------------------------------------------------------------------------
   // Encoder is mostly trivial
 
   function InternalEncoder(options, codec) {
@@ -12027,11 +12174,11 @@ function requireInternal() {
   };
   InternalEncoder.prototype.end = function () {};
 
-  // ------------------------------------------------------------------------------
+  //------------------------------------------------------------------------------
   // Except base64 encoder, which must keep its state.
 
   function InternalEncoderBase64(options, codec) {
-    this.prevStr = "";
+    this.prevStr = '';
   }
   InternalEncoderBase64.prototype.write = function (str) {
     str = this.prevStr + str;
@@ -12044,20 +12191,18 @@ function requireInternal() {
     return Buffer.from(this.prevStr, "base64");
   };
 
-  // ------------------------------------------------------------------------------
+  //------------------------------------------------------------------------------
   // CESU-8 encoder is also special.
 
   function InternalEncoderCesu8(options, codec) {}
   InternalEncoderCesu8.prototype.write = function (str) {
-    var buf = Buffer.alloc(str.length * 3);
-    var bufIdx = 0;
+    var buf = Buffer.alloc(str.length * 3),
+      bufIdx = 0;
     for (var i = 0; i < str.length; i++) {
       var charCode = str.charCodeAt(i);
       // Naive implementation, but it works because CESU-8 is especially easy
       // to convert from UTF-16 (which all JS strings are encoded in).
-      if (charCode < 0x80) {
-        buf[bufIdx++] = charCode;
-      } else if (charCode < 0x800) {
+      if (charCode < 0x80) buf[bufIdx++] = charCode;else if (charCode < 0x800) {
         buf[bufIdx++] = 0xC0 + (charCode >>> 6);
         buf[bufIdx++] = 0x80 + (charCode & 0x3f);
       } else {
@@ -12071,7 +12216,7 @@ function requireInternal() {
   };
   InternalEncoderCesu8.prototype.end = function () {};
 
-  // ------------------------------------------------------------------------------
+  //------------------------------------------------------------------------------
   // CESU-8 decoder is not implemented in Node v4.0+
 
   function InternalDecoderCesu8(options, codec) {
@@ -12081,10 +12226,10 @@ function requireInternal() {
     this.defaultCharUnicode = codec.defaultCharUnicode;
   }
   InternalDecoderCesu8.prototype.write = function (buf) {
-    var acc = this.acc;
-    var contBytes = this.contBytes;
-    var accBytes = this.accBytes;
-    var res = "";
+    var acc = this.acc,
+      contBytes = this.contBytes,
+      accBytes = this.accBytes,
+      res = '';
     for (var i = 0; i < buf.length; i++) {
       var curByte = buf[i];
       if ((curByte & 0xC0) !== 0x80) {
@@ -12120,14 +12265,9 @@ function requireInternal() {
           accBytes++;
           if (contBytes === 0) {
             // Check for overlong encoding, but support Modified UTF-8 (encoding NULL as C0 80)
-            if (accBytes === 2 && acc < 0x80 && acc > 0) {
-              res += this.defaultCharUnicode;
-            } else if (accBytes === 3 && acc < 0x800) {
-              res += this.defaultCharUnicode;
-            } else {
+            if (accBytes === 2 && acc < 0x80 && acc > 0) res += this.defaultCharUnicode;else if (accBytes === 3 && acc < 0x800) res += this.defaultCharUnicode;else
               // Actually add character.
               res += String.fromCharCode(acc);
-            }
           }
         } else {
           // Unexpected continuation byte
@@ -12142,344 +12282,10 @@ function requireInternal() {
   };
   InternalDecoderCesu8.prototype.end = function () {
     var res = 0;
-    if (this.contBytes > 0) {
-      res += this.defaultCharUnicode;
-    }
+    if (this.contBytes > 0) res += this.defaultCharUnicode;
     return res;
   };
-
-  // ------------------------------------------------------------------------------
-  // check the chunk boundaries for surrogate pair
-
-  function InternalEncoderUtf8(options, codec) {
-    this.highSurrogate = "";
-  }
-  InternalEncoderUtf8.prototype.write = function (str) {
-    if (this.highSurrogate) {
-      str = this.highSurrogate + str;
-      this.highSurrogate = "";
-    }
-    if (str.length > 0) {
-      var charCode = str.charCodeAt(str.length - 1);
-      if (charCode >= 0xd800 && charCode < 0xdc00) {
-        this.highSurrogate = str[str.length - 1];
-        str = str.slice(0, str.length - 1);
-      }
-    }
-    return Buffer.from(str, this.enc);
-  };
-  InternalEncoderUtf8.prototype.end = function () {
-    if (this.highSurrogate) {
-      var str = this.highSurrogate;
-      this.highSurrogate = "";
-      return Buffer.from(str, this.enc);
-    }
-  };
   return internal;
-}
-var utf32 = {};
-var hasRequiredUtf32;
-function requireUtf32() {
-  if (hasRequiredUtf32) return utf32;
-  hasRequiredUtf32 = 1;
-  var Buffer = requireSafer().Buffer;
-
-  // == UTF32-LE/BE codec. ==========================================================
-
-  utf32._utf32 = Utf32Codec;
-  function Utf32Codec(codecOptions, iconv) {
-    this.iconv = iconv;
-    this.bomAware = true;
-    this.isLE = codecOptions.isLE;
-  }
-  utf32.utf32le = {
-    type: "_utf32",
-    isLE: true
-  };
-  utf32.utf32be = {
-    type: "_utf32",
-    isLE: false
-  };
-
-  // Aliases
-  utf32.ucs4le = "utf32le";
-  utf32.ucs4be = "utf32be";
-  Utf32Codec.prototype.encoder = Utf32Encoder;
-  Utf32Codec.prototype.decoder = Utf32Decoder;
-
-  // -- Encoding
-
-  function Utf32Encoder(options, codec) {
-    this.isLE = codec.isLE;
-    this.highSurrogate = 0;
-  }
-  Utf32Encoder.prototype.write = function (str) {
-    var src = Buffer.from(str, "ucs2");
-    // src.length * 2 covers this chunk's code units (4 bytes each); the extra 4 bytes leave room for a
-    // high surrogate held over from a previous chunk, which is flushed ahead of this chunk's units.
-    var dst = Buffer.alloc(src.length * 2 + 4);
-    var write32 = this.isLE ? dst.writeUInt32LE : dst.writeUInt32BE;
-    var offset = 0;
-    for (var i = 0; i < src.length; i += 2) {
-      var code = src.readUInt16LE(i);
-      var isHighSurrogate = code >= 0xD800 && code < 0xDC00;
-      var isLowSurrogate = code >= 0xDC00 && code < 0xE000;
-      if (this.highSurrogate) {
-        if (isHighSurrogate || !isLowSurrogate) {
-          // There shouldn't be two high surrogates in a row, nor a high surrogate which isn't followed by a low
-          // surrogate. If this happens, keep the pending high surrogate as a stand-alone semi-invalid character
-          // (technically wrong, but expected by some applications, like Windows file names).
-          write32.call(dst, this.highSurrogate, offset);
-          offset += 4;
-        } else {
-          // Create 32-bit value from high and low surrogates;
-          var codepoint = (this.highSurrogate - 0xD800 << 10 | code - 0xDC00) + 0x10000;
-          write32.call(dst, codepoint, offset);
-          offset += 4;
-          this.highSurrogate = 0;
-          continue;
-        }
-      }
-      if (isHighSurrogate) {
-        this.highSurrogate = code;
-      } else {
-        // Even if the current character is a low surrogate, with no previous high surrogate, we'll
-        // encode it as a semi-invalid stand-alone character for the same reasons expressed above for
-        // unpaired high surrogates.
-        write32.call(dst, code, offset);
-        offset += 4;
-        this.highSurrogate = 0;
-      }
-    }
-    if (offset < dst.length) {
-      dst = dst.slice(0, offset);
-    }
-    return dst;
-  };
-  Utf32Encoder.prototype.end = function () {
-    // Treat any leftover high surrogate as a semi-valid independent character.
-    if (!this.highSurrogate) {
-      return;
-    }
-    var buf = Buffer.alloc(4);
-    if (this.isLE) {
-      buf.writeUInt32LE(this.highSurrogate, 0);
-    } else {
-      buf.writeUInt32BE(this.highSurrogate, 0);
-    }
-    this.highSurrogate = 0;
-    return buf;
-  };
-
-  // -- Decoding
-
-  function Utf32Decoder(options, codec) {
-    this.isLE = codec.isLE;
-    this.badChar = codec.iconv.defaultCharUnicode.charCodeAt(0);
-    this.overflow = [];
-  }
-  Utf32Decoder.prototype.write = function (src) {
-    if (src.length === 0) {
-      return "";
-    }
-    var i = 0;
-    var codepoint = 0;
-    var dst = Buffer.alloc(src.length + 4);
-    var offset = 0;
-    var isLE = this.isLE;
-    var overflow = this.overflow;
-    var badChar = this.badChar;
-    if (overflow.length > 0) {
-      for (; i < src.length && overflow.length < 4; i++) {
-        overflow.push(src[i]);
-      }
-      if (overflow.length === 4) {
-        // NOTE: codepoint is a signed int32 and can be negative.
-        // NOTE: We copied this block from below to help V8 optimize it (it works with array, not buffer).
-        if (isLE) {
-          codepoint = overflow[0] | overflow[1] << 8 | overflow[2] << 16 | overflow[3] << 24;
-        } else {
-          codepoint = overflow[3] | overflow[2] << 8 | overflow[1] << 16 | overflow[0] << 24;
-        }
-        overflow.length = 0;
-        offset = _writeCodepoint(dst, offset, codepoint, badChar);
-      }
-    }
-
-    // Main loop. Should be as optimized as possible.
-    for (; i < src.length - 3; i += 4) {
-      // NOTE: codepoint is a signed int32 and can be negative.
-      if (isLE) {
-        codepoint = src[i] | src[i + 1] << 8 | src[i + 2] << 16 | src[i + 3] << 24;
-      } else {
-        codepoint = src[i + 3] | src[i + 2] << 8 | src[i + 1] << 16 | src[i] << 24;
-      }
-      offset = _writeCodepoint(dst, offset, codepoint, badChar);
-    }
-
-    // Keep overflowing bytes.
-    for (; i < src.length; i++) {
-      overflow.push(src[i]);
-    }
-    return dst.slice(0, offset).toString("ucs2");
-  };
-  function _writeCodepoint(dst, offset, codepoint, badChar) {
-    // NOTE: codepoint is signed int32 and can be negative. We keep it that way to help V8 with optimizations.
-    if (codepoint < 0 || codepoint > 0x10FFFF) {
-      // Not a valid Unicode codepoint
-      codepoint = badChar;
-    }
-
-    // Ephemeral Planes: Write high surrogate.
-    if (codepoint >= 0x10000) {
-      codepoint -= 0x10000;
-      var high = 0xD800 | codepoint >> 10;
-      dst[offset++] = high & 0xff;
-      dst[offset++] = high >> 8;
-
-      // Low surrogate is written below.
-      var codepoint = 0xDC00 | codepoint & 0x3FF;
-    }
-
-    // Write BMP char or low surrogate.
-    dst[offset++] = codepoint & 0xff;
-    dst[offset++] = codepoint >> 8;
-    return offset;
-  }
-  Utf32Decoder.prototype.end = function () {
-    if (this.overflow.length === 0) {
-      return;
-    }
-
-    // A leftover, incomplete 4-byte code unit at the end of the input is ill-formed. Substitute a
-    // single U+FFFD (Unicode Standard conformance clause C10) instead of silently dropping the bytes.
-    this.overflow.length = 0;
-    return String.fromCharCode(this.badChar);
-  };
-
-  // == UTF-32 Auto codec =============================================================
-  // Decoder chooses automatically from UTF-32LE and UTF-32BE using BOM and space-based heuristic.
-  // Defaults to UTF-32LE. http://en.wikipedia.org/wiki/UTF-32
-  // Encoder/decoder default can be changed: iconv.decode(buf, 'utf32', {defaultEncoding: 'utf-32be'});
-
-  // Encoder prepends BOM (which can be overridden with (addBOM: false}).
-
-  utf32.utf32 = Utf32AutoCodec;
-  utf32.ucs4 = "utf32";
-  function Utf32AutoCodec(options, iconv) {
-    this.iconv = iconv;
-  }
-  Utf32AutoCodec.prototype.encoder = Utf32AutoEncoder;
-  Utf32AutoCodec.prototype.decoder = Utf32AutoDecoder;
-
-  // -- Encoding
-
-  function Utf32AutoEncoder(options, codec) {
-    options = options || {};
-    if (options.addBOM === undefined) {
-      options.addBOM = true;
-    }
-    this.encoder = codec.iconv.getEncoder(options.defaultEncoding || "utf-32le", options);
-  }
-  Utf32AutoEncoder.prototype.write = function (str) {
-    return this.encoder.write(str);
-  };
-  Utf32AutoEncoder.prototype.end = function () {
-    return this.encoder.end();
-  };
-
-  // -- Decoding
-
-  function Utf32AutoDecoder(options, codec) {
-    this.decoder = null;
-    this.initialBufs = [];
-    this.initialBufsLen = 0;
-    this.options = options || {};
-    this.iconv = codec.iconv;
-  }
-  Utf32AutoDecoder.prototype.write = function (buf) {
-    if (!this.decoder) {
-      // Codec is not chosen yet. Accumulate initial bytes.
-      this.initialBufs.push(buf);
-      this.initialBufsLen += buf.length;
-      if (this.initialBufsLen < 32)
-        // We need more bytes to use space heuristic (see below)
-        {
-          return "";
-        }
-
-      // We have enough bytes -> detect endianness.
-      var encoding = detectEncoding(this.initialBufs, this.options.defaultEncoding);
-      this.decoder = this.iconv.getDecoder(encoding, this.options);
-      var resStr = "";
-      for (var i = 0; i < this.initialBufs.length; i++) {
-        resStr += this.decoder.write(this.initialBufs[i]);
-      }
-      this.initialBufs.length = this.initialBufsLen = 0;
-      return resStr;
-    }
-    return this.decoder.write(buf);
-  };
-  Utf32AutoDecoder.prototype.end = function () {
-    if (!this.decoder) {
-      var encoding = detectEncoding(this.initialBufs, this.options.defaultEncoding);
-      this.decoder = this.iconv.getDecoder(encoding, this.options);
-      var resStr = "";
-      for (var i = 0; i < this.initialBufs.length; i++) {
-        resStr += this.decoder.write(this.initialBufs[i]);
-      }
-      var trail = this.decoder.end();
-      if (trail) {
-        resStr += trail;
-      }
-      this.initialBufs.length = this.initialBufsLen = 0;
-      return resStr;
-    }
-    return this.decoder.end();
-  };
-  function detectEncoding(bufs, defaultEncoding) {
-    var b = [];
-    var charsProcessed = 0;
-    var invalidLE = 0;
-    var invalidBE = 0; // Number of invalid chars when decoded as LE or BE.
-    var bmpCharsLE = 0;
-    var bmpCharsBE = 0; // Number of BMP chars when decoded as LE or BE.
-
-    outerLoop: for (var i = 0; i < bufs.length; i++) {
-      var buf = bufs[i];
-      for (var j = 0; j < buf.length; j++) {
-        b.push(buf[j]);
-        if (b.length === 4) {
-          if (charsProcessed === 0) {
-            // Check BOM first.
-            if (b[0] === 0xFF && b[1] === 0xFE && b[2] === 0 && b[3] === 0) {
-              return "utf-32le";
-            }
-            if (b[0] === 0 && b[1] === 0 && b[2] === 0xFE && b[3] === 0xFF) {
-              return "utf-32be";
-            }
-          }
-          if (b[0] !== 0 || b[1] > 0x10) invalidBE++;
-          if (b[3] !== 0 || b[2] > 0x10) invalidLE++;
-          if (b[0] === 0 && b[1] === 0 && (b[2] !== 0 || b[3] !== 0)) bmpCharsBE++;
-          if ((b[0] !== 0 || b[1] !== 0) && b[2] === 0 && b[3] === 0) bmpCharsLE++;
-          b.length = 0;
-          charsProcessed++;
-          if (charsProcessed >= 100) {
-            break outerLoop;
-          }
-        }
-      }
-    }
-
-    // Make decisions.
-    if (bmpCharsBE - invalidBE > bmpCharsLE - invalidLE) return "utf-32be";
-    if (bmpCharsBE - invalidBE < bmpCharsLE - invalidLE) return "utf-32le";
-
-    // Couldn't decide (likely all zeros or not enough data).
-    return defaultEncoding || "utf-32le";
-  }
-  return utf32;
 }
 var utf16 = {};
 var hasRequiredUtf16;
@@ -12502,7 +12308,7 @@ function requireUtf16() {
 
   function Utf16BEEncoder() {}
   Utf16BEEncoder.prototype.write = function (str) {
-    var buf = Buffer.from(str, "ucs2");
+    var buf = Buffer.from(str, 'ucs2');
     for (var i = 0; i < buf.length; i += 2) {
       var tmp = buf[i];
       buf[i] = buf[i + 1];
@@ -12518,12 +12324,10 @@ function requireUtf16() {
     this.overflowByte = -1;
   }
   Utf16BEDecoder.prototype.write = function (buf) {
-    if (buf.length == 0) {
-      return "";
-    }
-    var buf2 = Buffer.alloc(buf.length + 1);
-    var i = 0;
-    var j = 0;
+    if (buf.length == 0) return '';
+    var buf2 = Buffer.alloc(buf.length + 1),
+      i = 0,
+      j = 0;
     if (this.overflowByte !== -1) {
       buf2[0] = buf[0];
       buf2[1] = this.overflowByte;
@@ -12535,11 +12339,9 @@ function requireUtf16() {
       buf2[j + 1] = buf[i];
     }
     this.overflowByte = i == buf.length - 1 ? buf[buf.length - 1] : -1;
-    return buf2.slice(0, j).toString("ucs2");
+    return buf2.slice(0, j).toString('ucs2');
   };
-  Utf16BEDecoder.prototype.end = function () {
-    this.overflowByte = -1;
-  };
+  Utf16BEDecoder.prototype.end = function () {};
 
   // == UTF-16 codec =============================================================
   // Decoder chooses automatically from UTF-16LE and UTF-16BE using BOM and space-based heuristic.
@@ -12560,10 +12362,8 @@ function requireUtf16() {
 
   function Utf16Encoder(options, codec) {
     options = options || {};
-    if (options.addBOM === undefined) {
-      options.addBOM = true;
-    }
-    this.encoder = codec.iconv.getEncoder("utf-16le", options);
+    if (options.addBOM === undefined) options.addBOM = true;
+    this.encoder = codec.iconv.getEncoder('utf-16le', options);
   }
   Utf16Encoder.prototype.write = function (str) {
     return this.encoder.write(str);
@@ -12576,86 +12376,64 @@ function requireUtf16() {
 
   function Utf16Decoder(options, codec) {
     this.decoder = null;
-    this.initialBufs = [];
-    this.initialBufsLen = 0;
+    this.initialBytes = [];
+    this.initialBytesLen = 0;
     this.options = options || {};
     this.iconv = codec.iconv;
   }
   Utf16Decoder.prototype.write = function (buf) {
     if (!this.decoder) {
       // Codec is not chosen yet. Accumulate initial bytes.
-      this.initialBufs.push(buf);
-      this.initialBufsLen += buf.length;
-      if (this.initialBufsLen < 16)
+      this.initialBytes.push(buf);
+      this.initialBytesLen += buf.length;
+      if (this.initialBytesLen < 16)
         // We need more bytes to use space heuristic (see below)
-        {
-          return "";
-        }
+        return '';
 
       // We have enough bytes -> detect endianness.
-      var encoding = detectEncoding(this.initialBufs, this.options.defaultEncoding);
+      var buf = Buffer.concat(this.initialBytes),
+        encoding = detectEncoding(buf, this.options.defaultEncoding);
       this.decoder = this.iconv.getDecoder(encoding, this.options);
-      var resStr = "";
-      for (var i = 0; i < this.initialBufs.length; i++) {
-        resStr += this.decoder.write(this.initialBufs[i]);
-      }
-      this.initialBufs.length = this.initialBufsLen = 0;
-      return resStr;
+      this.initialBytes.length = this.initialBytesLen = 0;
     }
     return this.decoder.write(buf);
   };
   Utf16Decoder.prototype.end = function () {
     if (!this.decoder) {
-      var encoding = detectEncoding(this.initialBufs, this.options.defaultEncoding);
+      var buf = Buffer.concat(this.initialBytes),
+        encoding = detectEncoding(buf, this.options.defaultEncoding);
       this.decoder = this.iconv.getDecoder(encoding, this.options);
-      var resStr = "";
-      for (var i = 0; i < this.initialBufs.length; i++) {
-        resStr += this.decoder.write(this.initialBufs[i]);
-      }
-      var trail = this.decoder.end();
-      if (trail) {
-        resStr += trail;
-      }
-      this.initialBufs.length = this.initialBufsLen = 0;
-      return resStr;
+      var res = this.decoder.write(buf),
+        trail = this.decoder.end();
+      return trail ? res + trail : res;
     }
     return this.decoder.end();
   };
-  function detectEncoding(bufs, defaultEncoding) {
-    var b = [];
-    var charsProcessed = 0;
-    // Number of ASCII chars when decoded as LE or BE.
-    var asciiCharsLE = 0;
-    var asciiCharsBE = 0;
-    outerLoop: for (var i = 0; i < bufs.length; i++) {
-      var buf = bufs[i];
-      for (var j = 0; j < buf.length; j++) {
-        b.push(buf[j]);
-        if (b.length === 2) {
-          if (charsProcessed === 0) {
-            // Check BOM first.
-            if (b[0] === 0xFF && b[1] === 0xFE) return "utf-16le";
-            if (b[0] === 0xFE && b[1] === 0xFF) return "utf-16be";
-          }
-          if (b[0] === 0 && b[1] !== 0) asciiCharsBE++;
-          if (b[0] !== 0 && b[1] === 0) asciiCharsLE++;
-          b.length = 0;
-          charsProcessed++;
-          if (charsProcessed >= 100) {
-            break outerLoop;
-          }
+  function detectEncoding(buf, defaultEncoding) {
+    var enc = defaultEncoding || 'utf-16le';
+    if (buf.length >= 2) {
+      // Check BOM.
+      if (buf[0] == 0xFE && buf[1] == 0xFF)
+        // UTF-16BE BOM
+        enc = 'utf-16be';else if (buf[0] == 0xFF && buf[1] == 0xFE)
+        // UTF-16LE BOM
+        enc = 'utf-16le';else {
+        // No BOM found. Try to deduce encoding from initial content.
+        // Most of the time, the content has ASCII chars (U+00**), but the opposite (U+**00) is uncommon.
+        // So, we count ASCII as if it was LE or BE, and decide from that.
+        var asciiCharsLE = 0,
+          asciiCharsBE = 0,
+          // Counts of chars in both positions
+          _len = Math.min(buf.length - buf.length % 2, 64); // Len is always even.
+
+        for (var i = 0; i < _len; i += 2) {
+          if (buf[i] === 0 && buf[i + 1] !== 0) asciiCharsBE++;
+          if (buf[i] !== 0 && buf[i + 1] === 0) asciiCharsLE++;
         }
+        if (asciiCharsBE > asciiCharsLE) enc = 'utf-16be';else if (asciiCharsBE < asciiCharsLE) enc = 'utf-16le';
       }
     }
-
-    // Make decisions.
-    // Most of the time, the content has ASCII chars (U+00**), but the opposite (U+**00) is uncommon.
-    // So, we count ASCII as if it was LE or BE, and decide from that.
-    if (asciiCharsBE > asciiCharsLE) return "utf-16be";
-    if (asciiCharsBE < asciiCharsLE) return "utf-16le";
-
-    // Couldn't decide (likely all zeros or not enough data).
-    return defaultEncoding || "utf-16le";
+    return enc;
   }
   return utf16;
 }
@@ -12670,7 +12448,7 @@ function requireUtf7() {
   // See also below a UTF-7-IMAP codec, according to http://tools.ietf.org/html/rfc3501#section-5.1.3
 
   utf7.utf7 = Utf7Codec;
-  utf7.unicode11utf7 = "utf7"; // Alias UNICODE-1-1-UTF-7
+  utf7.unicode11utf7 = 'utf7'; // Alias UNICODE-1-1-UTF-7
   function Utf7Codec(codecOptions, iconv) {
     this.iconv = iconv;
   }
@@ -12680,8 +12458,6 @@ function requireUtf7() {
 
   // -- Encoding
 
-  // Why scape ()?./?
-  // eslint-disable-next-line no-useless-escape
   var nonDirectChars = /[^A-Za-z0-9'\(\),-\.\/:\? \n\r\t]+/g;
   function Utf7Encoder(options, codec) {
     this.iconv = codec.iconv;
@@ -12690,7 +12466,7 @@ function requireUtf7() {
     // Naive implementation.
     // Non-direct chars are encoded as "+<base64>-"; single "+" char is encoded as "+-".
     return Buffer.from(str.replace(nonDirectChars, function (chunk) {
-      return "+" + (chunk === "+" ? "" : this.iconv.encode(chunk, "utf16-be").toString("base64").replace(/=+$/, "")) + "-";
+      return "+" + (chunk === '+' ? '' : this.iconv.encode(chunk, 'utf16-be').toString('base64').replace(/=+$/, '')) + "-";
     }.bind(this)));
   };
   Utf7Encoder.prototype.end = function () {};
@@ -12700,24 +12476,19 @@ function requireUtf7() {
   function Utf7Decoder(options, codec) {
     this.iconv = codec.iconv;
     this.inBase64 = false;
-    this.base64Accum = "";
+    this.base64Accum = '';
   }
-
-  // Why scape /?
-  // eslint-disable-next-line no-useless-escape
   var base64Regex = /[A-Za-z0-9\/+]/;
   var base64Chars = [];
-  for (var i = 0; i < 256; i++) {
-    base64Chars[i] = base64Regex.test(String.fromCharCode(i));
-  }
-  var plusChar = "+".charCodeAt(0);
-  var minusChar = "-".charCodeAt(0);
-  var andChar = "&".charCodeAt(0);
+  for (var i = 0; i < 256; i++) base64Chars[i] = base64Regex.test(String.fromCharCode(i));
+  var plusChar = '+'.charCodeAt(0),
+    minusChar = '-'.charCodeAt(0),
+    andChar = '&'.charCodeAt(0);
   Utf7Decoder.prototype.write = function (buf) {
-    var res = "";
-    var lastI = 0;
-    var inBase64 = this.inBase64;
-    var base64Accum = this.base64Accum;
+    var res = "",
+      lastI = 0,
+      inBase64 = this.inBase64,
+      base64Accum = this.base64Accum;
 
     // The decoder is more involved as we must handle chunks in stream.
 
@@ -12738,28 +12509,26 @@ function requireUtf7() {
             // "+-" -> "+"
             res += "+";
           } else {
-            var b64str = base64Accum + this.iconv.decode(buf.slice(lastI, i), "ascii");
-            res += this.iconv.decode(Buffer.from(b64str, "base64"), "utf16-be");
+            var b64str = base64Accum + buf.slice(lastI, i).toString();
+            res += this.iconv.decode(Buffer.from(b64str, 'base64'), "utf16-be");
           }
           if (buf[i] != minusChar)
             // Minus is absorbed after base64.
-            {
-              i--;
-            }
+            i--;
           lastI = i + 1;
           inBase64 = false;
-          base64Accum = "";
+          base64Accum = '';
         }
       }
     }
     if (!inBase64) {
       res += this.iconv.decode(buf.slice(lastI), "ascii"); // Write direct chars.
     } else {
-      var b64str = base64Accum + this.iconv.decode(buf.slice(lastI), "ascii");
+      var b64str = base64Accum + buf.slice(lastI).toString();
       var canBeDecoded = b64str.length - b64str.length % 8; // Minimal chunk: 2 quads -> 2x3 bytes -> 3 chars.
       base64Accum = b64str.slice(canBeDecoded); // The rest will be decoded in future.
       b64str = b64str.slice(0, canBeDecoded);
-      res += this.iconv.decode(Buffer.from(b64str, "base64"), "utf16-be");
+      res += this.iconv.decode(Buffer.from(b64str, 'base64'), "utf16-be");
     }
     this.inBase64 = inBase64;
     this.base64Accum = base64Accum;
@@ -12767,11 +12536,9 @@ function requireUtf7() {
   };
   Utf7Decoder.prototype.end = function () {
     var res = "";
-    if (this.inBase64 && this.base64Accum.length > 0) {
-      res = this.iconv.decode(Buffer.from(this.base64Accum, "base64"), "utf16-be");
-    }
+    if (this.inBase64 && this.base64Accum.length > 0) res = this.iconv.decode(Buffer.from(this.base64Accum, 'base64'), "utf16-be");
     this.inBase64 = false;
-    this.base64Accum = "";
+    this.base64Accum = '';
     return res;
   };
 
@@ -12803,18 +12570,18 @@ function requireUtf7() {
     this.base64AccumIdx = 0;
   }
   Utf7IMAPEncoder.prototype.write = function (str) {
-    var inBase64 = this.inBase64;
-    var base64Accum = this.base64Accum;
-    var base64AccumIdx = this.base64AccumIdx;
-    var buf = Buffer.alloc(str.length * 5 + 10);
-    var bufIdx = 0;
+    var inBase64 = this.inBase64,
+      base64Accum = this.base64Accum,
+      base64AccumIdx = this.base64AccumIdx,
+      buf = Buffer.alloc(str.length * 5 + 10),
+      bufIdx = 0;
     for (var i = 0; i < str.length; i++) {
       var uChar = str.charCodeAt(i);
-      if (uChar >= 0x20 && uChar <= 0x7E) {
+      if (0x20 <= uChar && uChar <= 0x7E) {
         // Direct character or '&'.
         if (inBase64) {
           if (base64AccumIdx > 0) {
-            bufIdx += buf.write(base64Accum.slice(0, base64AccumIdx).toString("base64").replace(/\//g, ",").replace(/=+$/, ""), bufIdx);
+            bufIdx += buf.write(base64Accum.slice(0, base64AccumIdx).toString('base64').replace(/\//g, ',').replace(/=+$/, ''), bufIdx);
             base64AccumIdx = 0;
           }
           buf[bufIdx++] = minusChar; // Write '-', then go to direct mode.
@@ -12825,9 +12592,7 @@ function requireUtf7() {
 
           if (uChar === andChar)
             // Ampersand -> '&-'
-            {
-              buf[bufIdx++] = minusChar;
-            }
+            buf[bufIdx++] = minusChar;
         }
       } else {
         // Non-direct character
@@ -12839,7 +12604,7 @@ function requireUtf7() {
           base64Accum[base64AccumIdx++] = uChar >> 8;
           base64Accum[base64AccumIdx++] = uChar & 0xFF;
           if (base64AccumIdx == base64Accum.length) {
-            bufIdx += buf.write(base64Accum.toString("base64").replace(/\//g, ","), bufIdx);
+            bufIdx += buf.write(base64Accum.toString('base64').replace(/\//g, ','), bufIdx);
             base64AccumIdx = 0;
           }
         }
@@ -12850,11 +12615,11 @@ function requireUtf7() {
     return buf.slice(0, bufIdx);
   };
   Utf7IMAPEncoder.prototype.end = function () {
-    var buf = Buffer.alloc(10);
-    var bufIdx = 0;
+    var buf = Buffer.alloc(10),
+      bufIdx = 0;
     if (this.inBase64) {
       if (this.base64AccumIdx > 0) {
-        bufIdx += buf.write(this.base64Accum.slice(0, this.base64AccumIdx).toString("base64").replace(/\//g, ",").replace(/=+$/, ""), bufIdx);
+        bufIdx += buf.write(this.base64Accum.slice(0, this.base64AccumIdx).toString('base64').replace(/\//g, ',').replace(/=+$/, ''), bufIdx);
         this.base64AccumIdx = 0;
       }
       buf[bufIdx++] = minusChar; // Write '-', then go to direct mode.
@@ -12868,15 +12633,15 @@ function requireUtf7() {
   function Utf7IMAPDecoder(options, codec) {
     this.iconv = codec.iconv;
     this.inBase64 = false;
-    this.base64Accum = "";
+    this.base64Accum = '';
   }
   var base64IMAPChars = base64Chars.slice();
-  base64IMAPChars[",".charCodeAt(0)] = true;
+  base64IMAPChars[','.charCodeAt(0)] = true;
   Utf7IMAPDecoder.prototype.write = function (buf) {
-    var res = "";
-    var lastI = 0;
-    var inBase64 = this.inBase64;
-    var base64Accum = this.base64Accum;
+    var res = "",
+      lastI = 0,
+      inBase64 = this.inBase64,
+      base64Accum = this.base64Accum;
 
     // The decoder is more involved as we must handle chunks in stream.
     // It is forgiving, closer to standard UTF-7 (for example, '-' is optional at the end).
@@ -12898,28 +12663,26 @@ function requireUtf7() {
             // "&-" -> "&"
             res += "&";
           } else {
-            var b64str = base64Accum + this.iconv.decode(buf.slice(lastI, i), "ascii").replace(/,/g, "/");
-            res += this.iconv.decode(Buffer.from(b64str, "base64"), "utf16-be");
+            var b64str = base64Accum + buf.slice(lastI, i).toString().replace(/,/g, '/');
+            res += this.iconv.decode(Buffer.from(b64str, 'base64'), "utf16-be");
           }
           if (buf[i] != minusChar)
             // Minus may be absorbed after base64.
-            {
-              i--;
-            }
+            i--;
           lastI = i + 1;
           inBase64 = false;
-          base64Accum = "";
+          base64Accum = '';
         }
       }
     }
     if (!inBase64) {
       res += this.iconv.decode(buf.slice(lastI), "ascii"); // Write direct chars.
     } else {
-      var b64str = base64Accum + this.iconv.decode(buf.slice(lastI), "ascii").replace(/,/g, "/");
+      var b64str = base64Accum + buf.slice(lastI).toString().replace(/,/g, '/');
       var canBeDecoded = b64str.length - b64str.length % 8; // Minimal chunk: 2 quads -> 2x3 bytes -> 3 chars.
       base64Accum = b64str.slice(canBeDecoded); // The rest will be decoded in future.
       b64str = b64str.slice(0, canBeDecoded);
-      res += this.iconv.decode(Buffer.from(b64str, "base64"), "utf16-be");
+      res += this.iconv.decode(Buffer.from(b64str, 'base64'), "utf16-be");
     }
     this.inBase64 = inBase64;
     this.base64Accum = base64Accum;
@@ -12927,11 +12690,9 @@ function requireUtf7() {
   };
   Utf7IMAPDecoder.prototype.end = function () {
     var res = "";
-    if (this.inBase64 && this.base64Accum.length > 0) {
-      res = this.iconv.decode(Buffer.from(this.base64Accum, "base64"), "utf16-be");
-    }
+    if (this.inBase64 && this.base64Accum.length > 0) res = this.iconv.decode(Buffer.from(this.base64Accum, 'base64'), "utf16-be");
     this.inBase64 = false;
-    this.base64Accum = "";
+    this.base64Accum = '';
     return res;
   };
   return utf7;
@@ -12944,32 +12705,24 @@ function requireSbcsCodec() {
   var Buffer = requireSafer().Buffer;
 
   // Single-byte codec. Needs a 'chars' string parameter that contains 256 or 128 chars that
-  // correspond to encoded bytes (if 128 - then lower half is ASCII).
+  // correspond to encoded bytes (if 128 - then lower half is ASCII). 
 
   sbcsCodec._sbcs = SBCSCodec;
   function SBCSCodec(codecOptions, iconv) {
-    if (!codecOptions) {
-      throw new Error("SBCS codec is called without the data.");
-    }
+    if (!codecOptions) throw new Error("SBCS codec is called without the data.");
 
     // Prepare char buffer for decoding.
-    if (!codecOptions.chars || codecOptions.chars.length !== 128 && codecOptions.chars.length !== 256) {
-      throw new Error("Encoding '" + codecOptions.type + "' has incorrect 'chars' (must be of len 128 or 256)");
-    }
+    if (!codecOptions.chars || codecOptions.chars.length !== 128 && codecOptions.chars.length !== 256) throw new Error("Encoding '" + codecOptions.type + "' has incorrect 'chars' (must be of len 128 or 256)");
     if (codecOptions.chars.length === 128) {
       var asciiString = "";
-      for (var i = 0; i < 128; i++) {
-        asciiString += String.fromCharCode(i);
-      }
+      for (var i = 0; i < 128; i++) asciiString += String.fromCharCode(i);
       codecOptions.chars = asciiString + codecOptions.chars;
     }
-    this.decodeBuf = Buffer.from(codecOptions.chars, "ucs2");
+    this.decodeBuf = Buffer.from(codecOptions.chars, 'ucs2');
 
     // Encoding buffer.
     var encodeBuf = Buffer.alloc(65536, iconv.defaultCharSingleByte.charCodeAt(0));
-    for (var i = 0; i < codecOptions.chars.length; i++) {
-      encodeBuf[codecOptions.chars.charCodeAt(i)] = i;
-    }
+    for (var i = 0; i < codecOptions.chars.length; i++) encodeBuf[codecOptions.chars.charCodeAt(i)] = i;
     this.encodeBuf = encodeBuf;
   }
   SBCSCodec.prototype.encoder = SBCSEncoder;
@@ -12979,9 +12732,7 @@ function requireSbcsCodec() {
   }
   SBCSEncoder.prototype.write = function (str) {
     var buf = Buffer.alloc(str.length);
-    for (var i = 0; i < str.length; i++) {
-      buf[i] = this.encodeBuf[str.charCodeAt(i)];
-    }
+    for (var i = 0; i < str.length; i++) buf[i] = this.encodeBuf[str.charCodeAt(i)];
     return buf;
   };
   SBCSEncoder.prototype.end = function () {};
@@ -12992,15 +12743,15 @@ function requireSbcsCodec() {
     // Strings are immutable in JS -> we use ucs2 buffer to speed up computations.
     var decodeBuf = this.decodeBuf;
     var newBuf = Buffer.alloc(buf.length * 2);
-    var idx1 = 0;
-    var idx2 = 0;
+    var idx1 = 0,
+      idx2 = 0;
     for (var i = 0; i < buf.length; i++) {
       idx1 = buf[i] * 2;
       idx2 = i * 2;
       newBuf[idx2] = decodeBuf[idx1];
       newBuf[idx2 + 1] = decodeBuf[idx1 + 1];
     }
-    return newBuf.toString("ucs2");
+    return newBuf.toString('ucs2');
   };
   SBCSDecoder.prototype.end = function () {};
   return sbcsCodec;
@@ -13015,151 +12766,145 @@ function requireSbcsData() {
 
   sbcsData = {
     // Not supported by iconv, not sure why.
-    10029: "maccenteuro",
-    maccenteuro: {
-      type: "_sbcs",
-      chars: "ÄĀāÉĄÖÜáąČäčĆćéŹźĎíďĒēĖóėôöõúĚěü†°Ę£§•¶ß®©™ę¨≠ģĮįĪ≤≥īĶ∂∑łĻļĽľĹĺŅņŃ¬√ńŇ∆«»… ňŐÕőŌ–—“”‘’÷◊ōŔŕŘ‹›řŖŗŠ‚„šŚśÁŤťÍŽžŪÓÔūŮÚůŰűŲųÝýķŻŁżĢˇ"
+    "10029": "maccenteuro",
+    "maccenteuro": {
+      "type": "_sbcs",
+      "chars": "ÄĀāÉĄÖÜáąČäčĆćéŹźĎíďĒēĖóėôöõúĚěü†°Ę£§•¶ß®©™ę¨≠ģĮįĪ≤≥īĶ∂∑łĻļĽľĹĺŅņŃ¬√ńŇ∆«»… ňŐÕőŌ–—“”‘’÷◊ōŔŕŘ‹›řŖŗŠ‚„šŚśÁŤťÍŽžŪÓÔūŮÚůŰűŲųÝýķŻŁżĢˇ"
     },
-    808: "cp808",
-    ibm808: "cp808",
-    cp808: {
-      type: "_sbcs",
-      chars: "АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдежзийклмноп░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀рстуфхцчшщъыьэюяЁёЄєЇїЎў°∙·√№€■ "
+    "808": "cp808",
+    "ibm808": "cp808",
+    "cp808": {
+      "type": "_sbcs",
+      "chars": "АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдежзийклмноп░▒▓│┤╡╢╖╕╣║╗╝╜╛┐└┴┬├─┼╞╟╚╔╩╦╠═╬╧╨╤╥╙╘╒╓╫╪┘┌█▄▌▐▀рстуфхцчшщъыьэюяЁёЄєЇїЎў°∙·√№€■ "
     },
-    mik: {
-      type: "_sbcs",
-      chars: "АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдежзийклмнопрстуфхцчшщъыьэюя└┴┬├─┼╣║╚╔╩╦╠═╬┐░▒▓│┤№§╗╝┘┌█▄▌▐▀αßΓπΣσµτΦΘΩδ∞φε∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■ "
-    },
-    cp720: {
-      type: "_sbcs",
-      chars: "\x80\x81\xE9\xE2\x84\xE0\x86\xE7\xEA\xEB\xE8\xEF\xEE\x8D\x8E\x8F\x90\u0651\u0652\xF4\xA4\u0640\xFB\xF9\u0621\u0622\u0623\u0624\xA3\u0625\u0626\u0627\u0628\u0629\u062A\u062B\u062C\u062D\u062E\u062F\u0630\u0631\u0632\u0633\u0634\u0635\xAB\xBB\u2591\u2592\u2593\u2502\u2524\u2561\u2562\u2556\u2555\u2563\u2551\u2557\u255D\u255C\u255B\u2510\u2514\u2534\u252C\u251C\u2500\u253C\u255E\u255F\u255A\u2554\u2569\u2566\u2560\u2550\u256C\u2567\u2568\u2564\u2565\u2559\u2558\u2552\u2553\u256B\u256A\u2518\u250C\u2588\u2584\u258C\u2590\u2580\u0636\u0637\u0638\u0639\u063A\u0641\xB5\u0642\u0643\u0644\u0645\u0646\u0647\u0648\u0649\u064A\u2261\u064B\u064C\u064D\u064E\u064F\u0650\u2248\xB0\u2219\xB7\u221A\u207F\xB2\u25A0\xA0"
+    "mik": {
+      "type": "_sbcs",
+      "chars": "АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдежзийклмнопрстуфхцчшщъыьэюя└┴┬├─┼╣║╚╔╩╦╠═╬┐░▒▓│┤№§╗╝┘┌█▄▌▐▀αßΓπΣσµτΦΘΩδ∞φε∩≡±≥≤⌠⌡÷≈°∙·√ⁿ²■ "
     },
     // Aliases of generated encodings.
-    ascii8bit: "ascii",
-    usascii: "ascii",
-    ansix34: "ascii",
-    ansix341968: "ascii",
-    ansix341986: "ascii",
-    csascii: "ascii",
-    cp367: "ascii",
-    ibm367: "ascii",
-    isoir6: "ascii",
-    iso646us: "ascii",
-    iso646irv: "ascii",
-    us: "ascii",
-    latin1: "iso88591",
-    latin2: "iso88592",
-    latin3: "iso88593",
-    latin4: "iso88594",
-    latin5: "iso88599",
-    latin6: "iso885910",
-    latin7: "iso885913",
-    latin8: "iso885914",
-    latin9: "iso885915",
-    latin10: "iso885916",
-    csisolatin1: "iso88591",
-    csisolatin2: "iso88592",
-    csisolatin3: "iso88593",
-    csisolatin4: "iso88594",
-    csisolatincyrillic: "iso88595",
-    csisolatinarabic: "iso88596",
-    csisolatingreek: "iso88597",
-    csisolatinhebrew: "iso88598",
-    csisolatin5: "iso88599",
-    csisolatin6: "iso885910",
-    l1: "iso88591",
-    l2: "iso88592",
-    l3: "iso88593",
-    l4: "iso88594",
-    l5: "iso88599",
-    l6: "iso885910",
-    l7: "iso885913",
-    l8: "iso885914",
-    l9: "iso885915",
-    l10: "iso885916",
-    isoir14: "iso646jp",
-    isoir57: "iso646cn",
-    isoir100: "iso88591",
-    isoir101: "iso88592",
-    isoir109: "iso88593",
-    isoir110: "iso88594",
-    isoir144: "iso88595",
-    isoir127: "iso88596",
-    isoir126: "iso88597",
-    isoir138: "iso88598",
-    isoir148: "iso88599",
-    isoir157: "iso885910",
-    isoir166: "tis620",
-    isoir179: "iso885913",
-    isoir199: "iso885914",
-    isoir203: "iso885915",
-    isoir226: "iso885916",
-    cp819: "iso88591",
-    ibm819: "iso88591",
-    cyrillic: "iso88595",
-    arabic: "iso88596",
-    arabic8: "iso88596",
-    ecma114: "iso88596",
-    asmo708: "iso88596",
-    greek: "iso88597",
-    greek8: "iso88597",
-    ecma118: "iso88597",
-    elot928: "iso88597",
-    hebrew: "iso88598",
-    hebrew8: "iso88598",
-    iso88598i: "iso88598",
-    iso88598e: "iso88598",
-    turkish: "iso88599",
-    turkish8: "iso88599",
-    thai: "iso885911",
-    thai8: "iso885911",
-    celtic: "iso885914",
-    celtic8: "iso885914",
-    isoceltic: "iso885914",
-    tis6200: "tis620",
-    tis62025291: "tis620",
-    tis62025330: "tis620",
-    10000: "macroman",
-    10006: "macgreek",
-    10007: "maccyrillic",
-    10079: "maciceland",
-    10081: "macturkish",
-    cspc8codepage437: "cp437",
-    cspc775baltic: "cp775",
-    cspc850multilingual: "cp850",
-    cspcp852: "cp852",
-    cspc862latinhebrew: "cp862",
-    cpgr: "cp869",
-    msee: "cp1250",
-    mscyrl: "cp1251",
-    msansi: "cp1252",
-    msgreek: "cp1253",
-    msturk: "cp1254",
-    mshebr: "cp1255",
-    msarab: "cp1256",
-    winbaltrim: "cp1257",
-    cp20866: "koi8r",
-    20866: "koi8r",
-    ibm878: "koi8r",
-    cskoi8r: "koi8r",
-    cp21866: "koi8u",
-    21866: "koi8u",
-    ibm1168: "koi8u",
-    strk10482002: "rk1048",
-    tcvn5712: "tcvn",
-    tcvn57121: "tcvn",
-    gb198880: "iso646cn",
-    cn: "iso646cn",
-    csiso14jisc6220ro: "iso646jp",
-    jisc62201969ro: "iso646jp",
-    jp: "iso646jp",
-    cshproman8: "hproman8",
-    r8: "hproman8",
-    roman8: "hproman8",
-    xroman8: "hproman8",
-    ibm1051: "hproman8",
-    mac: "macintosh",
-    csmacintosh: "macintosh"
+    "ascii8bit": "ascii",
+    "usascii": "ascii",
+    "ansix34": "ascii",
+    "ansix341968": "ascii",
+    "ansix341986": "ascii",
+    "csascii": "ascii",
+    "cp367": "ascii",
+    "ibm367": "ascii",
+    "isoir6": "ascii",
+    "iso646us": "ascii",
+    "iso646irv": "ascii",
+    "us": "ascii",
+    "latin1": "iso88591",
+    "latin2": "iso88592",
+    "latin3": "iso88593",
+    "latin4": "iso88594",
+    "latin5": "iso88599",
+    "latin6": "iso885910",
+    "latin7": "iso885913",
+    "latin8": "iso885914",
+    "latin9": "iso885915",
+    "latin10": "iso885916",
+    "csisolatin1": "iso88591",
+    "csisolatin2": "iso88592",
+    "csisolatin3": "iso88593",
+    "csisolatin4": "iso88594",
+    "csisolatincyrillic": "iso88595",
+    "csisolatinarabic": "iso88596",
+    "csisolatingreek": "iso88597",
+    "csisolatinhebrew": "iso88598",
+    "csisolatin5": "iso88599",
+    "csisolatin6": "iso885910",
+    "l1": "iso88591",
+    "l2": "iso88592",
+    "l3": "iso88593",
+    "l4": "iso88594",
+    "l5": "iso88599",
+    "l6": "iso885910",
+    "l7": "iso885913",
+    "l8": "iso885914",
+    "l9": "iso885915",
+    "l10": "iso885916",
+    "isoir14": "iso646jp",
+    "isoir57": "iso646cn",
+    "isoir100": "iso88591",
+    "isoir101": "iso88592",
+    "isoir109": "iso88593",
+    "isoir110": "iso88594",
+    "isoir144": "iso88595",
+    "isoir127": "iso88596",
+    "isoir126": "iso88597",
+    "isoir138": "iso88598",
+    "isoir148": "iso88599",
+    "isoir157": "iso885910",
+    "isoir166": "tis620",
+    "isoir179": "iso885913",
+    "isoir199": "iso885914",
+    "isoir203": "iso885915",
+    "isoir226": "iso885916",
+    "cp819": "iso88591",
+    "ibm819": "iso88591",
+    "cyrillic": "iso88595",
+    "arabic": "iso88596",
+    "arabic8": "iso88596",
+    "ecma114": "iso88596",
+    "asmo708": "iso88596",
+    "greek": "iso88597",
+    "greek8": "iso88597",
+    "ecma118": "iso88597",
+    "elot928": "iso88597",
+    "hebrew": "iso88598",
+    "hebrew8": "iso88598",
+    "turkish": "iso88599",
+    "turkish8": "iso88599",
+    "thai": "iso885911",
+    "thai8": "iso885911",
+    "celtic": "iso885914",
+    "celtic8": "iso885914",
+    "isoceltic": "iso885914",
+    "tis6200": "tis620",
+    "tis62025291": "tis620",
+    "tis62025330": "tis620",
+    "10000": "macroman",
+    "10006": "macgreek",
+    "10007": "maccyrillic",
+    "10079": "maciceland",
+    "10081": "macturkish",
+    "cspc8codepage437": "cp437",
+    "cspc775baltic": "cp775",
+    "cspc850multilingual": "cp850",
+    "cspcp852": "cp852",
+    "cspc862latinhebrew": "cp862",
+    "cpgr": "cp869",
+    "msee": "cp1250",
+    "mscyrl": "cp1251",
+    "msansi": "cp1252",
+    "msgreek": "cp1253",
+    "msturk": "cp1254",
+    "mshebr": "cp1255",
+    "msarab": "cp1256",
+    "winbaltrim": "cp1257",
+    "cp20866": "koi8r",
+    "20866": "koi8r",
+    "ibm878": "koi8r",
+    "cskoi8r": "koi8r",
+    "cp21866": "koi8u",
+    "21866": "koi8u",
+    "ibm1168": "koi8u",
+    "strk10482002": "rk1048",
+    "tcvn5712": "tcvn",
+    "tcvn57121": "tcvn",
+    "gb198880": "iso646cn",
+    "cn": "iso646cn",
+    "csiso14jisc6220ro": "iso646jp",
+    "jisc62201969ro": "iso646jp",
+    "jp": "iso646jp",
+    "cshproman8": "hproman8",
+    "r8": "hproman8",
+    "roman8": "hproman8",
+    "xroman8": "hproman8",
+    "ibm1051": "hproman8",
+    "mac": "macintosh",
+    "csmacintosh": "macintosh"
   };
   return sbcsData;
 }
@@ -13632,25 +13377,19 @@ function requireDbcsCodec() {
   // To save memory and loading time, we read table files only when requested.
 
   dbcsCodec._dbcs = DBCSCodec;
-  var UNASSIGNED = -1;
-  var GB18030_CODE = -2;
-  var SEQ_START = -10;
-  var NODE_START = -1e3;
-  var UNASSIGNED_NODE = new Array(0x100);
-  var DEF_CHAR = -1;
-  for (var i = 0; i < 0x100; i++) {
-    UNASSIGNED_NODE[i] = UNASSIGNED;
-  }
+  var UNASSIGNED = -1,
+    GB18030_CODE = -2,
+    SEQ_START = -10,
+    NODE_START = -1e3,
+    UNASSIGNED_NODE = new Array(0x100),
+    DEF_CHAR = -1;
+  for (var i = 0; i < 0x100; i++) UNASSIGNED_NODE[i] = UNASSIGNED;
 
   // Class DBCSCodec reads and initializes mapping tables.
   function DBCSCodec(codecOptions, iconv) {
     this.encodingName = codecOptions.encodingName;
-    if (!codecOptions) {
-      throw new Error("DBCS codec is called without the data.");
-    }
-    if (!codecOptions.table) {
-      throw new Error("Encoding '" + this.encodingName + "' has no data.");
-    }
+    if (!codecOptions) throw new Error("DBCS codec is called without the data.");
+    if (!codecOptions.table) throw new Error("Encoding '" + this.encodingName + "' has no data.");
 
     // Load tables.
     var mappingTable = codecOptions.table();
@@ -13667,53 +13406,11 @@ function requireDbcsCodec() {
     this.decodeTables = [];
     this.decodeTables[0] = UNASSIGNED_NODE.slice(0); // Create root node.
 
-    // Sometimes a MBCS char corresponds to a sequence of unicode chars. We store them as arrays of integers here.
+    // Sometimes a MBCS char corresponds to a sequence of unicode chars. We store them as arrays of integers here. 
     this.decodeTableSeq = [];
 
     // Actual mapping tables consist of chunks. Use them to fill up decode tables.
-    for (var i = 0; i < mappingTable.length; i++) {
-      this._addDecodeChunk(mappingTable[i]);
-    }
-
-    // Load & create GB18030 tables when needed.
-    if (typeof codecOptions.gb18030 === "function") {
-      this.gb18030 = codecOptions.gb18030(); // Load GB18030 ranges.
-
-      // Add GB18030 common decode nodes.
-      var commonThirdByteNodeIdx = this.decodeTables.length;
-      this.decodeTables.push(UNASSIGNED_NODE.slice(0));
-      var commonFourthByteNodeIdx = this.decodeTables.length;
-      this.decodeTables.push(UNASSIGNED_NODE.slice(0));
-
-      // Fill out the tree
-      var firstByteNode = this.decodeTables[0];
-      for (var i = 0x81; i <= 0xFE; i++) {
-        var secondByteNode = this.decodeTables[NODE_START - firstByteNode[i]];
-        for (var j = 0x30; j <= 0x39; j++) {
-          if (secondByteNode[j] === UNASSIGNED) {
-            secondByteNode[j] = NODE_START - commonThirdByteNodeIdx;
-          } else if (secondByteNode[j] > NODE_START) {
-            throw new Error("gb18030 decode tables conflict at byte 2");
-          }
-          var thirdByteNode = this.decodeTables[NODE_START - secondByteNode[j]];
-          for (var k = 0x81; k <= 0xFE; k++) {
-            if (thirdByteNode[k] === UNASSIGNED) {
-              thirdByteNode[k] = NODE_START - commonFourthByteNodeIdx;
-            } else if (thirdByteNode[k] === NODE_START - commonFourthByteNodeIdx) {
-              continue;
-            } else if (thirdByteNode[k] > NODE_START) {
-              throw new Error("gb18030 decode tables conflict at byte 3");
-            }
-            var fourthByteNode = this.decodeTables[NODE_START - thirdByteNode[k]];
-            for (var l = 0x30; l <= 0x39; l++) {
-              if (fourthByteNode[l] === UNASSIGNED) {
-                fourthByteNode[l] = GB18030_CODE;
-              }
-            }
-          }
-        }
-      }
-    }
+    for (var i = 0; i < mappingTable.length; i++) this._addDecodeChunk(mappingTable[i]);
     this.defaultCharUnicode = iconv.defaultCharUnicode;
 
     // Encode tables: Unicode -> DBCS.
@@ -13733,17 +13430,9 @@ function requireDbcsCodec() {
 
     // Some chars can be decoded, but need not be encoded.
     var skipEncodeChars = {};
-    if (codecOptions.encodeSkipVals) {
-      for (var i = 0; i < codecOptions.encodeSkipVals.length; i++) {
-        var val = codecOptions.encodeSkipVals[i];
-        if (typeof val === "number") {
-          skipEncodeChars[val] = true;
-        } else {
-          for (var j = val.from; j <= val.to; j++) {
-            skipEncodeChars[j] = true;
-          }
-        }
-      }
+    if (codecOptions.encodeSkipVals) for (var i = 0; i < codecOptions.encodeSkipVals.length; i++) {
+      var val = codecOptions.encodeSkipVals[i];
+      if (typeof val === 'number') skipEncodeChars[val] = true;else for (var j = val.from; j <= val.to; j++) skipEncodeChars[j] = true;
     }
 
     // Use decode trie to recursively fill out encode tables.
@@ -13751,15 +13440,29 @@ function requireDbcsCodec() {
 
     // Add more encoding pairs when needed.
     if (codecOptions.encodeAdd) {
-      for (var uChar in codecOptions.encodeAdd) {
-        if (Object.prototype.hasOwnProperty.call(codecOptions.encodeAdd, uChar)) {
-          this._setEncodeChar(uChar.charCodeAt(0), codecOptions.encodeAdd[uChar]);
-        }
-      }
+      for (var uChar in codecOptions.encodeAdd) if (Object.prototype.hasOwnProperty.call(codecOptions.encodeAdd, uChar)) this._setEncodeChar(uChar.charCodeAt(0), codecOptions.encodeAdd[uChar]);
     }
     this.defCharSB = this.encodeTable[0][iconv.defaultCharSingleByte.charCodeAt(0)];
-    if (this.defCharSB === UNASSIGNED) this.defCharSB = this.encodeTable[0]["?"];
+    if (this.defCharSB === UNASSIGNED) this.defCharSB = this.encodeTable[0]['?'];
     if (this.defCharSB === UNASSIGNED) this.defCharSB = "?".charCodeAt(0);
+
+    // Load & create GB18030 tables when needed.
+    if (typeof codecOptions.gb18030 === 'function') {
+      this.gb18030 = codecOptions.gb18030(); // Load GB18030 ranges.
+
+      // Add GB18030 decode tables.
+      var thirdByteNodeIdx = this.decodeTables.length;
+      var thirdByteNode = this.decodeTables[thirdByteNodeIdx] = UNASSIGNED_NODE.slice(0);
+      var fourthByteNodeIdx = this.decodeTables.length;
+      var fourthByteNode = this.decodeTables[fourthByteNodeIdx] = UNASSIGNED_NODE.slice(0);
+      for (var i = 0x81; i <= 0xFE; i++) {
+        var secondByteNodeIdx = NODE_START - this.decodeTables[0][i];
+        var secondByteNode = this.decodeTables[secondByteNodeIdx];
+        for (var j = 0x30; j <= 0x39; j++) secondByteNode[j] = NODE_START - thirdByteNodeIdx;
+      }
+      for (var i = 0x81; i <= 0xFE; i++) thirdByteNode[i] = NODE_START - fourthByteNodeIdx;
+      for (var i = 0x30; i <= 0x39; i++) fourthByteNode[i] = GB18030_CODE;
+    }
   }
   DBCSCodec.prototype.encoder = DBCSEncoder;
   DBCSCodec.prototype.decoder = DBCSDecoder;
@@ -13767,12 +13470,8 @@ function requireDbcsCodec() {
   // Decoder helpers
   DBCSCodec.prototype._getDecodeTrieNode = function (addr) {
     var bytes = [];
-    for (; addr > 0; addr >>>= 8) {
-      bytes.push(addr & 0xFF);
-    }
-    if (bytes.length == 0) {
-      bytes.push(0);
-    }
+    for (; addr > 0; addr >>= 8) bytes.push(addr & 0xFF);
+    if (bytes.length == 0) bytes.push(0);
     var node = this.decodeTables[0];
     for (var i = bytes.length - 1; i > 0; i--) {
       // Traverse nodes deeper into the trie.
@@ -13784,9 +13483,7 @@ function requireDbcsCodec() {
       } else if (val <= NODE_START) {
         // Existing node.
         node = this.decodeTables[NODE_START - val];
-      } else {
-        throw new Error("Overwrite byte in " + this.encodingName + ", addr: " + addr.toString(16));
-      }
+      } else throw new Error("Overwrite byte in " + this.encodingName + ", addr: " + addr.toString(16));
     }
     return node;
   };
@@ -13805,60 +13502,40 @@ function requireDbcsCodec() {
         // String, write as-is.
         for (var l = 0; l < part.length;) {
           var code = part.charCodeAt(l++);
-          if (code >= 0xD800 && code < 0xDC00) {
+          if (0xD800 <= code && code < 0xDC00) {
             // Decode surrogate
             var codeTrail = part.charCodeAt(l++);
-            if (codeTrail >= 0xDC00 && codeTrail < 0xE000) {
-              writeTable[curAddr++] = 0x10000 + (code - 0xD800) * 0x400 + (codeTrail - 0xDC00);
-            } else {
-              throw new Error("Incorrect surrogate pair in " + this.encodingName + " at chunk " + chunk[0]);
-            }
-          } else if (code > 0x0FF0 && code <= 0x0FFF) {
+            if (0xDC00 <= codeTrail && codeTrail < 0xE000) writeTable[curAddr++] = 0x10000 + (code - 0xD800) * 0x400 + (codeTrail - 0xDC00);else throw new Error("Incorrect surrogate pair in " + this.encodingName + " at chunk " + chunk[0]);
+          } else if (0x0FF0 < code && code <= 0x0FFF) {
             // Character sequence (our own encoding used)
             var len = 0xFFF - code + 2;
             var seq = [];
-            for (var m = 0; m < len; m++) {
-              seq.push(part.charCodeAt(l++));
-            } // Simple variation: don't support surrogates or subsequences in seq.
+            for (var m = 0; m < len; m++) seq.push(part.charCodeAt(l++)); // Simple variation: don't support surrogates or subsequences in seq.
 
             writeTable[curAddr++] = SEQ_START - this.decodeTableSeq.length;
             this.decodeTableSeq.push(seq);
-          } else {
-            writeTable[curAddr++] = code;
-          } // Basic char
+          } else writeTable[curAddr++] = code; // Basic char
         }
       } else if (typeof part === "number") {
         // Integer, meaning increasing sequence starting with prev character.
         var charCode = writeTable[curAddr - 1] + 1;
-        for (var l = 0; l < part; l++) {
-          writeTable[curAddr++] = charCode++;
-        }
-      } else {
-        throw new Error("Incorrect type '" + _typeof(part) + "' given in " + this.encodingName + " at chunk " + chunk[0]);
-      }
+        for (var l = 0; l < part; l++) writeTable[curAddr++] = charCode++;
+      } else throw new Error("Incorrect type '" + _typeof(part) + "' given in " + this.encodingName + " at chunk " + chunk[0]);
     }
-    if (curAddr > 0xFF) {
-      throw new Error("Incorrect chunk in " + this.encodingName + " at addr " + chunk[0] + ": too long" + curAddr);
-    }
+    if (curAddr > 0xFF) throw new Error("Incorrect chunk in " + this.encodingName + " at addr " + chunk[0] + ": too long" + curAddr);
   };
 
   // Encoder helpers
   DBCSCodec.prototype._getEncodeBucket = function (uCode) {
     var high = uCode >> 8; // This could be > 0xFF because of astral characters.
-    if (this.encodeTable[high] === undefined) {
-      this.encodeTable[high] = UNASSIGNED_NODE.slice(0);
-    } // Create bucket on demand.
+    if (this.encodeTable[high] === undefined) this.encodeTable[high] = UNASSIGNED_NODE.slice(0); // Create bucket on demand.
     return this.encodeTable[high];
   };
   DBCSCodec.prototype._setEncodeChar = function (uCode, dbcsCode) {
     var bucket = this._getEncodeBucket(uCode);
     var low = uCode & 0xFF;
-    if (bucket[low] <= SEQ_START) {
-      this.encodeTableSeq[SEQ_START - bucket[low]][DEF_CHAR] = dbcsCode;
-    } // There's already a sequence, set a single-char subsequence of it.
-    else if (bucket[low] == UNASSIGNED) {
-      bucket[low] = dbcsCode;
-    }
+    if (bucket[low] <= SEQ_START) this.encodeTableSeq[SEQ_START - bucket[low]][DEF_CHAR] = dbcsCode; // There's already a sequence, set a single-char subsequence of it.
+    else if (bucket[low] == UNASSIGNED) bucket[low] = dbcsCode;
   };
   DBCSCodec.prototype._setEncodeSequence = function (seq, dbcsCode) {
     // Get the root of character tree according to first character of the sequence.
@@ -13880,13 +13557,9 @@ function requireDbcsCodec() {
     // Traverse the character tree, allocating new nodes as needed.
     for (var j = 1; j < seq.length - 1; j++) {
       var oldVal = node[uCode];
-      if (_typeof(oldVal) === "object") {
-        node = oldVal;
-      } else {
+      if (_typeof(oldVal) === 'object') node = oldVal;else {
         node = node[uCode] = {};
-        if (oldVal !== undefined) {
-          node[DEF_CHAR] = oldVal;
-        }
+        if (oldVal !== undefined) node[DEF_CHAR] = oldVal;
       }
     }
 
@@ -13896,34 +13569,12 @@ function requireDbcsCodec() {
   };
   DBCSCodec.prototype._fillEncodeTable = function (nodeIdx, prefix, skipEncodeChars) {
     var node = this.decodeTables[nodeIdx];
-    var hasValues = false;
-    var subNodeEmpty = {};
     for (var i = 0; i < 0x100; i++) {
       var uCode = node[i];
       var mbCode = prefix + i;
-      if (skipEncodeChars[mbCode]) {
-        continue;
-      }
-      if (uCode >= 0) {
-        this._setEncodeChar(uCode, mbCode);
-        hasValues = true;
-      } else if (uCode <= NODE_START) {
-        var subNodeIdx = NODE_START - uCode;
-        if (!subNodeEmpty[subNodeIdx]) {
-          // Skip empty subtrees (they are too large in gb18030).
-          var newPrefix = mbCode << 8 >>> 0; // NOTE: '>>> 0' keeps 32-bit num positive.
-          if (this._fillEncodeTable(subNodeIdx, newPrefix, skipEncodeChars)) {
-            hasValues = true;
-          } else {
-            subNodeEmpty[subNodeIdx] = true;
-          }
-        }
-      } else if (uCode <= SEQ_START) {
-        this._setEncodeSequence(this.decodeTableSeq[SEQ_START - uCode], mbCode);
-        hasValues = true;
-      }
+      if (skipEncodeChars[mbCode]) continue;
+      if (uCode >= 0) this._setEncodeChar(uCode, mbCode);else if (uCode <= NODE_START) this._fillEncodeTable(NODE_START - uCode, mbCode << 8, skipEncodeChars);else if (uCode <= SEQ_START) this._setEncodeSequence(this.decodeTableSeq[SEQ_START - uCode], mbCode);
     }
-    return hasValues;
   };
 
   // == Encoder ==================================================================
@@ -13940,12 +13591,12 @@ function requireDbcsCodec() {
     this.gb18030 = codec.gb18030;
   }
   DBCSEncoder.prototype.write = function (str) {
-    var newBuf = Buffer.alloc(str.length * (this.gb18030 ? 4 : 3));
-    var leadSurrogate = this.leadSurrogate;
-    var seqObj = this.seqObj;
-    var nextChar = -1;
-    var i = 0;
-    var j = 0;
+    var newBuf = Buffer.alloc(str.length * (this.gb18030 ? 4 : 3)),
+      leadSurrogate = this.leadSurrogate,
+      seqObj = this.seqObj,
+      nextChar = -1,
+      i = 0,
+      j = 0;
     while (true) {
       // 0. Get next character.
       if (nextChar === -1) {
@@ -13957,7 +13608,7 @@ function requireDbcsCodec() {
       }
 
       // 1. Handle surrogates.
-      if (uCode >= 0xD800 && uCode < 0xE000) {
+      if (0xD800 <= uCode && uCode < 0xE000) {
         // Char is one of surrogates.
         if (uCode < 0xDC00) {
           // We've got lead surrogate.
@@ -13991,15 +13642,16 @@ function requireDbcsCodec() {
       if (seqObj !== undefined && uCode != UNASSIGNED) {
         // We are in the middle of the sequence
         var resCode = seqObj[uCode];
-        if (_typeof(resCode) === "object") {
+        if (_typeof(resCode) === 'object') {
           // Sequence continues.
           seqObj = resCode;
           continue;
-        } else if (typeof resCode === "number") {
+        } else if (typeof resCode == 'number') {
           // Sequence finished. Write it.
           dbcsCode = resCode;
         } else if (resCode == undefined) {
           // Current character is not part of the sequence.
+
           // Try default character for this sequence
           resCode = seqObj[DEF_CHAR];
           if (resCode !== undefined) {
@@ -14011,9 +13663,7 @@ function requireDbcsCodec() {
       } else if (uCode >= 0) {
         // Regular character
         var subtable = this.encodeTable[uCode >> 8];
-        if (subtable !== undefined) {
-          dbcsCode = subtable[uCode & 0xFF];
-        }
+        if (subtable !== undefined) dbcsCode = subtable[uCode & 0xFF];
         if (dbcsCode <= SEQ_START) {
           // Sequence start
           seqObj = this.encodeTableSeq[SEQ_START - dbcsCode];
@@ -14037,22 +13687,15 @@ function requireDbcsCodec() {
       }
 
       // 3. Write dbcsCode character.
-      if (dbcsCode === UNASSIGNED) {
-        dbcsCode = this.defaultCharSingleByte;
-      }
+      if (dbcsCode === UNASSIGNED) dbcsCode = this.defaultCharSingleByte;
       if (dbcsCode < 0x100) {
         newBuf[j++] = dbcsCode;
       } else if (dbcsCode < 0x10000) {
         newBuf[j++] = dbcsCode >> 8; // high byte
         newBuf[j++] = dbcsCode & 0xFF; // low byte
-      } else if (dbcsCode < 0x1000000) {
+      } else {
         newBuf[j++] = dbcsCode >> 16;
         newBuf[j++] = dbcsCode >> 8 & 0xFF;
-        newBuf[j++] = dbcsCode & 0xFF;
-      } else {
-        newBuf[j++] = dbcsCode >>> 24;
-        newBuf[j++] = dbcsCode >>> 16 & 0xFF;
-        newBuf[j++] = dbcsCode >>> 8 & 0xFF;
         newBuf[j++] = dbcsCode & 0xFF;
       }
     }
@@ -14061,12 +13704,10 @@ function requireDbcsCodec() {
     return newBuf.slice(0, j);
   };
   DBCSEncoder.prototype.end = function () {
-    if (this.leadSurrogate === -1 && this.seqObj === undefined) {
-      return;
-    } // All clean. Most often case.
+    if (this.leadSurrogate === -1 && this.seqObj === undefined) return; // All clean. Most often case.
 
-    var newBuf = Buffer.alloc(10);
-    var j = 0;
+    var newBuf = Buffer.alloc(10),
+      j = 0;
     if (this.seqObj) {
       // We're in the sequence.
       var dbcsCode = this.seqObj[DEF_CHAR];
@@ -14097,7 +13738,7 @@ function requireDbcsCodec() {
   function DBCSDecoder(options, codec) {
     // Decoder state
     this.nodeIdx = 0;
-    this.prevBytes = [];
+    this.prevBuf = Buffer.alloc(0);
 
     // Static data
     this.decodeTables = codec.decodeTables;
@@ -14106,28 +13747,30 @@ function requireDbcsCodec() {
     this.gb18030 = codec.gb18030;
   }
   DBCSDecoder.prototype.write = function (buf) {
-    var newBuf = Buffer.alloc(buf.length * 2);
-    var nodeIdx = this.nodeIdx;
-    var prevBytes = this.prevBytes;
-    var prevOffset = this.prevBytes.length;
-    var seqStart = -this.prevBytes.length; // idx of the start of current parsed sequence.
-    var uCode;
+    var newBuf = Buffer.alloc(buf.length * 2),
+      nodeIdx = this.nodeIdx,
+      prevBuf = this.prevBuf,
+      prevBufOffset = this.prevBuf.length,
+      seqStart = -this.prevBuf.length,
+      // idx of the start of current parsed sequence.
+      uCode;
+    if (prevBufOffset > 0)
+      // Make prev buf overlap a little to make it easier to slice later.
+      prevBuf = Buffer.concat([prevBuf, buf.slice(0, 10)]);
     for (var i = 0, j = 0; i < buf.length; i++) {
-      var curByte = i >= 0 ? buf[i] : prevBytes[i + prevOffset];
+      var curByte = i >= 0 ? buf[i] : prevBuf[i + prevBufOffset];
 
       // Lookup in current trie node.
       var uCode = this.decodeTables[nodeIdx][curByte];
       if (uCode >= 0) ;else if (uCode === UNASSIGNED) {
         // Unknown char.
         // TODO: Callback with seq.
+        //var curSeq = (seqStart >= 0) ? buf.slice(seqStart, i+1) : prevBuf.slice(seqStart + prevBufOffset, i+1 + prevBufOffset);
+        i = seqStart; // Try to parse again, after skipping first byte of the sequence ('i' will be incremented by 'for' cycle).
         uCode = this.defaultCharUnicode.charCodeAt(0);
-        i = seqStart; // Skip one byte ('i' will be incremented by the for loop) and try to parse again.
       } else if (uCode === GB18030_CODE) {
-        if (i >= 3) {
-          var ptr = (buf[i - 3] - 0x81) * 12600 + (buf[i - 2] - 0x30) * 1260 + (buf[i - 1] - 0x81) * 10 + (curByte - 0x30);
-        } else {
-          var ptr = (prevBytes[i - 3 + prevOffset] - 0x81) * 12600 + ((i - 2 >= 0 ? buf[i - 2] : prevBytes[i - 2 + prevOffset]) - 0x30) * 1260 + ((i - 1 >= 0 ? buf[i - 1] : prevBytes[i - 1 + prevOffset]) - 0x81) * 10 + (curByte - 0x30);
-        }
+        var curSeq = seqStart >= 0 ? buf.slice(seqStart, i + 1) : prevBuf.slice(seqStart + prevBufOffset, i + 1 + prevBufOffset);
+        var ptr = (curSeq[0] - 0x81) * 12600 + (curSeq[1] - 0x30) * 1260 + (curSeq[2] - 0x81) * 10 + (curSeq[3] - 0x30);
         var idx = findIdx(this.gb18030.gbChars, ptr);
         uCode = this.gb18030.uChars[idx] + ptr - this.gb18030.gbChars[idx];
       } else if (uCode <= NODE_START) {
@@ -14143,17 +13786,15 @@ function requireDbcsCodec() {
           newBuf[j++] = uCode >> 8;
         }
         uCode = seq[seq.length - 1];
-      } else {
-        throw new Error("iconv-lite internal error: invalid decoding table value " + uCode + " at " + nodeIdx + "/" + curByte);
-      }
+      } else throw new Error("iconv-lite internal error: invalid decoding table value " + uCode + " at " + nodeIdx + "/" + curByte);
 
       // Write the character to buffer, handling higher planes using surrogate pair.
-      if (uCode >= 0x10000) {
+      if (uCode > 0xFFFF) {
         uCode -= 0x10000;
-        var uCodeLead = 0xD800 | uCode >> 10;
+        var uCodeLead = 0xD800 + Math.floor(uCode / 0x400);
         newBuf[j++] = uCodeLead & 0xFF;
         newBuf[j++] = uCodeLead >> 8;
-        uCode = 0xDC00 | uCode & 0x3FF;
+        uCode = 0xDC00 + uCode % 0x400;
       }
       newBuf[j++] = uCode & 0xFF;
       newBuf[j++] = uCode >> 8;
@@ -14163,45 +13804,36 @@ function requireDbcsCodec() {
       seqStart = i + 1;
     }
     this.nodeIdx = nodeIdx;
-    this.prevBytes = seqStart >= 0 ? Array.prototype.slice.call(buf, seqStart) : prevBytes.slice(seqStart + prevOffset).concat(Array.prototype.slice.call(buf));
-    return newBuf.slice(0, j).toString("ucs2");
+    this.prevBuf = seqStart >= 0 ? buf.slice(seqStart) : prevBuf.slice(seqStart + prevBufOffset);
+    return newBuf.slice(0, j).toString('ucs2');
   };
   DBCSDecoder.prototype.end = function () {
-    var ret = "";
+    var ret = '';
 
     // Try to parse all remaining chars.
-    while (this.prevBytes.length > 0) {
+    while (this.prevBuf.length > 0) {
       // Skip 1 character in the buffer.
       ret += this.defaultCharUnicode;
-      var bytesArr = this.prevBytes.slice(1);
+      var buf = this.prevBuf.slice(1);
 
       // Parse remaining as usual.
-      this.prevBytes = [];
+      this.prevBuf = Buffer.alloc(0);
       this.nodeIdx = 0;
-      if (bytesArr.length > 0) {
-        ret += this.write(bytesArr);
-      }
+      if (buf.length > 0) ret += this.write(buf);
     }
-    this.prevBytes = [];
     this.nodeIdx = 0;
     return ret;
   };
 
   // Binary search for GB18030. Returns largest i such that table[i] <= val.
   function findIdx(table, val) {
-    if (table[0] > val) {
-      return -1;
-    }
-    var l = 0;
-    var r = table.length;
+    if (table[0] > val) return -1;
+    var l = 0,
+      r = table.length;
     while (l < r - 1) {
       // always table[l] <= val < table[r]
-      var mid = l + (r - l + 1 >> 1);
-      if (table[mid] <= val) {
-        l = mid;
-      } else {
-        r = mid;
-      }
+      var mid = l + Math.floor((r - l + 1) / 2);
+      if (table[mid] <= val) l = mid;else r = mid;
     }
     return l;
   }
@@ -14209,8 +13841,8 @@ function requireDbcsCodec() {
 }
 var require$$0$1 = [["0", "\0", 128], ["a1", "｡", 62], ["8140", "　、。，．・：；？！゛゜´｀¨＾￣＿ヽヾゝゞ〃仝々〆〇ー―‐／＼～∥｜…‥‘’“”（）〔〕［］｛｝〈", 9, "＋－±×"], ["8180", "÷＝≠＜＞≦≧∞∴♂♀°′″℃￥＄￠￡％＃＆＊＠§☆★○●◎◇◆□■△▲▽▼※〒→←↑↓〓"], ["81b8", "∈∋⊆⊇⊂⊃∪∩"], ["81c8", "∧∨￢⇒⇔∀∃"], ["81da", "∠⊥⌒∂∇≡≒≪≫√∽∝∵∫∬"], ["81f0", "Å‰♯♭♪†‡¶"], ["81fc", "◯"], ["824f", "０", 9], ["8260", "Ａ", 25], ["8281", "ａ", 25], ["829f", "ぁ", 82], ["8340", "ァ", 62], ["8380", "ム", 22], ["839f", "Α", 16, "Σ", 6], ["83bf", "α", 16, "σ", 6], ["8440", "А", 5, "ЁЖ", 25], ["8470", "а", 5, "ёж", 7], ["8480", "о", 17], ["849f", "─│┌┐┘└├┬┤┴┼━┃┏┓┛┗┣┳┫┻╋┠┯┨┷┿┝┰┥┸╂"], ["8740", "①", 19, "Ⅰ", 9], ["875f", "㍉㌔㌢㍍㌘㌧㌃㌶㍑㍗㌍㌦㌣㌫㍊㌻㎜㎝㎞㎎㎏㏄㎡"], ["877e", "㍻"], ["8780", "〝〟№㏍℡㊤", 4, "㈱㈲㈹㍾㍽㍼≒≡∫∮∑√⊥∠∟⊿∵∩∪"], ["889f", "亜唖娃阿哀愛挨姶逢葵茜穐悪握渥旭葦芦鯵梓圧斡扱宛姐虻飴絢綾鮎或粟袷安庵按暗案闇鞍杏以伊位依偉囲夷委威尉惟意慰易椅為畏異移維緯胃萎衣謂違遺医井亥域育郁磯一壱溢逸稲茨芋鰯允印咽員因姻引飲淫胤蔭"], ["8940", "院陰隠韻吋右宇烏羽迂雨卯鵜窺丑碓臼渦嘘唄欝蔚鰻姥厩浦瓜閏噂云運雲荏餌叡営嬰影映曳栄永泳洩瑛盈穎頴英衛詠鋭液疫益駅悦謁越閲榎厭円"], ["8980", "園堰奄宴延怨掩援沿演炎焔煙燕猿縁艶苑薗遠鉛鴛塩於汚甥凹央奥往応押旺横欧殴王翁襖鴬鴎黄岡沖荻億屋憶臆桶牡乙俺卸恩温穏音下化仮何伽価佳加可嘉夏嫁家寡科暇果架歌河火珂禍禾稼箇花苛茄荷華菓蝦課嘩貨迦過霞蚊俄峨我牙画臥芽蛾賀雅餓駕介会解回塊壊廻快怪悔恢懐戒拐改"], ["8a40", "魁晦械海灰界皆絵芥蟹開階貝凱劾外咳害崖慨概涯碍蓋街該鎧骸浬馨蛙垣柿蛎鈎劃嚇各廓拡撹格核殻獲確穫覚角赫較郭閣隔革学岳楽額顎掛笠樫"], ["8a80", "橿梶鰍潟割喝恰括活渇滑葛褐轄且鰹叶椛樺鞄株兜竃蒲釜鎌噛鴨栢茅萱粥刈苅瓦乾侃冠寒刊勘勧巻喚堪姦完官寛干幹患感慣憾換敢柑桓棺款歓汗漢澗潅環甘監看竿管簡緩缶翰肝艦莞観諌貫還鑑間閑関陥韓館舘丸含岸巌玩癌眼岩翫贋雁頑顔願企伎危喜器基奇嬉寄岐希幾忌揮机旗既期棋棄"], ["8b40", "機帰毅気汽畿祈季稀紀徽規記貴起軌輝飢騎鬼亀偽儀妓宜戯技擬欺犠疑祇義蟻誼議掬菊鞠吉吃喫桔橘詰砧杵黍却客脚虐逆丘久仇休及吸宮弓急救"], ["8b80", "朽求汲泣灸球究窮笈級糾給旧牛去居巨拒拠挙渠虚許距鋸漁禦魚亨享京供侠僑兇競共凶協匡卿叫喬境峡強彊怯恐恭挟教橋況狂狭矯胸脅興蕎郷鏡響饗驚仰凝尭暁業局曲極玉桐粁僅勤均巾錦斤欣欽琴禁禽筋緊芹菌衿襟謹近金吟銀九倶句区狗玖矩苦躯駆駈駒具愚虞喰空偶寓遇隅串櫛釧屑屈"], ["8c40", "掘窟沓靴轡窪熊隈粂栗繰桑鍬勲君薫訓群軍郡卦袈祁係傾刑兄啓圭珪型契形径恵慶慧憩掲携敬景桂渓畦稽系経継繋罫茎荊蛍計詣警軽頚鶏芸迎鯨"], ["8c80", "劇戟撃激隙桁傑欠決潔穴結血訣月件倹倦健兼券剣喧圏堅嫌建憲懸拳捲検権牽犬献研硯絹県肩見謙賢軒遣鍵険顕験鹸元原厳幻弦減源玄現絃舷言諺限乎個古呼固姑孤己庫弧戸故枯湖狐糊袴股胡菰虎誇跨鈷雇顧鼓五互伍午呉吾娯後御悟梧檎瑚碁語誤護醐乞鯉交佼侯候倖光公功効勾厚口向"], ["8d40", "后喉坑垢好孔孝宏工巧巷幸広庚康弘恒慌抗拘控攻昂晃更杭校梗構江洪浩港溝甲皇硬稿糠紅紘絞綱耕考肯肱腔膏航荒行衡講貢購郊酵鉱砿鋼閤降"], ["8d80", "項香高鴻剛劫号合壕拷濠豪轟麹克刻告国穀酷鵠黒獄漉腰甑忽惚骨狛込此頃今困坤墾婚恨懇昏昆根梱混痕紺艮魂些佐叉唆嵯左差査沙瑳砂詐鎖裟坐座挫債催再最哉塞妻宰彩才採栽歳済災采犀砕砦祭斎細菜裁載際剤在材罪財冴坂阪堺榊肴咲崎埼碕鷺作削咋搾昨朔柵窄策索錯桜鮭笹匙冊刷"], ["8e40", "察拶撮擦札殺薩雑皐鯖捌錆鮫皿晒三傘参山惨撒散桟燦珊産算纂蚕讃賛酸餐斬暫残仕仔伺使刺司史嗣四士始姉姿子屍市師志思指支孜斯施旨枝止"], ["8e80", "死氏獅祉私糸紙紫肢脂至視詞詩試誌諮資賜雌飼歯事似侍児字寺慈持時次滋治爾璽痔磁示而耳自蒔辞汐鹿式識鴫竺軸宍雫七叱執失嫉室悉湿漆疾質実蔀篠偲柴芝屡蕊縞舎写射捨赦斜煮社紗者謝車遮蛇邪借勺尺杓灼爵酌釈錫若寂弱惹主取守手朱殊狩珠種腫趣酒首儒受呪寿授樹綬需囚収周"], ["8f40", "宗就州修愁拾洲秀秋終繍習臭舟蒐衆襲讐蹴輯週酋酬集醜什住充十従戎柔汁渋獣縦重銃叔夙宿淑祝縮粛塾熟出術述俊峻春瞬竣舜駿准循旬楯殉淳"], ["8f80", "準潤盾純巡遵醇順処初所暑曙渚庶緒署書薯藷諸助叙女序徐恕鋤除傷償勝匠升召哨商唱嘗奨妾娼宵将小少尚庄床廠彰承抄招掌捷昇昌昭晶松梢樟樵沼消渉湘焼焦照症省硝礁祥称章笑粧紹肖菖蒋蕉衝裳訟証詔詳象賞醤鉦鍾鐘障鞘上丈丞乗冗剰城場壌嬢常情擾条杖浄状畳穣蒸譲醸錠嘱埴飾"], ["9040", "拭植殖燭織職色触食蝕辱尻伸信侵唇娠寝審心慎振新晋森榛浸深申疹真神秦紳臣芯薪親診身辛進針震人仁刃塵壬尋甚尽腎訊迅陣靭笥諏須酢図厨"], ["9080", "逗吹垂帥推水炊睡粋翠衰遂酔錐錘随瑞髄崇嵩数枢趨雛据杉椙菅頗雀裾澄摺寸世瀬畝是凄制勢姓征性成政整星晴棲栖正清牲生盛精聖声製西誠誓請逝醒青静斉税脆隻席惜戚斥昔析石積籍績脊責赤跡蹟碩切拙接摂折設窃節説雪絶舌蝉仙先千占宣専尖川戦扇撰栓栴泉浅洗染潜煎煽旋穿箭線"], ["9140", "繊羨腺舛船薦詮賎践選遷銭銑閃鮮前善漸然全禅繕膳糎噌塑岨措曾曽楚狙疏疎礎祖租粗素組蘇訴阻遡鼠僧創双叢倉喪壮奏爽宋層匝惣想捜掃挿掻"], ["9180", "操早曹巣槍槽漕燥争痩相窓糟総綜聡草荘葬蒼藻装走送遭鎗霜騒像増憎臓蔵贈造促側則即息捉束測足速俗属賊族続卒袖其揃存孫尊損村遜他多太汰詑唾堕妥惰打柁舵楕陀駄騨体堆対耐岱帯待怠態戴替泰滞胎腿苔袋貸退逮隊黛鯛代台大第醍題鷹滝瀧卓啄宅托択拓沢濯琢託鐸濁諾茸凧蛸只"], ["9240", "叩但達辰奪脱巽竪辿棚谷狸鱈樽誰丹単嘆坦担探旦歎淡湛炭短端箪綻耽胆蛋誕鍛団壇弾断暖檀段男談値知地弛恥智池痴稚置致蜘遅馳築畜竹筑蓄"], ["9280", "逐秩窒茶嫡着中仲宙忠抽昼柱注虫衷註酎鋳駐樗瀦猪苧著貯丁兆凋喋寵帖帳庁弔張彫徴懲挑暢朝潮牒町眺聴脹腸蝶調諜超跳銚長頂鳥勅捗直朕沈珍賃鎮陳津墜椎槌追鎚痛通塚栂掴槻佃漬柘辻蔦綴鍔椿潰坪壷嬬紬爪吊釣鶴亭低停偵剃貞呈堤定帝底庭廷弟悌抵挺提梯汀碇禎程締艇訂諦蹄逓"], ["9340", "邸鄭釘鼎泥摘擢敵滴的笛適鏑溺哲徹撤轍迭鉄典填天展店添纏甜貼転顛点伝殿澱田電兎吐堵塗妬屠徒斗杜渡登菟賭途都鍍砥砺努度土奴怒倒党冬"], ["9380", "凍刀唐塔塘套宕島嶋悼投搭東桃梼棟盗淘湯涛灯燈当痘祷等答筒糖統到董蕩藤討謄豆踏逃透鐙陶頭騰闘働動同堂導憧撞洞瞳童胴萄道銅峠鴇匿得徳涜特督禿篤毒独読栃橡凸突椴届鳶苫寅酉瀞噸屯惇敦沌豚遁頓呑曇鈍奈那内乍凪薙謎灘捺鍋楢馴縄畷南楠軟難汝二尼弐迩匂賑肉虹廿日乳入"], ["9440", "如尿韮任妊忍認濡禰祢寧葱猫熱年念捻撚燃粘乃廼之埜嚢悩濃納能脳膿農覗蚤巴把播覇杷波派琶破婆罵芭馬俳廃拝排敗杯盃牌背肺輩配倍培媒梅"], ["9480", "楳煤狽買売賠陪這蝿秤矧萩伯剥博拍柏泊白箔粕舶薄迫曝漠爆縛莫駁麦函箱硲箸肇筈櫨幡肌畑畠八鉢溌発醗髪伐罰抜筏閥鳩噺塙蛤隼伴判半反叛帆搬斑板氾汎版犯班畔繁般藩販範釆煩頒飯挽晩番盤磐蕃蛮匪卑否妃庇彼悲扉批披斐比泌疲皮碑秘緋罷肥被誹費避非飛樋簸備尾微枇毘琵眉美"], ["9540", "鼻柊稗匹疋髭彦膝菱肘弼必畢筆逼桧姫媛紐百謬俵彪標氷漂瓢票表評豹廟描病秒苗錨鋲蒜蛭鰭品彬斌浜瀕貧賓頻敏瓶不付埠夫婦富冨布府怖扶敷"], ["9580", "斧普浮父符腐膚芙譜負賦赴阜附侮撫武舞葡蕪部封楓風葺蕗伏副復幅服福腹複覆淵弗払沸仏物鮒分吻噴墳憤扮焚奮粉糞紛雰文聞丙併兵塀幣平弊柄並蔽閉陛米頁僻壁癖碧別瞥蔑箆偏変片篇編辺返遍便勉娩弁鞭保舗鋪圃捕歩甫補輔穂募墓慕戊暮母簿菩倣俸包呆報奉宝峰峯崩庖抱捧放方朋"], ["9640", "法泡烹砲縫胞芳萌蓬蜂褒訪豊邦鋒飽鳳鵬乏亡傍剖坊妨帽忘忙房暴望某棒冒紡肪膨謀貌貿鉾防吠頬北僕卜墨撲朴牧睦穆釦勃没殆堀幌奔本翻凡盆"], ["9680", "摩磨魔麻埋妹昧枚毎哩槙幕膜枕鮪柾鱒桝亦俣又抹末沫迄侭繭麿万慢満漫蔓味未魅巳箕岬密蜜湊蓑稔脈妙粍民眠務夢無牟矛霧鵡椋婿娘冥名命明盟迷銘鳴姪牝滅免棉綿緬面麺摸模茂妄孟毛猛盲網耗蒙儲木黙目杢勿餅尤戻籾貰問悶紋門匁也冶夜爺耶野弥矢厄役約薬訳躍靖柳薮鑓愉愈油癒"], ["9740", "諭輸唯佑優勇友宥幽悠憂揖有柚湧涌猶猷由祐裕誘遊邑郵雄融夕予余与誉輿預傭幼妖容庸揚揺擁曜楊様洋溶熔用窯羊耀葉蓉要謡踊遥陽養慾抑欲"], ["9780", "沃浴翌翼淀羅螺裸来莱頼雷洛絡落酪乱卵嵐欄濫藍蘭覧利吏履李梨理璃痢裏裡里離陸律率立葎掠略劉流溜琉留硫粒隆竜龍侶慮旅虜了亮僚両凌寮料梁涼猟療瞭稜糧良諒遼量陵領力緑倫厘林淋燐琳臨輪隣鱗麟瑠塁涙累類令伶例冷励嶺怜玲礼苓鈴隷零霊麗齢暦歴列劣烈裂廉恋憐漣煉簾練聯"], ["9840", "蓮連錬呂魯櫓炉賂路露労婁廊弄朗楼榔浪漏牢狼篭老聾蝋郎六麓禄肋録論倭和話歪賄脇惑枠鷲亙亘鰐詫藁蕨椀湾碗腕"], ["989f", "弌丐丕个丱丶丼丿乂乖乘亂亅豫亊舒弍于亞亟亠亢亰亳亶从仍仄仆仂仗仞仭仟价伉佚估佛佝佗佇佶侈侏侘佻佩佰侑佯來侖儘俔俟俎俘俛俑俚俐俤俥倚倨倔倪倥倅伜俶倡倩倬俾俯們倆偃假會偕偐偈做偖偬偸傀傚傅傴傲"], ["9940", "僉僊傳僂僖僞僥僭僣僮價僵儉儁儂儖儕儔儚儡儺儷儼儻儿兀兒兌兔兢竸兩兪兮冀冂囘册冉冏冑冓冕冖冤冦冢冩冪冫决冱冲冰况冽凅凉凛几處凩凭"], ["9980", "凰凵凾刄刋刔刎刧刪刮刳刹剏剄剋剌剞剔剪剴剩剳剿剽劍劔劒剱劈劑辨辧劬劭劼劵勁勍勗勞勣勦飭勠勳勵勸勹匆匈甸匍匐匏匕匚匣匯匱匳匸區卆卅丗卉卍凖卞卩卮夘卻卷厂厖厠厦厥厮厰厶參簒雙叟曼燮叮叨叭叺吁吽呀听吭吼吮吶吩吝呎咏呵咎呟呱呷呰咒呻咀呶咄咐咆哇咢咸咥咬哄哈咨"], ["9a40", "咫哂咤咾咼哘哥哦唏唔哽哮哭哺哢唹啀啣啌售啜啅啖啗唸唳啝喙喀咯喊喟啻啾喘喞單啼喃喩喇喨嗚嗅嗟嗄嗜嗤嗔嘔嗷嘖嗾嗽嘛嗹噎噐營嘴嘶嘲嘸"], ["9a80", "噫噤嘯噬噪嚆嚀嚊嚠嚔嚏嚥嚮嚶嚴囂嚼囁囃囀囈囎囑囓囗囮囹圀囿圄圉圈國圍圓團圖嗇圜圦圷圸坎圻址坏坩埀垈坡坿垉垓垠垳垤垪垰埃埆埔埒埓堊埖埣堋堙堝塲堡塢塋塰毀塒堽塹墅墹墟墫墺壞墻墸墮壅壓壑壗壙壘壥壜壤壟壯壺壹壻壼壽夂夊夐夛梦夥夬夭夲夸夾竒奕奐奎奚奘奢奠奧奬奩"], ["9b40", "奸妁妝佞侫妣妲姆姨姜妍姙姚娥娟娑娜娉娚婀婬婉娵娶婢婪媚媼媾嫋嫂媽嫣嫗嫦嫩嫖嫺嫻嬌嬋嬖嬲嫐嬪嬶嬾孃孅孀孑孕孚孛孥孩孰孳孵學斈孺宀"], ["9b80", "它宦宸寃寇寉寔寐寤實寢寞寥寫寰寶寳尅將專對尓尠尢尨尸尹屁屆屎屓屐屏孱屬屮乢屶屹岌岑岔妛岫岻岶岼岷峅岾峇峙峩峽峺峭嶌峪崋崕崗嵜崟崛崑崔崢崚崙崘嵌嵒嵎嵋嵬嵳嵶嶇嶄嶂嶢嶝嶬嶮嶽嶐嶷嶼巉巍巓巒巖巛巫已巵帋帚帙帑帛帶帷幄幃幀幎幗幔幟幢幤幇幵并幺麼广庠廁廂廈廐廏"], ["9c40", "廖廣廝廚廛廢廡廨廩廬廱廳廰廴廸廾弃弉彝彜弋弑弖弩弭弸彁彈彌彎弯彑彖彗彙彡彭彳彷徃徂彿徊很徑徇從徙徘徠徨徭徼忖忻忤忸忱忝悳忿怡恠"], ["9c80", "怙怐怩怎怱怛怕怫怦怏怺恚恁恪恷恟恊恆恍恣恃恤恂恬恫恙悁悍惧悃悚悄悛悖悗悒悧悋惡悸惠惓悴忰悽惆悵惘慍愕愆惶惷愀惴惺愃愡惻惱愍愎慇愾愨愧慊愿愼愬愴愽慂慄慳慷慘慙慚慫慴慯慥慱慟慝慓慵憙憖憇憬憔憚憊憑憫憮懌懊應懷懈懃懆憺懋罹懍懦懣懶懺懴懿懽懼懾戀戈戉戍戌戔戛"], ["9d40", "戞戡截戮戰戲戳扁扎扞扣扛扠扨扼抂抉找抒抓抖拔抃抔拗拑抻拏拿拆擔拈拜拌拊拂拇抛拉挌拮拱挧挂挈拯拵捐挾捍搜捏掖掎掀掫捶掣掏掉掟掵捫"], ["9d80", "捩掾揩揀揆揣揉插揶揄搖搴搆搓搦搶攝搗搨搏摧摯摶摎攪撕撓撥撩撈撼據擒擅擇撻擘擂擱擧舉擠擡抬擣擯攬擶擴擲擺攀擽攘攜攅攤攣攫攴攵攷收攸畋效敖敕敍敘敞敝敲數斂斃變斛斟斫斷旃旆旁旄旌旒旛旙无旡旱杲昊昃旻杳昵昶昴昜晏晄晉晁晞晝晤晧晨晟晢晰暃暈暎暉暄暘暝曁暹曉暾暼"], ["9e40", "曄暸曖曚曠昿曦曩曰曵曷朏朖朞朦朧霸朮朿朶杁朸朷杆杞杠杙杣杤枉杰枩杼杪枌枋枦枡枅枷柯枴柬枳柩枸柤柞柝柢柮枹柎柆柧檜栞框栩桀桍栲桎"], ["9e80", "梳栫桙档桷桿梟梏梭梔條梛梃檮梹桴梵梠梺椏梍桾椁棊椈棘椢椦棡椌棍棔棧棕椶椒椄棗棣椥棹棠棯椨椪椚椣椡棆楹楷楜楸楫楔楾楮椹楴椽楙椰楡楞楝榁楪榲榮槐榿槁槓榾槎寨槊槝榻槃榧樮榑榠榜榕榴槞槨樂樛槿權槹槲槧樅榱樞槭樔槫樊樒櫁樣樓橄樌橲樶橸橇橢橙橦橈樸樢檐檍檠檄檢檣"], ["9f40", "檗蘗檻櫃櫂檸檳檬櫞櫑櫟檪櫚櫪櫻欅蘖櫺欒欖鬱欟欸欷盜欹飮歇歃歉歐歙歔歛歟歡歸歹歿殀殄殃殍殘殕殞殤殪殫殯殲殱殳殷殼毆毋毓毟毬毫毳毯"], ["9f80", "麾氈氓气氛氤氣汞汕汢汪沂沍沚沁沛汾汨汳沒沐泄泱泓沽泗泅泝沮沱沾沺泛泯泙泪洟衍洶洫洽洸洙洵洳洒洌浣涓浤浚浹浙涎涕濤涅淹渕渊涵淇淦涸淆淬淞淌淨淒淅淺淙淤淕淪淮渭湮渮渙湲湟渾渣湫渫湶湍渟湃渺湎渤滿渝游溂溪溘滉溷滓溽溯滄溲滔滕溏溥滂溟潁漑灌滬滸滾漿滲漱滯漲滌"], ["e040", "漾漓滷澆潺潸澁澀潯潛濳潭澂潼潘澎澑濂潦澳澣澡澤澹濆澪濟濕濬濔濘濱濮濛瀉瀋濺瀑瀁瀏濾瀛瀚潴瀝瀘瀟瀰瀾瀲灑灣炙炒炯烱炬炸炳炮烟烋烝"], ["e080", "烙焉烽焜焙煥煕熈煦煢煌煖煬熏燻熄熕熨熬燗熹熾燒燉燔燎燠燬燧燵燼燹燿爍爐爛爨爭爬爰爲爻爼爿牀牆牋牘牴牾犂犁犇犒犖犢犧犹犲狃狆狄狎狒狢狠狡狹狷倏猗猊猜猖猝猴猯猩猥猾獎獏默獗獪獨獰獸獵獻獺珈玳珎玻珀珥珮珞璢琅瑯琥珸琲琺瑕琿瑟瑙瑁瑜瑩瑰瑣瑪瑶瑾璋璞璧瓊瓏瓔珱"], ["e140", "瓠瓣瓧瓩瓮瓲瓰瓱瓸瓷甄甃甅甌甎甍甕甓甞甦甬甼畄畍畊畉畛畆畚畩畤畧畫畭畸當疆疇畴疊疉疂疔疚疝疥疣痂疳痃疵疽疸疼疱痍痊痒痙痣痞痾痿"], ["e180", "痼瘁痰痺痲痳瘋瘍瘉瘟瘧瘠瘡瘢瘤瘴瘰瘻癇癈癆癜癘癡癢癨癩癪癧癬癰癲癶癸發皀皃皈皋皎皖皓皙皚皰皴皸皹皺盂盍盖盒盞盡盥盧盪蘯盻眈眇眄眩眤眞眥眦眛眷眸睇睚睨睫睛睥睿睾睹瞎瞋瞑瞠瞞瞰瞶瞹瞿瞼瞽瞻矇矍矗矚矜矣矮矼砌砒礦砠礪硅碎硴碆硼碚碌碣碵碪碯磑磆磋磔碾碼磅磊磬"], ["e240", "磧磚磽磴礇礒礑礙礬礫祀祠祗祟祚祕祓祺祿禊禝禧齋禪禮禳禹禺秉秕秧秬秡秣稈稍稘稙稠稟禀稱稻稾稷穃穗穉穡穢穩龝穰穹穽窈窗窕窘窖窩竈窰"], ["e280", "窶竅竄窿邃竇竊竍竏竕竓站竚竝竡竢竦竭竰笂笏笊笆笳笘笙笞笵笨笶筐筺笄筍笋筌筅筵筥筴筧筰筱筬筮箝箘箟箍箜箚箋箒箏筝箙篋篁篌篏箴篆篝篩簑簔篦篥籠簀簇簓篳篷簗簍篶簣簧簪簟簷簫簽籌籃籔籏籀籐籘籟籤籖籥籬籵粃粐粤粭粢粫粡粨粳粲粱粮粹粽糀糅糂糘糒糜糢鬻糯糲糴糶糺紆"], ["e340", "紂紜紕紊絅絋紮紲紿紵絆絳絖絎絲絨絮絏絣經綉絛綏絽綛綺綮綣綵緇綽綫總綢綯緜綸綟綰緘緝緤緞緻緲緡縅縊縣縡縒縱縟縉縋縢繆繦縻縵縹繃縷"], ["e380", "縲縺繧繝繖繞繙繚繹繪繩繼繻纃緕繽辮繿纈纉續纒纐纓纔纖纎纛纜缸缺罅罌罍罎罐网罕罔罘罟罠罨罩罧罸羂羆羃羈羇羌羔羞羝羚羣羯羲羹羮羶羸譱翅翆翊翕翔翡翦翩翳翹飜耆耄耋耒耘耙耜耡耨耿耻聊聆聒聘聚聟聢聨聳聲聰聶聹聽聿肄肆肅肛肓肚肭冐肬胛胥胙胝胄胚胖脉胯胱脛脩脣脯腋"], ["e440", "隋腆脾腓腑胼腱腮腥腦腴膃膈膊膀膂膠膕膤膣腟膓膩膰膵膾膸膽臀臂膺臉臍臑臙臘臈臚臟臠臧臺臻臾舁舂舅與舊舍舐舖舩舫舸舳艀艙艘艝艚艟艤"], ["e480", "艢艨艪艫舮艱艷艸艾芍芒芫芟芻芬苡苣苟苒苴苳苺莓范苻苹苞茆苜茉苙茵茴茖茲茱荀茹荐荅茯茫茗茘莅莚莪莟莢莖茣莎莇莊荼莵荳荵莠莉莨菴萓菫菎菽萃菘萋菁菷萇菠菲萍萢萠莽萸蔆菻葭萪萼蕚蒄葷葫蒭葮蒂葩葆萬葯葹萵蓊葢蒹蒿蒟蓙蓍蒻蓚蓐蓁蓆蓖蒡蔡蓿蓴蔗蔘蔬蔟蔕蔔蓼蕀蕣蕘蕈"], ["e540", "蕁蘂蕋蕕薀薤薈薑薊薨蕭薔薛藪薇薜蕷蕾薐藉薺藏薹藐藕藝藥藜藹蘊蘓蘋藾藺蘆蘢蘚蘰蘿虍乕虔號虧虱蚓蚣蚩蚪蚋蚌蚶蚯蛄蛆蚰蛉蠣蚫蛔蛞蛩蛬"], ["e580", "蛟蛛蛯蜒蜆蜈蜀蜃蛻蜑蜉蜍蛹蜊蜴蜿蜷蜻蜥蜩蜚蝠蝟蝸蝌蝎蝴蝗蝨蝮蝙蝓蝣蝪蠅螢螟螂螯蟋螽蟀蟐雖螫蟄螳蟇蟆螻蟯蟲蟠蠏蠍蟾蟶蟷蠎蟒蠑蠖蠕蠢蠡蠱蠶蠹蠧蠻衄衂衒衙衞衢衫袁衾袞衵衽袵衲袂袗袒袮袙袢袍袤袰袿袱裃裄裔裘裙裝裹褂裼裴裨裲褄褌褊褓襃褞褥褪褫襁襄褻褶褸襌褝襠襞"], ["e640", "襦襤襭襪襯襴襷襾覃覈覊覓覘覡覩覦覬覯覲覺覽覿觀觚觜觝觧觴觸訃訖訐訌訛訝訥訶詁詛詒詆詈詼詭詬詢誅誂誄誨誡誑誥誦誚誣諄諍諂諚諫諳諧"], ["e680", "諤諱謔諠諢諷諞諛謌謇謚諡謖謐謗謠謳鞫謦謫謾謨譁譌譏譎證譖譛譚譫譟譬譯譴譽讀讌讎讒讓讖讙讚谺豁谿豈豌豎豐豕豢豬豸豺貂貉貅貊貍貎貔豼貘戝貭貪貽貲貳貮貶賈賁賤賣賚賽賺賻贄贅贊贇贏贍贐齎贓賍贔贖赧赭赱赳趁趙跂趾趺跏跚跖跌跛跋跪跫跟跣跼踈踉跿踝踞踐踟蹂踵踰踴蹊"], ["e740", "蹇蹉蹌蹐蹈蹙蹤蹠踪蹣蹕蹶蹲蹼躁躇躅躄躋躊躓躑躔躙躪躡躬躰軆躱躾軅軈軋軛軣軼軻軫軾輊輅輕輒輙輓輜輟輛輌輦輳輻輹轅轂輾轌轉轆轎轗轜"], ["e780", "轢轣轤辜辟辣辭辯辷迚迥迢迪迯邇迴逅迹迺逑逕逡逍逞逖逋逧逶逵逹迸遏遐遑遒逎遉逾遖遘遞遨遯遶隨遲邂遽邁邀邊邉邏邨邯邱邵郢郤扈郛鄂鄒鄙鄲鄰酊酖酘酣酥酩酳酲醋醉醂醢醫醯醪醵醴醺釀釁釉釋釐釖釟釡釛釼釵釶鈞釿鈔鈬鈕鈑鉞鉗鉅鉉鉤鉈銕鈿鉋鉐銜銖銓銛鉚鋏銹銷鋩錏鋺鍄錮"], ["e840", "錙錢錚錣錺錵錻鍜鍠鍼鍮鍖鎰鎬鎭鎔鎹鏖鏗鏨鏥鏘鏃鏝鏐鏈鏤鐚鐔鐓鐃鐇鐐鐶鐫鐵鐡鐺鑁鑒鑄鑛鑠鑢鑞鑪鈩鑰鑵鑷鑽鑚鑼鑾钁鑿閂閇閊閔閖閘閙"], ["e880", "閠閨閧閭閼閻閹閾闊濶闃闍闌闕闔闖關闡闥闢阡阨阮阯陂陌陏陋陷陜陞陝陟陦陲陬隍隘隕隗險隧隱隲隰隴隶隸隹雎雋雉雍襍雜霍雕雹霄霆霈霓霎霑霏霖霙霤霪霰霹霽霾靄靆靈靂靉靜靠靤靦靨勒靫靱靹鞅靼鞁靺鞆鞋鞏鞐鞜鞨鞦鞣鞳鞴韃韆韈韋韜韭齏韲竟韶韵頏頌頸頤頡頷頽顆顏顋顫顯顰"], ["e940", "顱顴顳颪颯颱颶飄飃飆飩飫餃餉餒餔餘餡餝餞餤餠餬餮餽餾饂饉饅饐饋饑饒饌饕馗馘馥馭馮馼駟駛駝駘駑駭駮駱駲駻駸騁騏騅駢騙騫騷驅驂驀驃"], ["e980", "騾驕驍驛驗驟驢驥驤驩驫驪骭骰骼髀髏髑髓體髞髟髢髣髦髯髫髮髴髱髷髻鬆鬘鬚鬟鬢鬣鬥鬧鬨鬩鬪鬮鬯鬲魄魃魏魍魎魑魘魴鮓鮃鮑鮖鮗鮟鮠鮨鮴鯀鯊鮹鯆鯏鯑鯒鯣鯢鯤鯔鯡鰺鯲鯱鯰鰕鰔鰉鰓鰌鰆鰈鰒鰊鰄鰮鰛鰥鰤鰡鰰鱇鰲鱆鰾鱚鱠鱧鱶鱸鳧鳬鳰鴉鴈鳫鴃鴆鴪鴦鶯鴣鴟鵄鴕鴒鵁鴿鴾鵆鵈"], ["ea40", "鵝鵞鵤鵑鵐鵙鵲鶉鶇鶫鵯鵺鶚鶤鶩鶲鷄鷁鶻鶸鶺鷆鷏鷂鷙鷓鷸鷦鷭鷯鷽鸚鸛鸞鹵鹹鹽麁麈麋麌麒麕麑麝麥麩麸麪麭靡黌黎黏黐黔黜點黝黠黥黨黯"], ["ea80", "黴黶黷黹黻黼黽鼇鼈皷鼕鼡鼬鼾齊齒齔齣齟齠齡齦齧齬齪齷齲齶龕龜龠堯槇遙瑤凜熙"], ["ed40", "纊褜鍈銈蓜俉炻昱棈鋹曻彅丨仡仼伀伃伹佖侒侊侚侔俍偀倢俿倞偆偰偂傔僴僘兊兤冝冾凬刕劜劦勀勛匀匇匤卲厓厲叝﨎咜咊咩哿喆坙坥垬埈埇﨏"], ["ed80", "塚增墲夋奓奛奝奣妤妺孖寀甯寘寬尞岦岺峵崧嵓﨑嵂嵭嶸嶹巐弡弴彧德忞恝悅悊惞惕愠惲愑愷愰憘戓抦揵摠撝擎敎昀昕昻昉昮昞昤晥晗晙晴晳暙暠暲暿曺朎朗杦枻桒柀栁桄棏﨓楨﨔榘槢樰橫橆橳橾櫢櫤毖氿汜沆汯泚洄涇浯涖涬淏淸淲淼渹湜渧渼溿澈澵濵瀅瀇瀨炅炫焏焄煜煆煇凞燁燾犱"], ["ee40", "犾猤猪獷玽珉珖珣珒琇珵琦琪琩琮瑢璉璟甁畯皂皜皞皛皦益睆劯砡硎硤硺礰礼神祥禔福禛竑竧靖竫箞精絈絜綷綠緖繒罇羡羽茁荢荿菇菶葈蒴蕓蕙"], ["ee80", "蕫﨟薰蘒﨡蠇裵訒訷詹誧誾諟諸諶譓譿賰賴贒赶﨣軏﨤逸遧郞都鄕鄧釚釗釞釭釮釤釥鈆鈐鈊鈺鉀鈼鉎鉙鉑鈹鉧銧鉷鉸鋧鋗鋙鋐﨧鋕鋠鋓錥錡鋻﨨錞鋿錝錂鍰鍗鎤鏆鏞鏸鐱鑅鑈閒隆﨩隝隯霳霻靃靍靏靑靕顗顥飯飼餧館馞驎髙髜魵魲鮏鮱鮻鰀鵰鵫鶴鸙黑"], ["eeef", "ⅰ", 9, "￢￤＇＂"], ["f040", "", 62], ["f080", "", 124], ["f140", "", 62], ["f180", "", 124], ["f240", "", 62], ["f280", "", 124], ["f340", "", 62], ["f380", "", 124], ["f440", "", 62], ["f480", "", 124], ["f540", "", 62], ["f580", "", 124], ["f640", "", 62], ["f680", "", 124], ["f740", "", 62], ["f780", "", 124], ["f840", "", 62], ["f880", "", 124], ["f940", ""], ["fa40", "ⅰ", 9, "Ⅰ", 9, "￢￤＇＂㈱№℡∵纊褜鍈銈蓜俉炻昱棈鋹曻彅丨仡仼伀伃伹佖侒侊侚侔俍偀倢俿倞偆偰偂傔僴僘兊"], ["fa80", "兤冝冾凬刕劜劦勀勛匀匇匤卲厓厲叝﨎咜咊咩哿喆坙坥垬埈埇﨏塚增墲夋奓奛奝奣妤妺孖寀甯寘寬尞岦岺峵崧嵓﨑嵂嵭嶸嶹巐弡弴彧德忞恝悅悊惞惕愠惲愑愷愰憘戓抦揵摠撝擎敎昀昕昻昉昮昞昤晥晗晙晴晳暙暠暲暿曺朎朗杦枻桒柀栁桄棏﨓楨﨔榘槢樰橫橆橳橾櫢櫤毖氿汜沆汯泚洄涇浯"], ["fb40", "涖涬淏淸淲淼渹湜渧渼溿澈澵濵瀅瀇瀨炅炫焏焄煜煆煇凞燁燾犱犾猤猪獷玽珉珖珣珒琇珵琦琪琩琮瑢璉璟甁畯皂皜皞皛皦益睆劯砡硎硤硺礰礼神"], ["fb80", "祥禔福禛竑竧靖竫箞精絈絜綷綠緖繒罇羡羽茁荢荿菇菶葈蒴蕓蕙蕫﨟薰蘒﨡蠇裵訒訷詹誧誾諟諸諶譓譿賰賴贒赶﨣軏﨤逸遧郞都鄕鄧釚釗釞釭釮釤釥鈆鈐鈊鈺鉀鈼鉎鉙鉑鈹鉧銧鉷鉸鋧鋗鋙鋐﨧鋕鋠鋓錥錡鋻﨨錞鋿錝錂鍰鍗鎤鏆鏞鏸鐱鑅鑈閒隆﨩隝隯霳霻靃靍靏靑靕顗顥飯飼餧館馞驎髙"], ["fc40", "髜魵魲鮏鮱鮻鰀鵰鵫鶴鸙黑"]];
 var require$$1 = [["0", "\0", 127], ["8ea1", "｡", 62], ["a1a1", "　、。，．・：；？！゛゜´｀¨＾￣＿ヽヾゝゞ〃仝々〆〇ー―‐／＼～∥｜…‥‘’“”（）〔〕［］｛｝〈", 9, "＋－±×÷＝≠＜＞≦≧∞∴♂♀°′″℃￥＄￠￡％＃＆＊＠§☆★○●◎◇"], ["a2a1", "◆□■△▲▽▼※〒→←↑↓〓"], ["a2ba", "∈∋⊆⊇⊂⊃∪∩"], ["a2ca", "∧∨￢⇒⇔∀∃"], ["a2dc", "∠⊥⌒∂∇≡≒≪≫√∽∝∵∫∬"], ["a2f2", "Å‰♯♭♪†‡¶"], ["a2fe", "◯"], ["a3b0", "０", 9], ["a3c1", "Ａ", 25], ["a3e1", "ａ", 25], ["a4a1", "ぁ", 82], ["a5a1", "ァ", 85], ["a6a1", "Α", 16, "Σ", 6], ["a6c1", "α", 16, "σ", 6], ["a7a1", "А", 5, "ЁЖ", 25], ["a7d1", "а", 5, "ёж", 25], ["a8a1", "─│┌┐┘└├┬┤┴┼━┃┏┓┛┗┣┳┫┻╋┠┯┨┷┿┝┰┥┸╂"], ["ada1", "①", 19, "Ⅰ", 9], ["adc0", "㍉㌔㌢㍍㌘㌧㌃㌶㍑㍗㌍㌦㌣㌫㍊㌻㎜㎝㎞㎎㎏㏄㎡"], ["addf", "㍻〝〟№㏍℡㊤", 4, "㈱㈲㈹㍾㍽㍼≒≡∫∮∑√⊥∠∟⊿∵∩∪"], ["b0a1", "亜唖娃阿哀愛挨姶逢葵茜穐悪握渥旭葦芦鯵梓圧斡扱宛姐虻飴絢綾鮎或粟袷安庵按暗案闇鞍杏以伊位依偉囲夷委威尉惟意慰易椅為畏異移維緯胃萎衣謂違遺医井亥域育郁磯一壱溢逸稲茨芋鰯允印咽員因姻引飲淫胤蔭"], ["b1a1", "院陰隠韻吋右宇烏羽迂雨卯鵜窺丑碓臼渦嘘唄欝蔚鰻姥厩浦瓜閏噂云運雲荏餌叡営嬰影映曳栄永泳洩瑛盈穎頴英衛詠鋭液疫益駅悦謁越閲榎厭円園堰奄宴延怨掩援沿演炎焔煙燕猿縁艶苑薗遠鉛鴛塩於汚甥凹央奥往応"], ["b2a1", "押旺横欧殴王翁襖鴬鴎黄岡沖荻億屋憶臆桶牡乙俺卸恩温穏音下化仮何伽価佳加可嘉夏嫁家寡科暇果架歌河火珂禍禾稼箇花苛茄荷華菓蝦課嘩貨迦過霞蚊俄峨我牙画臥芽蛾賀雅餓駕介会解回塊壊廻快怪悔恢懐戒拐改"], ["b3a1", "魁晦械海灰界皆絵芥蟹開階貝凱劾外咳害崖慨概涯碍蓋街該鎧骸浬馨蛙垣柿蛎鈎劃嚇各廓拡撹格核殻獲確穫覚角赫較郭閣隔革学岳楽額顎掛笠樫橿梶鰍潟割喝恰括活渇滑葛褐轄且鰹叶椛樺鞄株兜竃蒲釜鎌噛鴨栢茅萱"], ["b4a1", "粥刈苅瓦乾侃冠寒刊勘勧巻喚堪姦完官寛干幹患感慣憾換敢柑桓棺款歓汗漢澗潅環甘監看竿管簡緩缶翰肝艦莞観諌貫還鑑間閑関陥韓館舘丸含岸巌玩癌眼岩翫贋雁頑顔願企伎危喜器基奇嬉寄岐希幾忌揮机旗既期棋棄"], ["b5a1", "機帰毅気汽畿祈季稀紀徽規記貴起軌輝飢騎鬼亀偽儀妓宜戯技擬欺犠疑祇義蟻誼議掬菊鞠吉吃喫桔橘詰砧杵黍却客脚虐逆丘久仇休及吸宮弓急救朽求汲泣灸球究窮笈級糾給旧牛去居巨拒拠挙渠虚許距鋸漁禦魚亨享京"], ["b6a1", "供侠僑兇競共凶協匡卿叫喬境峡強彊怯恐恭挟教橋況狂狭矯胸脅興蕎郷鏡響饗驚仰凝尭暁業局曲極玉桐粁僅勤均巾錦斤欣欽琴禁禽筋緊芹菌衿襟謹近金吟銀九倶句区狗玖矩苦躯駆駈駒具愚虞喰空偶寓遇隅串櫛釧屑屈"], ["b7a1", "掘窟沓靴轡窪熊隈粂栗繰桑鍬勲君薫訓群軍郡卦袈祁係傾刑兄啓圭珪型契形径恵慶慧憩掲携敬景桂渓畦稽系経継繋罫茎荊蛍計詣警軽頚鶏芸迎鯨劇戟撃激隙桁傑欠決潔穴結血訣月件倹倦健兼券剣喧圏堅嫌建憲懸拳捲"], ["b8a1", "検権牽犬献研硯絹県肩見謙賢軒遣鍵険顕験鹸元原厳幻弦減源玄現絃舷言諺限乎個古呼固姑孤己庫弧戸故枯湖狐糊袴股胡菰虎誇跨鈷雇顧鼓五互伍午呉吾娯後御悟梧檎瑚碁語誤護醐乞鯉交佼侯候倖光公功効勾厚口向"], ["b9a1", "后喉坑垢好孔孝宏工巧巷幸広庚康弘恒慌抗拘控攻昂晃更杭校梗構江洪浩港溝甲皇硬稿糠紅紘絞綱耕考肯肱腔膏航荒行衡講貢購郊酵鉱砿鋼閤降項香高鴻剛劫号合壕拷濠豪轟麹克刻告国穀酷鵠黒獄漉腰甑忽惚骨狛込"], ["baa1", "此頃今困坤墾婚恨懇昏昆根梱混痕紺艮魂些佐叉唆嵯左差査沙瑳砂詐鎖裟坐座挫債催再最哉塞妻宰彩才採栽歳済災采犀砕砦祭斎細菜裁載際剤在材罪財冴坂阪堺榊肴咲崎埼碕鷺作削咋搾昨朔柵窄策索錯桜鮭笹匙冊刷"], ["bba1", "察拶撮擦札殺薩雑皐鯖捌錆鮫皿晒三傘参山惨撒散桟燦珊産算纂蚕讃賛酸餐斬暫残仕仔伺使刺司史嗣四士始姉姿子屍市師志思指支孜斯施旨枝止死氏獅祉私糸紙紫肢脂至視詞詩試誌諮資賜雌飼歯事似侍児字寺慈持時"], ["bca1", "次滋治爾璽痔磁示而耳自蒔辞汐鹿式識鴫竺軸宍雫七叱執失嫉室悉湿漆疾質実蔀篠偲柴芝屡蕊縞舎写射捨赦斜煮社紗者謝車遮蛇邪借勺尺杓灼爵酌釈錫若寂弱惹主取守手朱殊狩珠種腫趣酒首儒受呪寿授樹綬需囚収周"], ["bda1", "宗就州修愁拾洲秀秋終繍習臭舟蒐衆襲讐蹴輯週酋酬集醜什住充十従戎柔汁渋獣縦重銃叔夙宿淑祝縮粛塾熟出術述俊峻春瞬竣舜駿准循旬楯殉淳準潤盾純巡遵醇順処初所暑曙渚庶緒署書薯藷諸助叙女序徐恕鋤除傷償"], ["bea1", "勝匠升召哨商唱嘗奨妾娼宵将小少尚庄床廠彰承抄招掌捷昇昌昭晶松梢樟樵沼消渉湘焼焦照症省硝礁祥称章笑粧紹肖菖蒋蕉衝裳訟証詔詳象賞醤鉦鍾鐘障鞘上丈丞乗冗剰城場壌嬢常情擾条杖浄状畳穣蒸譲醸錠嘱埴飾"], ["bfa1", "拭植殖燭織職色触食蝕辱尻伸信侵唇娠寝審心慎振新晋森榛浸深申疹真神秦紳臣芯薪親診身辛進針震人仁刃塵壬尋甚尽腎訊迅陣靭笥諏須酢図厨逗吹垂帥推水炊睡粋翠衰遂酔錐錘随瑞髄崇嵩数枢趨雛据杉椙菅頗雀裾"], ["c0a1", "澄摺寸世瀬畝是凄制勢姓征性成政整星晴棲栖正清牲生盛精聖声製西誠誓請逝醒青静斉税脆隻席惜戚斥昔析石積籍績脊責赤跡蹟碩切拙接摂折設窃節説雪絶舌蝉仙先千占宣専尖川戦扇撰栓栴泉浅洗染潜煎煽旋穿箭線"], ["c1a1", "繊羨腺舛船薦詮賎践選遷銭銑閃鮮前善漸然全禅繕膳糎噌塑岨措曾曽楚狙疏疎礎祖租粗素組蘇訴阻遡鼠僧創双叢倉喪壮奏爽宋層匝惣想捜掃挿掻操早曹巣槍槽漕燥争痩相窓糟総綜聡草荘葬蒼藻装走送遭鎗霜騒像増憎"], ["c2a1", "臓蔵贈造促側則即息捉束測足速俗属賊族続卒袖其揃存孫尊損村遜他多太汰詑唾堕妥惰打柁舵楕陀駄騨体堆対耐岱帯待怠態戴替泰滞胎腿苔袋貸退逮隊黛鯛代台大第醍題鷹滝瀧卓啄宅托択拓沢濯琢託鐸濁諾茸凧蛸只"], ["c3a1", "叩但達辰奪脱巽竪辿棚谷狸鱈樽誰丹単嘆坦担探旦歎淡湛炭短端箪綻耽胆蛋誕鍛団壇弾断暖檀段男談値知地弛恥智池痴稚置致蜘遅馳築畜竹筑蓄逐秩窒茶嫡着中仲宙忠抽昼柱注虫衷註酎鋳駐樗瀦猪苧著貯丁兆凋喋寵"], ["c4a1", "帖帳庁弔張彫徴懲挑暢朝潮牒町眺聴脹腸蝶調諜超跳銚長頂鳥勅捗直朕沈珍賃鎮陳津墜椎槌追鎚痛通塚栂掴槻佃漬柘辻蔦綴鍔椿潰坪壷嬬紬爪吊釣鶴亭低停偵剃貞呈堤定帝底庭廷弟悌抵挺提梯汀碇禎程締艇訂諦蹄逓"], ["c5a1", "邸鄭釘鼎泥摘擢敵滴的笛適鏑溺哲徹撤轍迭鉄典填天展店添纏甜貼転顛点伝殿澱田電兎吐堵塗妬屠徒斗杜渡登菟賭途都鍍砥砺努度土奴怒倒党冬凍刀唐塔塘套宕島嶋悼投搭東桃梼棟盗淘湯涛灯燈当痘祷等答筒糖統到"], ["c6a1", "董蕩藤討謄豆踏逃透鐙陶頭騰闘働動同堂導憧撞洞瞳童胴萄道銅峠鴇匿得徳涜特督禿篤毒独読栃橡凸突椴届鳶苫寅酉瀞噸屯惇敦沌豚遁頓呑曇鈍奈那内乍凪薙謎灘捺鍋楢馴縄畷南楠軟難汝二尼弐迩匂賑肉虹廿日乳入"], ["c7a1", "如尿韮任妊忍認濡禰祢寧葱猫熱年念捻撚燃粘乃廼之埜嚢悩濃納能脳膿農覗蚤巴把播覇杷波派琶破婆罵芭馬俳廃拝排敗杯盃牌背肺輩配倍培媒梅楳煤狽買売賠陪這蝿秤矧萩伯剥博拍柏泊白箔粕舶薄迫曝漠爆縛莫駁麦"], ["c8a1", "函箱硲箸肇筈櫨幡肌畑畠八鉢溌発醗髪伐罰抜筏閥鳩噺塙蛤隼伴判半反叛帆搬斑板氾汎版犯班畔繁般藩販範釆煩頒飯挽晩番盤磐蕃蛮匪卑否妃庇彼悲扉批披斐比泌疲皮碑秘緋罷肥被誹費避非飛樋簸備尾微枇毘琵眉美"], ["c9a1", "鼻柊稗匹疋髭彦膝菱肘弼必畢筆逼桧姫媛紐百謬俵彪標氷漂瓢票表評豹廟描病秒苗錨鋲蒜蛭鰭品彬斌浜瀕貧賓頻敏瓶不付埠夫婦富冨布府怖扶敷斧普浮父符腐膚芙譜負賦赴阜附侮撫武舞葡蕪部封楓風葺蕗伏副復幅服"], ["caa1", "福腹複覆淵弗払沸仏物鮒分吻噴墳憤扮焚奮粉糞紛雰文聞丙併兵塀幣平弊柄並蔽閉陛米頁僻壁癖碧別瞥蔑箆偏変片篇編辺返遍便勉娩弁鞭保舗鋪圃捕歩甫補輔穂募墓慕戊暮母簿菩倣俸包呆報奉宝峰峯崩庖抱捧放方朋"], ["cba1", "法泡烹砲縫胞芳萌蓬蜂褒訪豊邦鋒飽鳳鵬乏亡傍剖坊妨帽忘忙房暴望某棒冒紡肪膨謀貌貿鉾防吠頬北僕卜墨撲朴牧睦穆釦勃没殆堀幌奔本翻凡盆摩磨魔麻埋妹昧枚毎哩槙幕膜枕鮪柾鱒桝亦俣又抹末沫迄侭繭麿万慢満"], ["cca1", "漫蔓味未魅巳箕岬密蜜湊蓑稔脈妙粍民眠務夢無牟矛霧鵡椋婿娘冥名命明盟迷銘鳴姪牝滅免棉綿緬面麺摸模茂妄孟毛猛盲網耗蒙儲木黙目杢勿餅尤戻籾貰問悶紋門匁也冶夜爺耶野弥矢厄役約薬訳躍靖柳薮鑓愉愈油癒"], ["cda1", "諭輸唯佑優勇友宥幽悠憂揖有柚湧涌猶猷由祐裕誘遊邑郵雄融夕予余与誉輿預傭幼妖容庸揚揺擁曜楊様洋溶熔用窯羊耀葉蓉要謡踊遥陽養慾抑欲沃浴翌翼淀羅螺裸来莱頼雷洛絡落酪乱卵嵐欄濫藍蘭覧利吏履李梨理璃"], ["cea1", "痢裏裡里離陸律率立葎掠略劉流溜琉留硫粒隆竜龍侶慮旅虜了亮僚両凌寮料梁涼猟療瞭稜糧良諒遼量陵領力緑倫厘林淋燐琳臨輪隣鱗麟瑠塁涙累類令伶例冷励嶺怜玲礼苓鈴隷零霊麗齢暦歴列劣烈裂廉恋憐漣煉簾練聯"], ["cfa1", "蓮連錬呂魯櫓炉賂路露労婁廊弄朗楼榔浪漏牢狼篭老聾蝋郎六麓禄肋録論倭和話歪賄脇惑枠鷲亙亘鰐詫藁蕨椀湾碗腕"], ["d0a1", "弌丐丕个丱丶丼丿乂乖乘亂亅豫亊舒弍于亞亟亠亢亰亳亶从仍仄仆仂仗仞仭仟价伉佚估佛佝佗佇佶侈侏侘佻佩佰侑佯來侖儘俔俟俎俘俛俑俚俐俤俥倚倨倔倪倥倅伜俶倡倩倬俾俯們倆偃假會偕偐偈做偖偬偸傀傚傅傴傲"], ["d1a1", "僉僊傳僂僖僞僥僭僣僮價僵儉儁儂儖儕儔儚儡儺儷儼儻儿兀兒兌兔兢竸兩兪兮冀冂囘册冉冏冑冓冕冖冤冦冢冩冪冫决冱冲冰况冽凅凉凛几處凩凭凰凵凾刄刋刔刎刧刪刮刳刹剏剄剋剌剞剔剪剴剩剳剿剽劍劔劒剱劈劑辨"], ["d2a1", "辧劬劭劼劵勁勍勗勞勣勦飭勠勳勵勸勹匆匈甸匍匐匏匕匚匣匯匱匳匸區卆卅丗卉卍凖卞卩卮夘卻卷厂厖厠厦厥厮厰厶參簒雙叟曼燮叮叨叭叺吁吽呀听吭吼吮吶吩吝呎咏呵咎呟呱呷呰咒呻咀呶咄咐咆哇咢咸咥咬哄哈咨"], ["d3a1", "咫哂咤咾咼哘哥哦唏唔哽哮哭哺哢唹啀啣啌售啜啅啖啗唸唳啝喙喀咯喊喟啻啾喘喞單啼喃喩喇喨嗚嗅嗟嗄嗜嗤嗔嘔嗷嘖嗾嗽嘛嗹噎噐營嘴嘶嘲嘸噫噤嘯噬噪嚆嚀嚊嚠嚔嚏嚥嚮嚶嚴囂嚼囁囃囀囈囎囑囓囗囮囹圀囿圄圉"], ["d4a1", "圈國圍圓團圖嗇圜圦圷圸坎圻址坏坩埀垈坡坿垉垓垠垳垤垪垰埃埆埔埒埓堊埖埣堋堙堝塲堡塢塋塰毀塒堽塹墅墹墟墫墺壞墻墸墮壅壓壑壗壙壘壥壜壤壟壯壺壹壻壼壽夂夊夐夛梦夥夬夭夲夸夾竒奕奐奎奚奘奢奠奧奬奩"], ["d5a1", "奸妁妝佞侫妣妲姆姨姜妍姙姚娥娟娑娜娉娚婀婬婉娵娶婢婪媚媼媾嫋嫂媽嫣嫗嫦嫩嫖嫺嫻嬌嬋嬖嬲嫐嬪嬶嬾孃孅孀孑孕孚孛孥孩孰孳孵學斈孺宀它宦宸寃寇寉寔寐寤實寢寞寥寫寰寶寳尅將專對尓尠尢尨尸尹屁屆屎屓"], ["d6a1", "屐屏孱屬屮乢屶屹岌岑岔妛岫岻岶岼岷峅岾峇峙峩峽峺峭嶌峪崋崕崗嵜崟崛崑崔崢崚崙崘嵌嵒嵎嵋嵬嵳嵶嶇嶄嶂嶢嶝嶬嶮嶽嶐嶷嶼巉巍巓巒巖巛巫已巵帋帚帙帑帛帶帷幄幃幀幎幗幔幟幢幤幇幵并幺麼广庠廁廂廈廐廏"], ["d7a1", "廖廣廝廚廛廢廡廨廩廬廱廳廰廴廸廾弃弉彝彜弋弑弖弩弭弸彁彈彌彎弯彑彖彗彙彡彭彳彷徃徂彿徊很徑徇從徙徘徠徨徭徼忖忻忤忸忱忝悳忿怡恠怙怐怩怎怱怛怕怫怦怏怺恚恁恪恷恟恊恆恍恣恃恤恂恬恫恙悁悍惧悃悚"], ["d8a1", "悄悛悖悗悒悧悋惡悸惠惓悴忰悽惆悵惘慍愕愆惶惷愀惴惺愃愡惻惱愍愎慇愾愨愧慊愿愼愬愴愽慂慄慳慷慘慙慚慫慴慯慥慱慟慝慓慵憙憖憇憬憔憚憊憑憫憮懌懊應懷懈懃懆憺懋罹懍懦懣懶懺懴懿懽懼懾戀戈戉戍戌戔戛"], ["d9a1", "戞戡截戮戰戲戳扁扎扞扣扛扠扨扼抂抉找抒抓抖拔抃抔拗拑抻拏拿拆擔拈拜拌拊拂拇抛拉挌拮拱挧挂挈拯拵捐挾捍搜捏掖掎掀掫捶掣掏掉掟掵捫捩掾揩揀揆揣揉插揶揄搖搴搆搓搦搶攝搗搨搏摧摯摶摎攪撕撓撥撩撈撼"], ["daa1", "據擒擅擇撻擘擂擱擧舉擠擡抬擣擯攬擶擴擲擺攀擽攘攜攅攤攣攫攴攵攷收攸畋效敖敕敍敘敞敝敲數斂斃變斛斟斫斷旃旆旁旄旌旒旛旙无旡旱杲昊昃旻杳昵昶昴昜晏晄晉晁晞晝晤晧晨晟晢晰暃暈暎暉暄暘暝曁暹曉暾暼"], ["dba1", "曄暸曖曚曠昿曦曩曰曵曷朏朖朞朦朧霸朮朿朶杁朸朷杆杞杠杙杣杤枉杰枩杼杪枌枋枦枡枅枷柯枴柬枳柩枸柤柞柝柢柮枹柎柆柧檜栞框栩桀桍栲桎梳栫桙档桷桿梟梏梭梔條梛梃檮梹桴梵梠梺椏梍桾椁棊椈棘椢椦棡椌棍"], ["dca1", "棔棧棕椶椒椄棗棣椥棹棠棯椨椪椚椣椡棆楹楷楜楸楫楔楾楮椹楴椽楙椰楡楞楝榁楪榲榮槐榿槁槓榾槎寨槊槝榻槃榧樮榑榠榜榕榴槞槨樂樛槿權槹槲槧樅榱樞槭樔槫樊樒櫁樣樓橄樌橲樶橸橇橢橙橦橈樸樢檐檍檠檄檢檣"], ["dda1", "檗蘗檻櫃櫂檸檳檬櫞櫑櫟檪櫚櫪櫻欅蘖櫺欒欖鬱欟欸欷盜欹飮歇歃歉歐歙歔歛歟歡歸歹歿殀殄殃殍殘殕殞殤殪殫殯殲殱殳殷殼毆毋毓毟毬毫毳毯麾氈氓气氛氤氣汞汕汢汪沂沍沚沁沛汾汨汳沒沐泄泱泓沽泗泅泝沮沱沾"], ["dea1", "沺泛泯泙泪洟衍洶洫洽洸洙洵洳洒洌浣涓浤浚浹浙涎涕濤涅淹渕渊涵淇淦涸淆淬淞淌淨淒淅淺淙淤淕淪淮渭湮渮渙湲湟渾渣湫渫湶湍渟湃渺湎渤滿渝游溂溪溘滉溷滓溽溯滄溲滔滕溏溥滂溟潁漑灌滬滸滾漿滲漱滯漲滌"], ["dfa1", "漾漓滷澆潺潸澁澀潯潛濳潭澂潼潘澎澑濂潦澳澣澡澤澹濆澪濟濕濬濔濘濱濮濛瀉瀋濺瀑瀁瀏濾瀛瀚潴瀝瀘瀟瀰瀾瀲灑灣炙炒炯烱炬炸炳炮烟烋烝烙焉烽焜焙煥煕熈煦煢煌煖煬熏燻熄熕熨熬燗熹熾燒燉燔燎燠燬燧燵燼"], ["e0a1", "燹燿爍爐爛爨爭爬爰爲爻爼爿牀牆牋牘牴牾犂犁犇犒犖犢犧犹犲狃狆狄狎狒狢狠狡狹狷倏猗猊猜猖猝猴猯猩猥猾獎獏默獗獪獨獰獸獵獻獺珈玳珎玻珀珥珮珞璢琅瑯琥珸琲琺瑕琿瑟瑙瑁瑜瑩瑰瑣瑪瑶瑾璋璞璧瓊瓏瓔珱"], ["e1a1", "瓠瓣瓧瓩瓮瓲瓰瓱瓸瓷甄甃甅甌甎甍甕甓甞甦甬甼畄畍畊畉畛畆畚畩畤畧畫畭畸當疆疇畴疊疉疂疔疚疝疥疣痂疳痃疵疽疸疼疱痍痊痒痙痣痞痾痿痼瘁痰痺痲痳瘋瘍瘉瘟瘧瘠瘡瘢瘤瘴瘰瘻癇癈癆癜癘癡癢癨癩癪癧癬癰"], ["e2a1", "癲癶癸發皀皃皈皋皎皖皓皙皚皰皴皸皹皺盂盍盖盒盞盡盥盧盪蘯盻眈眇眄眩眤眞眥眦眛眷眸睇睚睨睫睛睥睿睾睹瞎瞋瞑瞠瞞瞰瞶瞹瞿瞼瞽瞻矇矍矗矚矜矣矮矼砌砒礦砠礪硅碎硴碆硼碚碌碣碵碪碯磑磆磋磔碾碼磅磊磬"], ["e3a1", "磧磚磽磴礇礒礑礙礬礫祀祠祗祟祚祕祓祺祿禊禝禧齋禪禮禳禹禺秉秕秧秬秡秣稈稍稘稙稠稟禀稱稻稾稷穃穗穉穡穢穩龝穰穹穽窈窗窕窘窖窩竈窰窶竅竄窿邃竇竊竍竏竕竓站竚竝竡竢竦竭竰笂笏笊笆笳笘笙笞笵笨笶筐"], ["e4a1", "筺笄筍笋筌筅筵筥筴筧筰筱筬筮箝箘箟箍箜箚箋箒箏筝箙篋篁篌篏箴篆篝篩簑簔篦篥籠簀簇簓篳篷簗簍篶簣簧簪簟簷簫簽籌籃籔籏籀籐籘籟籤籖籥籬籵粃粐粤粭粢粫粡粨粳粲粱粮粹粽糀糅糂糘糒糜糢鬻糯糲糴糶糺紆"], ["e5a1", "紂紜紕紊絅絋紮紲紿紵絆絳絖絎絲絨絮絏絣經綉絛綏絽綛綺綮綣綵緇綽綫總綢綯緜綸綟綰緘緝緤緞緻緲緡縅縊縣縡縒縱縟縉縋縢繆繦縻縵縹繃縷縲縺繧繝繖繞繙繚繹繪繩繼繻纃緕繽辮繿纈纉續纒纐纓纔纖纎纛纜缸缺"], ["e6a1", "罅罌罍罎罐网罕罔罘罟罠罨罩罧罸羂羆羃羈羇羌羔羞羝羚羣羯羲羹羮羶羸譱翅翆翊翕翔翡翦翩翳翹飜耆耄耋耒耘耙耜耡耨耿耻聊聆聒聘聚聟聢聨聳聲聰聶聹聽聿肄肆肅肛肓肚肭冐肬胛胥胙胝胄胚胖脉胯胱脛脩脣脯腋"], ["e7a1", "隋腆脾腓腑胼腱腮腥腦腴膃膈膊膀膂膠膕膤膣腟膓膩膰膵膾膸膽臀臂膺臉臍臑臙臘臈臚臟臠臧臺臻臾舁舂舅與舊舍舐舖舩舫舸舳艀艙艘艝艚艟艤艢艨艪艫舮艱艷艸艾芍芒芫芟芻芬苡苣苟苒苴苳苺莓范苻苹苞茆苜茉苙"], ["e8a1", "茵茴茖茲茱荀茹荐荅茯茫茗茘莅莚莪莟莢莖茣莎莇莊荼莵荳荵莠莉莨菴萓菫菎菽萃菘萋菁菷萇菠菲萍萢萠莽萸蔆菻葭萪萼蕚蒄葷葫蒭葮蒂葩葆萬葯葹萵蓊葢蒹蒿蒟蓙蓍蒻蓚蓐蓁蓆蓖蒡蔡蓿蓴蔗蔘蔬蔟蔕蔔蓼蕀蕣蕘蕈"], ["e9a1", "蕁蘂蕋蕕薀薤薈薑薊薨蕭薔薛藪薇薜蕷蕾薐藉薺藏薹藐藕藝藥藜藹蘊蘓蘋藾藺蘆蘢蘚蘰蘿虍乕虔號虧虱蚓蚣蚩蚪蚋蚌蚶蚯蛄蛆蚰蛉蠣蚫蛔蛞蛩蛬蛟蛛蛯蜒蜆蜈蜀蜃蛻蜑蜉蜍蛹蜊蜴蜿蜷蜻蜥蜩蜚蝠蝟蝸蝌蝎蝴蝗蝨蝮蝙"], ["eaa1", "蝓蝣蝪蠅螢螟螂螯蟋螽蟀蟐雖螫蟄螳蟇蟆螻蟯蟲蟠蠏蠍蟾蟶蟷蠎蟒蠑蠖蠕蠢蠡蠱蠶蠹蠧蠻衄衂衒衙衞衢衫袁衾袞衵衽袵衲袂袗袒袮袙袢袍袤袰袿袱裃裄裔裘裙裝裹褂裼裴裨裲褄褌褊褓襃褞褥褪褫襁襄褻褶褸襌褝襠襞"], ["eba1", "襦襤襭襪襯襴襷襾覃覈覊覓覘覡覩覦覬覯覲覺覽覿觀觚觜觝觧觴觸訃訖訐訌訛訝訥訶詁詛詒詆詈詼詭詬詢誅誂誄誨誡誑誥誦誚誣諄諍諂諚諫諳諧諤諱謔諠諢諷諞諛謌謇謚諡謖謐謗謠謳鞫謦謫謾謨譁譌譏譎證譖譛譚譫"], ["eca1", "譟譬譯譴譽讀讌讎讒讓讖讙讚谺豁谿豈豌豎豐豕豢豬豸豺貂貉貅貊貍貎貔豼貘戝貭貪貽貲貳貮貶賈賁賤賣賚賽賺賻贄贅贊贇贏贍贐齎贓賍贔贖赧赭赱赳趁趙跂趾趺跏跚跖跌跛跋跪跫跟跣跼踈踉跿踝踞踐踟蹂踵踰踴蹊"], ["eda1", "蹇蹉蹌蹐蹈蹙蹤蹠踪蹣蹕蹶蹲蹼躁躇躅躄躋躊躓躑躔躙躪躡躬躰軆躱躾軅軈軋軛軣軼軻軫軾輊輅輕輒輙輓輜輟輛輌輦輳輻輹轅轂輾轌轉轆轎轗轜轢轣轤辜辟辣辭辯辷迚迥迢迪迯邇迴逅迹迺逑逕逡逍逞逖逋逧逶逵逹迸"], ["eea1", "遏遐遑遒逎遉逾遖遘遞遨遯遶隨遲邂遽邁邀邊邉邏邨邯邱邵郢郤扈郛鄂鄒鄙鄲鄰酊酖酘酣酥酩酳酲醋醉醂醢醫醯醪醵醴醺釀釁釉釋釐釖釟釡釛釼釵釶鈞釿鈔鈬鈕鈑鉞鉗鉅鉉鉤鉈銕鈿鉋鉐銜銖銓銛鉚鋏銹銷鋩錏鋺鍄錮"], ["efa1", "錙錢錚錣錺錵錻鍜鍠鍼鍮鍖鎰鎬鎭鎔鎹鏖鏗鏨鏥鏘鏃鏝鏐鏈鏤鐚鐔鐓鐃鐇鐐鐶鐫鐵鐡鐺鑁鑒鑄鑛鑠鑢鑞鑪鈩鑰鑵鑷鑽鑚鑼鑾钁鑿閂閇閊閔閖閘閙閠閨閧閭閼閻閹閾闊濶闃闍闌闕闔闖關闡闥闢阡阨阮阯陂陌陏陋陷陜陞"], ["f0a1", "陝陟陦陲陬隍隘隕隗險隧隱隲隰隴隶隸隹雎雋雉雍襍雜霍雕雹霄霆霈霓霎霑霏霖霙霤霪霰霹霽霾靄靆靈靂靉靜靠靤靦靨勒靫靱靹鞅靼鞁靺鞆鞋鞏鞐鞜鞨鞦鞣鞳鞴韃韆韈韋韜韭齏韲竟韶韵頏頌頸頤頡頷頽顆顏顋顫顯顰"], ["f1a1", "顱顴顳颪颯颱颶飄飃飆飩飫餃餉餒餔餘餡餝餞餤餠餬餮餽餾饂饉饅饐饋饑饒饌饕馗馘馥馭馮馼駟駛駝駘駑駭駮駱駲駻駸騁騏騅駢騙騫騷驅驂驀驃騾驕驍驛驗驟驢驥驤驩驫驪骭骰骼髀髏髑髓體髞髟髢髣髦髯髫髮髴髱髷"], ["f2a1", "髻鬆鬘鬚鬟鬢鬣鬥鬧鬨鬩鬪鬮鬯鬲魄魃魏魍魎魑魘魴鮓鮃鮑鮖鮗鮟鮠鮨鮴鯀鯊鮹鯆鯏鯑鯒鯣鯢鯤鯔鯡鰺鯲鯱鯰鰕鰔鰉鰓鰌鰆鰈鰒鰊鰄鰮鰛鰥鰤鰡鰰鱇鰲鱆鰾鱚鱠鱧鱶鱸鳧鳬鳰鴉鴈鳫鴃鴆鴪鴦鶯鴣鴟鵄鴕鴒鵁鴿鴾鵆鵈"], ["f3a1", "鵝鵞鵤鵑鵐鵙鵲鶉鶇鶫鵯鵺鶚鶤鶩鶲鷄鷁鶻鶸鶺鷆鷏鷂鷙鷓鷸鷦鷭鷯鷽鸚鸛鸞鹵鹹鹽麁麈麋麌麒麕麑麝麥麩麸麪麭靡黌黎黏黐黔黜點黝黠黥黨黯黴黶黷黹黻黼黽鼇鼈皷鼕鼡鼬鼾齊齒齔齣齟齠齡齦齧齬齪齷齲齶龕龜龠"], ["f4a1", "堯槇遙瑤凜熙"], ["f9a1", "纊褜鍈銈蓜俉炻昱棈鋹曻彅丨仡仼伀伃伹佖侒侊侚侔俍偀倢俿倞偆偰偂傔僴僘兊兤冝冾凬刕劜劦勀勛匀匇匤卲厓厲叝﨎咜咊咩哿喆坙坥垬埈埇﨏塚增墲夋奓奛奝奣妤妺孖寀甯寘寬尞岦岺峵崧嵓﨑嵂嵭嶸嶹巐弡弴彧德"], ["faa1", "忞恝悅悊惞惕愠惲愑愷愰憘戓抦揵摠撝擎敎昀昕昻昉昮昞昤晥晗晙晴晳暙暠暲暿曺朎朗杦枻桒柀栁桄棏﨓楨﨔榘槢樰橫橆橳橾櫢櫤毖氿汜沆汯泚洄涇浯涖涬淏淸淲淼渹湜渧渼溿澈澵濵瀅瀇瀨炅炫焏焄煜煆煇凞燁燾犱"], ["fba1", "犾猤猪獷玽珉珖珣珒琇珵琦琪琩琮瑢璉璟甁畯皂皜皞皛皦益睆劯砡硎硤硺礰礼神祥禔福禛竑竧靖竫箞精絈絜綷綠緖繒罇羡羽茁荢荿菇菶葈蒴蕓蕙蕫﨟薰蘒﨡蠇裵訒訷詹誧誾諟諸諶譓譿賰賴贒赶﨣軏﨤逸遧郞都鄕鄧釚"], ["fca1", "釗釞釭釮釤釥鈆鈐鈊鈺鉀鈼鉎鉙鉑鈹鉧銧鉷鉸鋧鋗鋙鋐﨧鋕鋠鋓錥錡鋻﨨錞鋿錝錂鍰鍗鎤鏆鏞鏸鐱鑅鑈閒隆﨩隝隯霳霻靃靍靏靑靕顗顥飯飼餧館馞驎髙髜魵魲鮏鮱鮻鰀鵰鵫鶴鸙黑"], ["fcf1", "ⅰ", 9, "￢￤＇＂"], ["8fa2af", "˘ˇ¸˙˝¯˛˚～΄΅"], ["8fa2c2", "¡¦¿"], ["8fa2eb", "ºª©®™¤№"], ["8fa6e1", "ΆΈΉΊΪ"], ["8fa6e7", "Ό"], ["8fa6e9", "ΎΫ"], ["8fa6ec", "Ώ"], ["8fa6f1", "άέήίϊΐόςύϋΰώ"], ["8fa7c2", "Ђ", 10, "ЎЏ"], ["8fa7f2", "ђ", 10, "ўџ"], ["8fa9a1", "ÆĐ"], ["8fa9a4", "Ħ"], ["8fa9a6", "Ĳ"], ["8fa9a8", "ŁĿ"], ["8fa9ab", "ŊØŒ"], ["8fa9af", "ŦÞ"], ["8fa9c1", "æđðħıĳĸłŀŉŋøœßŧþ"], ["8faaa1", "ÁÀÄÂĂǍĀĄÅÃĆĈČÇĊĎÉÈËÊĚĖĒĘ"], ["8faaba", "ĜĞĢĠĤÍÌÏÎǏİĪĮĨĴĶĹĽĻŃŇŅÑÓÒÖÔǑŐŌÕŔŘŖŚŜŠŞŤŢÚÙÜÛŬǓŰŪŲŮŨǗǛǙǕŴÝŸŶŹŽŻ"], ["8faba1", "áàäâăǎāąåãćĉčçċďéèëêěėēęǵĝğ"], ["8fabbd", "ġĥíìïîǐ"], ["8fabc5", "īįĩĵķĺľļńňņñóòöôǒőōõŕřŗśŝšşťţúùüûŭǔűūųůũǘǜǚǖŵýÿŷźžż"], ["8fb0a1", "丂丄丅丌丒丟丣两丨丫丮丯丰丵乀乁乄乇乑乚乜乣乨乩乴乵乹乿亍亖亗亝亯亹仃仐仚仛仠仡仢仨仯仱仳仵份仾仿伀伂伃伈伋伌伒伕伖众伙伮伱你伳伵伷伹伻伾佀佂佈佉佋佌佒佔佖佘佟佣佪佬佮佱佷佸佹佺佽佾侁侂侄"], ["8fb1a1", "侅侉侊侌侎侐侒侓侔侗侙侚侞侟侲侷侹侻侼侽侾俀俁俅俆俈俉俋俌俍俏俒俜俠俢俰俲俼俽俿倀倁倄倇倊倌倎倐倓倗倘倛倜倝倞倢倧倮倰倲倳倵偀偁偂偅偆偊偌偎偑偒偓偗偙偟偠偢偣偦偧偪偭偰偱倻傁傃傄傆傊傎傏傐"], ["8fb2a1", "傒傓傔傖傛傜傞", 4, "傪傯傰傹傺傽僀僃僄僇僌僎僐僓僔僘僜僝僟僢僤僦僨僩僯僱僶僺僾儃儆儇儈儋儌儍儎僲儐儗儙儛儜儝儞儣儧儨儬儭儯儱儳儴儵儸儹兂兊兏兓兕兗兘兟兤兦兾冃冄冋冎冘冝冡冣冭冸冺冼冾冿凂"], ["8fb3a1", "凈减凑凒凓凕凘凞凢凥凮凲凳凴凷刁刂刅划刓刕刖刘刢刨刱刲刵刼剅剉剕剗剘剚剜剟剠剡剦剮剷剸剹劀劂劅劊劌劓劕劖劗劘劚劜劤劥劦劧劯劰劶劷劸劺劻劽勀勄勆勈勌勏勑勔勖勛勜勡勥勨勩勪勬勰勱勴勶勷匀匃匊匋"], ["8fb4a1", "匌匑匓匘匛匜匞匟匥匧匨匩匫匬匭匰匲匵匼匽匾卂卌卋卙卛卡卣卥卬卭卲卹卾厃厇厈厎厓厔厙厝厡厤厪厫厯厲厴厵厷厸厺厽叀叅叏叒叓叕叚叝叞叠另叧叵吂吓吚吡吧吨吪启吱吴吵呃呄呇呍呏呞呢呤呦呧呩呫呭呮呴呿"], ["8fb5a1", "咁咃咅咈咉咍咑咕咖咜咟咡咦咧咩咪咭咮咱咷咹咺咻咿哆哊响哎哠哪哬哯哶哼哾哿唀唁唅唈唉唌唍唎唕唪唫唲唵唶唻唼唽啁啇啉啊啍啐啑啘啚啛啞啠啡啤啦啿喁喂喆喈喎喏喑喒喓喔喗喣喤喭喲喿嗁嗃嗆嗉嗋嗌嗎嗑嗒"], ["8fb6a1", "嗓嗗嗘嗛嗞嗢嗩嗶嗿嘅嘈嘊嘍", 5, "嘙嘬嘰嘳嘵嘷嘹嘻嘼嘽嘿噀噁噃噄噆噉噋噍噏噔噞噠噡噢噣噦噩噭噯噱噲噵嚄嚅嚈嚋嚌嚕嚙嚚嚝嚞嚟嚦嚧嚨嚩嚫嚬嚭嚱嚳嚷嚾囅囉囊囋囏囐囌囍囙囜囝囟囡囤", 4, "囱囫园"], ["8fb7a1", "囶囷圁圂圇圊圌圑圕圚圛圝圠圢圣圤圥圩圪圬圮圯圳圴圽圾圿坅坆坌坍坒坢坥坧坨坫坭", 4, "坳坴坵坷坹坺坻坼坾垁垃垌垔垗垙垚垜垝垞垟垡垕垧垨垩垬垸垽埇埈埌埏埕埝埞埤埦埧埩埭埰埵埶埸埽埾埿堃堄堈堉埡"], ["8fb8a1", "堌堍堛堞堟堠堦堧堭堲堹堿塉塌塍塏塐塕塟塡塤塧塨塸塼塿墀墁墇墈墉墊墌墍墏墐墔墖墝墠墡墢墦墩墱墲壄墼壂壈壍壎壐壒壔壖壚壝壡壢壩壳夅夆夋夌夒夓夔虁夝夡夣夤夨夯夰夳夵夶夿奃奆奒奓奙奛奝奞奟奡奣奫奭"], ["8fb9a1", "奯奲奵奶她奻奼妋妌妎妒妕妗妟妤妧妭妮妯妰妳妷妺妼姁姃姄姈姊姍姒姝姞姟姣姤姧姮姯姱姲姴姷娀娄娌娍娎娒娓娞娣娤娧娨娪娭娰婄婅婇婈婌婐婕婞婣婥婧婭婷婺婻婾媋媐媓媖媙媜媞媟媠媢媧媬媱媲媳媵媸媺媻媿"], ["8fbaa1", "嫄嫆嫈嫏嫚嫜嫠嫥嫪嫮嫵嫶嫽嬀嬁嬈嬗嬴嬙嬛嬝嬡嬥嬭嬸孁孋孌孒孖孞孨孮孯孼孽孾孿宁宄宆宊宎宐宑宓宔宖宨宩宬宭宯宱宲宷宺宼寀寁寍寏寖", 4, "寠寯寱寴寽尌尗尞尟尣尦尩尫尬尮尰尲尵尶屙屚屜屢屣屧屨屩"], ["8fbba1", "屭屰屴屵屺屻屼屽岇岈岊岏岒岝岟岠岢岣岦岪岲岴岵岺峉峋峒峝峗峮峱峲峴崁崆崍崒崫崣崤崦崧崱崴崹崽崿嵂嵃嵆嵈嵕嵑嵙嵊嵟嵠嵡嵢嵤嵪嵭嵰嵹嵺嵾嵿嶁嶃嶈嶊嶒嶓嶔嶕嶙嶛嶟嶠嶧嶫嶰嶴嶸嶹巃巇巋巐巎巘巙巠巤"], ["8fbca1", "巩巸巹帀帇帍帒帔帕帘帟帠帮帨帲帵帾幋幐幉幑幖幘幛幜幞幨幪", 4, "幰庀庋庎庢庤庥庨庪庬庱庳庽庾庿廆廌廋廎廑廒廔廕廜廞廥廫异弆弇弈弎弙弜弝弡弢弣弤弨弫弬弮弰弴弶弻弽弿彀彄彅彇彍彐彔彘彛彠彣彤彧"], ["8fbda1", "彯彲彴彵彸彺彽彾徉徍徏徖徜徝徢徧徫徤徬徯徰徱徸忄忇忈忉忋忐", 4, "忞忡忢忨忩忪忬忭忮忯忲忳忶忺忼怇怊怍怓怔怗怘怚怟怤怭怳怵恀恇恈恉恌恑恔恖恗恝恡恧恱恾恿悂悆悈悊悎悑悓悕悘悝悞悢悤悥您悰悱悷"], ["8fbea1", "悻悾惂惄惈惉惊惋惎惏惔惕惙惛惝惞惢惥惲惵惸惼惽愂愇愊愌愐", 4, "愖愗愙愜愞愢愪愫愰愱愵愶愷愹慁慅慆慉慞慠慬慲慸慻慼慿憀憁憃憄憋憍憒憓憗憘憜憝憟憠憥憨憪憭憸憹憼懀懁懂懎懏懕懜懝懞懟懡懢懧懩懥"], ["8fbfa1", "懬懭懯戁戃戄戇戓戕戜戠戢戣戧戩戫戹戽扂扃扄扆扌扐扑扒扔扖扚扜扤扭扯扳扺扽抍抎抏抐抦抨抳抶抷抺抾抿拄拎拕拖拚拪拲拴拼拽挃挄挊挋挍挐挓挖挘挩挪挭挵挶挹挼捁捂捃捄捆捊捋捎捒捓捔捘捛捥捦捬捭捱捴捵"], ["8fc0a1", "捸捼捽捿掂掄掇掊掐掔掕掙掚掞掤掦掭掮掯掽揁揅揈揎揑揓揔揕揜揠揥揪揬揲揳揵揸揹搉搊搐搒搔搘搞搠搢搤搥搩搪搯搰搵搽搿摋摏摑摒摓摔摚摛摜摝摟摠摡摣摭摳摴摻摽撅撇撏撐撑撘撙撛撝撟撡撣撦撨撬撳撽撾撿"], ["8fc1a1", "擄擉擊擋擌擎擐擑擕擗擤擥擩擪擭擰擵擷擻擿攁攄攈攉攊攏攓攔攖攙攛攞攟攢攦攩攮攱攺攼攽敃敇敉敐敒敔敟敠敧敫敺敽斁斅斊斒斕斘斝斠斣斦斮斲斳斴斿旂旈旉旎旐旔旖旘旟旰旲旴旵旹旾旿昀昄昈昉昍昑昒昕昖昝"], ["8fc2a1", "昞昡昢昣昤昦昩昪昫昬昮昰昱昳昹昷晀晅晆晊晌晑晎晗晘晙晛晜晠晡曻晪晫晬晾晳晵晿晷晸晹晻暀晼暋暌暍暐暒暙暚暛暜暟暠暤暭暱暲暵暻暿曀曂曃曈曌曎曏曔曛曟曨曫曬曮曺朅朇朎朓朙朜朠朢朳朾杅杇杈杌杔杕杝"], ["8fc3a1", "杦杬杮杴杶杻极构枎枏枑枓枖枘枙枛枰枱枲枵枻枼枽柹柀柂柃柅柈柉柒柗柙柜柡柦柰柲柶柷桒栔栙栝栟栨栧栬栭栯栰栱栳栻栿桄桅桊桌桕桗桘桛桫桮", 4, "桵桹桺桻桼梂梄梆梈梖梘梚梜梡梣梥梩梪梮梲梻棅棈棌棏"], ["8fc4a1", "棐棑棓棖棙棜棝棥棨棪棫棬棭棰棱棵棶棻棼棽椆椉椊椐椑椓椖椗椱椳椵椸椻楂楅楉楎楗楛楣楤楥楦楨楩楬楰楱楲楺楻楿榀榍榒榖榘榡榥榦榨榫榭榯榷榸榺榼槅槈槑槖槗槢槥槮槯槱槳槵槾樀樁樃樏樑樕樚樝樠樤樨樰樲"], ["8fc5a1", "樴樷樻樾樿橅橆橉橊橎橐橑橒橕橖橛橤橧橪橱橳橾檁檃檆檇檉檋檑檛檝檞檟檥檫檯檰檱檴檽檾檿櫆櫉櫈櫌櫐櫔櫕櫖櫜櫝櫤櫧櫬櫰櫱櫲櫼櫽欂欃欆欇欉欏欐欑欗欛欞欤欨欫欬欯欵欶欻欿歆歊歍歒歖歘歝歠歧歫歮歰歵歽"], ["8fc6a1", "歾殂殅殗殛殟殠殢殣殨殩殬殭殮殰殸殹殽殾毃毄毉毌毖毚毡毣毦毧毮毱毷毹毿氂氄氅氉氍氎氐氒氙氟氦氧氨氬氮氳氵氶氺氻氿汊汋汍汏汒汔汙汛汜汫汭汯汴汶汸汹汻沅沆沇沉沔沕沗沘沜沟沰沲沴泂泆泍泏泐泑泒泔泖"], ["8fc7a1", "泚泜泠泧泩泫泬泮泲泴洄洇洊洎洏洑洓洚洦洧洨汧洮洯洱洹洼洿浗浞浟浡浥浧浯浰浼涂涇涑涒涔涖涗涘涪涬涴涷涹涽涿淄淈淊淎淏淖淛淝淟淠淢淥淩淯淰淴淶淼渀渄渞渢渧渲渶渹渻渼湄湅湈湉湋湏湑湒湓湔湗湜湝湞"], ["8fc8a1", "湢湣湨湳湻湽溍溓溙溠溧溭溮溱溳溻溿滀滁滃滇滈滊滍滎滏滫滭滮滹滻滽漄漈漊漌漍漖漘漚漛漦漩漪漯漰漳漶漻漼漭潏潑潒潓潗潙潚潝潞潡潢潨潬潽潾澃澇澈澋澌澍澐澒澓澔澖澚澟澠澥澦澧澨澮澯澰澵澶澼濅濇濈濊"], ["8fc9a1", "濚濞濨濩濰濵濹濼濽瀀瀅瀆瀇瀍瀗瀠瀣瀯瀴瀷瀹瀼灃灄灈灉灊灋灔灕灝灞灎灤灥灬灮灵灶灾炁炅炆炔", 4, "炛炤炫炰炱炴炷烊烑烓烔烕烖烘烜烤烺焃", 4, "焋焌焏焞焠焫焭焯焰焱焸煁煅煆煇煊煋煐煒煗煚煜煞煠"], ["8fcaa1", "煨煹熀熅熇熌熒熚熛熠熢熯熰熲熳熺熿燀燁燄燋燌燓燖燙燚燜燸燾爀爇爈爉爓爗爚爝爟爤爫爯爴爸爹牁牂牃牅牎牏牐牓牕牖牚牜牞牠牣牨牫牮牯牱牷牸牻牼牿犄犉犍犎犓犛犨犭犮犱犴犾狁狇狉狌狕狖狘狟狥狳狴狺狻"], ["8fcba1", "狾猂猄猅猇猋猍猒猓猘猙猞猢猤猧猨猬猱猲猵猺猻猽獃獍獐獒獖獘獝獞獟獠獦獧獩獫獬獮獯獱獷獹獼玀玁玃玅玆玎玐玓玕玗玘玜玞玟玠玢玥玦玪玫玭玵玷玹玼玽玿珅珆珉珋珌珏珒珓珖珙珝珡珣珦珧珩珴珵珷珹珺珻珽"], ["8fcca1", "珿琀琁琄琇琊琑琚琛琤琦琨", 9, "琹瑀瑃瑄瑆瑇瑋瑍瑑瑒瑗瑝瑢瑦瑧瑨瑫瑭瑮瑱瑲璀璁璅璆璇璉璏璐璑璒璘璙璚璜璟璠璡璣璦璨璩璪璫璮璯璱璲璵璹璻璿瓈瓉瓌瓐瓓瓘瓚瓛瓞瓟瓤瓨瓪瓫瓯瓴瓺瓻瓼瓿甆"], ["8fcda1", "甒甖甗甠甡甤甧甩甪甯甶甹甽甾甿畀畃畇畈畎畐畒畗畞畟畡畯畱畹", 5, "疁疅疐疒疓疕疙疜疢疤疴疺疿痀痁痄痆痌痎痏痗痜痟痠痡痤痧痬痮痯痱痹瘀瘂瘃瘄瘇瘈瘊瘌瘏瘒瘓瘕瘖瘙瘛瘜瘝瘞瘣瘥瘦瘩瘭瘲瘳瘵瘸瘹"], ["8fcea1", "瘺瘼癊癀癁癃癄癅癉癋癕癙癟癤癥癭癮癯癱癴皁皅皌皍皕皛皜皝皟皠皢", 6, "皪皭皽盁盅盉盋盌盎盔盙盠盦盨盬盰盱盶盹盼眀眆眊眎眒眔眕眗眙眚眜眢眨眭眮眯眴眵眶眹眽眾睂睅睆睊睍睎睏睒睖睗睜睞睟睠睢"], ["8fcfa1", "睤睧睪睬睰睲睳睴睺睽瞀瞄瞌瞍瞔瞕瞖瞚瞟瞢瞧瞪瞮瞯瞱瞵瞾矃矉矑矒矕矙矞矟矠矤矦矪矬矰矱矴矸矻砅砆砉砍砎砑砝砡砢砣砭砮砰砵砷硃硄硇硈硌硎硒硜硞硠硡硣硤硨硪确硺硾碊碏碔碘碡碝碞碟碤碨碬碭碰碱碲碳"], ["8fd0a1", "碻碽碿磇磈磉磌磎磒磓磕磖磤磛磟磠磡磦磪磲磳礀磶磷磺磻磿礆礌礐礚礜礞礟礠礥礧礩礭礱礴礵礻礽礿祄祅祆祊祋祏祑祔祘祛祜祧祩祫祲祹祻祼祾禋禌禑禓禔禕禖禘禛禜禡禨禩禫禯禱禴禸离秂秄秇秈秊秏秔秖秚秝秞"], ["8fd1a1", "秠秢秥秪秫秭秱秸秼稂稃稇稉稊稌稑稕稛稞稡稧稫稭稯稰稴稵稸稹稺穄穅穇穈穌穕穖穙穜穝穟穠穥穧穪穭穵穸穾窀窂窅窆窊窋窐窑窔窞窠窣窬窳窵窹窻窼竆竉竌竎竑竛竨竩竫竬竱竴竻竽竾笇笔笟笣笧笩笪笫笭笮笯笰"], ["8fd2a1", "笱笴笽笿筀筁筇筎筕筠筤筦筩筪筭筯筲筳筷箄箉箎箐箑箖箛箞箠箥箬箯箰箲箵箶箺箻箼箽篂篅篈篊篔篖篗篙篚篛篨篪篲篴篵篸篹篺篼篾簁簂簃簄簆簉簋簌簎簏簙簛簠簥簦簨簬簱簳簴簶簹簺籆籊籕籑籒籓籙", 5], ["8fd3a1", "籡籣籧籩籭籮籰籲籹籼籽粆粇粏粔粞粠粦粰粶粷粺粻粼粿糄糇糈糉糍糏糓糔糕糗糙糚糝糦糩糫糵紃紇紈紉紏紑紒紓紖紝紞紣紦紪紭紱紼紽紾絀絁絇絈絍絑絓絗絙絚絜絝絥絧絪絰絸絺絻絿綁綂綃綅綆綈綋綌綍綑綖綗綝"], ["8fd4a1", "綞綦綧綪綳綶綷綹緂", 4, "緌緍緎緗緙縀緢緥緦緪緫緭緱緵緶緹緺縈縐縑縕縗縜縝縠縧縨縬縭縯縳縶縿繄繅繇繎繐繒繘繟繡繢繥繫繮繯繳繸繾纁纆纇纊纍纑纕纘纚纝纞缼缻缽缾缿罃罄罇罏罒罓罛罜罝罡罣罤罥罦罭"], ["8fd5a1", "罱罽罾罿羀羋羍羏羐羑羖羗羜羡羢羦羪羭羴羼羿翀翃翈翎翏翛翟翣翥翨翬翮翯翲翺翽翾翿耇耈耊耍耎耏耑耓耔耖耝耞耟耠耤耦耬耮耰耴耵耷耹耺耼耾聀聄聠聤聦聭聱聵肁肈肎肜肞肦肧肫肸肹胈胍胏胒胔胕胗胘胠胭胮"], ["8fd6a1", "胰胲胳胶胹胺胾脃脋脖脗脘脜脞脠脤脧脬脰脵脺脼腅腇腊腌腒腗腠腡腧腨腩腭腯腷膁膐膄膅膆膋膎膖膘膛膞膢膮膲膴膻臋臃臅臊臎臏臕臗臛臝臞臡臤臫臬臰臱臲臵臶臸臹臽臿舀舃舏舓舔舙舚舝舡舢舨舲舴舺艃艄艅艆"], ["8fd7a1", "艋艎艏艑艖艜艠艣艧艭艴艻艽艿芀芁芃芄芇芉芊芎芑芔芖芘芚芛芠芡芣芤芧芨芩芪芮芰芲芴芷芺芼芾芿苆苐苕苚苠苢苤苨苪苭苯苶苷苽苾茀茁茇茈茊茋荔茛茝茞茟茡茢茬茭茮茰茳茷茺茼茽荂荃荄荇荍荎荑荕荖荗荰荸"], ["8fd8a1", "荽荿莀莂莄莆莍莒莔莕莘莙莛莜莝莦莧莩莬莾莿菀菇菉菏菐菑菔菝荓菨菪菶菸菹菼萁萆萊萏萑萕萙莭萯萹葅葇葈葊葍葏葑葒葖葘葙葚葜葠葤葥葧葪葰葳葴葶葸葼葽蒁蒅蒒蒓蒕蒞蒦蒨蒩蒪蒯蒱蒴蒺蒽蒾蓀蓂蓇蓈蓌蓏蓓"], ["8fd9a1", "蓜蓧蓪蓯蓰蓱蓲蓷蔲蓺蓻蓽蔂蔃蔇蔌蔎蔐蔜蔞蔢蔣蔤蔥蔧蔪蔫蔯蔳蔴蔶蔿蕆蕏", 4, "蕖蕙蕜", 6, "蕤蕫蕯蕹蕺蕻蕽蕿薁薅薆薉薋薌薏薓薘薝薟薠薢薥薧薴薶薷薸薼薽薾薿藂藇藊藋藎薭藘藚藟藠藦藨藭藳藶藼"], ["8fdaa1", "藿蘀蘄蘅蘍蘎蘐蘑蘒蘘蘙蘛蘞蘡蘧蘩蘶蘸蘺蘼蘽虀虂虆虒虓虖虗虘虙虝虠", 4, "虩虬虯虵虶虷虺蚍蚑蚖蚘蚚蚜蚡蚦蚧蚨蚭蚱蚳蚴蚵蚷蚸蚹蚿蛀蛁蛃蛅蛑蛒蛕蛗蛚蛜蛠蛣蛥蛧蚈蛺蛼蛽蜄蜅蜇蜋蜎蜏蜐蜓蜔蜙蜞蜟蜡蜣"], ["8fdba1", "蜨蜮蜯蜱蜲蜹蜺蜼蜽蜾蝀蝃蝅蝍蝘蝝蝡蝤蝥蝯蝱蝲蝻螃", 6, "螋螌螐螓螕螗螘螙螞螠螣螧螬螭螮螱螵螾螿蟁蟈蟉蟊蟎蟕蟖蟙蟚蟜蟟蟢蟣蟤蟪蟫蟭蟱蟳蟸蟺蟿蠁蠃蠆蠉蠊蠋蠐蠙蠒蠓蠔蠘蠚蠛蠜蠞蠟蠨蠭蠮蠰蠲蠵"], ["8fdca1", "蠺蠼衁衃衅衈衉衊衋衎衑衕衖衘衚衜衟衠衤衩衱衹衻袀袘袚袛袜袟袠袨袪袺袽袾裀裊", 4, "裑裒裓裛裞裧裯裰裱裵裷褁褆褍褎褏褕褖褘褙褚褜褠褦褧褨褰褱褲褵褹褺褾襀襂襅襆襉襏襒襗襚襛襜襡襢襣襫襮襰襳襵襺"], ["8fdda1", "襻襼襽覉覍覐覔覕覛覜覟覠覥覰覴覵覶覷覼觔", 4, "觥觩觫觭觱觳觶觹觽觿訄訅訇訏訑訒訔訕訞訠訢訤訦訫訬訯訵訷訽訾詀詃詅詇詉詍詎詓詖詗詘詜詝詡詥詧詵詶詷詹詺詻詾詿誀誃誆誋誏誐誒誖誗誙誟誧誩誮誯誳"], ["8fdea1", "誶誷誻誾諃諆諈諉諊諑諓諔諕諗諝諟諬諰諴諵諶諼諿謅謆謋謑謜謞謟謊謭謰謷謼譂", 4, "譈譒譓譔譙譍譞譣譭譶譸譹譼譾讁讄讅讋讍讏讔讕讜讞讟谸谹谽谾豅豇豉豋豏豑豓豔豗豘豛豝豙豣豤豦豨豩豭豳豵豶豻豾貆"], ["8fdfa1", "貇貋貐貒貓貙貛貜貤貹貺賅賆賉賋賏賖賕賙賝賡賨賬賯賰賲賵賷賸賾賿贁贃贉贒贗贛赥赩赬赮赿趂趄趈趍趐趑趕趞趟趠趦趫趬趯趲趵趷趹趻跀跅跆跇跈跊跎跑跔跕跗跙跤跥跧跬跰趼跱跲跴跽踁踄踅踆踋踑踔踖踠踡踢"], ["8fe0a1", "踣踦踧踱踳踶踷踸踹踽蹀蹁蹋蹍蹎蹏蹔蹛蹜蹝蹞蹡蹢蹩蹬蹭蹯蹰蹱蹹蹺蹻躂躃躉躐躒躕躚躛躝躞躢躧躩躭躮躳躵躺躻軀軁軃軄軇軏軑軔軜軨軮軰軱軷軹軺軭輀輂輇輈輏輐輖輗輘輞輠輡輣輥輧輨輬輭輮輴輵輶輷輺轀轁"], ["8fe1a1", "轃轇轏轑", 4, "轘轝轞轥辝辠辡辤辥辦辵辶辸达迀迁迆迊迋迍运迒迓迕迠迣迤迨迮迱迵迶迻迾适逄逈逌逘逛逨逩逯逪逬逭逳逴逷逿遃遄遌遛遝遢遦遧遬遰遴遹邅邈邋邌邎邐邕邗邘邙邛邠邡邢邥邰邲邳邴邶邽郌邾郃"], ["8fe2a1", "郄郅郇郈郕郗郘郙郜郝郟郥郒郶郫郯郰郴郾郿鄀鄄鄅鄆鄈鄍鄐鄔鄖鄗鄘鄚鄜鄞鄠鄥鄢鄣鄧鄩鄮鄯鄱鄴鄶鄷鄹鄺鄼鄽酃酇酈酏酓酗酙酚酛酡酤酧酭酴酹酺酻醁醃醅醆醊醎醑醓醔醕醘醞醡醦醨醬醭醮醰醱醲醳醶醻醼醽醿"], ["8fe3a1", "釂釃釅釓釔釗釙釚釞釤釥釩釪釬", 5, "釷釹釻釽鈀鈁鈄鈅鈆鈇鈉鈊鈌鈐鈒鈓鈖鈘鈜鈝鈣鈤鈥鈦鈨鈮鈯鈰鈳鈵鈶鈸鈹鈺鈼鈾鉀鉂鉃鉆鉇鉊鉍鉎鉏鉑鉘鉙鉜鉝鉠鉡鉥鉧鉨鉩鉮鉯鉰鉵", 4, "鉻鉼鉽鉿銈銉銊銍銎銒銗"], ["8fe4a1", "銙銟銠銤銥銧銨銫銯銲銶銸銺銻銼銽銿", 4, "鋅鋆鋇鋈鋋鋌鋍鋎鋐鋓鋕鋗鋘鋙鋜鋝鋟鋠鋡鋣鋥鋧鋨鋬鋮鋰鋹鋻鋿錀錂錈錍錑錔錕錜錝錞錟錡錤錥錧錩錪錳錴錶錷鍇鍈鍉鍐鍑鍒鍕鍗鍘鍚鍞鍤鍥鍧鍩鍪鍭鍯鍰鍱鍳鍴鍶"], ["8fe5a1", "鍺鍽鍿鎀鎁鎂鎈鎊鎋鎍鎏鎒鎕鎘鎛鎞鎡鎣鎤鎦鎨鎫鎴鎵鎶鎺鎩鏁鏄鏅鏆鏇鏉", 4, "鏓鏙鏜鏞鏟鏢鏦鏧鏹鏷鏸鏺鏻鏽鐁鐂鐄鐈鐉鐍鐎鐏鐕鐖鐗鐟鐮鐯鐱鐲鐳鐴鐻鐿鐽鑃鑅鑈鑊鑌鑕鑙鑜鑟鑡鑣鑨鑫鑭鑮鑯鑱鑲钄钃镸镹"], ["8fe6a1", "镾閄閈閌閍閎閝閞閟閡閦閩閫閬閴閶閺閽閿闆闈闉闋闐闑闒闓闙闚闝闞闟闠闤闦阝阞阢阤阥阦阬阱阳阷阸阹阺阼阽陁陒陔陖陗陘陡陮陴陻陼陾陿隁隂隃隄隉隑隖隚隝隟隤隥隦隩隮隯隳隺雊雒嶲雘雚雝雞雟雩雯雱雺霂"], ["8fe7a1", "霃霅霉霚霛霝霡霢霣霨霱霳靁靃靊靎靏靕靗靘靚靛靣靧靪靮靳靶靷靸靻靽靿鞀鞉鞕鞖鞗鞙鞚鞞鞟鞢鞬鞮鞱鞲鞵鞶鞸鞹鞺鞼鞾鞿韁韄韅韇韉韊韌韍韎韐韑韔韗韘韙韝韞韠韛韡韤韯韱韴韷韸韺頇頊頙頍頎頔頖頜頞頠頣頦"], ["8fe8a1", "頫頮頯頰頲頳頵頥頾顄顇顊顑顒顓顖顗顙顚顢顣顥顦顪顬颫颭颮颰颴颷颸颺颻颿飂飅飈飌飡飣飥飦飧飪飳飶餂餇餈餑餕餖餗餚餛餜餟餢餦餧餫餱", 4, "餹餺餻餼饀饁饆饇饈饍饎饔饘饙饛饜饞饟饠馛馝馟馦馰馱馲馵"], ["8fe9a1", "馹馺馽馿駃駉駓駔駙駚駜駞駧駪駫駬駰駴駵駹駽駾騂騃騄騋騌騐騑騖騞騠騢騣騤騧騭騮騳騵騶騸驇驁驄驊驋驌驎驑驔驖驝骪骬骮骯骲骴骵骶骹骻骾骿髁髃髆髈髎髐髒髕髖髗髛髜髠髤髥髧髩髬髲髳髵髹髺髽髿", 4], ["8feaa1", "鬄鬅鬈鬉鬋鬌鬍鬎鬐鬒鬖鬙鬛鬜鬠鬦鬫鬭鬳鬴鬵鬷鬹鬺鬽魈魋魌魕魖魗魛魞魡魣魥魦魨魪", 4, "魳魵魷魸魹魿鮀鮄鮅鮆鮇鮉鮊鮋鮍鮏鮐鮔鮚鮝鮞鮦鮧鮩鮬鮰鮱鮲鮷鮸鮻鮼鮾鮿鯁鯇鯈鯎鯐鯗鯘鯝鯟鯥鯧鯪鯫鯯鯳鯷鯸"], ["8feba1", "鯹鯺鯽鯿鰀鰂鰋鰏鰑鰖鰘鰙鰚鰜鰞鰢鰣鰦", 4, "鰱鰵鰶鰷鰽鱁鱃鱄鱅鱉鱊鱎鱏鱐鱓鱔鱖鱘鱛鱝鱞鱟鱣鱩鱪鱜鱫鱨鱮鱰鱲鱵鱷鱻鳦鳲鳷鳹鴋鴂鴑鴗鴘鴜鴝鴞鴯鴰鴲鴳鴴鴺鴼鵅鴽鵂鵃鵇鵊鵓鵔鵟鵣鵢鵥鵩鵪鵫鵰鵶鵷鵻"], ["8feca1", "鵼鵾鶃鶄鶆鶊鶍鶎鶒鶓鶕鶖鶗鶘鶡鶪鶬鶮鶱鶵鶹鶼鶿鷃鷇鷉鷊鷔鷕鷖鷗鷚鷞鷟鷠鷥鷧鷩鷫鷮鷰鷳鷴鷾鸊鸂鸇鸎鸐鸑鸒鸕鸖鸙鸜鸝鹺鹻鹼麀麂麃麄麅麇麎麏麖麘麛麞麤麨麬麮麯麰麳麴麵黆黈黋黕黟黤黧黬黭黮黰黱黲黵"], ["8feda1", "黸黿鼂鼃鼉鼏鼐鼑鼒鼔鼖鼗鼙鼚鼛鼟鼢鼦鼪鼫鼯鼱鼲鼴鼷鼹鼺鼼鼽鼿齁齃", 4, "齓齕齖齗齘齚齝齞齨齩齭", 4, "齳齵齺齽龏龐龑龒龔龖龗龞龡龢龣龥"]];
-var require$$2 = [["0", "\0", 127, "€"], ["8140", "丂丄丅丆丏丒丗丟丠両丣並丩丮丯丱丳丵丷丼乀乁乂乄乆乊乑乕乗乚乛乢乣乤乥乧乨乪", 5, "乲乴", 9, "乿", 6, "亇亊"], ["8180", "亐亖亗亙亜亝亞亣亪亯亰亱亴亶亷亸亹亼亽亾仈仌仏仐仒仚仛仜仠仢仦仧仩仭仮仯仱仴仸仹仺仼仾伀伂", 6, "伋伌伒", 4, "伜伝伡伣伨伩伬伭伮伱伳伵伷伹伻伾", 4, "佄佅佇", 5, "佒佔佖佡佢佦佨佪佫佭佮佱佲併佷佸佹佺佽侀侁侂侅來侇侊侌侎侐侒侓侕侖侘侙侚侜侞侟価侢"], ["8240", "侤侫侭侰", 4, "侶", 8, "俀俁係俆俇俈俉俋俌俍俒", 4, "俙俛俠俢俤俥俧俫俬俰俲俴俵俶俷俹俻俼俽俿", 11], ["8280", "個倎倐們倓倕倖倗倛倝倞倠倢倣値倧倫倯", 10, "倻倽倿偀偁偂偄偅偆偉偊偋偍偐", 4, "偖偗偘偙偛偝", 7, "偦", 5, "偭", 8, "偸偹偺偼偽傁傂傃傄傆傇傉傊傋傌傎", 20, "傤傦傪傫傭", 4, "傳", 6, "傼"], ["8340", "傽", 17, "僐", 5, "僗僘僙僛", 10, "僨僩僪僫僯僰僱僲僴僶", 4, "僼", 9, "儈"], ["8380", "儉儊儌", 5, "儓", 13, "儢", 28, "兂兇兊兌兎兏児兒兓兗兘兙兛兝", 4, "兣兤兦內兩兪兯兲兺兾兿冃冄円冇冊冋冎冏冐冑冓冔冘冚冝冞冟冡冣冦", 4, "冭冮冴冸冹冺冾冿凁凂凃凅凈凊凍凎凐凒", 5], ["8440", "凘凙凚凜凞凟凢凣凥", 5, "凬凮凱凲凴凷凾刄刅刉刋刌刏刐刓刔刕刜刞刟刡刢刣別刦刧刪刬刯刱刲刴刵刼刾剄", 5, "剋剎剏剒剓剕剗剘"], ["8480", "剙剚剛剝剟剠剢剣剤剦剨剫剬剭剮剰剱剳", 9, "剾劀劃", 4, "劉", 6, "劑劒劔", 6, "劜劤劥劦劧劮劯劰労", 9, "勀勁勂勄勅勆勈勊勌勍勎勏勑勓勔動勗務", 5, "勠勡勢勣勥", 10, "勱", 7, "勻勼勽匁匂匃匄匇匉匊匋匌匎"], ["8540", "匑匒匓匔匘匛匜匞匟匢匤匥匧匨匩匫匬匭匯", 9, "匼匽區卂卄卆卋卌卍卐協単卙卛卝卥卨卪卬卭卲卶卹卻卼卽卾厀厁厃厇厈厊厎厏"], ["8580", "厐", 4, "厖厗厙厛厜厞厠厡厤厧厪厫厬厭厯", 6, "厷厸厹厺厼厽厾叀參", 4, "収叏叐叒叓叕叚叜叝叞叡叢叧叴叺叾叿吀吂吅吇吋吔吘吙吚吜吢吤吥吪吰吳吶吷吺吽吿呁呂呄呅呇呉呌呍呎呏呑呚呝", 4, "呣呥呧呩", 7, "呴呹呺呾呿咁咃咅咇咈咉咊咍咑咓咗咘咜咞咟咠咡"], ["8640", "咢咥咮咰咲咵咶咷咹咺咼咾哃哅哊哋哖哘哛哠", 4, "哫哬哯哰哱哴", 5, "哻哾唀唂唃唄唅唈唊", 4, "唒唓唕", 5, "唜唝唞唟唡唥唦"], ["8680", "唨唩唫唭唲唴唵唶唸唹唺唻唽啀啂啅啇啈啋", 4, "啑啒啓啔啗", 4, "啝啞啟啠啢啣啨啩啫啯", 5, "啹啺啽啿喅喆喌喍喎喐喒喓喕喖喗喚喛喞喠", 6, "喨", 8, "喲喴営喸喺喼喿", 4, "嗆嗇嗈嗊嗋嗎嗏嗐嗕嗗", 4, "嗞嗠嗢嗧嗩嗭嗮嗰嗱嗴嗶嗸", 4, "嗿嘂嘃嘄嘅"], ["8740", "嘆嘇嘊嘋嘍嘐", 7, "嘙嘚嘜嘝嘠嘡嘢嘥嘦嘨嘩嘪嘫嘮嘯嘰嘳嘵嘷嘸嘺嘼嘽嘾噀", 11, "噏", 4, "噕噖噚噛噝", 4], ["8780", "噣噥噦噧噭噮噯噰噲噳噴噵噷噸噹噺噽", 7, "嚇", 6, "嚐嚑嚒嚔", 14, "嚤", 10, "嚰", 6, "嚸嚹嚺嚻嚽", 12, "囋", 8, "囕囖囘囙囜団囥", 5, "囬囮囯囲図囶囷囸囻囼圀圁圂圅圇國", 6], ["8840", "園", 9, "圝圞圠圡圢圤圥圦圧圫圱圲圴", 4, "圼圽圿坁坃坄坅坆坈坉坋坒", 4, "坘坙坢坣坥坧坬坮坰坱坲坴坵坸坹坺坽坾坿垀"], ["8880", "垁垇垈垉垊垍", 4, "垔", 6, "垜垝垞垟垥垨垪垬垯垰垱垳垵垶垷垹", 8, "埄", 6, "埌埍埐埑埓埖埗埛埜埞埡埢埣埥", 7, "埮埰埱埲埳埵埶執埻埼埾埿堁堃堄堅堈堉堊堌堎堏堐堒堓堔堖堗堘堚堛堜堝堟堢堣堥", 4, "堫", 4, "報堲堳場堶", 7], ["8940", "堾", 5, "塅", 6, "塎塏塐塒塓塕塖塗塙", 4, "塟", 5, "塦", 4, "塭", 16, "塿墂墄墆墇墈墊墋墌"], ["8980", "墍", 4, "墔", 4, "墛墜墝墠", 7, "墪", 17, "墽墾墿壀壂壃壄壆", 10, "壒壓壔壖", 13, "壥", 5, "壭壯壱売壴壵壷壸壺", 7, "夃夅夆夈", 4, "夎夐夑夒夓夗夘夛夝夞夠夡夢夣夦夨夬夰夲夳夵夶夻"], ["8a40", "夽夾夿奀奃奅奆奊奌奍奐奒奓奙奛", 4, "奡奣奤奦", 12, "奵奷奺奻奼奾奿妀妅妉妋妌妎妏妐妑妔妕妘妚妛妜妝妟妠妡妢妦"], ["8a80", "妧妬妭妰妱妳", 5, "妺妼妽妿", 6, "姇姈姉姌姍姎姏姕姖姙姛姞", 4, "姤姦姧姩姪姫姭", 11, "姺姼姽姾娀娂娊娋娍娎娏娐娒娔娕娖娗娙娚娛娝娞娡娢娤娦娧娨娪", 6, "娳娵娷", 4, "娽娾娿婁", 4, "婇婈婋", 9, "婖婗婘婙婛", 5], ["8b40", "婡婣婤婥婦婨婩婫", 8, "婸婹婻婼婽婾媀", 17, "媓", 6, "媜", 13, "媫媬"], ["8b80", "媭", 4, "媴媶媷媹", 4, "媿嫀嫃", 5, "嫊嫋嫍", 4, "嫓嫕嫗嫙嫚嫛嫝嫞嫟嫢嫤嫥嫧嫨嫪嫬", 4, "嫲", 22, "嬊", 11, "嬘", 25, "嬳嬵嬶嬸", 7, "孁", 6], ["8c40", "孈", 7, "孒孖孞孠孡孧孨孫孭孮孯孲孴孶孷學孹孻孼孾孿宂宆宊宍宎宐宑宒宔宖実宧宨宩宬宭宮宯宱宲宷宺宻宼寀寁寃寈寉寊寋寍寎寏"], ["8c80", "寑寔", 8, "寠寢寣實寧審", 4, "寯寱", 6, "寽対尀専尃尅將專尋尌對導尐尒尓尗尙尛尞尟尠尡尣尦尨尩尪尫尭尮尯尰尲尳尵尶尷屃屄屆屇屌屍屒屓屔屖屗屘屚屛屜屝屟屢層屧", 6, "屰屲", 6, "屻屼屽屾岀岃", 4, "岉岊岋岎岏岒岓岕岝", 4, "岤", 4], ["8d40", "岪岮岯岰岲岴岶岹岺岻岼岾峀峂峃峅", 5, "峌", 5, "峓", 5, "峚", 6, "峢峣峧峩峫峬峮峯峱", 9, "峼", 4], ["8d80", "崁崄崅崈", 5, "崏", 4, "崕崗崘崙崚崜崝崟", 4, "崥崨崪崫崬崯", 4, "崵", 7, "崿", 7, "嵈嵉嵍", 10, "嵙嵚嵜嵞", 10, "嵪嵭嵮嵰嵱嵲嵳嵵", 12, "嶃", 21, "嶚嶛嶜嶞嶟嶠"], ["8e40", "嶡", 21, "嶸", 12, "巆", 6, "巎", 12, "巜巟巠巣巤巪巬巭"], ["8e80", "巰巵巶巸", 4, "巿帀帄帇帉帊帋帍帎帒帓帗帞", 7, "帨", 4, "帯帰帲", 4, "帹帺帾帿幀幁幃幆", 5, "幍", 6, "幖", 4, "幜幝幟幠幣", 14, "幵幷幹幾庁庂広庅庈庉庌庍庎庒庘庛庝庡庢庣庤庨", 4, "庮", 4, "庴庺庻庼庽庿", 6], ["8f40", "廆廇廈廋", 5, "廔廕廗廘廙廚廜", 11, "廩廫", 8, "廵廸廹廻廼廽弅弆弇弉弌弍弎弐弒弔弖弙弚弜弝弞弡弢弣弤"], ["8f80", "弨弫弬弮弰弲", 6, "弻弽弾弿彁", 14, "彑彔彙彚彛彜彞彟彠彣彥彧彨彫彮彯彲彴彵彶彸彺彽彾彿徃徆徍徎徏徑従徔徖徚徛徝從徟徠徢", 5, "復徫徬徯", 5, "徶徸徹徺徻徾", 4, "忇忈忊忋忎忓忔忕忚忛応忞忟忢忣忥忦忨忩忬忯忰忲忳忴忶忷忹忺忼怇"], ["9040", "怈怉怋怌怐怑怓怗怘怚怞怟怢怣怤怬怭怮怰", 4, "怶", 4, "怽怾恀恄", 6, "恌恎恏恑恓恔恖恗恘恛恜恞恟恠恡恥恦恮恱恲恴恵恷恾悀"], ["9080", "悁悂悅悆悇悈悊悋悎悏悐悑悓悕悗悘悙悜悞悡悢悤悥悧悩悪悮悰悳悵悶悷悹悺悽", 7, "惇惈惉惌", 4, "惒惓惔惖惗惙惛惞惡", 4, "惪惱惲惵惷惸惻", 4, "愂愃愄愅愇愊愋愌愐", 4, "愖愗愘愙愛愜愝愞愡愢愥愨愩愪愬", 18, "慀", 6], ["9140", "慇慉態慍慏慐慒慓慔慖", 6, "慞慟慠慡慣慤慥慦慩", 6, "慱慲慳慴慶慸", 18, "憌憍憏", 4, "憕"], ["9180", "憖", 6, "憞", 8, "憪憫憭", 9, "憸", 5, "憿懀懁懃", 4, "應懌", 4, "懓懕", 16, "懧", 13, "懶", 8, "戀", 5, "戇戉戓戔戙戜戝戞戠戣戦戧戨戩戫戭戯戰戱戲戵戶戸", 4, "扂扄扅扆扊"], ["9240", "扏扐払扖扗扙扚扜", 6, "扤扥扨扱扲扴扵扷扸扺扻扽抁抂抃抅抆抇抈抋", 5, "抔抙抜抝択抣抦抧抩抪抭抮抯抰抲抳抴抶抷抸抺抾拀拁"], ["9280", "拃拋拏拑拕拝拞拠拡拤拪拫拰拲拵拸拹拺拻挀挃挄挅挆挊挋挌挍挏挐挒挓挔挕挗挘挙挜挦挧挩挬挭挮挰挱挳", 5, "挻挼挾挿捀捁捄捇捈捊捑捒捓捔捖", 7, "捠捤捥捦捨捪捫捬捯捰捲捳捴捵捸捹捼捽捾捿掁掃掄掅掆掋掍掑掓掔掕掗掙", 6, "採掤掦掫掯掱掲掵掶掹掻掽掿揀"], ["9340", "揁揂揃揅揇揈揊揋揌揑揓揔揕揗", 6, "揟揢揤", 4, "揫揬揮揯揰揱揳揵揷揹揺揻揼揾搃搄搆", 4, "損搎搑搒搕", 5, "搝搟搢搣搤"], ["9380", "搥搧搨搩搫搮", 5, "搵", 4, "搻搼搾摀摂摃摉摋", 6, "摓摕摖摗摙", 4, "摟", 7, "摨摪摫摬摮", 9, "摻", 6, "撃撆撈", 8, "撓撔撗撘撚撛撜撝撟", 4, "撥撦撧撨撪撫撯撱撲撳撴撶撹撻撽撾撿擁擃擄擆", 6, "擏擑擓擔擕擖擙據"], ["9440", "擛擜擝擟擠擡擣擥擧", 24, "攁", 7, "攊", 7, "攓", 4, "攙", 8], ["9480", "攢攣攤攦", 4, "攬攭攰攱攲攳攷攺攼攽敀", 4, "敆敇敊敋敍敎敐敒敓敔敗敘敚敜敟敠敡敤敥敧敨敩敪敭敮敯敱敳敵敶數", 14, "斈斉斊斍斎斏斒斔斕斖斘斚斝斞斠斢斣斦斨斪斬斮斱", 7, "斺斻斾斿旀旂旇旈旉旊旍旐旑旓旔旕旘", 7, "旡旣旤旪旫"], ["9540", "旲旳旴旵旸旹旻", 4, "昁昄昅昇昈昉昋昍昐昑昒昖昗昘昚昛昜昞昡昢昣昤昦昩昪昫昬昮昰昲昳昷", 4, "昽昿晀時晄", 6, "晍晎晐晑晘"], ["9580", "晙晛晜晝晞晠晢晣晥晧晩", 4, "晱晲晳晵晸晹晻晼晽晿暀暁暃暅暆暈暉暊暋暍暎暏暐暒暓暔暕暘", 4, "暞", 8, "暩", 4, "暯", 4, "暵暶暷暸暺暻暼暽暿", 25, "曚曞", 7, "曧曨曪", 5, "曱曵曶書曺曻曽朁朂會"], ["9640", "朄朅朆朇朌朎朏朑朒朓朖朘朙朚朜朞朠", 5, "朧朩朮朰朲朳朶朷朸朹朻朼朾朿杁杄杅杇杊杋杍杒杔杕杗", 4, "杝杢杣杤杦杧杫杬杮東杴杶"], ["9680", "杸杹杺杻杽枀枂枃枅枆枈枊枌枍枎枏枑枒枓枔枖枙枛枟枠枡枤枦枩枬枮枱枲枴枹", 7, "柂柅", 9, "柕柖柗柛柟柡柣柤柦柧柨柪柫柭柮柲柵", 7, "柾栁栂栃栄栆栍栐栒栔栕栘", 4, "栞栟栠栢", 6, "栫", 6, "栴栵栶栺栻栿桇桋桍桏桒桖", 5], ["9740", "桜桝桞桟桪桬", 7, "桵桸", 8, "梂梄梇", 7, "梐梑梒梔梕梖梘", 9, "梣梤梥梩梪梫梬梮梱梲梴梶梷梸"], ["9780", "梹", 6, "棁棃", 5, "棊棌棎棏棐棑棓棔棖棗棙棛", 4, "棡棢棤", 9, "棯棲棳棴棶棷棸棻棽棾棿椀椂椃椄椆", 4, "椌椏椑椓", 11, "椡椢椣椥", 7, "椮椯椱椲椳椵椶椷椸椺椻椼椾楀楁楃", 16, "楕楖楘楙楛楜楟"], ["9840", "楡楢楤楥楧楨楩楪楬業楯楰楲", 4, "楺楻楽楾楿榁榃榅榊榋榌榎", 5, "榖榗榙榚榝", 9, "榩榪榬榮榯榰榲榳榵榶榸榹榺榼榽"], ["9880", "榾榿槀槂", 7, "構槍槏槑槒槓槕", 5, "槜槝槞槡", 11, "槮槯槰槱槳", 9, "槾樀", 9, "樋", 11, "標", 5, "樠樢", 5, "権樫樬樭樮樰樲樳樴樶", 6, "樿", 4, "橅橆橈", 7, "橑", 6, "橚"], ["9940", "橜", 4, "橢橣橤橦", 10, "橲", 6, "橺橻橽橾橿檁檂檃檅", 8, "檏檒", 4, "檘", 7, "檡", 5], ["9980", "檧檨檪檭", 114, "欥欦欨", 6], ["9a40", "欯欰欱欳欴欵欶欸欻欼欽欿歀歁歂歄歅歈歊歋歍", 11, "歚", 7, "歨歩歫", 13, "歺歽歾歿殀殅殈"], ["9a80", "殌殎殏殐殑殔殕殗殘殙殜", 4, "殢", 7, "殫", 7, "殶殸", 6, "毀毃毄毆", 4, "毌毎毐毑毘毚毜", 4, "毢", 7, "毬毭毮毰毱毲毴毶毷毸毺毻毼毾", 6, "氈", 4, "氎氒気氜氝氞氠氣氥氫氬氭氱氳氶氷氹氺氻氼氾氿汃汄汅汈汋", 4, "汑汒汓汖汘"], ["9b40", "汙汚汢汣汥汦汧汫", 4, "汱汳汵汷汸決汻汼汿沀沄沇沊沋沍沎沑沒沕沖沗沘沚沜沝沞沠沢沨沬沯沰沴沵沶沷沺泀況泂泃泆泇泈泋泍泎泏泑泒泘"], ["9b80", "泙泚泜泝泟泤泦泧泩泬泭泲泴泹泿洀洂洃洅洆洈洉洊洍洏洐洑洓洔洕洖洘洜洝洟", 5, "洦洨洩洬洭洯洰洴洶洷洸洺洿浀浂浄浉浌浐浕浖浗浘浛浝浟浡浢浤浥浧浨浫浬浭浰浱浲浳浵浶浹浺浻浽", 4, "涃涄涆涇涊涋涍涏涐涒涖", 4, "涜涢涥涬涭涰涱涳涴涶涷涹", 5, "淁淂淃淈淉淊"], ["9c40", "淍淎淏淐淒淓淔淕淗淚淛淜淟淢淣淥淧淨淩淪淭淯淰淲淴淵淶淸淺淽", 7, "渆渇済渉渋渏渒渓渕渘渙減渜渞渟渢渦渧渨渪測渮渰渱渳渵"], ["9c80", "渶渷渹渻", 7, "湅", 7, "湏湐湑湒湕湗湙湚湜湝湞湠", 10, "湬湭湯", 14, "満溁溂溄溇溈溊", 4, "溑", 6, "溙溚溛溝溞溠溡溣溤溦溨溩溫溬溭溮溰溳溵溸溹溼溾溿滀滃滄滅滆滈滉滊滌滍滎滐滒滖滘滙滛滜滝滣滧滪", 5], ["9d40", "滰滱滲滳滵滶滷滸滺", 7, "漃漄漅漇漈漊", 4, "漐漑漒漖", 9, "漡漢漣漥漦漧漨漬漮漰漲漴漵漷", 6, "漿潀潁潂"], ["9d80", "潃潄潅潈潉潊潌潎", 9, "潙潚潛潝潟潠潡潣潤潥潧", 5, "潯潰潱潳潵潶潷潹潻潽", 6, "澅澆澇澊澋澏", 12, "澝澞澟澠澢", 4, "澨", 10, "澴澵澷澸澺", 5, "濁濃", 5, "濊", 6, "濓", 10, "濟濢濣濤濥"], ["9e40", "濦", 7, "濰", 32, "瀒", 7, "瀜", 6, "瀤", 6], ["9e80", "瀫", 9, "瀶瀷瀸瀺", 17, "灍灎灐", 13, "灟", 11, "灮灱灲灳灴灷灹灺灻災炁炂炃炄炆炇炈炋炌炍炏炐炑炓炗炘炚炛炞", 12, "炰炲炴炵炶為炾炿烄烅烆烇烉烋", 12, "烚"], ["9f40", "烜烝烞烠烡烢烣烥烪烮烰", 6, "烸烺烻烼烾", 10, "焋", 4, "焑焒焔焗焛", 10, "焧", 7, "焲焳焴"], ["9f80", "焵焷", 13, "煆煇煈煉煋煍煏", 12, "煝煟", 4, "煥煩", 4, "煯煰煱煴煵煶煷煹煻煼煾", 5, "熅", 4, "熋熌熍熎熐熑熒熓熕熖熗熚", 4, "熡", 6, "熩熪熫熭", 5, "熴熶熷熸熺", 8, "燄", 9, "燏", 4], ["a040", "燖", 9, "燡燢燣燤燦燨", 5, "燯", 9, "燺", 11, "爇", 19], ["a080", "爛爜爞", 9, "爩爫爭爮爯爲爳爴爺爼爾牀", 6, "牉牊牋牎牏牐牑牓牔牕牗牘牚牜牞牠牣牤牥牨牪牫牬牭牰牱牳牴牶牷牸牻牼牽犂犃犅", 4, "犌犎犐犑犓", 11, "犠", 11, "犮犱犲犳犵犺", 6, "狅狆狇狉狊狋狌狏狑狓狔狕狖狘狚狛"], ["a1a1", "　、。·ˉˇ¨〃々—～‖…‘’“”〔〕〈", 7, "〖〗【】±×÷∶∧∨∑∏∪∩∈∷√⊥∥∠⌒⊙∫∮≡≌≈∽∝≠≮≯≤≥∞∵∴♂♀°′″℃＄¤￠￡‰§№☆★○●◎◇◆□■△▲※→←↑↓〓"], ["a2a1", "ⅰ", 9], ["a2b1", "⒈", 19, "⑴", 19, "①", 9], ["a2e5", "㈠", 9], ["a2f1", "Ⅰ", 11], ["a3a1", "！＂＃￥％", 88, "￣"], ["a4a1", "ぁ", 82], ["a5a1", "ァ", 85], ["a6a1", "Α", 16, "Σ", 6], ["a6c1", "α", 16, "σ", 6], ["a6e0", "︵︶︹︺︿﹀︽︾﹁﹂﹃﹄"], ["a6ee", "︻︼︷︸︱"], ["a6f4", "︳︴"], ["a7a1", "А", 5, "ЁЖ", 25], ["a7d1", "а", 5, "ёж", 25], ["a840", "ˊˋ˙–―‥‵℅℉↖↗↘↙∕∟∣≒≦≧⊿═", 35, "▁", 6], ["a880", "█", 7, "▓▔▕▼▽◢◣◤◥☉⊕〒〝〞"], ["a8a1", "āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüêɑ"], ["a8bd", "ńň"], ["a8c0", "ɡ"], ["a8c5", "ㄅ", 36], ["a940", "〡", 8, "㊣㎎㎏㎜㎝㎞㎡㏄㏎㏑㏒㏕︰￢￤"], ["a959", "℡㈱"], ["a95c", "‐"], ["a960", "ー゛゜ヽヾ〆ゝゞ﹉", 9, "﹔﹕﹖﹗﹙", 8], ["a980", "﹢", 4, "﹨﹩﹪﹫"], ["a996", "〇"], ["a9a4", "─", 75], ["aa40", "狜狝狟狢", 5, "狪狫狵狶狹狽狾狿猀猂猄", 5, "猋猌猍猏猐猑猒猔猘猙猚猟猠猣猤猦猧猨猭猯猰猲猳猵猶猺猻猼猽獀", 8], ["aa80", "獉獊獋獌獎獏獑獓獔獕獖獘", 7, "獡", 10, "獮獰獱"], ["ab40", "獲", 11, "獿", 4, "玅玆玈玊玌玍玏玐玒玓玔玕玗玘玙玚玜玝玞玠玡玣", 5, "玪玬玭玱玴玵玶玸玹玼玽玾玿珁珃", 4], ["ab80", "珋珌珎珒", 6, "珚珛珜珝珟珡珢珣珤珦珨珪珫珬珮珯珰珱珳", 4], ["ac40", "珸", 10, "琄琇琈琋琌琍琎琑", 8, "琜", 5, "琣琤琧琩琫琭琯琱琲琷", 4, "琽琾琿瑀瑂", 11], ["ac80", "瑎", 6, "瑖瑘瑝瑠", 12, "瑮瑯瑱", 4, "瑸瑹瑺"], ["ad40", "瑻瑼瑽瑿璂璄璅璆璈璉璊璌璍璏璑", 10, "璝璟", 7, "璪", 15, "璻", 12], ["ad80", "瓈", 9, "瓓", 8, "瓝瓟瓡瓥瓧", 6, "瓰瓱瓲"], ["ae40", "瓳瓵瓸", 6, "甀甁甂甃甅", 7, "甎甐甒甔甕甖甗甛甝甞甠", 4, "甦甧甪甮甴甶甹甼甽甿畁畂畃畄畆畇畉畊畍畐畑畒畓畕畖畗畘"], ["ae80", "畝", 7, "畧畨畩畫", 6, "畳畵當畷畺", 4, "疀疁疂疄疅疇"], ["af40", "疈疉疊疌疍疎疐疓疕疘疛疜疞疢疦", 4, "疭疶疷疺疻疿痀痁痆痋痌痎痏痐痑痓痗痙痚痜痝痟痠痡痥痩痬痭痮痯痲痳痵痶痷痸痺痻痽痾瘂瘄瘆瘇"], ["af80", "瘈瘉瘋瘍瘎瘏瘑瘒瘓瘔瘖瘚瘜瘝瘞瘡瘣瘧瘨瘬瘮瘯瘱瘲瘶瘷瘹瘺瘻瘽癁療癄"], ["b040", "癅", 6, "癎", 5, "癕癗", 4, "癝癟癠癡癢癤", 6, "癬癭癮癰", 7, "癹発發癿皀皁皃皅皉皊皌皍皏皐皒皔皕皗皘皚皛"], ["b080", "皜", 7, "皥", 8, "皯皰皳皵", 9, "盀盁盃啊阿埃挨哎唉哀皑癌蔼矮艾碍爱隘鞍氨安俺按暗岸胺案肮昂盎凹敖熬翱袄傲奥懊澳芭捌扒叭吧笆八疤巴拔跋靶把耙坝霸罢爸白柏百摆佰败拜稗斑班搬扳般颁板版扮拌伴瓣半办绊邦帮梆榜膀绑棒磅蚌镑傍谤苞胞包褒剥"], ["b140", "盄盇盉盋盌盓盕盙盚盜盝盞盠", 4, "盦", 7, "盰盳盵盶盷盺盻盽盿眀眂眃眅眆眊県眎", 10, "眛眜眝眞眡眣眤眥眧眪眫"], ["b180", "眬眮眰", 4, "眹眻眽眾眿睂睄睅睆睈", 7, "睒", 7, "睜薄雹保堡饱宝抱报暴豹鲍爆杯碑悲卑北辈背贝钡倍狈备惫焙被奔苯本笨崩绷甭泵蹦迸逼鼻比鄙笔彼碧蓖蔽毕毙毖币庇痹闭敝弊必辟壁臂避陛鞭边编贬扁便变卞辨辩辫遍标彪膘表鳖憋别瘪彬斌濒滨宾摈兵冰柄丙秉饼炳"], ["b240", "睝睞睟睠睤睧睩睪睭", 11, "睺睻睼瞁瞂瞃瞆", 5, "瞏瞐瞓", 11, "瞡瞣瞤瞦瞨瞫瞭瞮瞯瞱瞲瞴瞶", 4], ["b280", "瞼瞾矀", 12, "矎", 8, "矘矙矚矝", 4, "矤病并玻菠播拨钵波博勃搏铂箔伯帛舶脖膊渤泊驳捕卜哺补埠不布步簿部怖擦猜裁材才财睬踩采彩菜蔡餐参蚕残惭惨灿苍舱仓沧藏操糙槽曹草厕策侧册测层蹭插叉茬茶查碴搽察岔差诧拆柴豺搀掺蝉馋谗缠铲产阐颤昌猖"], ["b340", "矦矨矪矯矰矱矲矴矵矷矹矺矻矼砃", 5, "砊砋砎砏砐砓砕砙砛砞砠砡砢砤砨砪砫砮砯砱砲砳砵砶砽砿硁硂硃硄硆硈硉硊硋硍硏硑硓硔硘硙硚"], ["b380", "硛硜硞", 11, "硯", 7, "硸硹硺硻硽", 6, "场尝常长偿肠厂敞畅唱倡超抄钞朝嘲潮巢吵炒车扯撤掣彻澈郴臣辰尘晨忱沉陈趁衬撑称城橙成呈乘程惩澄诚承逞骋秤吃痴持匙池迟弛驰耻齿侈尺赤翅斥炽充冲虫崇宠抽酬畴踌稠愁筹仇绸瞅丑臭初出橱厨躇锄雏滁除楚"], ["b440", "碄碅碆碈碊碋碏碐碒碔碕碖碙碝碞碠碢碤碦碨", 7, "碵碶碷碸確碻碼碽碿磀磂磃磄磆磇磈磌磍磎磏磑磒磓磖磗磘磚", 9], ["b480", "磤磥磦磧磩磪磫磭", 4, "磳磵磶磸磹磻", 5, "礂礃礄礆", 6, "础储矗搐触处揣川穿椽传船喘串疮窗幢床闯创吹炊捶锤垂春椿醇唇淳纯蠢戳绰疵茨磁雌辞慈瓷词此刺赐次聪葱囱匆从丛凑粗醋簇促蹿篡窜摧崔催脆瘁粹淬翠村存寸磋撮搓措挫错搭达答瘩打大呆歹傣戴带殆代贷袋待逮"], ["b540", "礍", 5, "礔", 9, "礟", 4, "礥", 14, "礵", 4, "礽礿祂祃祄祅祇祊", 8, "祔祕祘祙祡祣"], ["b580", "祤祦祩祪祫祬祮祰", 6, "祹祻", 4, "禂禃禆禇禈禉禋禌禍禎禐禑禒怠耽担丹单郸掸胆旦氮但惮淡诞弹蛋当挡党荡档刀捣蹈倒岛祷导到稻悼道盗德得的蹬灯登等瞪凳邓堤低滴迪敌笛狄涤翟嫡抵底地蒂第帝弟递缔颠掂滇碘点典靛垫电佃甸店惦奠淀殿碉叼雕凋刁掉吊钓调跌爹碟蝶迭谍叠"], ["b640", "禓", 6, "禛", 11, "禨", 10, "禴", 4, "禼禿秂秄秅秇秈秊秌秎秏秐秓秔秖秗秙", 5, "秠秡秢秥秨秪"], ["b680", "秬秮秱", 6, "秹秺秼秾秿稁稄稅稇稈稉稊稌稏", 4, "稕稖稘稙稛稜丁盯叮钉顶鼎锭定订丢东冬董懂动栋侗恫冻洞兜抖斗陡豆逗痘都督毒犊独读堵睹赌杜镀肚度渡妒端短锻段断缎堆兑队对墩吨蹲敦顿囤钝盾遁掇哆多夺垛躲朵跺舵剁惰堕蛾峨鹅俄额讹娥恶厄扼遏鄂饿恩而儿耳尔饵洱二"], ["b740", "稝稟稡稢稤", 14, "稴稵稶稸稺稾穀", 5, "穇", 9, "穒", 4, "穘", 16], ["b780", "穩", 6, "穱穲穳穵穻穼穽穾窂窅窇窉窊窋窌窎窏窐窓窔窙窚窛窞窡窢贰发罚筏伐乏阀法珐藩帆番翻樊矾钒繁凡烦反返范贩犯饭泛坊芳方肪房防妨仿访纺放菲非啡飞肥匪诽吠肺废沸费芬酚吩氛分纷坟焚汾粉奋份忿愤粪丰封枫蜂峰锋风疯烽逢冯缝讽奉凤佛否夫敷肤孵扶拂辐幅氟符伏俘服"], ["b840", "窣窤窧窩窪窫窮", 4, "窴", 10, "竀", 10, "竌", 9, "竗竘竚竛竜竝竡竢竤竧", 5, "竮竰竱竲竳"], ["b880", "竴", 4, "竻竼竾笀笁笂笅笇笉笌笍笎笐笒笓笖笗笘笚笜笝笟笡笢笣笧笩笭浮涪福袱弗甫抚辅俯釜斧脯腑府腐赴副覆赋复傅付阜父腹负富讣附妇缚咐噶嘎该改概钙盖溉干甘杆柑竿肝赶感秆敢赣冈刚钢缸肛纲岗港杠篙皋高膏羔糕搞镐稿告哥歌搁戈鸽胳疙割革葛格蛤阁隔铬个各给根跟耕更庚羹"], ["b940", "笯笰笲笴笵笶笷笹笻笽笿", 5, "筆筈筊筍筎筓筕筗筙筜筞筟筡筣", 10, "筯筰筳筴筶筸筺筼筽筿箁箂箃箄箆", 6, "箎箏"], ["b980", "箑箒箓箖箘箙箚箛箞箟箠箣箤箥箮箯箰箲箳箵箶箷箹", 7, "篂篃範埂耿梗工攻功恭龚供躬公宫弓巩汞拱贡共钩勾沟苟狗垢构购够辜菇咕箍估沽孤姑鼓古蛊骨谷股故顾固雇刮瓜剐寡挂褂乖拐怪棺关官冠观管馆罐惯灌贯光广逛瑰规圭硅归龟闺轨鬼诡癸桂柜跪贵刽辊滚棍锅郭国果裹过哈"], ["ba40", "篅篈築篊篋篍篎篏篐篒篔", 4, "篛篜篞篟篠篢篣篤篧篨篩篫篬篭篯篰篲", 4, "篸篹篺篻篽篿", 7, "簈簉簊簍簎簐", 5, "簗簘簙"], ["ba80", "簚", 4, "簠", 5, "簨簩簫", 12, "簹", 5, "籂骸孩海氦亥害骇酣憨邯韩含涵寒函喊罕翰撼捍旱憾悍焊汗汉夯杭航壕嚎豪毫郝好耗号浩呵喝荷菏核禾和何合盒貉阂河涸赫褐鹤贺嘿黑痕很狠恨哼亨横衡恒轰哄烘虹鸿洪宏弘红喉侯猴吼厚候后呼乎忽瑚壶葫胡蝴狐糊湖"], ["bb40", "籃", 9, "籎", 36, "籵", 5, "籾", 9], ["bb80", "粈粊", 6, "粓粔粖粙粚粛粠粡粣粦粧粨粩粫粬粭粯粰粴", 4, "粺粻弧虎唬护互沪户花哗华猾滑画划化话槐徊怀淮坏欢环桓还缓换患唤痪豢焕涣宦幻荒慌黄磺蝗簧皇凰惶煌晃幌恍谎灰挥辉徽恢蛔回毁悔慧卉惠晦贿秽会烩汇讳诲绘荤昏婚魂浑混豁活伙火获或惑霍货祸击圾基机畸稽积箕"], ["bc40", "粿糀糂糃糄糆糉糋糎", 6, "糘糚糛糝糞糡", 6, "糩", 5, "糰", 7, "糹糺糼", 13, "紋", 5], ["bc80", "紑", 14, "紡紣紤紥紦紨紩紪紬紭紮細", 6, "肌饥迹激讥鸡姬绩缉吉极棘辑籍集及急疾汲即嫉级挤几脊己蓟技冀季伎祭剂悸济寄寂计记既忌际妓继纪嘉枷夹佳家加荚颊贾甲钾假稼价架驾嫁歼监坚尖笺间煎兼肩艰奸缄茧检柬碱硷拣捡简俭剪减荐槛鉴践贱见键箭件"], ["bd40", "紷", 54, "絯", 7], ["bd80", "絸", 32, "健舰剑饯渐溅涧建僵姜将浆江疆蒋桨奖讲匠酱降蕉椒礁焦胶交郊浇骄娇嚼搅铰矫侥脚狡角饺缴绞剿教酵轿较叫窖揭接皆秸街阶截劫节桔杰捷睫竭洁结解姐戒藉芥界借介疥诫届巾筋斤金今津襟紧锦仅谨进靳晋禁近烬浸"], ["be40", "継", 12, "綧", 6, "綯", 42], ["be80", "線", 32, "尽劲荆兢茎睛晶鲸京惊精粳经井警景颈静境敬镜径痉靖竟竞净炯窘揪究纠玖韭久灸九酒厩救旧臼舅咎就疚鞠拘狙疽居驹菊局咀矩举沮聚拒据巨具距踞锯俱句惧炬剧捐鹃娟倦眷卷绢撅攫抉掘倔爵觉决诀绝均菌钧军君峻"], ["bf40", "緻", 62], ["bf80", "縺縼", 4, "繂", 4, "繈", 21, "俊竣浚郡骏喀咖卡咯开揩楷凯慨刊堪勘坎砍看康慷糠扛抗亢炕考拷烤靠坷苛柯棵磕颗科壳咳可渴克刻客课肯啃垦恳坑吭空恐孔控抠口扣寇枯哭窟苦酷库裤夸垮挎跨胯块筷侩快宽款匡筐狂框矿眶旷况亏盔岿窥葵奎魁傀"], ["c040", "繞", 35, "纃", 23, "纜纝纞"], ["c080", "纮纴纻纼绖绤绬绹缊缐缞缷缹缻", 6, "罃罆", 9, "罒罓馈愧溃坤昆捆困括扩廓阔垃拉喇蜡腊辣啦莱来赖蓝婪栏拦篮阑兰澜谰揽览懒缆烂滥琅榔狼廊郎朗浪捞劳牢老佬姥酪烙涝勒乐雷镭蕾磊累儡垒擂肋类泪棱楞冷厘梨犁黎篱狸离漓理李里鲤礼莉荔吏栗丽厉励砾历利傈例俐"], ["c140", "罖罙罛罜罝罞罠罣", 4, "罫罬罭罯罰罳罵罶罷罸罺罻罼罽罿羀羂", 7, "羋羍羏", 4, "羕", 4, "羛羜羠羢羣羥羦羨", 6, "羱"], ["c180", "羳", 4, "羺羻羾翀翂翃翄翆翇翈翉翋翍翏", 4, "翖翗翙", 5, "翢翣痢立粒沥隶力璃哩俩联莲连镰廉怜涟帘敛脸链恋炼练粮凉梁粱良两辆量晾亮谅撩聊僚疗燎寥辽潦了撂镣廖料列裂烈劣猎琳林磷霖临邻鳞淋凛赁吝拎玲菱零龄铃伶羚凌灵陵岭领另令溜琉榴硫馏留刘瘤流柳六龙聋咙笼窿"], ["c240", "翤翧翨翪翫翬翭翯翲翴", 6, "翽翾翿耂耇耈耉耊耎耏耑耓耚耛耝耞耟耡耣耤耫", 5, "耲耴耹耺耼耾聀聁聄聅聇聈聉聎聏聐聑聓聕聖聗"], ["c280", "聙聛", 13, "聫", 5, "聲", 11, "隆垄拢陇楼娄搂篓漏陋芦卢颅庐炉掳卤虏鲁麓碌露路赂鹿潞禄录陆戮驴吕铝侣旅履屡缕虑氯律率滤绿峦挛孪滦卵乱掠略抡轮伦仑沦纶论萝螺罗逻锣箩骡裸落洛骆络妈麻玛码蚂马骂嘛吗埋买麦卖迈脉瞒馒蛮满蔓曼慢漫"], ["c340", "聾肁肂肅肈肊肍", 5, "肔肕肗肙肞肣肦肧肨肬肰肳肵肶肸肹肻胅胇", 4, "胏", 6, "胘胟胠胢胣胦胮胵胷胹胻胾胿脀脁脃脄脅脇脈脋"], ["c380", "脌脕脗脙脛脜脝脟", 12, "脭脮脰脳脴脵脷脹", 4, "脿谩芒茫盲氓忙莽猫茅锚毛矛铆卯茂冒帽貌贸么玫枚梅酶霉煤没眉媒镁每美昧寐妹媚门闷们萌蒙檬盟锰猛梦孟眯醚靡糜迷谜弥米秘觅泌蜜密幂棉眠绵冕免勉娩缅面苗描瞄藐秒渺庙妙蔑灭民抿皿敏悯闽明螟鸣铭名命谬摸"], ["c440", "腀", 5, "腇腉腍腎腏腒腖腗腘腛", 4, "腡腢腣腤腦腨腪腫腬腯腲腳腵腶腷腸膁膃", 4, "膉膋膌膍膎膐膒", 5, "膙膚膞", 4, "膤膥"], ["c480", "膧膩膫", 7, "膴", 5, "膼膽膾膿臄臅臇臈臉臋臍", 6, "摹蘑模膜磨摩魔抹末莫墨默沫漠寞陌谋牟某拇牡亩姆母墓暮幕募慕木目睦牧穆拿哪呐钠那娜纳氖乃奶耐奈南男难囊挠脑恼闹淖呢馁内嫩能妮霓倪泥尼拟你匿腻逆溺蔫拈年碾撵捻念娘酿鸟尿捏聂孽啮镊镍涅您柠狞凝宁"], ["c540", "臔", 14, "臤臥臦臨臩臫臮", 4, "臵", 5, "臽臿舃與", 4, "舎舏舑舓舕", 5, "舝舠舤舥舦舧舩舮舲舺舼舽舿"], ["c580", "艀艁艂艃艅艆艈艊艌艍艎艐", 7, "艙艛艜艝艞艠", 7, "艩拧泞牛扭钮纽脓浓农弄奴努怒女暖虐疟挪懦糯诺哦欧鸥殴藕呕偶沤啪趴爬帕怕琶拍排牌徘湃派攀潘盘磐盼畔判叛乓庞旁耪胖抛咆刨炮袍跑泡呸胚培裴赔陪配佩沛喷盆砰抨烹澎彭蓬棚硼篷膨朋鹏捧碰坯砒霹批披劈琵毗"], ["c640", "艪艫艬艭艱艵艶艷艸艻艼芀芁芃芅芆芇芉芌芐芓芔芕芖芚芛芞芠芢芣芧芲芵芶芺芻芼芿苀苂苃苅苆苉苐苖苙苚苝苢苧苨苩苪苬苭苮苰苲苳苵苶苸"], ["c680", "苺苼", 4, "茊茋茍茐茒茓茖茘茙茝", 9, "茩茪茮茰茲茷茻茽啤脾疲皮匹痞僻屁譬篇偏片骗飘漂瓢票撇瞥拼频贫品聘乒坪苹萍平凭瓶评屏坡泼颇婆破魄迫粕剖扑铺仆莆葡菩蒲埔朴圃普浦谱曝瀑期欺栖戚妻七凄漆柒沏其棋奇歧畦崎脐齐旗祈祁骑起岂乞企启契砌器气迄弃汽泣讫掐"], ["c740", "茾茿荁荂荄荅荈荊", 4, "荓荕", 4, "荝荢荰", 6, "荹荺荾", 6, "莇莈莊莋莌莍莏莐莑莔莕莖莗莙莚莝莟莡", 6, "莬莭莮"], ["c780", "莯莵莻莾莿菂菃菄菆菈菉菋菍菎菐菑菒菓菕菗菙菚菛菞菢菣菤菦菧菨菫菬菭恰洽牵扦钎铅千迁签仟谦乾黔钱钳前潜遣浅谴堑嵌欠歉枪呛腔羌墙蔷强抢橇锹敲悄桥瞧乔侨巧鞘撬翘峭俏窍切茄且怯窃钦侵亲秦琴勤芹擒禽寝沁青轻氢倾卿清擎晴氰情顷请庆琼穷秋丘邱球求囚酋泅趋区蛆曲躯屈驱渠"], ["c840", "菮華菳", 4, "菺菻菼菾菿萀萂萅萇萈萉萊萐萒", 5, "萙萚萛萞", 5, "萩", 7, "萲", 5, "萹萺萻萾", 7, "葇葈葉"], ["c880", "葊", 6, "葒", 4, "葘葝葞葟葠葢葤", 4, "葪葮葯葰葲葴葷葹葻葼取娶龋趣去圈颧权醛泉全痊拳犬券劝缺炔瘸却鹊榷确雀裙群然燃冉染瓤壤攘嚷让饶扰绕惹热壬仁人忍韧任认刃妊纫扔仍日戎茸蓉荣融熔溶容绒冗揉柔肉茹蠕儒孺如辱乳汝入褥软阮蕊瑞锐闰润若弱撒洒萨腮鳃塞赛三叁"], ["c940", "葽", 4, "蒃蒄蒅蒆蒊蒍蒏", 7, "蒘蒚蒛蒝蒞蒟蒠蒢", 12, "蒰蒱蒳蒵蒶蒷蒻蒼蒾蓀蓂蓃蓅蓆蓇蓈蓋蓌蓎蓏蓒蓔蓕蓗"], ["c980", "蓘", 4, "蓞蓡蓢蓤蓧", 4, "蓭蓮蓯蓱", 10, "蓽蓾蔀蔁蔂伞散桑嗓丧搔骚扫嫂瑟色涩森僧莎砂杀刹沙纱傻啥煞筛晒珊苫杉山删煽衫闪陕擅赡膳善汕扇缮墒伤商赏晌上尚裳梢捎稍烧芍勺韶少哨邵绍奢赊蛇舌舍赦摄射慑涉社设砷申呻伸身深娠绅神沈审婶甚肾慎渗声生甥牲升绳"], ["ca40", "蔃", 8, "蔍蔎蔏蔐蔒蔔蔕蔖蔘蔙蔛蔜蔝蔞蔠蔢", 8, "蔭", 9, "蔾", 4, "蕄蕅蕆蕇蕋", 10], ["ca80", "蕗蕘蕚蕛蕜蕝蕟", 4, "蕥蕦蕧蕩", 8, "蕳蕵蕶蕷蕸蕼蕽蕿薀薁省盛剩胜圣师失狮施湿诗尸虱十石拾时什食蚀实识史矢使屎驶始式示士世柿事拭誓逝势是嗜噬适仕侍释饰氏市恃室视试收手首守寿授售受瘦兽蔬枢梳殊抒输叔舒淑疏书赎孰熟薯暑曙署蜀黍鼠属术述树束戍竖墅庶数漱"], ["cb40", "薂薃薆薈", 6, "薐", 10, "薝", 6, "薥薦薧薩薫薬薭薱", 5, "薸薺", 6, "藂", 6, "藊", 4, "藑藒"], ["cb80", "藔藖", 5, "藝", 6, "藥藦藧藨藪", 14, "恕刷耍摔衰甩帅栓拴霜双爽谁水睡税吮瞬顺舜说硕朔烁斯撕嘶思私司丝死肆寺嗣四伺似饲巳松耸怂颂送宋讼诵搜艘擞嗽苏酥俗素速粟僳塑溯宿诉肃酸蒜算虽隋随绥髓碎岁穗遂隧祟孙损笋蓑梭唆缩琐索锁所塌他它她塔"], ["cc40", "藹藺藼藽藾蘀", 4, "蘆", 10, "蘒蘓蘔蘕蘗", 15, "蘨蘪", 13, "蘹蘺蘻蘽蘾蘿虀"], ["cc80", "虁", 11, "虒虓處", 4, "虛虜虝號虠虡虣", 7, "獭挞蹋踏胎苔抬台泰酞太态汰坍摊贪瘫滩坛檀痰潭谭谈坦毯袒碳探叹炭汤塘搪堂棠膛唐糖倘躺淌趟烫掏涛滔绦萄桃逃淘陶讨套特藤腾疼誊梯剔踢锑提题蹄啼体替嚏惕涕剃屉天添填田甜恬舔腆挑条迢眺跳贴铁帖厅听烃"], ["cd40", "虭虯虰虲", 6, "蚃", 6, "蚎", 4, "蚔蚖", 5, "蚞", 4, "蚥蚦蚫蚭蚮蚲蚳蚷蚸蚹蚻", 4, "蛁蛂蛃蛅蛈蛌蛍蛒蛓蛕蛖蛗蛚蛜"], ["cd80", "蛝蛠蛡蛢蛣蛥蛦蛧蛨蛪蛫蛬蛯蛵蛶蛷蛺蛻蛼蛽蛿蜁蜄蜅蜆蜋蜌蜎蜏蜐蜑蜔蜖汀廷停亭庭挺艇通桐酮瞳同铜彤童桶捅筒统痛偷投头透凸秃突图徒途涂屠土吐兔湍团推颓腿蜕褪退吞屯臀拖托脱鸵陀驮驼椭妥拓唾挖哇蛙洼娃瓦袜歪外豌弯湾玩顽丸烷完碗挽晚皖惋宛婉万腕汪王亡枉网往旺望忘妄威"], ["ce40", "蜙蜛蜝蜟蜠蜤蜦蜧蜨蜪蜫蜬蜭蜯蜰蜲蜳蜵蜶蜸蜹蜺蜼蜽蝀", 6, "蝊蝋蝍蝏蝐蝑蝒蝔蝕蝖蝘蝚", 5, "蝡蝢蝦", 7, "蝯蝱蝲蝳蝵"], ["ce80", "蝷蝸蝹蝺蝿螀螁螄螆螇螉螊螌螎", 4, "螔螕螖螘", 6, "螠", 4, "巍微危韦违桅围唯惟为潍维苇萎委伟伪尾纬未蔚味畏胃喂魏位渭谓尉慰卫瘟温蚊文闻纹吻稳紊问嗡翁瓮挝蜗涡窝我斡卧握沃巫呜钨乌污诬屋无芜梧吾吴毋武五捂午舞伍侮坞戊雾晤物勿务悟误昔熙析西硒矽晰嘻吸锡牺"], ["cf40", "螥螦螧螩螪螮螰螱螲螴螶螷螸螹螻螼螾螿蟁", 4, "蟇蟈蟉蟌", 4, "蟔", 6, "蟜蟝蟞蟟蟡蟢蟣蟤蟦蟧蟨蟩蟫蟬蟭蟯", 9], ["cf80", "蟺蟻蟼蟽蟿蠀蠁蠂蠄", 5, "蠋", 7, "蠔蠗蠘蠙蠚蠜", 4, "蠣稀息希悉膝夕惜熄烯溪汐犀檄袭席习媳喜铣洗系隙戏细瞎虾匣霞辖暇峡侠狭下厦夏吓掀锨先仙鲜纤咸贤衔舷闲涎弦嫌显险现献县腺馅羡宪陷限线相厢镶香箱襄湘乡翔祥详想响享项巷橡像向象萧硝霄削哮嚣销消宵淆晓"], ["d040", "蠤", 13, "蠳", 5, "蠺蠻蠽蠾蠿衁衂衃衆", 5, "衎", 5, "衕衖衘衚", 6, "衦衧衪衭衯衱衳衴衵衶衸衹衺"], ["d080", "衻衼袀袃袆袇袉袊袌袎袏袐袑袓袔袕袗", 4, "袝", 4, "袣袥", 5, "小孝校肖啸笑效楔些歇蝎鞋协挟携邪斜胁谐写械卸蟹懈泄泻谢屑薪芯锌欣辛新忻心信衅星腥猩惺兴刑型形邢行醒幸杏性姓兄凶胸匈汹雄熊休修羞朽嗅锈秀袖绣墟戌需虚嘘须徐许蓄酗叙旭序畜恤絮婿绪续轩喧宣悬旋玄"], ["d140", "袬袮袯袰袲", 4, "袸袹袺袻袽袾袿裀裃裄裇裈裊裋裌裍裏裐裑裓裖裗裚", 4, "裠裡裦裧裩", 6, "裲裵裶裷裺裻製裿褀褁褃", 5], ["d180", "褉褋", 4, "褑褔", 4, "褜", 4, "褢褣褤褦褧褨褩褬褭褮褯褱褲褳褵褷选癣眩绚靴薛学穴雪血勋熏循旬询寻驯巡殉汛训讯逊迅压押鸦鸭呀丫芽牙蚜崖衙涯雅哑亚讶焉咽阉烟淹盐严研蜒岩延言颜阎炎沿奄掩眼衍演艳堰燕厌砚雁唁彦焰宴谚验殃央鸯秧杨扬佯疡羊洋阳氧仰痒养样漾邀腰妖瑶"], ["d240", "褸", 8, "襂襃襅", 24, "襠", 5, "襧", 19, "襼"], ["d280", "襽襾覀覂覄覅覇", 26, "摇尧遥窑谣姚咬舀药要耀椰噎耶爷野冶也页掖业叶曳腋夜液一壹医揖铱依伊衣颐夷遗移仪胰疑沂宜姨彝椅蚁倚已乙矣以艺抑易邑屹亿役臆逸肄疫亦裔意毅忆义益溢诣议谊译异翼翌绎茵荫因殷音阴姻吟银淫寅饮尹引隐"], ["d340", "覢", 30, "觃觍觓觔觕觗觘觙觛觝觟觠觡觢觤觧觨觩觪觬觭觮觰觱觲觴", 6], ["d380", "觻", 4, "訁", 5, "計", 21, "印英樱婴鹰应缨莹萤营荧蝇迎赢盈影颖硬映哟拥佣臃痈庸雍踊蛹咏泳涌永恿勇用幽优悠忧尤由邮铀犹油游酉有友右佑釉诱又幼迂淤于盂榆虞愚舆余俞逾鱼愉渝渔隅予娱雨与屿禹宇语羽玉域芋郁吁遇喻峪御愈欲狱育誉"], ["d440", "訞", 31, "訿", 8, "詉", 21], ["d480", "詟", 25, "詺", 6, "浴寓裕预豫驭鸳渊冤元垣袁原援辕园员圆猿源缘远苑愿怨院曰约越跃钥岳粤月悦阅耘云郧匀陨允运蕴酝晕韵孕匝砸杂栽哉灾宰载再在咱攒暂赞赃脏葬遭糟凿藻枣早澡蚤躁噪造皂灶燥责择则泽贼怎增憎曾赠扎喳渣札轧"], ["d540", "誁", 7, "誋", 7, "誔", 46], ["d580", "諃", 32, "铡闸眨栅榨咋乍炸诈摘斋宅窄债寨瞻毡詹粘沾盏斩辗崭展蘸栈占战站湛绽樟章彰漳张掌涨杖丈帐账仗胀瘴障招昭找沼赵照罩兆肇召遮折哲蛰辙者锗蔗这浙珍斟真甄砧臻贞针侦枕疹诊震振镇阵蒸挣睁征狰争怔整拯正政"], ["d640", "諤", 34, "謈", 27], ["d680", "謤謥謧", 30, "帧症郑证芝枝支吱蜘知肢脂汁之织职直植殖执值侄址指止趾只旨纸志挚掷至致置帜峙制智秩稚质炙痔滞治窒中盅忠钟衷终种肿重仲众舟周州洲诌粥轴肘帚咒皱宙昼骤珠株蛛朱猪诸诛逐竹烛煮拄瞩嘱主著柱助蛀贮铸筑"], ["d740", "譆", 31, "譧", 4, "譭", 25], ["d780", "讇", 24, "讬讱讻诇诐诪谉谞住注祝驻抓爪拽专砖转撰赚篆桩庄装妆撞壮状椎锥追赘坠缀谆准捉拙卓桌琢茁酌啄着灼浊兹咨资姿滋淄孜紫仔籽滓子自渍字鬃棕踪宗综总纵邹走奏揍租足卒族祖诅阻组钻纂嘴醉最罪尊遵昨左佐柞做作坐座"], ["d840", "谸", 8, "豂豃豄豅豈豊豋豍", 7, "豖豗豘豙豛", 5, "豣", 6, "豬", 6, "豴豵豶豷豻", 6, "貃貄貆貇"], ["d880", "貈貋貍", 6, "貕貖貗貙", 20, "亍丌兀丐廿卅丕亘丞鬲孬噩丨禺丿匕乇夭爻卮氐囟胤馗毓睾鼗丶亟鼐乜乩亓芈孛啬嘏仄厍厝厣厥厮靥赝匚叵匦匮匾赜卦卣刂刈刎刭刳刿剀剌剞剡剜蒯剽劂劁劐劓冂罔亻仃仉仂仨仡仫仞伛仳伢佤仵伥伧伉伫佞佧攸佚佝"], ["d940", "貮", 62], ["d980", "賭", 32, "佟佗伲伽佶佴侑侉侃侏佾佻侪佼侬侔俦俨俪俅俚俣俜俑俟俸倩偌俳倬倏倮倭俾倜倌倥倨偾偃偕偈偎偬偻傥傧傩傺僖儆僭僬僦僮儇儋仝氽佘佥俎龠汆籴兮巽黉馘冁夔勹匍訇匐凫夙兕亠兖亳衮袤亵脔裒禀嬴蠃羸冫冱冽冼"], ["da40", "贎", 14, "贠赑赒赗赟赥赨赩赪赬赮赯赱赲赸", 8, "趂趃趆趇趈趉趌", 4, "趒趓趕", 9, "趠趡"], ["da80", "趢趤", 12, "趲趶趷趹趻趽跀跁跂跅跇跈跉跊跍跐跒跓跔凇冖冢冥讠讦讧讪讴讵讷诂诃诋诏诎诒诓诔诖诘诙诜诟诠诤诨诩诮诰诳诶诹诼诿谀谂谄谇谌谏谑谒谔谕谖谙谛谘谝谟谠谡谥谧谪谫谮谯谲谳谵谶卩卺阝阢阡阱阪阽阼陂陉陔陟陧陬陲陴隈隍隗隰邗邛邝邙邬邡邴邳邶邺"], ["db40", "跕跘跙跜跠跡跢跥跦跧跩跭跮跰跱跲跴跶跼跾", 6, "踆踇踈踋踍踎踐踑踒踓踕", 7, "踠踡踤", 4, "踫踭踰踲踳踴踶踷踸踻踼踾"], ["db80", "踿蹃蹅蹆蹌", 4, "蹓", 5, "蹚", 11, "蹧蹨蹪蹫蹮蹱邸邰郏郅邾郐郄郇郓郦郢郜郗郛郫郯郾鄄鄢鄞鄣鄱鄯鄹酃酆刍奂劢劬劭劾哿勐勖勰叟燮矍廴凵凼鬯厶弁畚巯坌垩垡塾墼壅壑圩圬圪圳圹圮圯坜圻坂坩垅坫垆坼坻坨坭坶坳垭垤垌垲埏垧垴垓垠埕埘埚埙埒垸埴埯埸埤埝"], ["dc40", "蹳蹵蹷", 4, "蹽蹾躀躂躃躄躆躈", 6, "躑躒躓躕", 6, "躝躟", 11, "躭躮躰躱躳", 6, "躻", 7], ["dc80", "軃", 10, "軏", 21, "堋堍埽埭堀堞堙塄堠塥塬墁墉墚墀馨鼙懿艹艽艿芏芊芨芄芎芑芗芙芫芸芾芰苈苊苣芘芷芮苋苌苁芩芴芡芪芟苄苎芤苡茉苷苤茏茇苜苴苒苘茌苻苓茑茚茆茔茕苠苕茜荑荛荜茈莒茼茴茱莛荞茯荏荇荃荟荀茗荠茭茺茳荦荥"], ["dd40", "軥", 62], ["dd80", "輤", 32, "荨茛荩荬荪荭荮莰荸莳莴莠莪莓莜莅荼莶莩荽莸荻莘莞莨莺莼菁萁菥菘堇萘萋菝菽菖萜萸萑萆菔菟萏萃菸菹菪菅菀萦菰菡葜葑葚葙葳蒇蒈葺蒉葸萼葆葩葶蒌蒎萱葭蓁蓍蓐蓦蒽蓓蓊蒿蒺蓠蒡蒹蒴蒗蓥蓣蔌甍蔸蓰蔹蔟蔺"], ["de40", "轅", 32, "轪辀辌辒辝辠辡辢辤辥辦辧辪辬辭辮辯農辳辴辵辷辸辺辻込辿迀迃迆"], ["de80", "迉", 4, "迏迒迖迗迚迠迡迣迧迬迯迱迲迴迵迶迺迻迼迾迿逇逈逌逎逓逕逘蕖蔻蓿蓼蕙蕈蕨蕤蕞蕺瞢蕃蕲蕻薤薨薇薏蕹薮薜薅薹薷薰藓藁藜藿蘧蘅蘩蘖蘼廾弈夼奁耷奕奚奘匏尢尥尬尴扌扪抟抻拊拚拗拮挢拶挹捋捃掭揶捱捺掎掴捭掬掊捩掮掼揲揸揠揿揄揞揎摒揆掾摅摁搋搛搠搌搦搡摞撄摭撖"], ["df40", "這逜連逤逥逧", 5, "逰", 4, "逷逹逺逽逿遀遃遅遆遈", 4, "過達違遖遙遚遜", 5, "遤遦遧適遪遫遬遯", 4, "遶", 6, "遾邁"], ["df80", "還邅邆邇邉邊邌", 4, "邒邔邖邘邚邜邞邟邠邤邥邧邨邩邫邭邲邷邼邽邿郀摺撷撸撙撺擀擐擗擤擢攉攥攮弋忒甙弑卟叱叽叩叨叻吒吖吆呋呒呓呔呖呃吡呗呙吣吲咂咔呷呱呤咚咛咄呶呦咝哐咭哂咴哒咧咦哓哔呲咣哕咻咿哌哙哚哜咩咪咤哝哏哞唛哧唠哽唔哳唢唣唏唑唧唪啧喏喵啉啭啁啕唿啐唼"], ["e040", "郂郃郆郈郉郋郌郍郒郔郕郖郘郙郚郞郟郠郣郤郥郩郪郬郮郰郱郲郳郵郶郷郹郺郻郼郿鄀鄁鄃鄅", 19, "鄚鄛鄜"], ["e080", "鄝鄟鄠鄡鄤", 10, "鄰鄲", 6, "鄺", 8, "酄唷啖啵啶啷唳唰啜喋嗒喃喱喹喈喁喟啾嗖喑啻嗟喽喾喔喙嗪嗷嗉嘟嗑嗫嗬嗔嗦嗝嗄嗯嗥嗲嗳嗌嗍嗨嗵嗤辔嘞嘈嘌嘁嘤嘣嗾嘀嘧嘭噘嘹噗嘬噍噢噙噜噌噔嚆噤噱噫噻噼嚅嚓嚯囔囗囝囡囵囫囹囿圄圊圉圜帏帙帔帑帱帻帼"], ["e140", "酅酇酈酑酓酔酕酖酘酙酛酜酟酠酦酧酨酫酭酳酺酻酼醀", 4, "醆醈醊醎醏醓", 6, "醜", 5, "醤", 5, "醫醬醰醱醲醳醶醷醸醹醻"], ["e180", "醼", 10, "釈釋釐釒", 9, "針", 8, "帷幄幔幛幞幡岌屺岍岐岖岈岘岙岑岚岜岵岢岽岬岫岱岣峁岷峄峒峤峋峥崂崃崧崦崮崤崞崆崛嵘崾崴崽嵬嵛嵯嵝嵫嵋嵊嵩嵴嶂嶙嶝豳嶷巅彳彷徂徇徉後徕徙徜徨徭徵徼衢彡犭犰犴犷犸狃狁狎狍狒狨狯狩狲狴狷猁狳猃狺"], ["e240", "釦", 62], ["e280", "鈥", 32, "狻猗猓猡猊猞猝猕猢猹猥猬猸猱獐獍獗獠獬獯獾舛夥飧夤夂饣饧", 5, "饴饷饽馀馄馇馊馍馐馑馓馔馕庀庑庋庖庥庠庹庵庾庳赓廒廑廛廨廪膺忄忉忖忏怃忮怄忡忤忾怅怆忪忭忸怙怵怦怛怏怍怩怫怊怿怡恸恹恻恺恂"], ["e340", "鉆", 45, "鉵", 16], ["e380", "銆", 7, "銏", 24, "恪恽悖悚悭悝悃悒悌悛惬悻悱惝惘惆惚悴愠愦愕愣惴愀愎愫慊慵憬憔憧憷懔懵忝隳闩闫闱闳闵闶闼闾阃阄阆阈阊阋阌阍阏阒阕阖阗阙阚丬爿戕氵汔汜汊沣沅沐沔沌汨汩汴汶沆沩泐泔沭泷泸泱泗沲泠泖泺泫泮沱泓泯泾"], ["e440", "銨", 5, "銯", 24, "鋉", 31], ["e480", "鋩", 32, "洹洧洌浃浈洇洄洙洎洫浍洮洵洚浏浒浔洳涑浯涞涠浞涓涔浜浠浼浣渚淇淅淞渎涿淠渑淦淝淙渖涫渌涮渫湮湎湫溲湟溆湓湔渲渥湄滟溱溘滠漭滢溥溧溽溻溷滗溴滏溏滂溟潢潆潇漤漕滹漯漶潋潴漪漉漩澉澍澌潸潲潼潺濑"], ["e540", "錊", 51, "錿", 10], ["e580", "鍊", 31, "鍫濉澧澹澶濂濡濮濞濠濯瀚瀣瀛瀹瀵灏灞宀宄宕宓宥宸甯骞搴寤寮褰寰蹇謇辶迓迕迥迮迤迩迦迳迨逅逄逋逦逑逍逖逡逵逶逭逯遄遑遒遐遨遘遢遛暹遴遽邂邈邃邋彐彗彖彘尻咫屐屙孱屣屦羼弪弩弭艴弼鬻屮妁妃妍妩妪妣"], ["e640", "鍬", 34, "鎐", 27], ["e680", "鎬", 29, "鏋鏌鏍妗姊妫妞妤姒妲妯姗妾娅娆姝娈姣姘姹娌娉娲娴娑娣娓婀婧婊婕娼婢婵胬媪媛婷婺媾嫫媲嫒嫔媸嫠嫣嫱嫖嫦嫘嫜嬉嬗嬖嬲嬷孀尕尜孚孥孳孑孓孢驵驷驸驺驿驽骀骁骅骈骊骐骒骓骖骘骛骜骝骟骠骢骣骥骧纟纡纣纥纨纩"], ["e740", "鏎", 7, "鏗", 54], ["e780", "鐎", 32, "纭纰纾绀绁绂绉绋绌绐绔绗绛绠绡绨绫绮绯绱绲缍绶绺绻绾缁缂缃缇缈缋缌缏缑缒缗缙缜缛缟缡", 6, "缪缫缬缭缯", 4, "缵幺畿巛甾邕玎玑玮玢玟珏珂珑玷玳珀珉珈珥珙顼琊珩珧珞玺珲琏琪瑛琦琥琨琰琮琬"], ["e840", "鐯", 14, "鐿", 43, "鑬鑭鑮鑯"], ["e880", "鑰", 20, "钑钖钘铇铏铓铔铚铦铻锜锠琛琚瑁瑜瑗瑕瑙瑷瑭瑾璜璎璀璁璇璋璞璨璩璐璧瓒璺韪韫韬杌杓杞杈杩枥枇杪杳枘枧杵枨枞枭枋杷杼柰栉柘栊柩枰栌柙枵柚枳柝栀柃枸柢栎柁柽栲栳桠桡桎桢桄桤梃栝桕桦桁桧桀栾桊桉栩梵梏桴桷梓桫棂楮棼椟椠棹"], ["e940", "锧锳锽镃镈镋镕镚镠镮镴镵長", 7, "門", 42], ["e980", "閫", 32, "椤棰椋椁楗棣椐楱椹楠楂楝榄楫榀榘楸椴槌榇榈槎榉楦楣楹榛榧榻榫榭槔榱槁槊槟榕槠榍槿樯槭樗樘橥槲橄樾檠橐橛樵檎橹樽樨橘橼檑檐檩檗檫猷獒殁殂殇殄殒殓殍殚殛殡殪轫轭轱轲轳轵轶轸轷轹轺轼轾辁辂辄辇辋"], ["ea40", "闌", 27, "闬闿阇阓阘阛阞阠阣", 6, "阫阬阭阯阰阷阸阹阺阾陁陃陊陎陏陑陒陓陖陗"], ["ea80", "陘陙陚陜陝陞陠陣陥陦陫陭", 4, "陳陸", 12, "隇隉隊辍辎辏辘辚軎戋戗戛戟戢戡戥戤戬臧瓯瓴瓿甏甑甓攴旮旯旰昊昙杲昃昕昀炅曷昝昴昱昶昵耆晟晔晁晏晖晡晗晷暄暌暧暝暾曛曜曦曩贲贳贶贻贽赀赅赆赈赉赇赍赕赙觇觊觋觌觎觏觐觑牮犟牝牦牯牾牿犄犋犍犏犒挈挲掰"], ["eb40", "隌階隑隒隓隕隖隚際隝", 9, "隨", 7, "隱隲隴隵隷隸隺隻隿雂雃雈雊雋雐雑雓雔雖", 9, "雡", 6, "雫"], ["eb80", "雬雭雮雰雱雲雴雵雸雺電雼雽雿霂霃霅霊霋霌霐霑霒霔霕霗", 4, "霝霟霠搿擘耄毪毳毽毵毹氅氇氆氍氕氘氙氚氡氩氤氪氲攵敕敫牍牒牖爰虢刖肟肜肓肼朊肽肱肫肭肴肷胧胨胩胪胛胂胄胙胍胗朐胝胫胱胴胭脍脎胲胼朕脒豚脶脞脬脘脲腈腌腓腴腙腚腱腠腩腼腽腭腧塍媵膈膂膑滕膣膪臌朦臊膻"], ["ec40", "霡", 8, "霫霬霮霯霱霳", 4, "霺霻霼霽霿", 18, "靔靕靗靘靚靜靝靟靣靤靦靧靨靪", 7], ["ec80", "靲靵靷", 4, "靽", 7, "鞆", 4, "鞌鞎鞏鞐鞓鞕鞖鞗鞙", 4, "臁膦欤欷欹歃歆歙飑飒飓飕飙飚殳彀毂觳斐齑斓於旆旄旃旌旎旒旖炀炜炖炝炻烀炷炫炱烨烊焐焓焖焯焱煳煜煨煅煲煊煸煺熘熳熵熨熠燠燔燧燹爝爨灬焘煦熹戾戽扃扈扉礻祀祆祉祛祜祓祚祢祗祠祯祧祺禅禊禚禧禳忑忐"], ["ed40", "鞞鞟鞡鞢鞤", 6, "鞬鞮鞰鞱鞳鞵", 46], ["ed80", "韤韥韨韮", 4, "韴韷", 23, "怼恝恚恧恁恙恣悫愆愍慝憩憝懋懑戆肀聿沓泶淼矶矸砀砉砗砘砑斫砭砜砝砹砺砻砟砼砥砬砣砩硎硭硖硗砦硐硇硌硪碛碓碚碇碜碡碣碲碹碥磔磙磉磬磲礅磴礓礤礞礴龛黹黻黼盱眄眍盹眇眈眚眢眙眭眦眵眸睐睑睇睃睚睨"], ["ee40", "頏", 62], ["ee80", "顎", 32, "睢睥睿瞍睽瞀瞌瞑瞟瞠瞰瞵瞽町畀畎畋畈畛畲畹疃罘罡罟詈罨罴罱罹羁罾盍盥蠲钅钆钇钋钊钌钍钏钐钔钗钕钚钛钜钣钤钫钪钭钬钯钰钲钴钶", 4, "钼钽钿铄铈", 6, "铐铑铒铕铖铗铙铘铛铞铟铠铢铤铥铧铨铪"], ["ef40", "顯", 5, "颋颎颒颕颙颣風", 37, "飏飐飔飖飗飛飜飝飠", 4], ["ef80", "飥飦飩", 30, "铩铫铮铯铳铴铵铷铹铼铽铿锃锂锆锇锉锊锍锎锏锒", 4, "锘锛锝锞锟锢锪锫锩锬锱锲锴锶锷锸锼锾锿镂锵镄镅镆镉镌镎镏镒镓镔镖镗镘镙镛镞镟镝镡镢镤", 8, "镯镱镲镳锺矧矬雉秕秭秣秫稆嵇稃稂稞稔"], ["f040", "餈", 4, "餎餏餑", 28, "餯", 26], ["f080", "饊", 9, "饖", 12, "饤饦饳饸饹饻饾馂馃馉稹稷穑黏馥穰皈皎皓皙皤瓞瓠甬鸠鸢鸨", 4, "鸲鸱鸶鸸鸷鸹鸺鸾鹁鹂鹄鹆鹇鹈鹉鹋鹌鹎鹑鹕鹗鹚鹛鹜鹞鹣鹦", 6, "鹱鹭鹳疒疔疖疠疝疬疣疳疴疸痄疱疰痃痂痖痍痣痨痦痤痫痧瘃痱痼痿瘐瘀瘅瘌瘗瘊瘥瘘瘕瘙"], ["f140", "馌馎馚", 10, "馦馧馩", 47], ["f180", "駙", 32, "瘛瘼瘢瘠癀瘭瘰瘿瘵癃瘾瘳癍癞癔癜癖癫癯翊竦穸穹窀窆窈窕窦窠窬窨窭窳衤衩衲衽衿袂袢裆袷袼裉裢裎裣裥裱褚裼裨裾裰褡褙褓褛褊褴褫褶襁襦襻疋胥皲皴矜耒耔耖耜耠耢耥耦耧耩耨耱耋耵聃聆聍聒聩聱覃顸颀颃"], ["f240", "駺", 62], ["f280", "騹", 32, "颉颌颍颏颔颚颛颞颟颡颢颥颦虍虔虬虮虿虺虼虻蚨蚍蚋蚬蚝蚧蚣蚪蚓蚩蚶蛄蚵蛎蚰蚺蚱蚯蛉蛏蚴蛩蛱蛲蛭蛳蛐蜓蛞蛴蛟蛘蛑蜃蜇蛸蜈蜊蜍蜉蜣蜻蜞蜥蜮蜚蜾蝈蜴蜱蜩蜷蜿螂蜢蝽蝾蝻蝠蝰蝌蝮螋蝓蝣蝼蝤蝙蝥螓螯螨蟒"], ["f340", "驚", 17, "驲骃骉骍骎骔骕骙骦骩", 6, "骲骳骴骵骹骻骽骾骿髃髄髆", 4, "髍髎髏髐髒體髕髖髗髙髚髛髜"], ["f380", "髝髞髠髢髣髤髥髧髨髩髪髬髮髰", 8, "髺髼", 6, "鬄鬅鬆蟆螈螅螭螗螃螫蟥螬螵螳蟋蟓螽蟑蟀蟊蟛蟪蟠蟮蠖蠓蟾蠊蠛蠡蠹蠼缶罂罄罅舐竺竽笈笃笄笕笊笫笏筇笸笪笙笮笱笠笥笤笳笾笞筘筚筅筵筌筝筠筮筻筢筲筱箐箦箧箸箬箝箨箅箪箜箢箫箴篑篁篌篝篚篥篦篪簌篾篼簏簖簋"], ["f440", "鬇鬉", 5, "鬐鬑鬒鬔", 10, "鬠鬡鬢鬤", 10, "鬰鬱鬳", 7, "鬽鬾鬿魀魆魊魋魌魎魐魒魓魕", 5], ["f480", "魛", 32, "簟簪簦簸籁籀臾舁舂舄臬衄舡舢舣舭舯舨舫舸舻舳舴舾艄艉艋艏艚艟艨衾袅袈裘裟襞羝羟羧羯羰羲籼敉粑粝粜粞粢粲粼粽糁糇糌糍糈糅糗糨艮暨羿翎翕翥翡翦翩翮翳糸絷綦綮繇纛麸麴赳趄趔趑趱赧赭豇豉酊酐酎酏酤"], ["f540", "魼", 62], ["f580", "鮻", 32, "酢酡酰酩酯酽酾酲酴酹醌醅醐醍醑醢醣醪醭醮醯醵醴醺豕鹾趸跫踅蹙蹩趵趿趼趺跄跖跗跚跞跎跏跛跆跬跷跸跣跹跻跤踉跽踔踝踟踬踮踣踯踺蹀踹踵踽踱蹉蹁蹂蹑蹒蹊蹰蹶蹼蹯蹴躅躏躔躐躜躞豸貂貊貅貘貔斛觖觞觚觜"], ["f640", "鯜", 62], ["f680", "鰛", 32, "觥觫觯訾謦靓雩雳雯霆霁霈霏霎霪霭霰霾龀龃龅", 5, "龌黾鼋鼍隹隼隽雎雒瞿雠銎銮鋈錾鍪鏊鎏鐾鑫鱿鲂鲅鲆鲇鲈稣鲋鲎鲐鲑鲒鲔鲕鲚鲛鲞", 5, "鲥", 4, "鲫鲭鲮鲰", 7, "鲺鲻鲼鲽鳄鳅鳆鳇鳊鳋"], ["f740", "鰼", 62], ["f780", "鱻鱽鱾鲀鲃鲄鲉鲊鲌鲏鲓鲖鲗鲘鲙鲝鲪鲬鲯鲹鲾", 4, "鳈鳉鳑鳒鳚鳛鳠鳡鳌", 4, "鳓鳔鳕鳗鳘鳙鳜鳝鳟鳢靼鞅鞑鞒鞔鞯鞫鞣鞲鞴骱骰骷鹘骶骺骼髁髀髅髂髋髌髑魅魃魇魉魈魍魑飨餍餮饕饔髟髡髦髯髫髻髭髹鬈鬏鬓鬟鬣麽麾縻麂麇麈麋麒鏖麝麟黛黜黝黠黟黢黩黧黥黪黯鼢鼬鼯鼹鼷鼽鼾齄"], ["f840", "鳣", 62], ["f880", "鴢", 32], ["f940", "鵃", 62], ["f980", "鶂", 32], ["fa40", "鶣", 62], ["fa80", "鷢", 32], ["fb40", "鸃", 27, "鸤鸧鸮鸰鸴鸻鸼鹀鹍鹐鹒鹓鹔鹖鹙鹝鹟鹠鹡鹢鹥鹮鹯鹲鹴", 9, "麀"], ["fb80", "麁麃麄麅麆麉麊麌", 5, "麔", 8, "麞麠", 5, "麧麨麩麪"], ["fc40", "麫", 8, "麵麶麷麹麺麼麿", 4, "黅黆黇黈黊黋黌黐黒黓黕黖黗黙黚點黡黣黤黦黨黫黬黭黮黰", 8, "黺黽黿", 6], ["fc80", "鼆", 4, "鼌鼏鼑鼒鼔鼕鼖鼘鼚", 5, "鼡鼣", 8, "鼭鼮鼰鼱"], ["fd40", "鼲", 4, "鼸鼺鼼鼿", 4, "齅", 10, "齒", 38], ["fd80", "齹", 5, "龁龂龍", 11, "龜龝龞龡", 4, "郎凉秊裏隣"], ["fe40", "兀嗀﨎﨏﨑﨓﨔礼﨟蘒﨡﨣﨤﨧﨨﨩"]];
-var require$$3$1 = [["a140", "", 62], ["a180", "", 32], ["a240", "", 62], ["a280", "", 32], ["a2ab", "", 5], ["a2e3", "€"], ["a2ef", ""], ["a2fd", ""], ["a340", "", 62], ["a380", "", 31, "　"], ["a440", "", 62], ["a480", "", 32], ["a4f4", "", 10], ["a540", "", 62], ["a580", "", 32], ["a5f7", "", 7], ["a640", "", 62], ["a680", "", 32], ["a6b9", "", 7], ["a6d9", "", 6], ["a6ec", ""], ["a6f3", ""], ["a6f6", "", 8], ["a740", "", 62], ["a780", "", 32], ["a7c2", "", 14], ["a7f2", "", 12], ["a896", "", 10], ["a8bc", "ḿ"], ["a8bf", "ǹ"], ["a8c1", ""], ["a8ea", "", 20], ["a958", ""], ["a95b", ""], ["a95d", ""], ["a989", "〾⿰", 11], ["a997", "", 12], ["a9f0", "", 14], ["aaa1", "", 93], ["aba1", "", 93], ["aca1", "", 93], ["ada1", "", 93], ["aea1", "", 93], ["afa1", "", 93], ["d7fa", "", 4], ["f8a1", "", 93], ["f9a1", "", 93], ["faa1", "", 93], ["fba1", "", 93], ["fca1", "", 93], ["fda1", "", 93], ["fe50", "⺁⺄㑳㑇⺈⺋㖞㘚㘎⺌⺗㥮㤘㧏㧟㩳㧐㭎㱮㳠⺧⺪䁖䅟⺮䌷⺳⺶⺷䎱䎬⺻䏝䓖䙡䙌"], ["fe80", "䜣䜩䝼䞍⻊䥇䥺䥽䦂䦃䦅䦆䦟䦛䦷䦶䲣䲟䲠䲡䱷䲢䴓", 6, "䶮", 93], ["8135f437", ""]];
+var require$$2$1 = [["0", "\0", 127, "€"], ["8140", "丂丄丅丆丏丒丗丟丠両丣並丩丮丯丱丳丵丷丼乀乁乂乄乆乊乑乕乗乚乛乢乣乤乥乧乨乪", 5, "乲乴", 9, "乿", 6, "亇亊"], ["8180", "亐亖亗亙亜亝亞亣亪亯亰亱亴亶亷亸亹亼亽亾仈仌仏仐仒仚仛仜仠仢仦仧仩仭仮仯仱仴仸仹仺仼仾伀伂", 6, "伋伌伒", 4, "伜伝伡伣伨伩伬伭伮伱伳伵伷伹伻伾", 4, "佄佅佇", 5, "佒佔佖佡佢佦佨佪佫佭佮佱佲併佷佸佹佺佽侀侁侂侅來侇侊侌侎侐侒侓侕侖侘侙侚侜侞侟価侢"], ["8240", "侤侫侭侰", 4, "侶", 8, "俀俁係俆俇俈俉俋俌俍俒", 4, "俙俛俠俢俤俥俧俫俬俰俲俴俵俶俷俹俻俼俽俿", 11], ["8280", "個倎倐們倓倕倖倗倛倝倞倠倢倣値倧倫倯", 10, "倻倽倿偀偁偂偄偅偆偉偊偋偍偐", 4, "偖偗偘偙偛偝", 7, "偦", 5, "偭", 8, "偸偹偺偼偽傁傂傃傄傆傇傉傊傋傌傎", 20, "傤傦傪傫傭", 4, "傳", 6, "傼"], ["8340", "傽", 17, "僐", 5, "僗僘僙僛", 10, "僨僩僪僫僯僰僱僲僴僶", 4, "僼", 9, "儈"], ["8380", "儉儊儌", 5, "儓", 13, "儢", 28, "兂兇兊兌兎兏児兒兓兗兘兙兛兝", 4, "兣兤兦內兩兪兯兲兺兾兿冃冄円冇冊冋冎冏冐冑冓冔冘冚冝冞冟冡冣冦", 4, "冭冮冴冸冹冺冾冿凁凂凃凅凈凊凍凎凐凒", 5], ["8440", "凘凙凚凜凞凟凢凣凥", 5, "凬凮凱凲凴凷凾刄刅刉刋刌刏刐刓刔刕刜刞刟刡刢刣別刦刧刪刬刯刱刲刴刵刼刾剄", 5, "剋剎剏剒剓剕剗剘"], ["8480", "剙剚剛剝剟剠剢剣剤剦剨剫剬剭剮剰剱剳", 9, "剾劀劃", 4, "劉", 6, "劑劒劔", 6, "劜劤劥劦劧劮劯劰労", 9, "勀勁勂勄勅勆勈勊勌勍勎勏勑勓勔動勗務", 5, "勠勡勢勣勥", 10, "勱", 7, "勻勼勽匁匂匃匄匇匉匊匋匌匎"], ["8540", "匑匒匓匔匘匛匜匞匟匢匤匥匧匨匩匫匬匭匯", 9, "匼匽區卂卄卆卋卌卍卐協単卙卛卝卥卨卪卬卭卲卶卹卻卼卽卾厀厁厃厇厈厊厎厏"], ["8580", "厐", 4, "厖厗厙厛厜厞厠厡厤厧厪厫厬厭厯", 6, "厷厸厹厺厼厽厾叀參", 4, "収叏叐叒叓叕叚叜叝叞叡叢叧叴叺叾叿吀吂吅吇吋吔吘吙吚吜吢吤吥吪吰吳吶吷吺吽吿呁呂呄呅呇呉呌呍呎呏呑呚呝", 4, "呣呥呧呩", 7, "呴呹呺呾呿咁咃咅咇咈咉咊咍咑咓咗咘咜咞咟咠咡"], ["8640", "咢咥咮咰咲咵咶咷咹咺咼咾哃哅哊哋哖哘哛哠", 4, "哫哬哯哰哱哴", 5, "哻哾唀唂唃唄唅唈唊", 4, "唒唓唕", 5, "唜唝唞唟唡唥唦"], ["8680", "唨唩唫唭唲唴唵唶唸唹唺唻唽啀啂啅啇啈啋", 4, "啑啒啓啔啗", 4, "啝啞啟啠啢啣啨啩啫啯", 5, "啹啺啽啿喅喆喌喍喎喐喒喓喕喖喗喚喛喞喠", 6, "喨", 8, "喲喴営喸喺喼喿", 4, "嗆嗇嗈嗊嗋嗎嗏嗐嗕嗗", 4, "嗞嗠嗢嗧嗩嗭嗮嗰嗱嗴嗶嗸", 4, "嗿嘂嘃嘄嘅"], ["8740", "嘆嘇嘊嘋嘍嘐", 7, "嘙嘚嘜嘝嘠嘡嘢嘥嘦嘨嘩嘪嘫嘮嘯嘰嘳嘵嘷嘸嘺嘼嘽嘾噀", 11, "噏", 4, "噕噖噚噛噝", 4], ["8780", "噣噥噦噧噭噮噯噰噲噳噴噵噷噸噹噺噽", 7, "嚇", 6, "嚐嚑嚒嚔", 14, "嚤", 10, "嚰", 6, "嚸嚹嚺嚻嚽", 12, "囋", 8, "囕囖囘囙囜団囥", 5, "囬囮囯囲図囶囷囸囻囼圀圁圂圅圇國", 6], ["8840", "園", 9, "圝圞圠圡圢圤圥圦圧圫圱圲圴", 4, "圼圽圿坁坃坄坅坆坈坉坋坒", 4, "坘坙坢坣坥坧坬坮坰坱坲坴坵坸坹坺坽坾坿垀"], ["8880", "垁垇垈垉垊垍", 4, "垔", 6, "垜垝垞垟垥垨垪垬垯垰垱垳垵垶垷垹", 8, "埄", 6, "埌埍埐埑埓埖埗埛埜埞埡埢埣埥", 7, "埮埰埱埲埳埵埶執埻埼埾埿堁堃堄堅堈堉堊堌堎堏堐堒堓堔堖堗堘堚堛堜堝堟堢堣堥", 4, "堫", 4, "報堲堳場堶", 7], ["8940", "堾", 5, "塅", 6, "塎塏塐塒塓塕塖塗塙", 4, "塟", 5, "塦", 4, "塭", 16, "塿墂墄墆墇墈墊墋墌"], ["8980", "墍", 4, "墔", 4, "墛墜墝墠", 7, "墪", 17, "墽墾墿壀壂壃壄壆", 10, "壒壓壔壖", 13, "壥", 5, "壭壯壱売壴壵壷壸壺", 7, "夃夅夆夈", 4, "夎夐夑夒夓夗夘夛夝夞夠夡夢夣夦夨夬夰夲夳夵夶夻"], ["8a40", "夽夾夿奀奃奅奆奊奌奍奐奒奓奙奛", 4, "奡奣奤奦", 12, "奵奷奺奻奼奾奿妀妅妉妋妌妎妏妐妑妔妕妘妚妛妜妝妟妠妡妢妦"], ["8a80", "妧妬妭妰妱妳", 5, "妺妼妽妿", 6, "姇姈姉姌姍姎姏姕姖姙姛姞", 4, "姤姦姧姩姪姫姭", 11, "姺姼姽姾娀娂娊娋娍娎娏娐娒娔娕娖娗娙娚娛娝娞娡娢娤娦娧娨娪", 6, "娳娵娷", 4, "娽娾娿婁", 4, "婇婈婋", 9, "婖婗婘婙婛", 5], ["8b40", "婡婣婤婥婦婨婩婫", 8, "婸婹婻婼婽婾媀", 17, "媓", 6, "媜", 13, "媫媬"], ["8b80", "媭", 4, "媴媶媷媹", 4, "媿嫀嫃", 5, "嫊嫋嫍", 4, "嫓嫕嫗嫙嫚嫛嫝嫞嫟嫢嫤嫥嫧嫨嫪嫬", 4, "嫲", 22, "嬊", 11, "嬘", 25, "嬳嬵嬶嬸", 7, "孁", 6], ["8c40", "孈", 7, "孒孖孞孠孡孧孨孫孭孮孯孲孴孶孷學孹孻孼孾孿宂宆宊宍宎宐宑宒宔宖実宧宨宩宬宭宮宯宱宲宷宺宻宼寀寁寃寈寉寊寋寍寎寏"], ["8c80", "寑寔", 8, "寠寢寣實寧審", 4, "寯寱", 6, "寽対尀専尃尅將專尋尌對導尐尒尓尗尙尛尞尟尠尡尣尦尨尩尪尫尭尮尯尰尲尳尵尶尷屃屄屆屇屌屍屒屓屔屖屗屘屚屛屜屝屟屢層屧", 6, "屰屲", 6, "屻屼屽屾岀岃", 4, "岉岊岋岎岏岒岓岕岝", 4, "岤", 4], ["8d40", "岪岮岯岰岲岴岶岹岺岻岼岾峀峂峃峅", 5, "峌", 5, "峓", 5, "峚", 6, "峢峣峧峩峫峬峮峯峱", 9, "峼", 4], ["8d80", "崁崄崅崈", 5, "崏", 4, "崕崗崘崙崚崜崝崟", 4, "崥崨崪崫崬崯", 4, "崵", 7, "崿", 7, "嵈嵉嵍", 10, "嵙嵚嵜嵞", 10, "嵪嵭嵮嵰嵱嵲嵳嵵", 12, "嶃", 21, "嶚嶛嶜嶞嶟嶠"], ["8e40", "嶡", 21, "嶸", 12, "巆", 6, "巎", 12, "巜巟巠巣巤巪巬巭"], ["8e80", "巰巵巶巸", 4, "巿帀帄帇帉帊帋帍帎帒帓帗帞", 7, "帨", 4, "帯帰帲", 4, "帹帺帾帿幀幁幃幆", 5, "幍", 6, "幖", 4, "幜幝幟幠幣", 14, "幵幷幹幾庁庂広庅庈庉庌庍庎庒庘庛庝庡庢庣庤庨", 4, "庮", 4, "庴庺庻庼庽庿", 6], ["8f40", "廆廇廈廋", 5, "廔廕廗廘廙廚廜", 11, "廩廫", 8, "廵廸廹廻廼廽弅弆弇弉弌弍弎弐弒弔弖弙弚弜弝弞弡弢弣弤"], ["8f80", "弨弫弬弮弰弲", 6, "弻弽弾弿彁", 14, "彑彔彙彚彛彜彞彟彠彣彥彧彨彫彮彯彲彴彵彶彸彺彽彾彿徃徆徍徎徏徑従徔徖徚徛徝從徟徠徢", 5, "復徫徬徯", 5, "徶徸徹徺徻徾", 4, "忇忈忊忋忎忓忔忕忚忛応忞忟忢忣忥忦忨忩忬忯忰忲忳忴忶忷忹忺忼怇"], ["9040", "怈怉怋怌怐怑怓怗怘怚怞怟怢怣怤怬怭怮怰", 4, "怶", 4, "怽怾恀恄", 6, "恌恎恏恑恓恔恖恗恘恛恜恞恟恠恡恥恦恮恱恲恴恵恷恾悀"], ["9080", "悁悂悅悆悇悈悊悋悎悏悐悑悓悕悗悘悙悜悞悡悢悤悥悧悩悪悮悰悳悵悶悷悹悺悽", 7, "惇惈惉惌", 4, "惒惓惔惖惗惙惛惞惡", 4, "惪惱惲惵惷惸惻", 4, "愂愃愄愅愇愊愋愌愐", 4, "愖愗愘愙愛愜愝愞愡愢愥愨愩愪愬", 18, "慀", 6], ["9140", "慇慉態慍慏慐慒慓慔慖", 6, "慞慟慠慡慣慤慥慦慩", 6, "慱慲慳慴慶慸", 18, "憌憍憏", 4, "憕"], ["9180", "憖", 6, "憞", 8, "憪憫憭", 9, "憸", 5, "憿懀懁懃", 4, "應懌", 4, "懓懕", 16, "懧", 13, "懶", 8, "戀", 5, "戇戉戓戔戙戜戝戞戠戣戦戧戨戩戫戭戯戰戱戲戵戶戸", 4, "扂扄扅扆扊"], ["9240", "扏扐払扖扗扙扚扜", 6, "扤扥扨扱扲扴扵扷扸扺扻扽抁抂抃抅抆抇抈抋", 5, "抔抙抜抝択抣抦抧抩抪抭抮抯抰抲抳抴抶抷抸抺抾拀拁"], ["9280", "拃拋拏拑拕拝拞拠拡拤拪拫拰拲拵拸拹拺拻挀挃挄挅挆挊挋挌挍挏挐挒挓挔挕挗挘挙挜挦挧挩挬挭挮挰挱挳", 5, "挻挼挾挿捀捁捄捇捈捊捑捒捓捔捖", 7, "捠捤捥捦捨捪捫捬捯捰捲捳捴捵捸捹捼捽捾捿掁掃掄掅掆掋掍掑掓掔掕掗掙", 6, "採掤掦掫掯掱掲掵掶掹掻掽掿揀"], ["9340", "揁揂揃揅揇揈揊揋揌揑揓揔揕揗", 6, "揟揢揤", 4, "揫揬揮揯揰揱揳揵揷揹揺揻揼揾搃搄搆", 4, "損搎搑搒搕", 5, "搝搟搢搣搤"], ["9380", "搥搧搨搩搫搮", 5, "搵", 4, "搻搼搾摀摂摃摉摋", 6, "摓摕摖摗摙", 4, "摟", 7, "摨摪摫摬摮", 9, "摻", 6, "撃撆撈", 8, "撓撔撗撘撚撛撜撝撟", 4, "撥撦撧撨撪撫撯撱撲撳撴撶撹撻撽撾撿擁擃擄擆", 6, "擏擑擓擔擕擖擙據"], ["9440", "擛擜擝擟擠擡擣擥擧", 24, "攁", 7, "攊", 7, "攓", 4, "攙", 8], ["9480", "攢攣攤攦", 4, "攬攭攰攱攲攳攷攺攼攽敀", 4, "敆敇敊敋敍敎敐敒敓敔敗敘敚敜敟敠敡敤敥敧敨敩敪敭敮敯敱敳敵敶數", 14, "斈斉斊斍斎斏斒斔斕斖斘斚斝斞斠斢斣斦斨斪斬斮斱", 7, "斺斻斾斿旀旂旇旈旉旊旍旐旑旓旔旕旘", 7, "旡旣旤旪旫"], ["9540", "旲旳旴旵旸旹旻", 4, "昁昄昅昇昈昉昋昍昐昑昒昖昗昘昚昛昜昞昡昢昣昤昦昩昪昫昬昮昰昲昳昷", 4, "昽昿晀時晄", 6, "晍晎晐晑晘"], ["9580", "晙晛晜晝晞晠晢晣晥晧晩", 4, "晱晲晳晵晸晹晻晼晽晿暀暁暃暅暆暈暉暊暋暍暎暏暐暒暓暔暕暘", 4, "暞", 8, "暩", 4, "暯", 4, "暵暶暷暸暺暻暼暽暿", 25, "曚曞", 7, "曧曨曪", 5, "曱曵曶書曺曻曽朁朂會"], ["9640", "朄朅朆朇朌朎朏朑朒朓朖朘朙朚朜朞朠", 5, "朧朩朮朰朲朳朶朷朸朹朻朼朾朿杁杄杅杇杊杋杍杒杔杕杗", 4, "杝杢杣杤杦杧杫杬杮東杴杶"], ["9680", "杸杹杺杻杽枀枂枃枅枆枈枊枌枍枎枏枑枒枓枔枖枙枛枟枠枡枤枦枩枬枮枱枲枴枹", 7, "柂柅", 9, "柕柖柗柛柟柡柣柤柦柧柨柪柫柭柮柲柵", 7, "柾栁栂栃栄栆栍栐栒栔栕栘", 4, "栞栟栠栢", 6, "栫", 6, "栴栵栶栺栻栿桇桋桍桏桒桖", 5], ["9740", "桜桝桞桟桪桬", 7, "桵桸", 8, "梂梄梇", 7, "梐梑梒梔梕梖梘", 9, "梣梤梥梩梪梫梬梮梱梲梴梶梷梸"], ["9780", "梹", 6, "棁棃", 5, "棊棌棎棏棐棑棓棔棖棗棙棛", 4, "棡棢棤", 9, "棯棲棳棴棶棷棸棻棽棾棿椀椂椃椄椆", 4, "椌椏椑椓", 11, "椡椢椣椥", 7, "椮椯椱椲椳椵椶椷椸椺椻椼椾楀楁楃", 16, "楕楖楘楙楛楜楟"], ["9840", "楡楢楤楥楧楨楩楪楬業楯楰楲", 4, "楺楻楽楾楿榁榃榅榊榋榌榎", 5, "榖榗榙榚榝", 9, "榩榪榬榮榯榰榲榳榵榶榸榹榺榼榽"], ["9880", "榾榿槀槂", 7, "構槍槏槑槒槓槕", 5, "槜槝槞槡", 11, "槮槯槰槱槳", 9, "槾樀", 9, "樋", 11, "標", 5, "樠樢", 5, "権樫樬樭樮樰樲樳樴樶", 6, "樿", 4, "橅橆橈", 7, "橑", 6, "橚"], ["9940", "橜", 4, "橢橣橤橦", 10, "橲", 6, "橺橻橽橾橿檁檂檃檅", 8, "檏檒", 4, "檘", 7, "檡", 5], ["9980", "檧檨檪檭", 114, "欥欦欨", 6], ["9a40", "欯欰欱欳欴欵欶欸欻欼欽欿歀歁歂歄歅歈歊歋歍", 11, "歚", 7, "歨歩歫", 13, "歺歽歾歿殀殅殈"], ["9a80", "殌殎殏殐殑殔殕殗殘殙殜", 4, "殢", 7, "殫", 7, "殶殸", 6, "毀毃毄毆", 4, "毌毎毐毑毘毚毜", 4, "毢", 7, "毬毭毮毰毱毲毴毶毷毸毺毻毼毾", 6, "氈", 4, "氎氒気氜氝氞氠氣氥氫氬氭氱氳氶氷氹氺氻氼氾氿汃汄汅汈汋", 4, "汑汒汓汖汘"], ["9b40", "汙汚汢汣汥汦汧汫", 4, "汱汳汵汷汸決汻汼汿沀沄沇沊沋沍沎沑沒沕沖沗沘沚沜沝沞沠沢沨沬沯沰沴沵沶沷沺泀況泂泃泆泇泈泋泍泎泏泑泒泘"], ["9b80", "泙泚泜泝泟泤泦泧泩泬泭泲泴泹泿洀洂洃洅洆洈洉洊洍洏洐洑洓洔洕洖洘洜洝洟", 5, "洦洨洩洬洭洯洰洴洶洷洸洺洿浀浂浄浉浌浐浕浖浗浘浛浝浟浡浢浤浥浧浨浫浬浭浰浱浲浳浵浶浹浺浻浽", 4, "涃涄涆涇涊涋涍涏涐涒涖", 4, "涜涢涥涬涭涰涱涳涴涶涷涹", 5, "淁淂淃淈淉淊"], ["9c40", "淍淎淏淐淒淓淔淕淗淚淛淜淟淢淣淥淧淨淩淪淭淯淰淲淴淵淶淸淺淽", 7, "渆渇済渉渋渏渒渓渕渘渙減渜渞渟渢渦渧渨渪測渮渰渱渳渵"], ["9c80", "渶渷渹渻", 7, "湅", 7, "湏湐湑湒湕湗湙湚湜湝湞湠", 10, "湬湭湯", 14, "満溁溂溄溇溈溊", 4, "溑", 6, "溙溚溛溝溞溠溡溣溤溦溨溩溫溬溭溮溰溳溵溸溹溼溾溿滀滃滄滅滆滈滉滊滌滍滎滐滒滖滘滙滛滜滝滣滧滪", 5], ["9d40", "滰滱滲滳滵滶滷滸滺", 7, "漃漄漅漇漈漊", 4, "漐漑漒漖", 9, "漡漢漣漥漦漧漨漬漮漰漲漴漵漷", 6, "漿潀潁潂"], ["9d80", "潃潄潅潈潉潊潌潎", 9, "潙潚潛潝潟潠潡潣潤潥潧", 5, "潯潰潱潳潵潶潷潹潻潽", 6, "澅澆澇澊澋澏", 12, "澝澞澟澠澢", 4, "澨", 10, "澴澵澷澸澺", 5, "濁濃", 5, "濊", 6, "濓", 10, "濟濢濣濤濥"], ["9e40", "濦", 7, "濰", 32, "瀒", 7, "瀜", 6, "瀤", 6], ["9e80", "瀫", 9, "瀶瀷瀸瀺", 17, "灍灎灐", 13, "灟", 11, "灮灱灲灳灴灷灹灺灻災炁炂炃炄炆炇炈炋炌炍炏炐炑炓炗炘炚炛炞", 12, "炰炲炴炵炶為炾炿烄烅烆烇烉烋", 12, "烚"], ["9f40", "烜烝烞烠烡烢烣烥烪烮烰", 6, "烸烺烻烼烾", 10, "焋", 4, "焑焒焔焗焛", 10, "焧", 7, "焲焳焴"], ["9f80", "焵焷", 13, "煆煇煈煉煋煍煏", 12, "煝煟", 4, "煥煩", 4, "煯煰煱煴煵煶煷煹煻煼煾", 5, "熅", 4, "熋熌熍熎熐熑熒熓熕熖熗熚", 4, "熡", 6, "熩熪熫熭", 5, "熴熶熷熸熺", 8, "燄", 9, "燏", 4], ["a040", "燖", 9, "燡燢燣燤燦燨", 5, "燯", 9, "燺", 11, "爇", 19], ["a080", "爛爜爞", 9, "爩爫爭爮爯爲爳爴爺爼爾牀", 6, "牉牊牋牎牏牐牑牓牔牕牗牘牚牜牞牠牣牤牥牨牪牫牬牭牰牱牳牴牶牷牸牻牼牽犂犃犅", 4, "犌犎犐犑犓", 11, "犠", 11, "犮犱犲犳犵犺", 6, "狅狆狇狉狊狋狌狏狑狓狔狕狖狘狚狛"], ["a1a1", "　、。·ˉˇ¨〃々—～‖…‘’“”〔〕〈", 7, "〖〗【】±×÷∶∧∨∑∏∪∩∈∷√⊥∥∠⌒⊙∫∮≡≌≈∽∝≠≮≯≤≥∞∵∴♂♀°′″℃＄¤￠￡‰§№☆★○●◎◇◆□■△▲※→←↑↓〓"], ["a2a1", "ⅰ", 9], ["a2b1", "⒈", 19, "⑴", 19, "①", 9], ["a2e5", "㈠", 9], ["a2f1", "Ⅰ", 11], ["a3a1", "！＂＃￥％", 88, "￣"], ["a4a1", "ぁ", 82], ["a5a1", "ァ", 85], ["a6a1", "Α", 16, "Σ", 6], ["a6c1", "α", 16, "σ", 6], ["a6e0", "︵︶︹︺︿﹀︽︾﹁﹂﹃﹄"], ["a6ee", "︻︼︷︸︱"], ["a6f4", "︳︴"], ["a7a1", "А", 5, "ЁЖ", 25], ["a7d1", "а", 5, "ёж", 25], ["a840", "ˊˋ˙–―‥‵℅℉↖↗↘↙∕∟∣≒≦≧⊿═", 35, "▁", 6], ["a880", "█", 7, "▓▔▕▼▽◢◣◤◥☉⊕〒〝〞"], ["a8a1", "āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜüêɑ"], ["a8bd", "ńň"], ["a8c0", "ɡ"], ["a8c5", "ㄅ", 36], ["a940", "〡", 8, "㊣㎎㎏㎜㎝㎞㎡㏄㏎㏑㏒㏕︰￢￤"], ["a959", "℡㈱"], ["a95c", "‐"], ["a960", "ー゛゜ヽヾ〆ゝゞ﹉", 9, "﹔﹕﹖﹗﹙", 8], ["a980", "﹢", 4, "﹨﹩﹪﹫"], ["a996", "〇"], ["a9a4", "─", 75], ["aa40", "狜狝狟狢", 5, "狪狫狵狶狹狽狾狿猀猂猄", 5, "猋猌猍猏猐猑猒猔猘猙猚猟猠猣猤猦猧猨猭猯猰猲猳猵猶猺猻猼猽獀", 8], ["aa80", "獉獊獋獌獎獏獑獓獔獕獖獘", 7, "獡", 10, "獮獰獱"], ["ab40", "獲", 11, "獿", 4, "玅玆玈玊玌玍玏玐玒玓玔玕玗玘玙玚玜玝玞玠玡玣", 5, "玪玬玭玱玴玵玶玸玹玼玽玾玿珁珃", 4], ["ab80", "珋珌珎珒", 6, "珚珛珜珝珟珡珢珣珤珦珨珪珫珬珮珯珰珱珳", 4], ["ac40", "珸", 10, "琄琇琈琋琌琍琎琑", 8, "琜", 5, "琣琤琧琩琫琭琯琱琲琷", 4, "琽琾琿瑀瑂", 11], ["ac80", "瑎", 6, "瑖瑘瑝瑠", 12, "瑮瑯瑱", 4, "瑸瑹瑺"], ["ad40", "瑻瑼瑽瑿璂璄璅璆璈璉璊璌璍璏璑", 10, "璝璟", 7, "璪", 15, "璻", 12], ["ad80", "瓈", 9, "瓓", 8, "瓝瓟瓡瓥瓧", 6, "瓰瓱瓲"], ["ae40", "瓳瓵瓸", 6, "甀甁甂甃甅", 7, "甎甐甒甔甕甖甗甛甝甞甠", 4, "甦甧甪甮甴甶甹甼甽甿畁畂畃畄畆畇畉畊畍畐畑畒畓畕畖畗畘"], ["ae80", "畝", 7, "畧畨畩畫", 6, "畳畵當畷畺", 4, "疀疁疂疄疅疇"], ["af40", "疈疉疊疌疍疎疐疓疕疘疛疜疞疢疦", 4, "疭疶疷疺疻疿痀痁痆痋痌痎痏痐痑痓痗痙痚痜痝痟痠痡痥痩痬痭痮痯痲痳痵痶痷痸痺痻痽痾瘂瘄瘆瘇"], ["af80", "瘈瘉瘋瘍瘎瘏瘑瘒瘓瘔瘖瘚瘜瘝瘞瘡瘣瘧瘨瘬瘮瘯瘱瘲瘶瘷瘹瘺瘻瘽癁療癄"], ["b040", "癅", 6, "癎", 5, "癕癗", 4, "癝癟癠癡癢癤", 6, "癬癭癮癰", 7, "癹発發癿皀皁皃皅皉皊皌皍皏皐皒皔皕皗皘皚皛"], ["b080", "皜", 7, "皥", 8, "皯皰皳皵", 9, "盀盁盃啊阿埃挨哎唉哀皑癌蔼矮艾碍爱隘鞍氨安俺按暗岸胺案肮昂盎凹敖熬翱袄傲奥懊澳芭捌扒叭吧笆八疤巴拔跋靶把耙坝霸罢爸白柏百摆佰败拜稗斑班搬扳般颁板版扮拌伴瓣半办绊邦帮梆榜膀绑棒磅蚌镑傍谤苞胞包褒剥"], ["b140", "盄盇盉盋盌盓盕盙盚盜盝盞盠", 4, "盦", 7, "盰盳盵盶盷盺盻盽盿眀眂眃眅眆眊県眎", 10, "眛眜眝眞眡眣眤眥眧眪眫"], ["b180", "眬眮眰", 4, "眹眻眽眾眿睂睄睅睆睈", 7, "睒", 7, "睜薄雹保堡饱宝抱报暴豹鲍爆杯碑悲卑北辈背贝钡倍狈备惫焙被奔苯本笨崩绷甭泵蹦迸逼鼻比鄙笔彼碧蓖蔽毕毙毖币庇痹闭敝弊必辟壁臂避陛鞭边编贬扁便变卞辨辩辫遍标彪膘表鳖憋别瘪彬斌濒滨宾摈兵冰柄丙秉饼炳"], ["b240", "睝睞睟睠睤睧睩睪睭", 11, "睺睻睼瞁瞂瞃瞆", 5, "瞏瞐瞓", 11, "瞡瞣瞤瞦瞨瞫瞭瞮瞯瞱瞲瞴瞶", 4], ["b280", "瞼瞾矀", 12, "矎", 8, "矘矙矚矝", 4, "矤病并玻菠播拨钵波博勃搏铂箔伯帛舶脖膊渤泊驳捕卜哺补埠不布步簿部怖擦猜裁材才财睬踩采彩菜蔡餐参蚕残惭惨灿苍舱仓沧藏操糙槽曹草厕策侧册测层蹭插叉茬茶查碴搽察岔差诧拆柴豺搀掺蝉馋谗缠铲产阐颤昌猖"], ["b340", "矦矨矪矯矰矱矲矴矵矷矹矺矻矼砃", 5, "砊砋砎砏砐砓砕砙砛砞砠砡砢砤砨砪砫砮砯砱砲砳砵砶砽砿硁硂硃硄硆硈硉硊硋硍硏硑硓硔硘硙硚"], ["b380", "硛硜硞", 11, "硯", 7, "硸硹硺硻硽", 6, "场尝常长偿肠厂敞畅唱倡超抄钞朝嘲潮巢吵炒车扯撤掣彻澈郴臣辰尘晨忱沉陈趁衬撑称城橙成呈乘程惩澄诚承逞骋秤吃痴持匙池迟弛驰耻齿侈尺赤翅斥炽充冲虫崇宠抽酬畴踌稠愁筹仇绸瞅丑臭初出橱厨躇锄雏滁除楚"], ["b440", "碄碅碆碈碊碋碏碐碒碔碕碖碙碝碞碠碢碤碦碨", 7, "碵碶碷碸確碻碼碽碿磀磂磃磄磆磇磈磌磍磎磏磑磒磓磖磗磘磚", 9], ["b480", "磤磥磦磧磩磪磫磭", 4, "磳磵磶磸磹磻", 5, "礂礃礄礆", 6, "础储矗搐触处揣川穿椽传船喘串疮窗幢床闯创吹炊捶锤垂春椿醇唇淳纯蠢戳绰疵茨磁雌辞慈瓷词此刺赐次聪葱囱匆从丛凑粗醋簇促蹿篡窜摧崔催脆瘁粹淬翠村存寸磋撮搓措挫错搭达答瘩打大呆歹傣戴带殆代贷袋待逮"], ["b540", "礍", 5, "礔", 9, "礟", 4, "礥", 14, "礵", 4, "礽礿祂祃祄祅祇祊", 8, "祔祕祘祙祡祣"], ["b580", "祤祦祩祪祫祬祮祰", 6, "祹祻", 4, "禂禃禆禇禈禉禋禌禍禎禐禑禒怠耽担丹单郸掸胆旦氮但惮淡诞弹蛋当挡党荡档刀捣蹈倒岛祷导到稻悼道盗德得的蹬灯登等瞪凳邓堤低滴迪敌笛狄涤翟嫡抵底地蒂第帝弟递缔颠掂滇碘点典靛垫电佃甸店惦奠淀殿碉叼雕凋刁掉吊钓调跌爹碟蝶迭谍叠"], ["b640", "禓", 6, "禛", 11, "禨", 10, "禴", 4, "禼禿秂秄秅秇秈秊秌秎秏秐秓秔秖秗秙", 5, "秠秡秢秥秨秪"], ["b680", "秬秮秱", 6, "秹秺秼秾秿稁稄稅稇稈稉稊稌稏", 4, "稕稖稘稙稛稜丁盯叮钉顶鼎锭定订丢东冬董懂动栋侗恫冻洞兜抖斗陡豆逗痘都督毒犊独读堵睹赌杜镀肚度渡妒端短锻段断缎堆兑队对墩吨蹲敦顿囤钝盾遁掇哆多夺垛躲朵跺舵剁惰堕蛾峨鹅俄额讹娥恶厄扼遏鄂饿恩而儿耳尔饵洱二"], ["b740", "稝稟稡稢稤", 14, "稴稵稶稸稺稾穀", 5, "穇", 9, "穒", 4, "穘", 16], ["b780", "穩", 6, "穱穲穳穵穻穼穽穾窂窅窇窉窊窋窌窎窏窐窓窔窙窚窛窞窡窢贰发罚筏伐乏阀法珐藩帆番翻樊矾钒繁凡烦反返范贩犯饭泛坊芳方肪房防妨仿访纺放菲非啡飞肥匪诽吠肺废沸费芬酚吩氛分纷坟焚汾粉奋份忿愤粪丰封枫蜂峰锋风疯烽逢冯缝讽奉凤佛否夫敷肤孵扶拂辐幅氟符伏俘服"], ["b840", "窣窤窧窩窪窫窮", 4, "窴", 10, "竀", 10, "竌", 9, "竗竘竚竛竜竝竡竢竤竧", 5, "竮竰竱竲竳"], ["b880", "竴", 4, "竻竼竾笀笁笂笅笇笉笌笍笎笐笒笓笖笗笘笚笜笝笟笡笢笣笧笩笭浮涪福袱弗甫抚辅俯釜斧脯腑府腐赴副覆赋复傅付阜父腹负富讣附妇缚咐噶嘎该改概钙盖溉干甘杆柑竿肝赶感秆敢赣冈刚钢缸肛纲岗港杠篙皋高膏羔糕搞镐稿告哥歌搁戈鸽胳疙割革葛格蛤阁隔铬个各给根跟耕更庚羹"], ["b940", "笯笰笲笴笵笶笷笹笻笽笿", 5, "筆筈筊筍筎筓筕筗筙筜筞筟筡筣", 10, "筯筰筳筴筶筸筺筼筽筿箁箂箃箄箆", 6, "箎箏"], ["b980", "箑箒箓箖箘箙箚箛箞箟箠箣箤箥箮箯箰箲箳箵箶箷箹", 7, "篂篃範埂耿梗工攻功恭龚供躬公宫弓巩汞拱贡共钩勾沟苟狗垢构购够辜菇咕箍估沽孤姑鼓古蛊骨谷股故顾固雇刮瓜剐寡挂褂乖拐怪棺关官冠观管馆罐惯灌贯光广逛瑰规圭硅归龟闺轨鬼诡癸桂柜跪贵刽辊滚棍锅郭国果裹过哈"], ["ba40", "篅篈築篊篋篍篎篏篐篒篔", 4, "篛篜篞篟篠篢篣篤篧篨篩篫篬篭篯篰篲", 4, "篸篹篺篻篽篿", 7, "簈簉簊簍簎簐", 5, "簗簘簙"], ["ba80", "簚", 4, "簠", 5, "簨簩簫", 12, "簹", 5, "籂骸孩海氦亥害骇酣憨邯韩含涵寒函喊罕翰撼捍旱憾悍焊汗汉夯杭航壕嚎豪毫郝好耗号浩呵喝荷菏核禾和何合盒貉阂河涸赫褐鹤贺嘿黑痕很狠恨哼亨横衡恒轰哄烘虹鸿洪宏弘红喉侯猴吼厚候后呼乎忽瑚壶葫胡蝴狐糊湖"], ["bb40", "籃", 9, "籎", 36, "籵", 5, "籾", 9], ["bb80", "粈粊", 6, "粓粔粖粙粚粛粠粡粣粦粧粨粩粫粬粭粯粰粴", 4, "粺粻弧虎唬护互沪户花哗华猾滑画划化话槐徊怀淮坏欢环桓还缓换患唤痪豢焕涣宦幻荒慌黄磺蝗簧皇凰惶煌晃幌恍谎灰挥辉徽恢蛔回毁悔慧卉惠晦贿秽会烩汇讳诲绘荤昏婚魂浑混豁活伙火获或惑霍货祸击圾基机畸稽积箕"], ["bc40", "粿糀糂糃糄糆糉糋糎", 6, "糘糚糛糝糞糡", 6, "糩", 5, "糰", 7, "糹糺糼", 13, "紋", 5], ["bc80", "紑", 14, "紡紣紤紥紦紨紩紪紬紭紮細", 6, "肌饥迹激讥鸡姬绩缉吉极棘辑籍集及急疾汲即嫉级挤几脊己蓟技冀季伎祭剂悸济寄寂计记既忌际妓继纪嘉枷夹佳家加荚颊贾甲钾假稼价架驾嫁歼监坚尖笺间煎兼肩艰奸缄茧检柬碱硷拣捡简俭剪减荐槛鉴践贱见键箭件"], ["bd40", "紷", 54, "絯", 7], ["bd80", "絸", 32, "健舰剑饯渐溅涧建僵姜将浆江疆蒋桨奖讲匠酱降蕉椒礁焦胶交郊浇骄娇嚼搅铰矫侥脚狡角饺缴绞剿教酵轿较叫窖揭接皆秸街阶截劫节桔杰捷睫竭洁结解姐戒藉芥界借介疥诫届巾筋斤金今津襟紧锦仅谨进靳晋禁近烬浸"], ["be40", "継", 12, "綧", 6, "綯", 42], ["be80", "線", 32, "尽劲荆兢茎睛晶鲸京惊精粳经井警景颈静境敬镜径痉靖竟竞净炯窘揪究纠玖韭久灸九酒厩救旧臼舅咎就疚鞠拘狙疽居驹菊局咀矩举沮聚拒据巨具距踞锯俱句惧炬剧捐鹃娟倦眷卷绢撅攫抉掘倔爵觉决诀绝均菌钧军君峻"], ["bf40", "緻", 62], ["bf80", "縺縼", 4, "繂", 4, "繈", 21, "俊竣浚郡骏喀咖卡咯开揩楷凯慨刊堪勘坎砍看康慷糠扛抗亢炕考拷烤靠坷苛柯棵磕颗科壳咳可渴克刻客课肯啃垦恳坑吭空恐孔控抠口扣寇枯哭窟苦酷库裤夸垮挎跨胯块筷侩快宽款匡筐狂框矿眶旷况亏盔岿窥葵奎魁傀"], ["c040", "繞", 35, "纃", 23, "纜纝纞"], ["c080", "纮纴纻纼绖绤绬绹缊缐缞缷缹缻", 6, "罃罆", 9, "罒罓馈愧溃坤昆捆困括扩廓阔垃拉喇蜡腊辣啦莱来赖蓝婪栏拦篮阑兰澜谰揽览懒缆烂滥琅榔狼廊郎朗浪捞劳牢老佬姥酪烙涝勒乐雷镭蕾磊累儡垒擂肋类泪棱楞冷厘梨犁黎篱狸离漓理李里鲤礼莉荔吏栗丽厉励砾历利傈例俐"], ["c140", "罖罙罛罜罝罞罠罣", 4, "罫罬罭罯罰罳罵罶罷罸罺罻罼罽罿羀羂", 7, "羋羍羏", 4, "羕", 4, "羛羜羠羢羣羥羦羨", 6, "羱"], ["c180", "羳", 4, "羺羻羾翀翂翃翄翆翇翈翉翋翍翏", 4, "翖翗翙", 5, "翢翣痢立粒沥隶力璃哩俩联莲连镰廉怜涟帘敛脸链恋炼练粮凉梁粱良两辆量晾亮谅撩聊僚疗燎寥辽潦了撂镣廖料列裂烈劣猎琳林磷霖临邻鳞淋凛赁吝拎玲菱零龄铃伶羚凌灵陵岭领另令溜琉榴硫馏留刘瘤流柳六龙聋咙笼窿"], ["c240", "翤翧翨翪翫翬翭翯翲翴", 6, "翽翾翿耂耇耈耉耊耎耏耑耓耚耛耝耞耟耡耣耤耫", 5, "耲耴耹耺耼耾聀聁聄聅聇聈聉聎聏聐聑聓聕聖聗"], ["c280", "聙聛", 13, "聫", 5, "聲", 11, "隆垄拢陇楼娄搂篓漏陋芦卢颅庐炉掳卤虏鲁麓碌露路赂鹿潞禄录陆戮驴吕铝侣旅履屡缕虑氯律率滤绿峦挛孪滦卵乱掠略抡轮伦仑沦纶论萝螺罗逻锣箩骡裸落洛骆络妈麻玛码蚂马骂嘛吗埋买麦卖迈脉瞒馒蛮满蔓曼慢漫"], ["c340", "聾肁肂肅肈肊肍", 5, "肔肕肗肙肞肣肦肧肨肬肰肳肵肶肸肹肻胅胇", 4, "胏", 6, "胘胟胠胢胣胦胮胵胷胹胻胾胿脀脁脃脄脅脇脈脋"], ["c380", "脌脕脗脙脛脜脝脟", 12, "脭脮脰脳脴脵脷脹", 4, "脿谩芒茫盲氓忙莽猫茅锚毛矛铆卯茂冒帽貌贸么玫枚梅酶霉煤没眉媒镁每美昧寐妹媚门闷们萌蒙檬盟锰猛梦孟眯醚靡糜迷谜弥米秘觅泌蜜密幂棉眠绵冕免勉娩缅面苗描瞄藐秒渺庙妙蔑灭民抿皿敏悯闽明螟鸣铭名命谬摸"], ["c440", "腀", 5, "腇腉腍腎腏腒腖腗腘腛", 4, "腡腢腣腤腦腨腪腫腬腯腲腳腵腶腷腸膁膃", 4, "膉膋膌膍膎膐膒", 5, "膙膚膞", 4, "膤膥"], ["c480", "膧膩膫", 7, "膴", 5, "膼膽膾膿臄臅臇臈臉臋臍", 6, "摹蘑模膜磨摩魔抹末莫墨默沫漠寞陌谋牟某拇牡亩姆母墓暮幕募慕木目睦牧穆拿哪呐钠那娜纳氖乃奶耐奈南男难囊挠脑恼闹淖呢馁内嫩能妮霓倪泥尼拟你匿腻逆溺蔫拈年碾撵捻念娘酿鸟尿捏聂孽啮镊镍涅您柠狞凝宁"], ["c540", "臔", 14, "臤臥臦臨臩臫臮", 4, "臵", 5, "臽臿舃與", 4, "舎舏舑舓舕", 5, "舝舠舤舥舦舧舩舮舲舺舼舽舿"], ["c580", "艀艁艂艃艅艆艈艊艌艍艎艐", 7, "艙艛艜艝艞艠", 7, "艩拧泞牛扭钮纽脓浓农弄奴努怒女暖虐疟挪懦糯诺哦欧鸥殴藕呕偶沤啪趴爬帕怕琶拍排牌徘湃派攀潘盘磐盼畔判叛乓庞旁耪胖抛咆刨炮袍跑泡呸胚培裴赔陪配佩沛喷盆砰抨烹澎彭蓬棚硼篷膨朋鹏捧碰坯砒霹批披劈琵毗"], ["c640", "艪艫艬艭艱艵艶艷艸艻艼芀芁芃芅芆芇芉芌芐芓芔芕芖芚芛芞芠芢芣芧芲芵芶芺芻芼芿苀苂苃苅苆苉苐苖苙苚苝苢苧苨苩苪苬苭苮苰苲苳苵苶苸"], ["c680", "苺苼", 4, "茊茋茍茐茒茓茖茘茙茝", 9, "茩茪茮茰茲茷茻茽啤脾疲皮匹痞僻屁譬篇偏片骗飘漂瓢票撇瞥拼频贫品聘乒坪苹萍平凭瓶评屏坡泼颇婆破魄迫粕剖扑铺仆莆葡菩蒲埔朴圃普浦谱曝瀑期欺栖戚妻七凄漆柒沏其棋奇歧畦崎脐齐旗祈祁骑起岂乞企启契砌器气迄弃汽泣讫掐"], ["c740", "茾茿荁荂荄荅荈荊", 4, "荓荕", 4, "荝荢荰", 6, "荹荺荾", 6, "莇莈莊莋莌莍莏莐莑莔莕莖莗莙莚莝莟莡", 6, "莬莭莮"], ["c780", "莯莵莻莾莿菂菃菄菆菈菉菋菍菎菐菑菒菓菕菗菙菚菛菞菢菣菤菦菧菨菫菬菭恰洽牵扦钎铅千迁签仟谦乾黔钱钳前潜遣浅谴堑嵌欠歉枪呛腔羌墙蔷强抢橇锹敲悄桥瞧乔侨巧鞘撬翘峭俏窍切茄且怯窃钦侵亲秦琴勤芹擒禽寝沁青轻氢倾卿清擎晴氰情顷请庆琼穷秋丘邱球求囚酋泅趋区蛆曲躯屈驱渠"], ["c840", "菮華菳", 4, "菺菻菼菾菿萀萂萅萇萈萉萊萐萒", 5, "萙萚萛萞", 5, "萩", 7, "萲", 5, "萹萺萻萾", 7, "葇葈葉"], ["c880", "葊", 6, "葒", 4, "葘葝葞葟葠葢葤", 4, "葪葮葯葰葲葴葷葹葻葼取娶龋趣去圈颧权醛泉全痊拳犬券劝缺炔瘸却鹊榷确雀裙群然燃冉染瓤壤攘嚷让饶扰绕惹热壬仁人忍韧任认刃妊纫扔仍日戎茸蓉荣融熔溶容绒冗揉柔肉茹蠕儒孺如辱乳汝入褥软阮蕊瑞锐闰润若弱撒洒萨腮鳃塞赛三叁"], ["c940", "葽", 4, "蒃蒄蒅蒆蒊蒍蒏", 7, "蒘蒚蒛蒝蒞蒟蒠蒢", 12, "蒰蒱蒳蒵蒶蒷蒻蒼蒾蓀蓂蓃蓅蓆蓇蓈蓋蓌蓎蓏蓒蓔蓕蓗"], ["c980", "蓘", 4, "蓞蓡蓢蓤蓧", 4, "蓭蓮蓯蓱", 10, "蓽蓾蔀蔁蔂伞散桑嗓丧搔骚扫嫂瑟色涩森僧莎砂杀刹沙纱傻啥煞筛晒珊苫杉山删煽衫闪陕擅赡膳善汕扇缮墒伤商赏晌上尚裳梢捎稍烧芍勺韶少哨邵绍奢赊蛇舌舍赦摄射慑涉社设砷申呻伸身深娠绅神沈审婶甚肾慎渗声生甥牲升绳"], ["ca40", "蔃", 8, "蔍蔎蔏蔐蔒蔔蔕蔖蔘蔙蔛蔜蔝蔞蔠蔢", 8, "蔭", 9, "蔾", 4, "蕄蕅蕆蕇蕋", 10], ["ca80", "蕗蕘蕚蕛蕜蕝蕟", 4, "蕥蕦蕧蕩", 8, "蕳蕵蕶蕷蕸蕼蕽蕿薀薁省盛剩胜圣师失狮施湿诗尸虱十石拾时什食蚀实识史矢使屎驶始式示士世柿事拭誓逝势是嗜噬适仕侍释饰氏市恃室视试收手首守寿授售受瘦兽蔬枢梳殊抒输叔舒淑疏书赎孰熟薯暑曙署蜀黍鼠属术述树束戍竖墅庶数漱"], ["cb40", "薂薃薆薈", 6, "薐", 10, "薝", 6, "薥薦薧薩薫薬薭薱", 5, "薸薺", 6, "藂", 6, "藊", 4, "藑藒"], ["cb80", "藔藖", 5, "藝", 6, "藥藦藧藨藪", 14, "恕刷耍摔衰甩帅栓拴霜双爽谁水睡税吮瞬顺舜说硕朔烁斯撕嘶思私司丝死肆寺嗣四伺似饲巳松耸怂颂送宋讼诵搜艘擞嗽苏酥俗素速粟僳塑溯宿诉肃酸蒜算虽隋随绥髓碎岁穗遂隧祟孙损笋蓑梭唆缩琐索锁所塌他它她塔"], ["cc40", "藹藺藼藽藾蘀", 4, "蘆", 10, "蘒蘓蘔蘕蘗", 15, "蘨蘪", 13, "蘹蘺蘻蘽蘾蘿虀"], ["cc80", "虁", 11, "虒虓處", 4, "虛虜虝號虠虡虣", 7, "獭挞蹋踏胎苔抬台泰酞太态汰坍摊贪瘫滩坛檀痰潭谭谈坦毯袒碳探叹炭汤塘搪堂棠膛唐糖倘躺淌趟烫掏涛滔绦萄桃逃淘陶讨套特藤腾疼誊梯剔踢锑提题蹄啼体替嚏惕涕剃屉天添填田甜恬舔腆挑条迢眺跳贴铁帖厅听烃"], ["cd40", "虭虯虰虲", 6, "蚃", 6, "蚎", 4, "蚔蚖", 5, "蚞", 4, "蚥蚦蚫蚭蚮蚲蚳蚷蚸蚹蚻", 4, "蛁蛂蛃蛅蛈蛌蛍蛒蛓蛕蛖蛗蛚蛜"], ["cd80", "蛝蛠蛡蛢蛣蛥蛦蛧蛨蛪蛫蛬蛯蛵蛶蛷蛺蛻蛼蛽蛿蜁蜄蜅蜆蜋蜌蜎蜏蜐蜑蜔蜖汀廷停亭庭挺艇通桐酮瞳同铜彤童桶捅筒统痛偷投头透凸秃突图徒途涂屠土吐兔湍团推颓腿蜕褪退吞屯臀拖托脱鸵陀驮驼椭妥拓唾挖哇蛙洼娃瓦袜歪外豌弯湾玩顽丸烷完碗挽晚皖惋宛婉万腕汪王亡枉网往旺望忘妄威"], ["ce40", "蜙蜛蜝蜟蜠蜤蜦蜧蜨蜪蜫蜬蜭蜯蜰蜲蜳蜵蜶蜸蜹蜺蜼蜽蝀", 6, "蝊蝋蝍蝏蝐蝑蝒蝔蝕蝖蝘蝚", 5, "蝡蝢蝦", 7, "蝯蝱蝲蝳蝵"], ["ce80", "蝷蝸蝹蝺蝿螀螁螄螆螇螉螊螌螎", 4, "螔螕螖螘", 6, "螠", 4, "巍微危韦违桅围唯惟为潍维苇萎委伟伪尾纬未蔚味畏胃喂魏位渭谓尉慰卫瘟温蚊文闻纹吻稳紊问嗡翁瓮挝蜗涡窝我斡卧握沃巫呜钨乌污诬屋无芜梧吾吴毋武五捂午舞伍侮坞戊雾晤物勿务悟误昔熙析西硒矽晰嘻吸锡牺"], ["cf40", "螥螦螧螩螪螮螰螱螲螴螶螷螸螹螻螼螾螿蟁", 4, "蟇蟈蟉蟌", 4, "蟔", 6, "蟜蟝蟞蟟蟡蟢蟣蟤蟦蟧蟨蟩蟫蟬蟭蟯", 9], ["cf80", "蟺蟻蟼蟽蟿蠀蠁蠂蠄", 5, "蠋", 7, "蠔蠗蠘蠙蠚蠜", 4, "蠣稀息希悉膝夕惜熄烯溪汐犀檄袭席习媳喜铣洗系隙戏细瞎虾匣霞辖暇峡侠狭下厦夏吓掀锨先仙鲜纤咸贤衔舷闲涎弦嫌显险现献县腺馅羡宪陷限线相厢镶香箱襄湘乡翔祥详想响享项巷橡像向象萧硝霄削哮嚣销消宵淆晓"], ["d040", "蠤", 13, "蠳", 5, "蠺蠻蠽蠾蠿衁衂衃衆", 5, "衎", 5, "衕衖衘衚", 6, "衦衧衪衭衯衱衳衴衵衶衸衹衺"], ["d080", "衻衼袀袃袆袇袉袊袌袎袏袐袑袓袔袕袗", 4, "袝", 4, "袣袥", 5, "小孝校肖啸笑效楔些歇蝎鞋协挟携邪斜胁谐写械卸蟹懈泄泻谢屑薪芯锌欣辛新忻心信衅星腥猩惺兴刑型形邢行醒幸杏性姓兄凶胸匈汹雄熊休修羞朽嗅锈秀袖绣墟戌需虚嘘须徐许蓄酗叙旭序畜恤絮婿绪续轩喧宣悬旋玄"], ["d140", "袬袮袯袰袲", 4, "袸袹袺袻袽袾袿裀裃裄裇裈裊裋裌裍裏裐裑裓裖裗裚", 4, "裠裡裦裧裩", 6, "裲裵裶裷裺裻製裿褀褁褃", 5], ["d180", "褉褋", 4, "褑褔", 4, "褜", 4, "褢褣褤褦褧褨褩褬褭褮褯褱褲褳褵褷选癣眩绚靴薛学穴雪血勋熏循旬询寻驯巡殉汛训讯逊迅压押鸦鸭呀丫芽牙蚜崖衙涯雅哑亚讶焉咽阉烟淹盐严研蜒岩延言颜阎炎沿奄掩眼衍演艳堰燕厌砚雁唁彦焰宴谚验殃央鸯秧杨扬佯疡羊洋阳氧仰痒养样漾邀腰妖瑶"], ["d240", "褸", 8, "襂襃襅", 24, "襠", 5, "襧", 19, "襼"], ["d280", "襽襾覀覂覄覅覇", 26, "摇尧遥窑谣姚咬舀药要耀椰噎耶爷野冶也页掖业叶曳腋夜液一壹医揖铱依伊衣颐夷遗移仪胰疑沂宜姨彝椅蚁倚已乙矣以艺抑易邑屹亿役臆逸肄疫亦裔意毅忆义益溢诣议谊译异翼翌绎茵荫因殷音阴姻吟银淫寅饮尹引隐"], ["d340", "覢", 30, "觃觍觓觔觕觗觘觙觛觝觟觠觡觢觤觧觨觩觪觬觭觮觰觱觲觴", 6], ["d380", "觻", 4, "訁", 5, "計", 21, "印英樱婴鹰应缨莹萤营荧蝇迎赢盈影颖硬映哟拥佣臃痈庸雍踊蛹咏泳涌永恿勇用幽优悠忧尤由邮铀犹油游酉有友右佑釉诱又幼迂淤于盂榆虞愚舆余俞逾鱼愉渝渔隅予娱雨与屿禹宇语羽玉域芋郁吁遇喻峪御愈欲狱育誉"], ["d440", "訞", 31, "訿", 8, "詉", 21], ["d480", "詟", 25, "詺", 6, "浴寓裕预豫驭鸳渊冤元垣袁原援辕园员圆猿源缘远苑愿怨院曰约越跃钥岳粤月悦阅耘云郧匀陨允运蕴酝晕韵孕匝砸杂栽哉灾宰载再在咱攒暂赞赃脏葬遭糟凿藻枣早澡蚤躁噪造皂灶燥责择则泽贼怎增憎曾赠扎喳渣札轧"], ["d540", "誁", 7, "誋", 7, "誔", 46], ["d580", "諃", 32, "铡闸眨栅榨咋乍炸诈摘斋宅窄债寨瞻毡詹粘沾盏斩辗崭展蘸栈占战站湛绽樟章彰漳张掌涨杖丈帐账仗胀瘴障招昭找沼赵照罩兆肇召遮折哲蛰辙者锗蔗这浙珍斟真甄砧臻贞针侦枕疹诊震振镇阵蒸挣睁征狰争怔整拯正政"], ["d640", "諤", 34, "謈", 27], ["d680", "謤謥謧", 30, "帧症郑证芝枝支吱蜘知肢脂汁之织职直植殖执值侄址指止趾只旨纸志挚掷至致置帜峙制智秩稚质炙痔滞治窒中盅忠钟衷终种肿重仲众舟周州洲诌粥轴肘帚咒皱宙昼骤珠株蛛朱猪诸诛逐竹烛煮拄瞩嘱主著柱助蛀贮铸筑"], ["d740", "譆", 31, "譧", 4, "譭", 25], ["d780", "讇", 24, "讬讱讻诇诐诪谉谞住注祝驻抓爪拽专砖转撰赚篆桩庄装妆撞壮状椎锥追赘坠缀谆准捉拙卓桌琢茁酌啄着灼浊兹咨资姿滋淄孜紫仔籽滓子自渍字鬃棕踪宗综总纵邹走奏揍租足卒族祖诅阻组钻纂嘴醉最罪尊遵昨左佐柞做作坐座"], ["d840", "谸", 8, "豂豃豄豅豈豊豋豍", 7, "豖豗豘豙豛", 5, "豣", 6, "豬", 6, "豴豵豶豷豻", 6, "貃貄貆貇"], ["d880", "貈貋貍", 6, "貕貖貗貙", 20, "亍丌兀丐廿卅丕亘丞鬲孬噩丨禺丿匕乇夭爻卮氐囟胤馗毓睾鼗丶亟鼐乜乩亓芈孛啬嘏仄厍厝厣厥厮靥赝匚叵匦匮匾赜卦卣刂刈刎刭刳刿剀剌剞剡剜蒯剽劂劁劐劓冂罔亻仃仉仂仨仡仫仞伛仳伢佤仵伥伧伉伫佞佧攸佚佝"], ["d940", "貮", 62], ["d980", "賭", 32, "佟佗伲伽佶佴侑侉侃侏佾佻侪佼侬侔俦俨俪俅俚俣俜俑俟俸倩偌俳倬倏倮倭俾倜倌倥倨偾偃偕偈偎偬偻傥傧傩傺僖儆僭僬僦僮儇儋仝氽佘佥俎龠汆籴兮巽黉馘冁夔勹匍訇匐凫夙兕亠兖亳衮袤亵脔裒禀嬴蠃羸冫冱冽冼"], ["da40", "贎", 14, "贠赑赒赗赟赥赨赩赪赬赮赯赱赲赸", 8, "趂趃趆趇趈趉趌", 4, "趒趓趕", 9, "趠趡"], ["da80", "趢趤", 12, "趲趶趷趹趻趽跀跁跂跅跇跈跉跊跍跐跒跓跔凇冖冢冥讠讦讧讪讴讵讷诂诃诋诏诎诒诓诔诖诘诙诜诟诠诤诨诩诮诰诳诶诹诼诿谀谂谄谇谌谏谑谒谔谕谖谙谛谘谝谟谠谡谥谧谪谫谮谯谲谳谵谶卩卺阝阢阡阱阪阽阼陂陉陔陟陧陬陲陴隈隍隗隰邗邛邝邙邬邡邴邳邶邺"], ["db40", "跕跘跙跜跠跡跢跥跦跧跩跭跮跰跱跲跴跶跼跾", 6, "踆踇踈踋踍踎踐踑踒踓踕", 7, "踠踡踤", 4, "踫踭踰踲踳踴踶踷踸踻踼踾"], ["db80", "踿蹃蹅蹆蹌", 4, "蹓", 5, "蹚", 11, "蹧蹨蹪蹫蹮蹱邸邰郏郅邾郐郄郇郓郦郢郜郗郛郫郯郾鄄鄢鄞鄣鄱鄯鄹酃酆刍奂劢劬劭劾哿勐勖勰叟燮矍廴凵凼鬯厶弁畚巯坌垩垡塾墼壅壑圩圬圪圳圹圮圯坜圻坂坩垅坫垆坼坻坨坭坶坳垭垤垌垲埏垧垴垓垠埕埘埚埙埒垸埴埯埸埤埝"], ["dc40", "蹳蹵蹷", 4, "蹽蹾躀躂躃躄躆躈", 6, "躑躒躓躕", 6, "躝躟", 11, "躭躮躰躱躳", 6, "躻", 7], ["dc80", "軃", 10, "軏", 21, "堋堍埽埭堀堞堙塄堠塥塬墁墉墚墀馨鼙懿艹艽艿芏芊芨芄芎芑芗芙芫芸芾芰苈苊苣芘芷芮苋苌苁芩芴芡芪芟苄苎芤苡茉苷苤茏茇苜苴苒苘茌苻苓茑茚茆茔茕苠苕茜荑荛荜茈莒茼茴茱莛荞茯荏荇荃荟荀茗荠茭茺茳荦荥"], ["dd40", "軥", 62], ["dd80", "輤", 32, "荨茛荩荬荪荭荮莰荸莳莴莠莪莓莜莅荼莶莩荽莸荻莘莞莨莺莼菁萁菥菘堇萘萋菝菽菖萜萸萑萆菔菟萏萃菸菹菪菅菀萦菰菡葜葑葚葙葳蒇蒈葺蒉葸萼葆葩葶蒌蒎萱葭蓁蓍蓐蓦蒽蓓蓊蒿蒺蓠蒡蒹蒴蒗蓥蓣蔌甍蔸蓰蔹蔟蔺"], ["de40", "轅", 32, "轪辀辌辒辝辠辡辢辤辥辦辧辪辬辭辮辯農辳辴辵辷辸辺辻込辿迀迃迆"], ["de80", "迉", 4, "迏迒迖迗迚迠迡迣迧迬迯迱迲迴迵迶迺迻迼迾迿逇逈逌逎逓逕逘蕖蔻蓿蓼蕙蕈蕨蕤蕞蕺瞢蕃蕲蕻薤薨薇薏蕹薮薜薅薹薷薰藓藁藜藿蘧蘅蘩蘖蘼廾弈夼奁耷奕奚奘匏尢尥尬尴扌扪抟抻拊拚拗拮挢拶挹捋捃掭揶捱捺掎掴捭掬掊捩掮掼揲揸揠揿揄揞揎摒揆掾摅摁搋搛搠搌搦搡摞撄摭撖"], ["df40", "這逜連逤逥逧", 5, "逰", 4, "逷逹逺逽逿遀遃遅遆遈", 4, "過達違遖遙遚遜", 5, "遤遦遧適遪遫遬遯", 4, "遶", 6, "遾邁"], ["df80", "還邅邆邇邉邊邌", 4, "邒邔邖邘邚邜邞邟邠邤邥邧邨邩邫邭邲邷邼邽邿郀摺撷撸撙撺擀擐擗擤擢攉攥攮弋忒甙弑卟叱叽叩叨叻吒吖吆呋呒呓呔呖呃吡呗呙吣吲咂咔呷呱呤咚咛咄呶呦咝哐咭哂咴哒咧咦哓哔呲咣哕咻咿哌哙哚哜咩咪咤哝哏哞唛哧唠哽唔哳唢唣唏唑唧唪啧喏喵啉啭啁啕唿啐唼"], ["e040", "郂郃郆郈郉郋郌郍郒郔郕郖郘郙郚郞郟郠郣郤郥郩郪郬郮郰郱郲郳郵郶郷郹郺郻郼郿鄀鄁鄃鄅", 19, "鄚鄛鄜"], ["e080", "鄝鄟鄠鄡鄤", 10, "鄰鄲", 6, "鄺", 8, "酄唷啖啵啶啷唳唰啜喋嗒喃喱喹喈喁喟啾嗖喑啻嗟喽喾喔喙嗪嗷嗉嘟嗑嗫嗬嗔嗦嗝嗄嗯嗥嗲嗳嗌嗍嗨嗵嗤辔嘞嘈嘌嘁嘤嘣嗾嘀嘧嘭噘嘹噗嘬噍噢噙噜噌噔嚆噤噱噫噻噼嚅嚓嚯囔囗囝囡囵囫囹囿圄圊圉圜帏帙帔帑帱帻帼"], ["e140", "酅酇酈酑酓酔酕酖酘酙酛酜酟酠酦酧酨酫酭酳酺酻酼醀", 4, "醆醈醊醎醏醓", 6, "醜", 5, "醤", 5, "醫醬醰醱醲醳醶醷醸醹醻"], ["e180", "醼", 10, "釈釋釐釒", 9, "針", 8, "帷幄幔幛幞幡岌屺岍岐岖岈岘岙岑岚岜岵岢岽岬岫岱岣峁岷峄峒峤峋峥崂崃崧崦崮崤崞崆崛嵘崾崴崽嵬嵛嵯嵝嵫嵋嵊嵩嵴嶂嶙嶝豳嶷巅彳彷徂徇徉後徕徙徜徨徭徵徼衢彡犭犰犴犷犸狃狁狎狍狒狨狯狩狲狴狷猁狳猃狺"], ["e240", "釦", 62], ["e280", "鈥", 32, "狻猗猓猡猊猞猝猕猢猹猥猬猸猱獐獍獗獠獬獯獾舛夥飧夤夂饣饧", 5, "饴饷饽馀馄馇馊馍馐馑馓馔馕庀庑庋庖庥庠庹庵庾庳赓廒廑廛廨廪膺忄忉忖忏怃忮怄忡忤忾怅怆忪忭忸怙怵怦怛怏怍怩怫怊怿怡恸恹恻恺恂"], ["e340", "鉆", 45, "鉵", 16], ["e380", "銆", 7, "銏", 24, "恪恽悖悚悭悝悃悒悌悛惬悻悱惝惘惆惚悴愠愦愕愣惴愀愎愫慊慵憬憔憧憷懔懵忝隳闩闫闱闳闵闶闼闾阃阄阆阈阊阋阌阍阏阒阕阖阗阙阚丬爿戕氵汔汜汊沣沅沐沔沌汨汩汴汶沆沩泐泔沭泷泸泱泗沲泠泖泺泫泮沱泓泯泾"], ["e440", "銨", 5, "銯", 24, "鋉", 31], ["e480", "鋩", 32, "洹洧洌浃浈洇洄洙洎洫浍洮洵洚浏浒浔洳涑浯涞涠浞涓涔浜浠浼浣渚淇淅淞渎涿淠渑淦淝淙渖涫渌涮渫湮湎湫溲湟溆湓湔渲渥湄滟溱溘滠漭滢溥溧溽溻溷滗溴滏溏滂溟潢潆潇漤漕滹漯漶潋潴漪漉漩澉澍澌潸潲潼潺濑"], ["e540", "錊", 51, "錿", 10], ["e580", "鍊", 31, "鍫濉澧澹澶濂濡濮濞濠濯瀚瀣瀛瀹瀵灏灞宀宄宕宓宥宸甯骞搴寤寮褰寰蹇謇辶迓迕迥迮迤迩迦迳迨逅逄逋逦逑逍逖逡逵逶逭逯遄遑遒遐遨遘遢遛暹遴遽邂邈邃邋彐彗彖彘尻咫屐屙孱屣屦羼弪弩弭艴弼鬻屮妁妃妍妩妪妣"], ["e640", "鍬", 34, "鎐", 27], ["e680", "鎬", 29, "鏋鏌鏍妗姊妫妞妤姒妲妯姗妾娅娆姝娈姣姘姹娌娉娲娴娑娣娓婀婧婊婕娼婢婵胬媪媛婷婺媾嫫媲嫒嫔媸嫠嫣嫱嫖嫦嫘嫜嬉嬗嬖嬲嬷孀尕尜孚孥孳孑孓孢驵驷驸驺驿驽骀骁骅骈骊骐骒骓骖骘骛骜骝骟骠骢骣骥骧纟纡纣纥纨纩"], ["e740", "鏎", 7, "鏗", 54], ["e780", "鐎", 32, "纭纰纾绀绁绂绉绋绌绐绔绗绛绠绡绨绫绮绯绱绲缍绶绺绻绾缁缂缃缇缈缋缌缏缑缒缗缙缜缛缟缡", 6, "缪缫缬缭缯", 4, "缵幺畿巛甾邕玎玑玮玢玟珏珂珑玷玳珀珉珈珥珙顼琊珩珧珞玺珲琏琪瑛琦琥琨琰琮琬"], ["e840", "鐯", 14, "鐿", 43, "鑬鑭鑮鑯"], ["e880", "鑰", 20, "钑钖钘铇铏铓铔铚铦铻锜锠琛琚瑁瑜瑗瑕瑙瑷瑭瑾璜璎璀璁璇璋璞璨璩璐璧瓒璺韪韫韬杌杓杞杈杩枥枇杪杳枘枧杵枨枞枭枋杷杼柰栉柘栊柩枰栌柙枵柚枳柝栀柃枸柢栎柁柽栲栳桠桡桎桢桄桤梃栝桕桦桁桧桀栾桊桉栩梵梏桴桷梓桫棂楮棼椟椠棹"], ["e940", "锧锳锽镃镈镋镕镚镠镮镴镵長", 7, "門", 42], ["e980", "閫", 32, "椤棰椋椁楗棣椐楱椹楠楂楝榄楫榀榘楸椴槌榇榈槎榉楦楣楹榛榧榻榫榭槔榱槁槊槟榕槠榍槿樯槭樗樘橥槲橄樾檠橐橛樵檎橹樽樨橘橼檑檐檩檗檫猷獒殁殂殇殄殒殓殍殚殛殡殪轫轭轱轲轳轵轶轸轷轹轺轼轾辁辂辄辇辋"], ["ea40", "闌", 27, "闬闿阇阓阘阛阞阠阣", 6, "阫阬阭阯阰阷阸阹阺阾陁陃陊陎陏陑陒陓陖陗"], ["ea80", "陘陙陚陜陝陞陠陣陥陦陫陭", 4, "陳陸", 12, "隇隉隊辍辎辏辘辚軎戋戗戛戟戢戡戥戤戬臧瓯瓴瓿甏甑甓攴旮旯旰昊昙杲昃昕昀炅曷昝昴昱昶昵耆晟晔晁晏晖晡晗晷暄暌暧暝暾曛曜曦曩贲贳贶贻贽赀赅赆赈赉赇赍赕赙觇觊觋觌觎觏觐觑牮犟牝牦牯牾牿犄犋犍犏犒挈挲掰"], ["eb40", "隌階隑隒隓隕隖隚際隝", 9, "隨", 7, "隱隲隴隵隷隸隺隻隿雂雃雈雊雋雐雑雓雔雖", 9, "雡", 6, "雫"], ["eb80", "雬雭雮雰雱雲雴雵雸雺電雼雽雿霂霃霅霊霋霌霐霑霒霔霕霗", 4, "霝霟霠搿擘耄毪毳毽毵毹氅氇氆氍氕氘氙氚氡氩氤氪氲攵敕敫牍牒牖爰虢刖肟肜肓肼朊肽肱肫肭肴肷胧胨胩胪胛胂胄胙胍胗朐胝胫胱胴胭脍脎胲胼朕脒豚脶脞脬脘脲腈腌腓腴腙腚腱腠腩腼腽腭腧塍媵膈膂膑滕膣膪臌朦臊膻"], ["ec40", "霡", 8, "霫霬霮霯霱霳", 4, "霺霻霼霽霿", 18, "靔靕靗靘靚靜靝靟靣靤靦靧靨靪", 7], ["ec80", "靲靵靷", 4, "靽", 7, "鞆", 4, "鞌鞎鞏鞐鞓鞕鞖鞗鞙", 4, "臁膦欤欷欹歃歆歙飑飒飓飕飙飚殳彀毂觳斐齑斓於旆旄旃旌旎旒旖炀炜炖炝炻烀炷炫炱烨烊焐焓焖焯焱煳煜煨煅煲煊煸煺熘熳熵熨熠燠燔燧燹爝爨灬焘煦熹戾戽扃扈扉礻祀祆祉祛祜祓祚祢祗祠祯祧祺禅禊禚禧禳忑忐"], ["ed40", "鞞鞟鞡鞢鞤", 6, "鞬鞮鞰鞱鞳鞵", 46], ["ed80", "韤韥韨韮", 4, "韴韷", 23, "怼恝恚恧恁恙恣悫愆愍慝憩憝懋懑戆肀聿沓泶淼矶矸砀砉砗砘砑斫砭砜砝砹砺砻砟砼砥砬砣砩硎硭硖硗砦硐硇硌硪碛碓碚碇碜碡碣碲碹碥磔磙磉磬磲礅磴礓礤礞礴龛黹黻黼盱眄眍盹眇眈眚眢眙眭眦眵眸睐睑睇睃睚睨"], ["ee40", "頏", 62], ["ee80", "顎", 32, "睢睥睿瞍睽瞀瞌瞑瞟瞠瞰瞵瞽町畀畎畋畈畛畲畹疃罘罡罟詈罨罴罱罹羁罾盍盥蠲钅钆钇钋钊钌钍钏钐钔钗钕钚钛钜钣钤钫钪钭钬钯钰钲钴钶", 4, "钼钽钿铄铈", 6, "铐铑铒铕铖铗铙铘铛铞铟铠铢铤铥铧铨铪"], ["ef40", "顯", 5, "颋颎颒颕颙颣風", 37, "飏飐飔飖飗飛飜飝飠", 4], ["ef80", "飥飦飩", 30, "铩铫铮铯铳铴铵铷铹铼铽铿锃锂锆锇锉锊锍锎锏锒", 4, "锘锛锝锞锟锢锪锫锩锬锱锲锴锶锷锸锼锾锿镂锵镄镅镆镉镌镎镏镒镓镔镖镗镘镙镛镞镟镝镡镢镤", 8, "镯镱镲镳锺矧矬雉秕秭秣秫稆嵇稃稂稞稔"], ["f040", "餈", 4, "餎餏餑", 28, "餯", 26], ["f080", "饊", 9, "饖", 12, "饤饦饳饸饹饻饾馂馃馉稹稷穑黏馥穰皈皎皓皙皤瓞瓠甬鸠鸢鸨", 4, "鸲鸱鸶鸸鸷鸹鸺鸾鹁鹂鹄鹆鹇鹈鹉鹋鹌鹎鹑鹕鹗鹚鹛鹜鹞鹣鹦", 6, "鹱鹭鹳疒疔疖疠疝疬疣疳疴疸痄疱疰痃痂痖痍痣痨痦痤痫痧瘃痱痼痿瘐瘀瘅瘌瘗瘊瘥瘘瘕瘙"], ["f140", "馌馎馚", 10, "馦馧馩", 47], ["f180", "駙", 32, "瘛瘼瘢瘠癀瘭瘰瘿瘵癃瘾瘳癍癞癔癜癖癫癯翊竦穸穹窀窆窈窕窦窠窬窨窭窳衤衩衲衽衿袂袢裆袷袼裉裢裎裣裥裱褚裼裨裾裰褡褙褓褛褊褴褫褶襁襦襻疋胥皲皴矜耒耔耖耜耠耢耥耦耧耩耨耱耋耵聃聆聍聒聩聱覃顸颀颃"], ["f240", "駺", 62], ["f280", "騹", 32, "颉颌颍颏颔颚颛颞颟颡颢颥颦虍虔虬虮虿虺虼虻蚨蚍蚋蚬蚝蚧蚣蚪蚓蚩蚶蛄蚵蛎蚰蚺蚱蚯蛉蛏蚴蛩蛱蛲蛭蛳蛐蜓蛞蛴蛟蛘蛑蜃蜇蛸蜈蜊蜍蜉蜣蜻蜞蜥蜮蜚蜾蝈蜴蜱蜩蜷蜿螂蜢蝽蝾蝻蝠蝰蝌蝮螋蝓蝣蝼蝤蝙蝥螓螯螨蟒"], ["f340", "驚", 17, "驲骃骉骍骎骔骕骙骦骩", 6, "骲骳骴骵骹骻骽骾骿髃髄髆", 4, "髍髎髏髐髒體髕髖髗髙髚髛髜"], ["f380", "髝髞髠髢髣髤髥髧髨髩髪髬髮髰", 8, "髺髼", 6, "鬄鬅鬆蟆螈螅螭螗螃螫蟥螬螵螳蟋蟓螽蟑蟀蟊蟛蟪蟠蟮蠖蠓蟾蠊蠛蠡蠹蠼缶罂罄罅舐竺竽笈笃笄笕笊笫笏筇笸笪笙笮笱笠笥笤笳笾笞筘筚筅筵筌筝筠筮筻筢筲筱箐箦箧箸箬箝箨箅箪箜箢箫箴篑篁篌篝篚篥篦篪簌篾篼簏簖簋"], ["f440", "鬇鬉", 5, "鬐鬑鬒鬔", 10, "鬠鬡鬢鬤", 10, "鬰鬱鬳", 7, "鬽鬾鬿魀魆魊魋魌魎魐魒魓魕", 5], ["f480", "魛", 32, "簟簪簦簸籁籀臾舁舂舄臬衄舡舢舣舭舯舨舫舸舻舳舴舾艄艉艋艏艚艟艨衾袅袈裘裟襞羝羟羧羯羰羲籼敉粑粝粜粞粢粲粼粽糁糇糌糍糈糅糗糨艮暨羿翎翕翥翡翦翩翮翳糸絷綦綮繇纛麸麴赳趄趔趑趱赧赭豇豉酊酐酎酏酤"], ["f540", "魼", 62], ["f580", "鮻", 32, "酢酡酰酩酯酽酾酲酴酹醌醅醐醍醑醢醣醪醭醮醯醵醴醺豕鹾趸跫踅蹙蹩趵趿趼趺跄跖跗跚跞跎跏跛跆跬跷跸跣跹跻跤踉跽踔踝踟踬踮踣踯踺蹀踹踵踽踱蹉蹁蹂蹑蹒蹊蹰蹶蹼蹯蹴躅躏躔躐躜躞豸貂貊貅貘貔斛觖觞觚觜"], ["f640", "鯜", 62], ["f680", "鰛", 32, "觥觫觯訾謦靓雩雳雯霆霁霈霏霎霪霭霰霾龀龃龅", 5, "龌黾鼋鼍隹隼隽雎雒瞿雠銎銮鋈錾鍪鏊鎏鐾鑫鱿鲂鲅鲆鲇鲈稣鲋鲎鲐鲑鲒鲔鲕鲚鲛鲞", 5, "鲥", 4, "鲫鲭鲮鲰", 7, "鲺鲻鲼鲽鳄鳅鳆鳇鳊鳋"], ["f740", "鰼", 62], ["f780", "鱻鱽鱾鲀鲃鲄鲉鲊鲌鲏鲓鲖鲗鲘鲙鲝鲪鲬鲯鲹鲾", 4, "鳈鳉鳑鳒鳚鳛鳠鳡鳌", 4, "鳓鳔鳕鳗鳘鳙鳜鳝鳟鳢靼鞅鞑鞒鞔鞯鞫鞣鞲鞴骱骰骷鹘骶骺骼髁髀髅髂髋髌髑魅魃魇魉魈魍魑飨餍餮饕饔髟髡髦髯髫髻髭髹鬈鬏鬓鬟鬣麽麾縻麂麇麈麋麒鏖麝麟黛黜黝黠黟黢黩黧黥黪黯鼢鼬鼯鼹鼷鼽鼾齄"], ["f840", "鳣", 62], ["f880", "鴢", 32], ["f940", "鵃", 62], ["f980", "鶂", 32], ["fa40", "鶣", 62], ["fa80", "鷢", 32], ["fb40", "鸃", 27, "鸤鸧鸮鸰鸴鸻鸼鹀鹍鹐鹒鹓鹔鹖鹙鹝鹟鹠鹡鹢鹥鹮鹯鹲鹴", 9, "麀"], ["fb80", "麁麃麄麅麆麉麊麌", 5, "麔", 8, "麞麠", 5, "麧麨麩麪"], ["fc40", "麫", 8, "麵麶麷麹麺麼麿", 4, "黅黆黇黈黊黋黌黐黒黓黕黖黗黙黚點黡黣黤黦黨黫黬黭黮黰", 8, "黺黽黿", 6], ["fc80", "鼆", 4, "鼌鼏鼑鼒鼔鼕鼖鼘鼚", 5, "鼡鼣", 8, "鼭鼮鼰鼱"], ["fd40", "鼲", 4, "鼸鼺鼼鼿", 4, "齅", 10, "齒", 38], ["fd80", "齹", 5, "龁龂龍", 11, "龜龝龞龡", 4, "郎凉秊裏隣"], ["fe40", "兀嗀﨎﨏﨑﨓﨔礼﨟蘒﨡﨣﨤﨧﨨﨩"]];
+var require$$3$1 = [["a140", "", 62], ["a180", "", 32], ["a240", "", 62], ["a280", "", 32], ["a2ab", "", 5], ["a2e3", "€"], ["a2ef", ""], ["a2fd", ""], ["a340", "", 62], ["a380", "", 31, "　"], ["a440", "", 62], ["a480", "", 32], ["a4f4", "", 10], ["a540", "", 62], ["a580", "", 32], ["a5f7", "", 7], ["a640", "", 62], ["a680", "", 32], ["a6b9", "", 7], ["a6d9", "", 6], ["a6ec", ""], ["a6f3", ""], ["a6f6", "", 8], ["a740", "", 62], ["a780", "", 32], ["a7c2", "", 14], ["a7f2", "", 12], ["a896", "", 10], ["a8bc", ""], ["a8bf", "ǹ"], ["a8c1", ""], ["a8ea", "", 20], ["a958", ""], ["a95b", ""], ["a95d", ""], ["a989", "〾⿰", 11], ["a997", "", 12], ["a9f0", "", 14], ["aaa1", "", 93], ["aba1", "", 93], ["aca1", "", 93], ["ada1", "", 93], ["aea1", "", 93], ["afa1", "", 93], ["d7fa", "", 4], ["f8a1", "", 93], ["f9a1", "", 93], ["faa1", "", 93], ["fba1", "", 93], ["fca1", "", 93], ["fda1", "", 93], ["fe50", "⺁⺄㑳㑇⺈⺋㖞㘚㘎⺌⺗㥮㤘㧏㧟㩳㧐㭎㱮㳠⺧⺪䁖䅟⺮䌷⺳⺶⺷䎱䎬⺻䏝䓖䙡䙌"], ["fe80", "䜣䜩䝼䞍⻊䥇䥺䥽䦂䦃䦅䦆䦟䦛䦷䦶䲣䲟䲠䲡䱷䲢䴓", 6, "䶮", 93]];
 var uChars = [128, 165, 169, 178, 184, 216, 226, 235, 238, 244, 248, 251, 253, 258, 276, 284, 300, 325, 329, 334, 364, 463, 465, 467, 469, 471, 473, 475, 477, 506, 594, 610, 712, 716, 730, 930, 938, 962, 970, 1026, 1104, 1106, 8209, 8215, 8218, 8222, 8231, 8241, 8244, 8246, 8252, 8365, 8452, 8454, 8458, 8471, 8482, 8556, 8570, 8596, 8602, 8713, 8720, 8722, 8726, 8731, 8737, 8740, 8742, 8748, 8751, 8760, 8766, 8777, 8781, 8787, 8802, 8808, 8816, 8854, 8858, 8870, 8896, 8979, 9322, 9372, 9548, 9588, 9616, 9622, 9634, 9652, 9662, 9672, 9676, 9680, 9702, 9735, 9738, 9793, 9795, 11906, 11909, 11913, 11917, 11928, 11944, 11947, 11951, 11956, 11960, 11964, 11979, 12284, 12292, 12312, 12319, 12330, 12351, 12436, 12447, 12535, 12543, 12586, 12842, 12850, 12964, 13200, 13215, 13218, 13253, 13263, 13267, 13270, 13384, 13428, 13727, 13839, 13851, 14617, 14703, 14801, 14816, 14964, 15183, 15471, 15585, 16471, 16736, 17208, 17325, 17330, 17374, 17623, 17997, 18018, 18212, 18218, 18301, 18318, 18760, 18811, 18814, 18820, 18823, 18844, 18848, 18872, 19576, 19620, 19738, 19887, 40870, 59244, 59336, 59367, 59413, 59417, 59423, 59431, 59437, 59443, 59452, 59460, 59478, 59493, 63789, 63866, 63894, 63976, 63986, 64016, 64018, 64021, 64025, 64034, 64037, 64042, 65074, 65093, 65107, 65112, 65127, 65132, 65375, 65510, 65536];
 var gbChars = [0, 36, 38, 45, 50, 81, 89, 95, 96, 100, 103, 104, 105, 109, 126, 133, 148, 172, 175, 179, 208, 306, 307, 308, 309, 310, 311, 312, 313, 341, 428, 443, 544, 545, 558, 741, 742, 749, 750, 805, 819, 820, 7922, 7924, 7925, 7927, 7934, 7943, 7944, 7945, 7950, 8062, 8148, 8149, 8152, 8164, 8174, 8236, 8240, 8262, 8264, 8374, 8380, 8381, 8384, 8388, 8390, 8392, 8393, 8394, 8396, 8401, 8406, 8416, 8419, 8424, 8437, 8439, 8445, 8482, 8485, 8496, 8521, 8603, 8936, 8946, 9046, 9050, 9063, 9066, 9076, 9092, 9100, 9108, 9111, 9113, 9131, 9162, 9164, 9218, 9219, 11329, 11331, 11334, 11336, 11346, 11361, 11363, 11366, 11370, 11372, 11375, 11389, 11682, 11686, 11687, 11692, 11694, 11714, 11716, 11723, 11725, 11730, 11736, 11982, 11989, 12102, 12336, 12348, 12350, 12384, 12393, 12395, 12397, 12510, 12553, 12851, 12962, 12973, 13738, 13823, 13919, 13933, 14080, 14298, 14585, 14698, 15583, 15847, 16318, 16434, 16438, 16481, 16729, 17102, 17122, 17315, 17320, 17402, 17418, 17859, 17909, 17911, 17915, 17916, 17936, 17939, 17961, 18664, 18703, 18814, 18962, 19043, 33469, 33470, 33471, 33484, 33485, 33490, 33497, 33501, 33505, 33513, 33520, 33536, 33550, 37845, 37921, 37948, 38029, 38038, 38064, 38065, 38066, 38069, 38075, 38076, 38078, 39108, 39109, 39113, 39114, 39115, 39116, 39265, 39394, 189000];
 var require$$4 = {
@@ -14234,7 +13866,7 @@ function requireDbcsData() {
     // == Japanese/ShiftJIS ====================================================
     // All japanese encodings are based on JIS X set of standards:
     // JIS X 0201 - Single-byte encoding of ASCII + ¥ + Kana chars at 0xA1-0xDF.
-    // JIS X 0208 - Main set of 6879 characters, placed in 94x94 plane, to be encoded by 2 bytes.
+    // JIS X 0208 - Main set of 6879 characters, placed in 94x94 plane, to be encoded by 2 bytes. 
     //              Has several variations in 1978, 1983, 1990 and 1997.
     // JIS X 0212 - Supplementary plane of 6067 chars in 94x94 plane. 1990. Effectively dead.
     // JIS X 0213 - Extension and modern replacement of 0208 and 0212. Total chars: 11233.
@@ -14252,7 +13884,7 @@ function requireDbcsData() {
     //               0x8F, (0xA1-0xFE)x2 - 0212 plane (94x94).
     //  * JIS X 208: 7-bit, direct encoding of 0208. Byte ranges: 0x21-0x7E (94 values). Uncommon.
     //               Used as-is in ISO2022 family.
-    //  * ISO2022-JP: Stateful encoding, with escape sequences to switch between ASCII,
+    //  * ISO2022-JP: Stateful encoding, with escape sequences to switch between ASCII, 
     //                0201-1976 Roman, 0208-1978, 0208-1983.
     //  * ISO2022-JP-1: Adds esc seq for 0212-1990.
     //  * ISO2022-JP-2: Adds esc seq for GB2313-1980, KSX1001-1992, ISO8859-1, ISO8859-7.
@@ -14263,8 +13895,8 @@ function requireDbcsData() {
     //
     // Overall, it seems that it's a mess :( http://www8.plala.or.jp/tkubota1/unicode-symbols-map2.html
 
-    shiftjis: {
-      type: "_dbcs",
+    'shiftjis': {
+      type: '_dbcs',
       table: function table() {
         return require$$0$1;
       },
@@ -14277,18 +13909,18 @@ function requireDbcsData() {
         to: 0xF940
       }]
     },
-    csshiftjis: "shiftjis",
-    mskanji: "shiftjis",
-    sjis: "shiftjis",
-    windows31j: "shiftjis",
-    ms31j: "shiftjis",
-    xsjis: "shiftjis",
-    windows932: "shiftjis",
-    ms932: "shiftjis",
-    932: "shiftjis",
-    cp932: "shiftjis",
-    eucjp: {
-      type: "_dbcs",
+    'csshiftjis': 'shiftjis',
+    'mskanji': 'shiftjis',
+    'sjis': 'shiftjis',
+    'windows31j': 'shiftjis',
+    'ms31j': 'shiftjis',
+    'xsjis': 'shiftjis',
+    'windows932': 'shiftjis',
+    'ms932': 'shiftjis',
+    '932': 'shiftjis',
+    'cp932': 'shiftjis',
+    'eucjp': {
+      type: '_dbcs',
       table: function table() {
         return require$$1;
       },
@@ -14306,69 +13938,69 @@ function requireDbcsData() {
     // We mostly implement W3C recommendation: https://www.w3.org/TR/encoding/#gbk-encoder
 
     // Oldest GB2312 (1981, ~7600 chars) is a subset of CP936
-    gb2312: "cp936",
-    gb231280: "cp936",
-    gb23121980: "cp936",
-    csgb2312: "cp936",
-    csiso58gb231280: "cp936",
-    euccn: "cp936",
+    'gb2312': 'cp936',
+    'gb231280': 'cp936',
+    'gb23121980': 'cp936',
+    'csgb2312': 'cp936',
+    'csiso58gb231280': 'cp936',
+    'euccn': 'cp936',
     // Microsoft's CP936 is a subset and approximation of GBK.
-    windows936: "cp936",
-    ms936: "cp936",
-    936: "cp936",
-    cp936: {
-      type: "_dbcs",
+    'windows936': 'cp936',
+    'ms936': 'cp936',
+    '936': 'cp936',
+    'cp936': {
+      type: '_dbcs',
       table: function table() {
-        return require$$2;
+        return require$$2$1;
       }
     },
     // GBK (~22000 chars) is an extension of CP936 that added user-mapped chars and some other.
-    gbk: {
-      type: "_dbcs",
+    'gbk': {
+      type: '_dbcs',
       table: function table() {
-        return require$$2.concat(require$$3$1);
+        return require$$2$1.concat(require$$3$1);
       }
     },
-    xgbk: "gbk",
-    isoir58: "gbk",
+    'xgbk': 'gbk',
+    'isoir58': 'gbk',
     // GB18030 is an algorithmic extension of GBK.
     // Main source: https://www.w3.org/TR/encoding/#gbk-encoder
     // http://icu-project.org/docs/papers/gb18030.html
     // http://source.icu-project.org/repos/icu/data/trunk/charset/data/xml/gb-18030-2000.xml
     // http://www.khngai.com/chinese/charmap/tblgbk.php?page=0
-    gb18030: {
-      type: "_dbcs",
+    'gb18030': {
+      type: '_dbcs',
       table: function table() {
-        return require$$2.concat(require$$3$1);
+        return require$$2$1.concat(require$$3$1);
       },
       gb18030: function gb18030() {
         return require$$4;
       },
       encodeSkipVals: [0x80],
       encodeAdd: {
-        "€": 0xA2E3
+        '€': 0xA2E3
       }
     },
-    chinese: "gb18030",
+    'chinese': 'gb18030',
     // == Korean ===============================================================
     // EUC-KR, KS_C_5601 and KS X 1001 are exactly the same.
-    windows949: "cp949",
-    ms949: "cp949",
-    949: "cp949",
-    cp949: {
-      type: "_dbcs",
+    'windows949': 'cp949',
+    'ms949': 'cp949',
+    '949': 'cp949',
+    'cp949': {
+      type: '_dbcs',
       table: function table() {
         return require$$5;
       }
     },
-    cseuckr: "cp949",
-    csksc56011987: "cp949",
-    euckr: "cp949",
-    isoir149: "cp949",
-    korean: "cp949",
-    ksc56011987: "cp949",
-    ksc56011989: "cp949",
-    ksc5601: "cp949",
+    'cseuckr': 'cp949',
+    'csksc56011987': 'cp949',
+    'euckr': 'cp949',
+    'isoir149': 'cp949',
+    'korean': 'cp949',
+    'ksc56011987': 'cp949',
+    'ksc56011989': 'cp949',
+    'ksc5601': 'cp949',
     // == Big5/Taiwan/Hong Kong ================================================
     // There are lots of tables for Big5 and cp950. Please see the following links for history:
     // http://moztw.org/docs/big5/  http://www.haible.de/bruno/charsets/conversion-tables/Big5.html
@@ -14377,7 +14009,7 @@ function requireDbcsData() {
     //  * Windows CP 951: Microsoft variant of Big5-HKSCS-2001. Seems to be never public. http://me.abelcheung.org/articles/research/what-is-cp951/
     //  * Big5-2003 (Taiwan standard) almost superset of cp950.
     //  * Unicode-at-on (UAO) / Mozilla 1.8. Falling out of use on the Web. Not supported by other browsers.
-    //  * Big5-HKSCS (-2001, -2004, -2008). Hong Kong standard.
+    //  * Big5-HKSCS (-2001, -2004, -2008). Hong Kong standard. 
     //    many unicode code points moved from PUA to Supplementary plane (U+2XXXX) over the years.
     //    Plus, it has 4 combining sequences.
     //    Seems that Mozilla refused to support it for 10 yrs. https://bugzilla.mozilla.org/show_bug.cgi?id=162431 https://bugzilla.mozilla.org/show_bug.cgi?id=310299
@@ -14388,37 +14020,31 @@ function requireDbcsData() {
     //    In the encoder, it might make sense to support encoding old PUA mappings to Big5 bytes seq-s.
     //    Official spec: http://www.ogcio.gov.hk/en/business/tech_promotion/ccli/terms/doc/2003cmp_2008.txt
     //                   http://www.ogcio.gov.hk/tc/business/tech_promotion/ccli/terms/doc/hkscs-2008-big5-iso.txt
-    //
+    // 
     // Current understanding of how to deal with Big5(-HKSCS) is in the Encoding Standard, http://encoding.spec.whatwg.org/#big5-encoder
     // Unicode mapping (http://www.unicode.org/Public/MAPPINGS/OBSOLETE/EASTASIA/OTHER/BIG5.TXT) is said to be wrong.
 
-    windows950: "cp950",
-    ms950: "cp950",
-    950: "cp950",
-    cp950: {
-      type: "_dbcs",
+    'windows950': 'cp950',
+    'ms950': 'cp950',
+    '950': 'cp950',
+    'cp950': {
+      type: '_dbcs',
       table: function table() {
         return require$$6;
       }
     },
     // Big5 has many variations and is an extension of cp950. We use Encoding Standard's as a consensus.
-    big5: "big5hkscs",
-    big5hkscs: {
-      type: "_dbcs",
+    'big5': 'big5hkscs',
+    'big5hkscs': {
+      type: '_dbcs',
       table: function table() {
         return require$$6.concat(require$$7);
       },
-      encodeSkipVals: [
-      // Although Encoding Standard says we should avoid encoding to HKSCS area (See Step 1 of
-      // https://encoding.spec.whatwg.org/#index-big5-pointer), we still do it to increase compatibility with ICU.
-      // But if a single unicode point can be encoded both as HKSCS and regular Big5, we prefer the latter.
-      0x8e69, 0x8e6f, 0x8e7e, 0x8eab, 0x8eb4, 0x8ecd, 0x8ed0, 0x8f57, 0x8f69, 0x8f6e, 0x8fcb, 0x8ffe, 0x906d, 0x907a, 0x90c4, 0x90dc, 0x90f1, 0x91bf, 0x92af, 0x92b0, 0x92b1, 0x92b2, 0x92d1, 0x9447, 0x94ca, 0x95d9, 0x96fc, 0x9975, 0x9b76, 0x9b78, 0x9b7b, 0x9bc6, 0x9bde, 0x9bec, 0x9bf6, 0x9c42, 0x9c53, 0x9c62, 0x9c68, 0x9c6b, 0x9c77, 0x9cbc, 0x9cbd, 0x9cd0, 0x9d57, 0x9d5a, 0x9dc4, 0x9def, 0x9dfb, 0x9ea9, 0x9eef, 0x9efd, 0x9f60, 0x9fcb, 0xa077, 0xa0dc, 0xa0df, 0x8fcc, 0x92c8, 0x9644, 0x96ed,
-      // Step 2 of https://encoding.spec.whatwg.org/#index-big5-pointer: Use last pointer for U+2550, U+255E, U+2561, U+256A, U+5341, or U+5345
-      0xa2a4, 0xa2a5, 0xa2a7, 0xa2a6, 0xa2cc, 0xa2ce]
+      encodeSkipVals: [0xa2cc]
     },
-    cnbig5: "big5hkscs",
-    csbig5: "big5hkscs",
-    xxbig5: "big5hkscs"
+    'cnbig5': 'big5hkscs',
+    'csbig5': 'big5hkscs',
+    'xxbig5': 'big5hkscs'
   };
   return dbcsData;
 }
@@ -14427,16 +14053,14 @@ function requireEncodings() {
   if (hasRequiredEncodings) return encodings;
   hasRequiredEncodings = 1;
   (function (exports) {
-    var mergeModules = requireMergeExports();
-
     // Update this array if you add/rename/remove files in this directory.
     // We support Browserify by skipping automatic module discovery and requiring modules directly.
-    var modules = [requireInternal(), requireUtf32(), requireUtf16(), requireUtf7(), requireSbcsCodec(), requireSbcsData(), requireSbcsDataGenerated(), requireDbcsCodec(), requireDbcsData()];
+    var modules = [requireInternal(), requireUtf16(), requireUtf7(), requireSbcsCodec(), requireSbcsData(), requireSbcsDataGenerated(), requireDbcsCodec(), requireDbcsData()];
 
-    // Put all encoding/alias/codec definitions to single object and export it.
+    // Put all encoding/alias/codec definitions to single object and export it. 
     for (var i = 0; i < modules.length; i++) {
       var module = modules[i];
-      mergeModules(exports, module);
+      for (var enc in module) if (Object.prototype.hasOwnProperty.call(module, enc)) exports[enc] = module[enc];
     }
   })(encodings);
   return encodings;
@@ -14446,155 +14070,359 @@ var hasRequiredStreams;
 function requireStreams() {
   if (hasRequiredStreams) return streams;
   hasRequiredStreams = 1;
-  var Buffer = requireSafer().Buffer;
+  var Buffer = require$$0$7.Buffer,
+    Transform = require$$1$6.Transform;
 
-  // NOTE: Due to 'stream' module being pretty large (~100Kb, significant in browser environments),
-  // we opt to dependency-inject it instead of creating a hard dependency.
-  streams = function streams(streamModule) {
-    var Transform = streamModule.Transform;
+  // == Exports ==================================================================
+  streams = function streams(iconv) {
+    // Additional Public API.
+    iconv.encodeStream = function encodeStream(encoding, options) {
+      return new IconvLiteEncoderStream(iconv.getEncoder(encoding, options), options);
+    };
+    iconv.decodeStream = function decodeStream(encoding, options) {
+      return new IconvLiteDecoderStream(iconv.getDecoder(encoding, options), options);
+    };
+    iconv.supportsStreams = true;
 
-    // == Encoder stream =======================================================
+    // Not published yet.
+    iconv.IconvLiteEncoderStream = IconvLiteEncoderStream;
+    iconv.IconvLiteDecoderStream = IconvLiteDecoderStream;
+    iconv._collect = IconvLiteDecoderStream.prototype.collect;
+  };
 
-    function IconvLiteEncoderStream(conv, options) {
-      this.conv = conv;
-      options = options || {};
-      options.decodeStrings = false; // We accept only strings, so we don't need to decode them.
-      Transform.call(this, options);
+  // == Encoder stream =======================================================
+  function IconvLiteEncoderStream(conv, options) {
+    this.conv = conv;
+    options = options || {};
+    options.decodeStrings = false; // We accept only strings, so we don't need to decode them.
+    Transform.call(this, options);
+  }
+  IconvLiteEncoderStream.prototype = Object.create(Transform.prototype, {
+    constructor: {
+      value: IconvLiteEncoderStream
     }
-    IconvLiteEncoderStream.prototype = Object.create(Transform.prototype, {
-      constructor: {
-        value: IconvLiteEncoderStream
-      }
-    });
-    IconvLiteEncoderStream.prototype._transform = function (chunk, encoding, done) {
-      if (typeof chunk !== "string") {
-        return done(new Error("Iconv encoding stream needs strings as its input."));
-      }
-      try {
-        var res = this.conv.write(chunk);
-        if (res && res.length) this.push(res);
-        done();
-      } catch (e) {
-        done(e);
-      }
-    };
-    IconvLiteEncoderStream.prototype._flush = function (done) {
-      try {
-        var res = this.conv.end();
-        if (res && res.length) this.push(res);
-        done();
-      } catch (e) {
-        done(e);
-      }
-    };
-    IconvLiteEncoderStream.prototype.collect = function (cb) {
-      var chunks = [];
-      this.on("error", cb);
-      this.on("data", function (chunk) {
-        chunks.push(chunk);
-      });
-      this.on("end", function () {
-        cb(null, Buffer.concat(chunks));
-      });
-      return this;
-    };
-
-    // == Decoder stream =======================================================
-
-    function IconvLiteDecoderStream(conv, options) {
-      this.conv = conv;
-      options = options || {};
-      options.encoding = this.encoding = "utf8"; // We output strings.
-      Transform.call(this, options);
+  });
+  IconvLiteEncoderStream.prototype._transform = function (chunk, encoding, done) {
+    if (typeof chunk != 'string') return done(new Error("Iconv encoding stream needs strings as its input."));
+    try {
+      var res = this.conv.write(chunk);
+      if (res && res.length) this.push(res);
+      done();
+    } catch (e) {
+      done(e);
     }
-    IconvLiteDecoderStream.prototype = Object.create(Transform.prototype, {
-      constructor: {
-        value: IconvLiteDecoderStream
-      }
+  };
+  IconvLiteEncoderStream.prototype._flush = function (done) {
+    try {
+      var res = this.conv.end();
+      if (res && res.length) this.push(res);
+      done();
+    } catch (e) {
+      done(e);
+    }
+  };
+  IconvLiteEncoderStream.prototype.collect = function (cb) {
+    var chunks = [];
+    this.on('error', cb);
+    this.on('data', function (chunk) {
+      chunks.push(chunk);
     });
-    IconvLiteDecoderStream.prototype._transform = function (chunk, encoding, done) {
-      if (!Buffer.isBuffer(chunk) && !(chunk instanceof Uint8Array)) {
-        return done(new Error("Iconv decoding stream needs buffers as its input."));
-      }
-      try {
-        var res = this.conv.write(chunk);
-        if (res && res.length) this.push(res, this.encoding);
-        done();
-      } catch (e) {
-        done(e);
-      }
-    };
-    IconvLiteDecoderStream.prototype._flush = function (done) {
-      try {
-        var res = this.conv.end();
-        if (res && res.length) this.push(res, this.encoding);
-        done();
-      } catch (e) {
-        done(e);
-      }
-    };
-    IconvLiteDecoderStream.prototype.collect = function (cb) {
-      var res = "";
-      this.on("error", cb);
-      this.on("data", function (chunk) {
-        res += chunk;
-      });
-      this.on("end", function () {
-        cb(null, res);
-      });
-      return this;
-    };
-    return {
-      IconvLiteEncoderStream: IconvLiteEncoderStream,
-      IconvLiteDecoderStream: IconvLiteDecoderStream
-    };
+    this.on('end', function () {
+      cb(null, Buffer.concat(chunks));
+    });
+    return this;
+  };
+
+  // == Decoder stream =======================================================
+  function IconvLiteDecoderStream(conv, options) {
+    this.conv = conv;
+    options = options || {};
+    options.encoding = this.encoding = 'utf8'; // We output strings.
+    Transform.call(this, options);
+  }
+  IconvLiteDecoderStream.prototype = Object.create(Transform.prototype, {
+    constructor: {
+      value: IconvLiteDecoderStream
+    }
+  });
+  IconvLiteDecoderStream.prototype._transform = function (chunk, encoding, done) {
+    if (!Buffer.isBuffer(chunk)) return done(new Error("Iconv decoding stream needs buffers as its input."));
+    try {
+      var res = this.conv.write(chunk);
+      if (res && res.length) this.push(res, this.encoding);
+      done();
+    } catch (e) {
+      done(e);
+    }
+  };
+  IconvLiteDecoderStream.prototype._flush = function (done) {
+    try {
+      var res = this.conv.end();
+      if (res && res.length) this.push(res, this.encoding);
+      done();
+    } catch (e) {
+      done(e);
+    }
+  };
+  IconvLiteDecoderStream.prototype.collect = function (cb) {
+    var res = '';
+    this.on('error', cb);
+    this.on('data', function (chunk) {
+      res += chunk;
+    });
+    this.on('end', function () {
+      cb(null, res);
+    });
+    return this;
   };
   return streams;
 }
-lib$1.exports;
+var extendNode;
+var hasRequiredExtendNode;
+function requireExtendNode() {
+  if (hasRequiredExtendNode) return extendNode;
+  hasRequiredExtendNode = 1;
+  var Buffer = require$$0$7.Buffer;
+  // Note: not polyfilled with safer-buffer on a purpose, as overrides Buffer
+
+  // == Extend Node primitives to use iconv-lite =================================
+
+  extendNode = function extendNode(iconv) {
+    var original = undefined; // Place to keep original methods.
+
+    // Node authors rewrote Buffer internals to make it compatible with
+    // Uint8Array and we cannot patch key functions since then.
+    // Note: this does use older Buffer API on a purpose
+    iconv.supportsNodeEncodingsExtension = !(Buffer.from || new Buffer(0) instanceof Uint8Array);
+    iconv.extendNodeEncodings = function extendNodeEncodings() {
+      if (original) return;
+      original = {};
+      if (!iconv.supportsNodeEncodingsExtension) {
+        console.error("ACTION NEEDED: require('iconv-lite').extendNodeEncodings() is not supported in your version of Node");
+        console.error("See more info at https://github.com/ashtuchkin/iconv-lite/wiki/Node-v4-compatibility");
+        return;
+      }
+      var nodeNativeEncodings = {
+        'hex': true,
+        'utf8': true,
+        'utf-8': true,
+        'ascii': true,
+        'binary': true,
+        'base64': true,
+        'ucs2': true,
+        'ucs-2': true,
+        'utf16le': true,
+        'utf-16le': true
+      };
+      Buffer.isNativeEncoding = function (enc) {
+        return enc && nodeNativeEncodings[enc.toLowerCase()];
+      };
+
+      // -- SlowBuffer -----------------------------------------------------------
+      var SlowBuffer = require$$0$7.SlowBuffer;
+      original.SlowBufferToString = SlowBuffer.prototype.toString;
+      SlowBuffer.prototype.toString = function (encoding, start, end) {
+        encoding = String(encoding || 'utf8').toLowerCase();
+
+        // Use native conversion when possible
+        if (Buffer.isNativeEncoding(encoding)) return original.SlowBufferToString.call(this, encoding, start, end);
+
+        // Otherwise, use our decoding method.
+        if (typeof start == 'undefined') start = 0;
+        if (typeof end == 'undefined') end = this.length;
+        return iconv.decode(this.slice(start, end), encoding);
+      };
+      original.SlowBufferWrite = SlowBuffer.prototype.write;
+      SlowBuffer.prototype.write = function (string, offset, length, encoding) {
+        // Support both (string, offset, length, encoding)
+        // and the legacy (string, encoding, offset, length)
+        if (isFinite(offset)) {
+          if (!isFinite(length)) {
+            encoding = length;
+            length = undefined;
+          }
+        } else {
+          // legacy
+          var swap = encoding;
+          encoding = offset;
+          offset = length;
+          length = swap;
+        }
+        offset = +offset || 0;
+        var remaining = this.length - offset;
+        if (!length) {
+          length = remaining;
+        } else {
+          length = +length;
+          if (length > remaining) {
+            length = remaining;
+          }
+        }
+        encoding = String(encoding || 'utf8').toLowerCase();
+
+        // Use native conversion when possible
+        if (Buffer.isNativeEncoding(encoding)) return original.SlowBufferWrite.call(this, string, offset, length, encoding);
+        if (string.length > 0 && (length < 0 || offset < 0)) throw new RangeError('attempt to write beyond buffer bounds');
+
+        // Otherwise, use our encoding method.
+        var buf = iconv.encode(string, encoding);
+        if (buf.length < length) length = buf.length;
+        buf.copy(this, offset, 0, length);
+        return length;
+      };
+
+      // -- Buffer ---------------------------------------------------------------
+
+      original.BufferIsEncoding = Buffer.isEncoding;
+      Buffer.isEncoding = function (encoding) {
+        return Buffer.isNativeEncoding(encoding) || iconv.encodingExists(encoding);
+      };
+      original.BufferByteLength = Buffer.byteLength;
+      Buffer.byteLength = SlowBuffer.byteLength = function (str, encoding) {
+        encoding = String(encoding || 'utf8').toLowerCase();
+
+        // Use native conversion when possible
+        if (Buffer.isNativeEncoding(encoding)) return original.BufferByteLength.call(this, str, encoding);
+
+        // Slow, I know, but we don't have a better way yet.
+        return iconv.encode(str, encoding).length;
+      };
+      original.BufferToString = Buffer.prototype.toString;
+      Buffer.prototype.toString = function (encoding, start, end) {
+        encoding = String(encoding || 'utf8').toLowerCase();
+
+        // Use native conversion when possible
+        if (Buffer.isNativeEncoding(encoding)) return original.BufferToString.call(this, encoding, start, end);
+
+        // Otherwise, use our decoding method.
+        if (typeof start == 'undefined') start = 0;
+        if (typeof end == 'undefined') end = this.length;
+        return iconv.decode(this.slice(start, end), encoding);
+      };
+      original.BufferWrite = Buffer.prototype.write;
+      Buffer.prototype.write = function (string, offset, length, encoding) {
+        var _offset = offset,
+          _length = length,
+          _encoding = encoding;
+        // Support both (string, offset, length, encoding)
+        // and the legacy (string, encoding, offset, length)
+        if (isFinite(offset)) {
+          if (!isFinite(length)) {
+            encoding = length;
+            length = undefined;
+          }
+        } else {
+          // legacy
+          var swap = encoding;
+          encoding = offset;
+          offset = length;
+          length = swap;
+        }
+        encoding = String(encoding || 'utf8').toLowerCase();
+
+        // Use native conversion when possible
+        if (Buffer.isNativeEncoding(encoding)) return original.BufferWrite.call(this, string, _offset, _length, _encoding);
+        offset = +offset || 0;
+        var remaining = this.length - offset;
+        if (!length) {
+          length = remaining;
+        } else {
+          length = +length;
+          if (length > remaining) {
+            length = remaining;
+          }
+        }
+        if (string.length > 0 && (length < 0 || offset < 0)) throw new RangeError('attempt to write beyond buffer bounds');
+
+        // Otherwise, use our encoding method.
+        var buf = iconv.encode(string, encoding);
+        if (buf.length < length) length = buf.length;
+        buf.copy(this, offset, 0, length);
+        return length;
+
+        // TODO: Set _charsWritten.
+      };
+
+      // -- Readable -------------------------------------------------------------
+      if (iconv.supportsStreams) {
+        var Readable = require$$1$6.Readable;
+        original.ReadableSetEncoding = Readable.prototype.setEncoding;
+        Readable.prototype.setEncoding = function setEncoding(enc, options) {
+          // Use our own decoder, it has the same interface.
+          // We cannot use original function as it doesn't handle BOM-s.
+          this._readableState.decoder = iconv.getDecoder(enc, options);
+          this._readableState.encoding = enc;
+        };
+        Readable.prototype.collect = iconv._collect;
+      }
+    };
+
+    // Remove iconv-lite Node primitive extensions.
+    iconv.undoExtendNodeEncodings = function undoExtendNodeEncodings() {
+      if (!iconv.supportsNodeEncodingsExtension) return;
+      if (!original) throw new Error("require('iconv-lite').undoExtendNodeEncodings(): Nothing to undo; extendNodeEncodings() is not called.");
+      delete Buffer.isNativeEncoding;
+      var SlowBuffer = require$$0$7.SlowBuffer;
+      SlowBuffer.prototype.toString = original.SlowBufferToString;
+      SlowBuffer.prototype.write = original.SlowBufferWrite;
+      Buffer.isEncoding = original.BufferIsEncoding;
+      Buffer.byteLength = original.BufferByteLength;
+      Buffer.prototype.toString = original.BufferToString;
+      Buffer.prototype.write = original.BufferWrite;
+      if (iconv.supportsStreams) {
+        var Readable = require$$1$6.Readable;
+        Readable.prototype.setEncoding = original.ReadableSetEncoding;
+        delete Readable.prototype.collect;
+      }
+      original = undefined;
+    };
+  };
+  return extendNode;
+}
 var hasRequiredLib$1;
 function requireLib$1() {
   if (hasRequiredLib$1) return lib$1.exports;
   hasRequiredLib$1 = 1;
   (function (module) {
+    // Some environments don't have global Buffer (e.g. React Native).
+    // Solution would be installing npm modules "buffer" and "stream" explicitly.
     var Buffer = requireSafer().Buffer;
-    var bomHandling = requireBomHandling();
-    var mergeModules = requireMergeExports();
+    var bomHandling = requireBomHandling(),
+      iconv = module.exports;
 
     // All codecs and aliases are kept here, keyed by encoding name/alias.
     // They are lazy loaded in `iconv.getCodec` from `encodings/index.js`.
-    // Cannot initialize with { __proto__: null } because Boolean({ __proto__: null }) === true
-    module.exports.encodings = null;
+    iconv.encodings = null;
 
     // Characters emitted in case of error.
-    module.exports.defaultCharUnicode = "�";
-    module.exports.defaultCharSingleByte = "?";
+    iconv.defaultCharUnicode = '�';
+    iconv.defaultCharSingleByte = '?';
 
     // Public API.
-    module.exports.encode = function encode(str, encoding, options) {
+    iconv.encode = function encode(str, encoding, options) {
       str = "" + (str || ""); // Ensure string.
 
-      var encoder = module.exports.getEncoder(encoding, options);
+      var encoder = iconv.getEncoder(encoding, options);
       var res = encoder.write(str);
       var trail = encoder.end();
       return trail && trail.length > 0 ? Buffer.concat([res, trail]) : res;
     };
-    module.exports.decode = function decode(buf, encoding, options) {
-      if (typeof buf === "string") {
-        if (!module.exports.skipDecodeWarning) {
-          console.error("Iconv-lite warning: decode()-ing strings is deprecated. Refer to https://github.com/ashtuchkin/iconv-lite/wiki/Use-Buffers-when-decoding");
-          module.exports.skipDecodeWarning = true;
+    iconv.decode = function decode(buf, encoding, options) {
+      if (typeof buf === 'string') {
+        if (!iconv.skipDecodeWarning) {
+          console.error('Iconv-lite warning: decode()-ing strings is deprecated. Refer to https://github.com/ashtuchkin/iconv-lite/wiki/Use-Buffers-when-decoding');
+          iconv.skipDecodeWarning = true;
         }
         buf = Buffer.from("" + (buf || ""), "binary"); // Ensure buffer.
       }
-      var decoder = module.exports.getDecoder(encoding, options);
+      var decoder = iconv.getDecoder(encoding, options);
       var res = decoder.write(buf);
       var trail = decoder.end();
       return trail ? res + trail : res;
     };
-    module.exports.encodingExists = function encodingExists(enc) {
+    iconv.encodingExists = function encodingExists(enc) {
       try {
-        module.exports.getCodec(enc);
+        iconv.getCodec(enc);
         return true;
       } catch (e) {
         return false;
@@ -14602,34 +14430,23 @@ function requireLib$1() {
     };
 
     // Legacy aliases to convert functions
-    module.exports.toEncoding = module.exports.encode;
-    module.exports.fromEncoding = module.exports.decode;
+    iconv.toEncoding = iconv.encode;
+    iconv.fromEncoding = iconv.decode;
 
     // Search for a codec in iconv.encodings. Cache codec data in iconv._codecDataCache.
-    module.exports._codecDataCache = {
-      __proto__: null
-    };
-    module.exports.getCodec = function getCodec(encoding) {
-      if (!module.exports.encodings) {
-        var raw = requireEncodings();
-        // TODO: In future versions when old nodejs support is removed can use object.assign
-        module.exports.encodings = {
-          __proto__: null
-        }; // Initialize as empty object.
-        mergeModules(module.exports.encodings, raw);
-      }
+    iconv._codecDataCache = {};
+    iconv.getCodec = function getCodec(encoding) {
+      if (!iconv.encodings) iconv.encodings = requireEncodings(); // Lazy load all encoding definitions.
 
       // Canonicalize encoding name: strip all non-alphanumeric chars and appended year.
-      var enc = module.exports._canonicalizeEncoding(encoding);
+      var enc = iconv._canonicalizeEncoding(encoding);
 
       // Traverse iconv.encodings to find actual codec.
       var codecOptions = {};
       while (true) {
-        var codec = module.exports._codecDataCache[enc];
-        if (codec) {
-          return codec;
-        }
-        var codecDef = module.exports.encodings[enc];
+        var codec = iconv._codecDataCache[enc];
+        if (codec) return codec;
+        var codecDef = iconv.encodings[enc];
         switch (_typeof(codecDef)) {
           case "string":
             // Direct alias to other encoding.
@@ -14637,91 +14454,52 @@ function requireLib$1() {
             break;
           case "object":
             // Alias with options. Can be layered.
-            for (var key in codecDef) {
-              codecOptions[key] = codecDef[key];
-            }
-            if (!codecOptions.encodingName) {
-              codecOptions.encodingName = enc;
-            }
+            for (var key in codecDef) codecOptions[key] = codecDef[key];
+            if (!codecOptions.encodingName) codecOptions.encodingName = enc;
             enc = codecDef.type;
             break;
           case "function":
             // Codec itself.
-            if (!codecOptions.encodingName) {
-              codecOptions.encodingName = enc;
-            }
+            if (!codecOptions.encodingName) codecOptions.encodingName = enc;
 
             // The codec function must load all tables and return object with .encoder and .decoder methods.
             // It'll be called only once (for each different options object).
-            //
-            codec = new codecDef(codecOptions, module.exports);
-            module.exports._codecDataCache[codecOptions.encodingName] = codec; // Save it to be reused later.
+            codec = new codecDef(codecOptions, iconv);
+            iconv._codecDataCache[codecOptions.encodingName] = codec; // Save it to be reused later.
             return codec;
           default:
             throw new Error("Encoding not recognized: '" + encoding + "' (searched as: '" + enc + "')");
         }
       }
     };
-    module.exports._canonicalizeEncoding = function (encoding) {
+    iconv._canonicalizeEncoding = function (encoding) {
       // Canonicalize encoding name: strip all non-alphanumeric chars and appended year.
-      return ("" + encoding).toLowerCase().replace(/:\d{4}$|[^0-9a-z]/g, "");
+      return ('' + encoding).toLowerCase().replace(/:\d{4}$|[^0-9a-z]/g, "");
     };
-    module.exports.getEncoder = function getEncoder(encoding, options) {
-      var codec = module.exports.getCodec(encoding);
-      var encoder = new codec.encoder(options, codec);
-      if (codec.bomAware && options && options.addBOM) {
-        encoder = new bomHandling.PrependBOM(encoder, options);
-      }
+    iconv.getEncoder = function getEncoder(encoding, options) {
+      var codec = iconv.getCodec(encoding),
+        encoder = new codec.encoder(options, codec);
+      if (codec.bomAware && options && options.addBOM) encoder = new bomHandling.PrependBOM(encoder, options);
       return encoder;
     };
-    module.exports.getDecoder = function getDecoder(encoding, options) {
-      var codec = module.exports.getCodec(encoding);
-      var decoder = new codec.decoder(options, codec);
-      if (codec.bomAware && !(options && options.stripBOM === false)) {
-        decoder = new bomHandling.StripBOM(decoder, options);
-      }
+    iconv.getDecoder = function getDecoder(encoding, options) {
+      var codec = iconv.getCodec(encoding),
+        decoder = new codec.decoder(options, codec);
+      if (codec.bomAware && !(options && options.stripBOM === false)) decoder = new bomHandling.StripBOM(decoder, options);
       return decoder;
     };
 
-    // Streaming API
-    // NOTE: Streaming API naturally depends on 'stream' module from Node.js. Unfortunately in browser environments this module can add
-    // up to 100Kb to the output bundle. To avoid unnecessary code bloat, we don't enable Streaming API in browser by default.
-    // If you would like to enable it explicitly, please add the following code to your app:
-    // > iconv.enableStreamingAPI(require('stream'));
-    module.exports.enableStreamingAPI = function enableStreamingAPI(streamModule) {
-      if (module.exports.supportsStreams) {
-        return;
+    // Load extensions in Node. All of them are omitted in Browserify build via 'browser' field in package.json.
+    var nodeVer = typeof process !== 'undefined' && process.versions && process.versions.node;
+    if (nodeVer) {
+      // Load streaming support in Node v0.10+
+      var nodeVerArr = nodeVer.split(".").map(Number);
+      if (nodeVerArr[0] > 0 || nodeVerArr[1] >= 10) {
+        requireStreams()(iconv);
       }
 
-      // Dependency-inject stream module to create IconvLite stream classes.
-      var streams = requireStreams()(streamModule);
-
-      // Not public API yet, but expose the stream classes.
-      module.exports.IconvLiteEncoderStream = streams.IconvLiteEncoderStream;
-      module.exports.IconvLiteDecoderStream = streams.IconvLiteDecoderStream;
-
-      // Streaming API.
-      module.exports.encodeStream = function encodeStream(encoding, options) {
-        return new module.exports.IconvLiteEncoderStream(module.exports.getEncoder(encoding, options), options);
-      };
-      module.exports.decodeStream = function decodeStream(encoding, options) {
-        return new module.exports.IconvLiteDecoderStream(module.exports.getDecoder(encoding, options), options);
-      };
-      module.exports.supportsStreams = true;
-    };
-
-    // Enable Streaming API automatically if 'stream' module is available and non-empty (the majority of environments).
-    var streamModule;
-    try {
-      streamModule = require("stream");
-    } catch (e) {}
-    if (streamModule && streamModule.Transform) {
-      module.exports.enableStreamingAPI(streamModule);
-    } else {
-      // In rare cases where 'stream' module is not available by default, throw a helpful exception.
-      module.exports.encodeStream = module.exports.decodeStream = function () {
-        throw new Error("iconv-lite Streaming API is not enabled. Use iconv.enableStreamingAPI(require('stream')); to enable it.");
-      };
+      // Load Node primitive extensions.
+      requireExtendNode()(iconv);
     }
   })(lib$1);
   return lib$1.exports;
@@ -15268,10 +15046,9 @@ function requireOnFinished() {
 
   function isFinished(msg) {
     var socket = msg.socket;
-    var finished = writableEnded(msg);
-    if (typeof finished === 'boolean') {
+    if (typeof msg.finished === 'boolean') {
       // OutgoingMessage
-      return Boolean(finished || socket && !socket.writable);
+      return Boolean(msg.finished || socket && !socket.writable);
     }
     if (typeof msg.complete === 'boolean') {
       // IncomingMessage
@@ -15422,206 +15199,457 @@ function requireOnFinished() {
     // return bound function
     return res.runInAsyncScope.bind(res, fn, null);
   }
+  return onFinished.exports;
+}
+
+/*!
+ * body-parser
+ * Copyright(c) 2014-2015 Douglas Christopher Wilson
+ * MIT Licensed
+ */
+
+var read_1;
+var hasRequiredRead;
+function requireRead() {
+  if (hasRequiredRead) return read_1;
+  hasRequiredRead = 1;
 
   /**
-   * Determines if a writable stream has finished.
-   *
-   * @param {Object} res
-   * @returns {boolean}
+   * Module dependencies.
    * @private
    */
-  function writableEnded(res) {
-    return typeof res.writableEnded === 'boolean' ? res.writableEnded : res.finished;
+
+  var createError = requireHttpErrors();
+  var destroy = requireDestroy();
+  var getBody = requireRawBody();
+  var iconv = requireLib$1();
+  var onFinished = requireOnFinished();
+  var unpipe = requireUnpipe();
+  var zlib = require$$3$3;
+
+  /**
+   * Module exports.
+   */
+
+  read_1 = read;
+
+  /**
+   * Read a request into a buffer and parse.
+   *
+   * @param {object} req
+   * @param {object} res
+   * @param {function} next
+   * @param {function} parse
+   * @param {function} debug
+   * @param {object} options
+   * @private
+   */
+
+  function read(req, res, next, parse, debug, options) {
+    var length;
+    var opts = options;
+    var stream;
+
+    // flag as parsed
+    req._body = true;
+
+    // read options
+    var encoding = opts.encoding !== null ? opts.encoding : null;
+    var verify = opts.verify;
+    try {
+      // get the content stream
+      stream = contentstream(req, debug, opts.inflate);
+      length = stream.length;
+      stream.length = undefined;
+    } catch (err) {
+      return next(err);
+    }
+
+    // set raw-body options
+    opts.length = length;
+    opts.encoding = verify ? null : encoding;
+
+    // assert charset is supported
+    if (opts.encoding === null && encoding !== null && !iconv.encodingExists(encoding)) {
+      return next(createError(415, 'unsupported charset "' + encoding.toUpperCase() + '"', {
+        charset: encoding.toLowerCase(),
+        type: 'charset.unsupported'
+      }));
+    }
+
+    // read body
+    debug('read body');
+    getBody(stream, opts, function (error, body) {
+      if (error) {
+        var _error;
+        if (error.type === 'encoding.unsupported') {
+          // echo back charset
+          _error = createError(415, 'unsupported charset "' + encoding.toUpperCase() + '"', {
+            charset: encoding.toLowerCase(),
+            type: 'charset.unsupported'
+          });
+        } else {
+          // set status code on error
+          _error = createError(400, error);
+        }
+
+        // unpipe from stream and destroy
+        if (stream !== req) {
+          unpipe(req);
+          destroy(stream, true);
+        }
+
+        // read off entire request
+        dump(req, function onfinished() {
+          next(createError(400, _error));
+        });
+        return;
+      }
+
+      // verify
+      if (verify) {
+        try {
+          debug('verify body');
+          verify(req, res, body, encoding);
+        } catch (err) {
+          next(createError(403, err, {
+            body: body,
+            type: err.type || 'entity.verify.failed'
+          }));
+          return;
+        }
+      }
+
+      // parse
+      var str = body;
+      try {
+        debug('parse body');
+        str = typeof body !== 'string' && encoding !== null ? iconv.decode(body, encoding) : body;
+        req.body = parse(str);
+      } catch (err) {
+        next(createError(400, err, {
+          body: str,
+          type: err.type || 'entity.parse.failed'
+        }));
+        return;
+      }
+      next();
+    });
   }
-  return onFinished.exports;
+
+  /**
+   * Get the content stream of the request.
+   *
+   * @param {object} req
+   * @param {function} debug
+   * @param {boolean} [inflate=true]
+   * @return {object}
+   * @api private
+   */
+
+  function contentstream(req, debug, inflate) {
+    var encoding = (req.headers['content-encoding'] || 'identity').toLowerCase();
+    var length = req.headers['content-length'];
+    var stream;
+    debug('content-encoding "%s"', encoding);
+    if (inflate === false && encoding !== 'identity') {
+      throw createError(415, 'content encoding unsupported', {
+        encoding: encoding,
+        type: 'encoding.unsupported'
+      });
+    }
+    switch (encoding) {
+      case 'deflate':
+        stream = zlib.createInflate();
+        debug('inflate body');
+        req.pipe(stream);
+        break;
+      case 'gzip':
+        stream = zlib.createGunzip();
+        debug('gunzip body');
+        req.pipe(stream);
+        break;
+      case 'identity':
+        stream = req;
+        stream.length = length;
+        break;
+      default:
+        throw createError(415, 'unsupported content encoding "' + encoding + '"', {
+          encoding: encoding,
+          type: 'encoding.unsupported'
+        });
+    }
+    return stream;
+  }
+
+  /**
+   * Dump the contents of a request.
+   *
+   * @param {object} req
+   * @param {function} callback
+   * @api private
+   */
+
+  function dump(req, callback) {
+    if (onFinished.isFinished(req)) {
+      callback(null);
+    } else {
+      onFinished(req, callback);
+      req.resume();
+    }
+  }
+  return read_1;
 }
 var typeIs = {
   exports: {}
 };
-var dist$3 = {};
-var hasRequiredDist$2;
-function requireDist$2() {
-  if (hasRequiredDist$2) return dist$3;
-  hasRequiredDist$2 = 1;
-  /*!
-   * content-type
-   * Copyright(c) 2015 Douglas Christopher Wilson
-   * MIT Licensed
-   */
-  Object.defineProperty(dist$3, "__esModule", {
-    value: true
-  });
-  dist$3.format = format;
-  dist$3.parse = parse;
-  var TEXT_REGEXP = /^[\u0009\u0020-\u007e\u0080-\u00ff]*$/;
-  var TOKEN_REGEXP = /^[!#$%&'*+.^_`|~0-9A-Za-z-]+$/;
+var mediaTyper = {};
+
+/*!
+ * media-typer
+ * Copyright(c) 2014 Douglas Christopher Wilson
+ * MIT Licensed
+ */
+
+var hasRequiredMediaTyper;
+function requireMediaTyper() {
+  if (hasRequiredMediaTyper) return mediaTyper;
+  hasRequiredMediaTyper = 1;
   /**
-   * RegExp to match chars that must be quoted-pair in RFC 9110 sec 5.6.4
-   */
-  var QUOTE_REGEXP = /[\\"]/g;
-  /**
-   * RegExp to match type in RFC 9110 sec 8.3.1
+   * RegExp to match *( ";" parameter ) in RFC 2616 sec 3.7
    *
-   * media-type = type "/" subtype
-   * type       = token
-   * subtype    = token
+   * parameter     = token "=" ( token | quoted-string )
+   * token         = 1*<any CHAR except CTLs or separators>
+   * separators    = "(" | ")" | "<" | ">" | "@"
+   *               | "," | ";" | ":" | "\" | <">
+   *               | "/" | "[" | "]" | "?" | "="
+   *               | "{" | "}" | SP | HT
+   * quoted-string = ( <"> *(qdtext | quoted-pair ) <"> )
+   * qdtext        = <any TEXT except <">>
+   * quoted-pair   = "\" CHAR
+   * CHAR          = <any US-ASCII character (octets 0 - 127)>
+   * TEXT          = <any OCTET except CTLs, but including LWS>
+   * LWS           = [CRLF] 1*( SP | HT )
+   * CRLF          = CR LF
+   * CR            = <US-ASCII CR, carriage return (13)>
+   * LF            = <US-ASCII LF, linefeed (10)>
+   * SP            = <US-ASCII SP, space (32)>
+   * SHT           = <US-ASCII HT, horizontal-tab (9)>
+   * CTL           = <any US-ASCII control character (octets 0 - 31) and DEL (127)>
+   * OCTET         = <any 8-bit sequence of data>
    */
-  var TYPE_REGEXP = /^[!#$%&'*+.^_`|~0-9A-Za-z-]+\/[!#$%&'*+.^_`|~0-9A-Za-z-]+$/;
+  var paramRegExp = /; *([!#$%&'\*\+\-\.0-9A-Z\^_`a-z\|~]+) *= *("(?:[ !\u0023-\u005b\u005d-\u007e\u0080-\u00ff]|\\[\u0020-\u007e])*"|[!#$%&'\*\+\-\.0-9A-Z\^_`a-z\|~]+) */g;
+  var textRegExp = /^[\u0020-\u007e\u0080-\u00ff]+$/;
+  var tokenRegExp = /^[!#$%&'\*\+\-\.0-9A-Z\^_`a-z\|~]+$/;
+
   /**
-   * Null object perf optimization. Faster than `Object.create(null)` and `{ __proto__: null }`.
+   * RegExp to match quoted-pair in RFC 2616
+   *
+   * quoted-pair = "\" CHAR
+   * CHAR        = <any US-ASCII character (octets 0 - 127)>
    */
-  var NullObject = /* @__PURE__ */function () {
-    var C = function C() {};
-    C.prototype = Object.create(null);
-    return C;
-  }();
+  var qescRegExp = /\\([\u0000-\u007f])/g;
+
   /**
-   * Format an object into a `Content-Type` header.
+   * RegExp to match chars that must be quoted-pair in RFC 2616
    */
+  var quoteRegExp = /([\\"])/g;
+
+  /**
+   * RegExp to match type in RFC 6838
+   *
+   * type-name = restricted-name
+   * subtype-name = restricted-name
+   * restricted-name = restricted-name-first *126restricted-name-chars
+   * restricted-name-first  = ALPHA / DIGIT
+   * restricted-name-chars  = ALPHA / DIGIT / "!" / "#" /
+   *                          "$" / "&" / "-" / "^" / "_"
+   * restricted-name-chars =/ "." ; Characters before first dot always
+   *                              ; specify a facet name
+   * restricted-name-chars =/ "+" ; Characters after last plus always
+   *                              ; specify a structured syntax suffix
+   * ALPHA =  %x41-5A / %x61-7A   ; A-Z / a-z
+   * DIGIT =  %x30-39             ; 0-9
+   */
+  var subtypeNameRegExp = /^[A-Za-z0-9][A-Za-z0-9!#$&^_.-]{0,126}$/;
+  var typeNameRegExp = /^[A-Za-z0-9][A-Za-z0-9!#$&^_-]{0,126}$/;
+  var typeRegExp = /^ *([A-Za-z0-9][A-Za-z0-9!#$&^_-]{0,126})\/([A-Za-z0-9][A-Za-z0-9!#$&^_.+-]{0,126}) *$/;
+
+  /**
+   * Module exports.
+   */
+
+  mediaTyper.format = format;
+  mediaTyper.parse = parse;
+
+  /**
+   * Format object to media type.
+   *
+   * @param {object} obj
+   * @return {string}
+   * @api public
+   */
+
   function format(obj) {
-    var type = obj.type,
-      parameters = obj.parameters;
-    if (!type || !TYPE_REGEXP.test(type)) {
-      throw new TypeError("Invalid type: ".concat(type));
+    if (!obj || _typeof(obj) !== 'object') {
+      throw new TypeError('argument obj is required');
     }
-    var result = type;
-    if (parameters) {
-      for (var _i11 = 0, _Object$keys = Object.keys(parameters); _i11 < _Object$keys.length; _i11++) {
-        var _param = _Object$keys[_i11];
-        if (!TOKEN_REGEXP.test(_param)) {
-          throw new TypeError("Invalid parameter name: ".concat(_param));
+    var parameters = obj.parameters;
+    var subtype = obj.subtype;
+    var suffix = obj.suffix;
+    var type = obj.type;
+    if (!type || !typeNameRegExp.test(type)) {
+      throw new TypeError('invalid type');
+    }
+    if (!subtype || !subtypeNameRegExp.test(subtype)) {
+      throw new TypeError('invalid subtype');
+    }
+
+    // format as type/subtype
+    var string = type + '/' + subtype;
+
+    // append +suffix
+    if (suffix) {
+      if (!typeNameRegExp.test(suffix)) {
+        throw new TypeError('invalid suffix');
+      }
+      string += '+' + suffix;
+    }
+
+    // append parameters
+    if (parameters && _typeof(parameters) === 'object') {
+      var param;
+      var params = Object.keys(parameters).sort();
+      for (var i = 0; i < params.length; i++) {
+        param = params[i];
+        if (!tokenRegExp.test(param)) {
+          throw new TypeError('invalid parameter name');
         }
-        result += "; ".concat(_param, "=").concat(qstring(parameters[_param]));
+        string += '; ' + param + '=' + qstring(parameters[param]);
       }
     }
-    return result;
+    return string;
   }
+
   /**
-   * Parse a `Content-Type` header.
+   * Parse media type to object.
+   *
+   * @param {string|object} string
+   * @return {Object}
+   * @api public
    */
-  function parse(header, options) {
-    var _options$start;
-    var stopChar = (options === null || options === void 0 ? void 0 : options.comma) === true ? COMMA : 65536; // Sentinel for "no stop char".
-    var len = header.length;
-    var index = skipOWS(header, (_options$start = options === null || options === void 0 ? void 0 : options.start) !== null && _options$start !== void 0 ? _options$start : 0, len);
-    var valueStart = index;
-    index = skipValue(header, index, len, stopChar);
-    var valueEnd = trailingOWS(header, valueStart, index);
-    var type = header.slice(valueStart, valueEnd).toLowerCase();
-    if ((options === null || options === void 0 ? void 0 : options.parameters) === false) {
-      return {
-        type: type,
-        index: index,
-        parameters: new NullObject()
-      };
+
+  function parse(string) {
+    if (!string) {
+      throw new TypeError('argument string is required');
     }
-    return parseParameters(header, type, index, len, stopChar);
-  }
-  var SP = 32; // " "
-  var HTAB = 9; // "\t"
-  var SEMI = 59; // ";"
-  var EQ = 61; // "="
-  var DQUOTE = 34; // '"'
-  var BSLASH = 92; // "\\"
-  var COMMA = 44; // ","
-  /**
-   * Parses the parameters of a `Content-Type` header starting at the given index.
-   */
-  function parseParameters(header, type, index, len, stopChar) {
-    var parameters = new NullObject();
-    parameter: while (index < len) {
-      if (header.charCodeAt(index) === stopChar) break;
-      index = skipOWS(header, index + 1 /* Skip over ; */, len);
-      var keyStart = index;
-      while (index < len) {
-        var code = header.charCodeAt(index);
-        if (code === stopChar) break parameter;
-        if (code === SEMI) continue parameter;
-        if (code === EQ) {
-          var keyEnd = trailingOWS(header, keyStart, index);
-          var key = header.slice(keyStart, keyEnd).toLowerCase();
-          index = skipOWS(header, index + 1, len);
-          if (index < len && header.charCodeAt(index) === DQUOTE) {
-            index++;
-            var value = "";
-            while (index < len) {
-              var _code = header.charCodeAt(index++);
-              if (_code === DQUOTE) {
-                index = skipValue(header, index, len, stopChar);
-                if (parameters[key] === undefined) parameters[key] = value;
-                break;
-              }
-              if (_code === BSLASH && index < len) {
-                value += header[index++];
-                continue;
-              }
-              value += String.fromCharCode(_code);
-            }
-            continue parameter;
-          }
-          var valueStart = index;
-          index = skipValue(header, index, len, stopChar);
-          if (parameters[key] === undefined) {
-            var valueEnd = trailingOWS(header, valueStart, index);
-            parameters[key] = header.slice(valueStart, valueEnd);
-          }
-          continue parameter;
-        }
-        index++;
+
+    // support req/res-like objects as argument
+    if (_typeof(string) === 'object') {
+      string = getcontenttype(string);
+    }
+    if (typeof string !== 'string') {
+      throw new TypeError('argument string is required to be a string');
+    }
+    var index = string.indexOf(';');
+    var type = index !== -1 ? string.substr(0, index) : string;
+    var key;
+    var match;
+    var obj = splitType(type);
+    var params = {};
+    var value;
+    paramRegExp.lastIndex = index;
+    while (match = paramRegExp.exec(string)) {
+      if (match.index !== index) {
+        throw new TypeError('invalid parameter format');
       }
+      index += match[0].length;
+      key = match[1].toLowerCase();
+      value = match[2];
+      if (value[0] === '"') {
+        // remove quotes and escapes
+        value = value.substr(1, value.length - 2).replace(qescRegExp, '$1');
+      }
+      params[key] = value;
     }
-    return {
+    if (index !== -1 && index !== string.length) {
+      throw new TypeError('invalid parameter format');
+    }
+    obj.parameters = params;
+    return obj;
+  }
+
+  /**
+   * Get content-type from req/res objects.
+   *
+   * @param {object}
+   * @return {Object}
+   * @api private
+   */
+
+  function getcontenttype(obj) {
+    if (typeof obj.getHeader === 'function') {
+      // res-like
+      return obj.getHeader('content-type');
+    }
+    if (_typeof(obj.headers) === 'object') {
+      // req-like
+      return obj.headers && obj.headers['content-type'];
+    }
+  }
+
+  /**
+   * Quote a string if necessary.
+   *
+   * @param {string} val
+   * @return {string}
+   * @api private
+   */
+
+  function qstring(val) {
+    var str = String(val);
+
+    // no need to quote tokens
+    if (tokenRegExp.test(str)) {
+      return str;
+    }
+    if (str.length > 0 && !textRegExp.test(str)) {
+      throw new TypeError('invalid parameter value');
+    }
+    return '"' + str.replace(quoteRegExp, '\\$1') + '"';
+  }
+
+  /**
+   * Simply "type/subtype+siffx" into parts.
+   *
+   * @param {string} string
+   * @return {Object}
+   * @api private
+   */
+
+  function splitType(string) {
+    var match = typeRegExp.exec(string.toLowerCase());
+    if (!match) {
+      throw new TypeError('invalid media type');
+    }
+    var type = match[1];
+    var subtype = match[2];
+    var suffix;
+
+    // suffix after last +
+    var index = subtype.lastIndexOf('+');
+    if (index !== -1) {
+      suffix = subtype.substr(index + 1);
+      subtype = subtype.substr(0, index);
+    }
+    var obj = {
       type: type,
-      index: index,
-      parameters: parameters
+      subtype: subtype,
+      suffix: suffix
     };
+    return obj;
   }
-  /**
-   * Skip over characters until a semicolon or other exit character.
-   */
-  function skipValue(str, index, len, stopChar) {
-    while (index < len) {
-      var code = str.charCodeAt(index);
-      if (code === SEMI || code === stopChar) break;
-      index++;
-    }
-    return index;
-  }
-  /**
-   * Skip optional whitespace (OWS) in an HTTP header value.
-   *
-   * OWS is defined in RFC 9110 sec 5.6.3 as SP (" ") or HTAB ("\t").
-   */
-  function skipOWS(header, index, len) {
-    while (index < len) {
-      var char = header.charCodeAt(index);
-      if (char !== SP && char !== HTAB) break;
-      index++;
-    }
-    return index;
-  }
-  /**
-   * Trim optional whitespace (OWS) from the end of a substring.
-   *
-   * OWS is defined in RFC 9110 sec 5.6.3 as SP (" ") or HTAB ("\t").
-   */
-  function trailingOWS(header, start, end) {
-    while (end > start) {
-      var char = header.charCodeAt(end - 1);
-      if (char !== SP && char !== HTAB) break;
-      end--;
-    }
-    return end;
-  }
-  /**
-   * Serialize a parameter value.
-   */
-  function qstring(str) {
-    if (TOKEN_REGEXP.test(str)) return str;
-    if (TEXT_REGEXP.test(str)) return "\"".concat(str.replace(QUOTE_REGEXP, "\\$&"), "\"");
-    throw new TypeError("Invalid parameter value: ".concat(str));
-  }
-  return dist$3;
+  return mediaTyper;
 }
 var mimeTypes = {};
 var require$$0 = {
@@ -15651,35 +15679,10 @@ var require$$0 = {
   "application/ace+cbor": {
     source: "iana"
   },
-  "application/ace+json": {
-    source: "iana",
-    compressible: true
-  },
-  "application/ace-groupcomm+cbor": {
-    source: "iana"
-  },
-  "application/ace-trl+cbor": {
-    source: "iana"
-  },
   "application/activemessage": {
     source: "iana"
   },
   "application/activity+json": {
-    source: "iana",
-    compressible: true
-  },
-  "application/aif+cbor": {
-    source: "iana"
-  },
-  "application/aif+json": {
-    source: "iana",
-    compressible: true
-  },
-  "application/alto-cdni+json": {
-    source: "iana",
-    compressible: true
-  },
-  "application/alto-cdnifilter+json": {
     source: "iana",
     compressible: true
   },
@@ -15723,22 +15726,6 @@ var require$$0 = {
     source: "iana",
     compressible: true
   },
-  "application/alto-propmap+json": {
-    source: "iana",
-    compressible: true
-  },
-  "application/alto-propmapparams+json": {
-    source: "iana",
-    compressible: true
-  },
-  "application/alto-tips+json": {
-    source: "iana",
-    compressible: true
-  },
-  "application/alto-tipsparams+json": {
-    source: "iana",
-    compressible: true
-  },
   "application/alto-updatestreamcontrol+json": {
     source: "iana",
     compressible: true
@@ -15754,24 +15741,12 @@ var require$$0 = {
     source: "iana",
     extensions: ["ez"]
   },
-  "application/appinstaller": {
-    compressible: false,
-    extensions: ["appinstaller"]
-  },
   "application/applefile": {
     source: "iana"
   },
   "application/applixware": {
     source: "apache",
     extensions: ["aw"]
-  },
-  "application/appx": {
-    compressible: false,
-    extensions: ["appx"]
-  },
-  "application/appxbundle": {
-    compressible: false,
-    extensions: ["appxbundle"]
   },
   "application/at+jwt": {
     source: "iana"
@@ -15834,16 +15809,6 @@ var require$$0 = {
     source: "iana",
     compressible: true
   },
-  "application/automationml-aml+xml": {
-    source: "iana",
-    compressible: true,
-    extensions: ["aml"]
-  },
-  "application/automationml-amlx+zip": {
-    source: "iana",
-    compressible: false,
-    extensions: ["amlx"]
-  },
   "application/bacnet-xdd+zip": {
     source: "iana",
     compressible: false
@@ -15859,12 +15824,6 @@ var require$$0 = {
     source: "iana",
     charset: "UTF-8",
     compressible: true
-  },
-  "application/bufr": {
-    source: "iana"
-  },
-  "application/c2pa": {
-    source: "iana"
   },
   "application/calendar+json": {
     source: "iana",
@@ -15903,11 +15862,6 @@ var require$$0 = {
     compressible: true,
     extensions: ["ccxml"]
   },
-  "application/cda+xml": {
-    source: "iana",
-    charset: "UTF-8",
-    compressible: true
-  },
   "application/cdfx+xml": {
     source: "iana",
     compressible: true,
@@ -15936,9 +15890,6 @@ var require$$0 = {
   "application/cdni": {
     source: "iana"
   },
-  "application/ce+cbor": {
-    source: "iana"
-  },
   "application/cea": {
     source: "iana"
   },
@@ -15953,15 +15904,9 @@ var require$$0 = {
   "application/cfw": {
     source: "iana"
   },
-  "application/cid-edhoc+cbor-seq": {
-    source: "iana"
-  },
   "application/city+json": {
     source: "iana",
     compressible: true
-  },
-  "application/city+json-seq": {
-    source: "iana"
   },
   "application/clr": {
     source: "iana"
@@ -15981,9 +15926,6 @@ var require$$0 = {
     source: "iana",
     compressible: true
   },
-  "application/coap-eap": {
-    source: "iana"
-  },
   "application/coap-group+json": {
     source: "iana",
     compressible: true
@@ -15992,9 +15934,6 @@ var require$$0 = {
     source: "iana"
   },
   "application/commonground": {
-    source: "iana"
-  },
-  "application/concise-problem-details+cbor": {
     source: "iana"
   },
   "application/conference-info+xml": {
@@ -16008,9 +15947,6 @@ var require$$0 = {
     source: "iana"
   },
   "application/cose-key-set": {
-    source: "iana"
-  },
-  "application/cose-x509": {
     source: "iana"
   },
   "application/cpl+xml": {
@@ -16036,17 +15972,6 @@ var require$$0 = {
   "application/cu-seeme": {
     source: "apache",
     extensions: ["cu"]
-  },
-  "application/cwl": {
-    source: "iana",
-    extensions: ["cwl"]
-  },
-  "application/cwl+json": {
-    source: "iana",
-    compressible: true
-  },
-  "application/cwl+yaml": {
-    source: "iana"
   },
   "application/cwt": {
     source: "iana"
@@ -16089,8 +16014,7 @@ var require$$0 = {
     compressible: true
   },
   "application/dicom": {
-    source: "iana",
-    extensions: ["dcm"]
+    source: "iana"
   },
   "application/dicom+json": {
     source: "iana",
@@ -16124,9 +16048,6 @@ var require$$0 = {
   "application/dots+cbor": {
     source: "iana"
   },
-  "application/dpop+jwt": {
-    source: "iana"
-  },
   "application/dskpp+xml": {
     source: "iana",
     compressible: true
@@ -16143,33 +16064,10 @@ var require$$0 = {
   "application/dvcs": {
     source: "iana"
   },
-  "application/eat+cwt": {
-    source: "iana"
-  },
-  "application/eat+jwt": {
-    source: "iana"
-  },
-  "application/eat-bun+cbor": {
-    source: "iana"
-  },
-  "application/eat-bun+json": {
-    source: "iana",
-    compressible: true
-  },
-  "application/eat-ucs+cbor": {
-    source: "iana"
-  },
-  "application/eat-ucs+json": {
-    source: "iana",
-    compressible: true
-  },
   "application/ecmascript": {
-    source: "apache",
+    source: "iana",
     compressible: true,
-    extensions: ["ecma"]
-  },
-  "application/edhoc+cbor-seq": {
-    source: "iana"
+    extensions: ["es", "ecma"]
   },
   "application/edi-consent": {
     source: "iana"
@@ -16214,10 +16112,6 @@ var require$$0 = {
   "application/emergencycalldata.ecall.msd": {
     source: "iana"
   },
-  "application/emergencycalldata.legacyesn+json": {
-    source: "iana",
-    compressible: true
-  },
   "application/emergencycalldata.providerinfo+xml": {
     source: "iana",
     compressible: true
@@ -16245,9 +16139,6 @@ var require$$0 = {
     extensions: ["emotionml"]
   },
   "application/encaprtp": {
-    source: "iana"
-  },
-  "application/entity-statement+jwt": {
     source: "iana"
   },
   "application/epp+xml": {
@@ -16279,10 +16170,6 @@ var require$$0 = {
   },
   "application/fastsoap": {
     source: "iana"
-  },
-  "application/fdf": {
-    source: "iana",
-    extensions: ["fdf"]
   },
   "application/fdt+xml": {
     source: "iana",
@@ -16334,14 +16221,6 @@ var require$$0 = {
   "application/geopackage+sqlite3": {
     source: "iana"
   },
-  "application/geopose+json": {
-    source: "iana",
-    compressible: true
-  },
-  "application/geoxacml+json": {
-    source: "iana",
-    compressible: true
-  },
   "application/geoxacml+xml": {
     source: "iana",
     compressible: true
@@ -16354,25 +16233,10 @@ var require$$0 = {
     compressible: true,
     extensions: ["gml"]
   },
-  "application/gnap-binding-jws": {
-    source: "iana"
-  },
-  "application/gnap-binding-jwsd": {
-    source: "iana"
-  },
-  "application/gnap-binding-rotation-jws": {
-    source: "iana"
-  },
-  "application/gnap-binding-rotation-jwsd": {
-    source: "iana"
-  },
   "application/gpx+xml": {
     source: "apache",
     compressible: true,
     extensions: ["gpx"]
-  },
-  "application/grib": {
-    source: "iana"
   },
   "application/gxf": {
     source: "apache",
@@ -16392,11 +16256,6 @@ var require$$0 = {
   },
   "application/hjson": {
     extensions: ["hjson"]
-  },
-  "application/hl7v2+xml": {
-    source: "iana",
-    charset: "UTF-8",
-    compressible: true
   },
   "application/http": {
     source: "iana"
@@ -16463,7 +16322,7 @@ var require$$0 = {
     extensions: ["its"]
   },
   "application/java-archive": {
-    source: "iana",
+    source: "apache",
     compressible: false,
     extensions: ["jar", "war", "ear"]
   },
@@ -16478,10 +16337,10 @@ var require$$0 = {
     extensions: ["class"]
   },
   "application/javascript": {
-    source: "apache",
+    source: "iana",
     charset: "UTF-8",
     compressible: true,
-    extensions: ["js"]
+    extensions: ["js", "mjs"]
   },
   "application/jf2feed+json": {
     source: "iana",
@@ -16499,10 +16358,6 @@ var require$$0 = {
     compressible: true
   },
   "application/jscalendar+json": {
-    source: "iana",
-    compressible: true
-  },
-  "application/jscontact+json": {
     source: "iana",
     compressible: true
   },
@@ -16527,9 +16382,6 @@ var require$$0 = {
     compressible: true,
     extensions: ["jsonml"]
   },
-  "application/jsonpath": {
-    source: "iana"
-  },
   "application/jwk+json": {
     source: "iana",
     compressible: true
@@ -16537,9 +16389,6 @@ var require$$0 = {
   "application/jwk-set+json": {
     source: "iana",
     compressible: true
-  },
-  "application/jwk-set+jwt": {
-    source: "iana"
   },
   "application/jwt": {
     source: "iana"
@@ -16565,19 +16414,9 @@ var require$$0 = {
   "application/link-format": {
     source: "iana"
   },
-  "application/linkset": {
-    source: "iana"
-  },
-  "application/linkset+json": {
-    source: "iana",
-    compressible: true
-  },
   "application/load-control+xml": {
     source: "iana",
     compressible: true
-  },
-  "application/logout+jwt": {
-    source: "iana"
   },
   "application/lost+xml": {
     source: "iana",
@@ -16769,7 +16608,7 @@ var require$$0 = {
   },
   "application/mp4": {
     source: "iana",
-    extensions: ["mp4", "mpg4", "mp4s", "m4p"]
+    extensions: ["mp4s", "m4p"]
   },
   "application/mpeg4-generic": {
     source: "iana"
@@ -16797,14 +16636,6 @@ var require$$0 = {
     source: "iana",
     charset: "UTF-8",
     compressible: true
-  },
-  "application/msix": {
-    compressible: false,
-    extensions: ["msix"]
-  },
-  "application/msixbundle": {
-    compressible: false,
-    extensions: ["msixbundle"]
   },
   "application/msword": {
     source: "iana",
@@ -16869,7 +16700,7 @@ var require$$0 = {
   },
   "application/octet-stream": {
     source: "iana",
-    compressible: true,
+    compressible: false,
     extensions: ["bin", "dms", "lrf", "mar", "so", "dist", "distz", "pkg", "bpk", "dump", "elc", "deploy", "exe", "dll", "deb", "dmg", "iso", "img", "msi", "msp", "msm", "buffer"]
   },
   "application/oda": {
@@ -16893,9 +16724,6 @@ var require$$0 = {
     compressible: false,
     extensions: ["ogx"]
   },
-  "application/ohttp-keys": {
-    source: "iana"
-  },
   "application/omdoc+xml": {
     source: "apache",
     compressible: true,
@@ -16903,7 +16731,7 @@ var require$$0 = {
   },
   "application/onenote": {
     source: "apache",
-    extensions: ["onetoc", "onetoc2", "onetmp", "onepkg", "one", "onea"]
+    extensions: ["onetoc", "onetoc2", "onetmp", "onepkg"]
   },
   "application/opc-nodeset+xml": {
     source: "iana",
@@ -16961,7 +16789,7 @@ var require$$0 = {
   },
   "application/pgp-signature": {
     source: "iana",
-    extensions: ["sig", "asc"]
+    extensions: ["asc", "sig"]
   },
   "application/pics-rules": {
     source: "apache",
@@ -17038,15 +16866,6 @@ var require$$0 = {
     source: "iana",
     compressible: true
   },
-  "application/private-token-issuer-directory": {
-    source: "iana"
-  },
-  "application/private-token-request": {
-    source: "iana"
-  },
-  "application/private-token-response": {
-    source: "iana"
-  },
   "application/problem+json": {
     source: "iana",
     compressible: true
@@ -17059,9 +16878,6 @@ var require$$0 = {
     source: "iana",
     compressible: true,
     extensions: ["provx"]
-  },
-  "application/provided-claims+jwt": {
-    source: "iana"
   },
   "application/prs.alvestrand.titrax-sheet": {
     source: "iana"
@@ -17078,29 +16894,6 @@ var require$$0 = {
     source: "iana",
     compressible: false
   },
-  "application/prs.implied-document+xml": {
-    source: "iana",
-    compressible: true
-  },
-  "application/prs.implied-executable": {
-    source: "iana"
-  },
-  "application/prs.implied-object+json": {
-    source: "iana",
-    compressible: true
-  },
-  "application/prs.implied-object+json-seq": {
-    source: "iana"
-  },
-  "application/prs.implied-object+yaml": {
-    source: "iana"
-  },
-  "application/prs.implied-structure": {
-    source: "iana"
-  },
-  "application/prs.mayfile": {
-    source: "iana"
-  },
   "application/prs.nprend": {
     source: "iana"
   },
@@ -17110,13 +16903,9 @@ var require$$0 = {
   "application/prs.rdf-xml-crypt": {
     source: "iana"
   },
-  "application/prs.vcfbzip2": {
-    source: "iana"
-  },
   "application/prs.xsf+xml": {
     source: "iana",
-    compressible: true,
-    extensions: ["xsf"]
+    compressible: true
   },
   "application/pskc+xml": {
     source: "iana",
@@ -17156,14 +16945,11 @@ var require$$0 = {
     extensions: ["rnc"]
   },
   "application/remote-printing": {
-    source: "apache"
+    source: "iana"
   },
   "application/reputon+json": {
     source: "iana",
     compressible: true
-  },
-  "application/resolve-response+jwt": {
-    source: "iana"
   },
   "application/resource-lists+xml": {
     source: "iana",
@@ -17206,9 +16992,6 @@ var require$$0 = {
     compressible: true,
     extensions: ["rusd"]
   },
-  "application/rpki-checklist": {
-    source: "iana"
-  },
   "application/rpki-ghostbusters": {
     source: "iana",
     extensions: ["gbr"]
@@ -17223,9 +17006,6 @@ var require$$0 = {
   "application/rpki-roa": {
     source: "iana",
     extensions: ["roa"]
-  },
-  "application/rpki-signed-tal": {
-    source: "iana"
   },
   "application/rpki-updown": {
     source: "iana"
@@ -17399,7 +17179,7 @@ var require$$0 = {
     source: "iana"
   },
   "application/smil": {
-    source: "apache"
+    source: "iana"
   },
   "application/smil+xml": {
     source: "iana",
@@ -17434,8 +17214,7 @@ var require$$0 = {
     compressible: true
   },
   "application/sql": {
-    source: "iana",
-    extensions: ["sql"]
+    source: "iana"
   },
   "application/srgs": {
     source: "iana",
@@ -17456,26 +17235,14 @@ var require$$0 = {
     compressible: true,
     extensions: ["ssdl"]
   },
-  "application/sslkeylogfile": {
-    source: "iana"
-  },
   "application/ssml+xml": {
     source: "iana",
     compressible: true,
     extensions: ["ssml"]
   },
-  "application/st2110-41": {
-    source: "iana"
-  },
   "application/stix+json": {
     source: "iana",
     compressible: true
-  },
-  "application/stratum": {
-    source: "iana"
-  },
-  "application/swid+cbor": {
-    source: "iana"
   },
   "application/swid+xml": {
     source: "iana",
@@ -17556,21 +17323,13 @@ var require$$0 = {
     source: "iana",
     compressible: true
   },
-  "application/tm+json": {
-    source: "iana",
-    compressible: true
-  },
   "application/tnauthlist": {
-    source: "iana"
-  },
-  "application/toc+cbor": {
     source: "iana"
   },
   "application/token-introspection+jwt": {
     source: "iana"
   },
   "application/toml": {
-    source: "iana",
     compressible: true,
     extensions: ["toml"]
   },
@@ -17580,16 +17339,6 @@ var require$$0 = {
   "application/trig": {
     source: "iana",
     extensions: ["trig"]
-  },
-  "application/trust-chain+json": {
-    source: "iana",
-    compressible: true
-  },
-  "application/trust-mark+jwt": {
-    source: "iana"
-  },
-  "application/trust-mark-delegation+jwt": {
-    source: "iana"
   },
   "application/ttml+xml": {
     source: "iana",
@@ -17608,13 +17357,6 @@ var require$$0 = {
   "application/ubjson": {
     compressible: false,
     extensions: ["ubj"]
-  },
-  "application/uccs+cbor": {
-    source: "iana"
-  },
-  "application/ujcs+json": {
-    source: "iana",
-    compressible: true
   },
   "application/ulpfec": {
     source: "iana"
@@ -17637,15 +17379,6 @@ var require$$0 = {
     source: "iana",
     compressible: true
   },
-  "application/vc": {
-    source: "iana"
-  },
-  "application/vc+cose": {
-    source: "iana"
-  },
-  "application/vc+jwt": {
-    source: "iana"
-  },
   "application/vcard+json": {
     source: "iana",
     compressible: true
@@ -17665,26 +17398,11 @@ var require$$0 = {
     compressible: true,
     extensions: ["1km"]
   },
-  "application/vnd.1ob": {
-    source: "iana"
-  },
   "application/vnd.3gpp-prose+xml": {
     source: "iana",
     compressible: true
   },
-  "application/vnd.3gpp-prose-pc3a+xml": {
-    source: "iana",
-    compressible: true
-  },
-  "application/vnd.3gpp-prose-pc3ach+xml": {
-    source: "iana",
-    compressible: true
-  },
   "application/vnd.3gpp-prose-pc3ch+xml": {
-    source: "iana",
-    compressible: true
-  },
-  "application/vnd.3gpp-prose-pc8+xml": {
     source: "iana",
     compressible: true
   },
@@ -17694,31 +17412,11 @@ var require$$0 = {
   "application/vnd.3gpp.5gnas": {
     source: "iana"
   },
-  "application/vnd.3gpp.5gsa2x": {
-    source: "iana"
-  },
-  "application/vnd.3gpp.5gsa2x-local-service-information": {
-    source: "iana"
-  },
-  "application/vnd.3gpp.5gsv2x": {
-    source: "iana"
-  },
-  "application/vnd.3gpp.5gsv2x-local-service-information": {
-    source: "iana"
-  },
   "application/vnd.3gpp.access-transfer-events+xml": {
     source: "iana",
     compressible: true
   },
   "application/vnd.3gpp.bsf+xml": {
-    source: "iana",
-    compressible: true
-  },
-  "application/vnd.3gpp.crs+xml": {
-    source: "iana",
-    compressible: true
-  },
-  "application/vnd.3gpp.current-location-discovery+xml": {
     source: "iana",
     compressible: true
   },
@@ -17746,16 +17444,8 @@ var require$$0 = {
     source: "iana",
     compressible: true
   },
-  "application/vnd.3gpp.mcdata-msgstore-ctrl-request+xml": {
-    source: "iana",
-    compressible: true
-  },
   "application/vnd.3gpp.mcdata-payload": {
     source: "iana"
-  },
-  "application/vnd.3gpp.mcdata-regroup+xml": {
-    source: "iana",
-    compressible: true
   },
   "application/vnd.3gpp.mcdata-service-config+xml": {
     source: "iana",
@@ -17792,10 +17482,6 @@ var require$$0 = {
     source: "iana",
     compressible: true
   },
-  "application/vnd.3gpp.mcptt-regroup+xml": {
-    source: "iana",
-    compressible: true
-  },
   "application/vnd.3gpp.mcptt-service-config+xml": {
     source: "iana",
     compressible: true
@@ -17820,6 +17506,10 @@ var require$$0 = {
     source: "iana",
     compressible: true
   },
+  "application/vnd.3gpp.mcvideo-affiliation-info+xml": {
+    source: "iana",
+    compressible: true
+  },
   "application/vnd.3gpp.mcvideo-info+xml": {
     source: "iana",
     compressible: true
@@ -17829,10 +17519,6 @@ var require$$0 = {
     compressible: true
   },
   "application/vnd.3gpp.mcvideo-mbms-usage-info+xml": {
-    source: "iana",
-    compressible: true
-  },
-  "application/vnd.3gpp.mcvideo-regroup+xml": {
     source: "iana",
     compressible: true
   },
@@ -17874,44 +17560,8 @@ var require$$0 = {
     source: "iana",
     extensions: ["pvb"]
   },
-  "application/vnd.3gpp.pinapp-info+xml": {
-    source: "iana",
-    compressible: true
-  },
   "application/vnd.3gpp.s1ap": {
     source: "iana"
-  },
-  "application/vnd.3gpp.seal-group-doc+xml": {
-    source: "iana",
-    compressible: true
-  },
-  "application/vnd.3gpp.seal-info+xml": {
-    source: "iana",
-    compressible: true
-  },
-  "application/vnd.3gpp.seal-location-info+xml": {
-    source: "iana",
-    compressible: true
-  },
-  "application/vnd.3gpp.seal-mbms-usage-info+xml": {
-    source: "iana",
-    compressible: true
-  },
-  "application/vnd.3gpp.seal-network-qos-management-info+xml": {
-    source: "iana",
-    compressible: true
-  },
-  "application/vnd.3gpp.seal-ue-config-info+xml": {
-    source: "iana",
-    compressible: true
-  },
-  "application/vnd.3gpp.seal-unicast-info+xml": {
-    source: "iana",
-    compressible: true
-  },
-  "application/vnd.3gpp.seal-user-profile-info+xml": {
-    source: "iana",
-    compressible: true
   },
   "application/vnd.3gpp.sms": {
     source: "iana"
@@ -17933,13 +17583,6 @@ var require$$0 = {
     compressible: true
   },
   "application/vnd.3gpp.ussd+xml": {
-    source: "iana",
-    compressible: true
-  },
-  "application/vnd.3gpp.v2x": {
-    source: "iana"
-  },
-  "application/vnd.3gpp.vae-info+xml": {
     source: "iana",
     compressible: true
   },
@@ -17968,14 +17611,6 @@ var require$$0 = {
   "application/vnd.accpac.simply.imp": {
     source: "iana",
     extensions: ["imp"]
-  },
-  "application/vnd.acm.addressxfer+json": {
-    source: "iana",
-    compressible: true
-  },
-  "application/vnd.acm.chatbot+json": {
-    source: "iana",
-    compressible: true
   },
   "application/vnd.acucobol": {
     source: "iana",
@@ -18010,7 +17645,7 @@ var require$$0 = {
     extensions: ["xdp"]
   },
   "application/vnd.adobe.xfdf": {
-    source: "apache",
+    source: "iana",
     extensions: ["xfdf"]
   },
   "application/vnd.aether.imp": {
@@ -18060,7 +17695,7 @@ var require$$0 = {
     extensions: ["age"]
   },
   "application/vnd.ah-barcode": {
-    source: "apache"
+    source: "iana"
   },
   "application/vnd.ahead.space": {
     source: "iana",
@@ -18126,9 +17761,6 @@ var require$$0 = {
   "application/vnd.apache.arrow.stream": {
     source: "iana"
   },
-  "application/vnd.apache.parquet": {
-    source: "iana"
-  },
   "application/vnd.apache.thrift.binary": {
     source: "iana"
   },
@@ -18136,9 +17768,6 @@ var require$$0 = {
     source: "iana"
   },
   "application/vnd.apache.thrift.json": {
-    source: "iana"
-  },
-  "application/vnd.apexlang": {
     source: "iana"
   },
   "application/vnd.api+json": {
@@ -18179,7 +17808,7 @@ var require$$0 = {
     extensions: ["pkpass"]
   },
   "application/vnd.arastra.swi": {
-    source: "apache"
+    source: "iana"
   },
   "application/vnd.aristanetworks.swi": {
     source: "iana",
@@ -18199,9 +17828,6 @@ var require$$0 = {
   "application/vnd.audiograph": {
     source: "iana",
     extensions: ["aep"]
-  },
-  "application/vnd.autodesk.fbx": {
-    extensions: ["fbx"]
   },
   "application/vnd.autopackage": {
     source: "iana"
@@ -18239,14 +17865,6 @@ var require$$0 = {
     source: "iana",
     compressible: true
   },
-  "application/vnd.belightsoft.lhzd+zip": {
-    source: "iana",
-    compressible: false
-  },
-  "application/vnd.belightsoft.lhzl+zip": {
-    source: "iana",
-    compressible: false
-  },
   "application/vnd.bint.med-content": {
     source: "iana"
   },
@@ -18282,13 +17900,6 @@ var require$$0 = {
     extensions: ["rep"]
   },
   "application/vnd.byu.uapi+json": {
-    source: "iana",
-    compressible: true
-  },
-  "application/vnd.bzip3": {
-    source: "iana"
-  },
-  "application/vnd.c3voc.schedule+xml": {
     source: "iana",
     compressible: true
   },
@@ -18357,16 +17968,6 @@ var require$$0 = {
   "application/vnd.cluetrust.cartomobile-config-pkg": {
     source: "iana",
     extensions: ["c11amz"]
-  },
-  "application/vnd.cncf.helm.chart.content.v1.tar+gzip": {
-    source: "iana"
-  },
-  "application/vnd.cncf.helm.chart.provenance.v1.prov": {
-    source: "iana"
-  },
-  "application/vnd.cncf.helm.config.v1+json": {
-    source: "iana",
-    compressible: true
   },
   "application/vnd.coffeescript": {
     source: "iana"
@@ -18534,9 +18135,6 @@ var require$$0 = {
     source: "iana",
     extensions: ["rdz"]
   },
-  "application/vnd.datalog": {
-    source: "iana"
-  },
   "application/vnd.datapackage+json": {
     source: "iana",
     compressible: true
@@ -18548,11 +18146,6 @@ var require$$0 = {
   "application/vnd.dbf": {
     source: "iana",
     extensions: ["dbf"]
-  },
-  "application/vnd.dcmp+xml": {
-    source: "iana",
-    compressible: true,
-    extensions: ["dcmp"]
   },
   "application/vnd.debian.binary-package": {
     source: "iana"
@@ -18752,10 +18345,6 @@ var require$$0 = {
   "application/vnd.efi.iso": {
     source: "iana"
   },
-  "application/vnd.eln+zip": {
-    source: "iana",
-    compressible: false
-  },
   "application/vnd.emclient.accessrequest+xml": {
     source: "iana",
     compressible: true
@@ -18792,9 +18381,6 @@ var require$$0 = {
     extensions: ["ssf"]
   },
   "application/vnd.ericsson.quickcall": {
-    source: "iana"
-  },
-  "application/vnd.erofs": {
     source: "iana"
   },
   "application/vnd.espass-espass+zip": {
@@ -18933,7 +18519,7 @@ var require$$0 = {
     source: "iana"
   },
   "application/vnd.fdf": {
-    source: "apache",
+    source: "iana",
     extensions: ["fdf"]
   },
   "application/vnd.fdsn.mseed": {
@@ -18943,11 +18529,6 @@ var require$$0 = {
   "application/vnd.fdsn.seed": {
     source: "iana",
     extensions: ["seed", "dataless"]
-  },
-  "application/vnd.fdsn.stationxml+xml": {
-    source: "iana",
-    charset: "XML-BASED",
-    compressible: true
   },
   "application/vnd.ffsns": {
     source: "iana"
@@ -18980,15 +18561,12 @@ var require$$0 = {
     source: "iana",
     extensions: ["fm", "frame", "maker", "book"]
   },
-  "application/vnd.freelog.comic": {
-    source: "iana"
-  },
   "application/vnd.frogans.fnc": {
-    source: "apache",
+    source: "iana",
     extensions: ["fnc"]
   },
   "application/vnd.frogans.ltf": {
-    source: "apache",
+    source: "iana",
     extensions: ["ltf"]
   },
   "application/vnd.fsc.weblaunch": {
@@ -19066,61 +18644,28 @@ var require$$0 = {
     source: "iana",
     extensions: ["fzs"]
   },
-  "application/vnd.ga4gh.passport+jwt": {
-    source: "iana"
-  },
   "application/vnd.genomatix.tuxedo": {
     source: "iana",
     extensions: ["txd"]
-  },
-  "application/vnd.genozip": {
-    source: "iana"
   },
   "application/vnd.gentics.grd+json": {
     source: "iana",
     compressible: true
   },
-  "application/vnd.gentoo.catmetadata+xml": {
-    source: "iana",
-    compressible: true
-  },
-  "application/vnd.gentoo.ebuild": {
-    source: "iana"
-  },
-  "application/vnd.gentoo.eclass": {
-    source: "iana"
-  },
-  "application/vnd.gentoo.gpkg": {
-    source: "iana"
-  },
-  "application/vnd.gentoo.manifest": {
-    source: "iana"
-  },
-  "application/vnd.gentoo.pkgmetadata+xml": {
-    source: "iana",
-    compressible: true
-  },
-  "application/vnd.gentoo.xpak": {
-    source: "iana"
-  },
   "application/vnd.geo+json": {
-    source: "apache",
+    source: "iana",
     compressible: true
   },
   "application/vnd.geocube+xml": {
-    source: "apache",
+    source: "iana",
     compressible: true
   },
   "application/vnd.geogebra.file": {
     source: "iana",
     extensions: ["ggb"]
   },
-  "application/vnd.geogebra.pinboard": {
-    source: "iana"
-  },
   "application/vnd.geogebra.slides": {
-    source: "iana",
-    extensions: ["ggs"]
+    source: "iana"
   },
   "application/vnd.geogebra.tool": {
     source: "iana",
@@ -19155,64 +18700,18 @@ var require$$0 = {
     source: "iana",
     extensions: ["gmx"]
   },
-  "application/vnd.gnu.taler.exchange+json": {
-    source: "iana",
-    compressible: true
-  },
-  "application/vnd.gnu.taler.merchant+json": {
-    source: "iana",
-    compressible: true
-  },
-  "application/vnd.google-apps.audio": {},
   "application/vnd.google-apps.document": {
     compressible: false,
     extensions: ["gdoc"]
   },
-  "application/vnd.google-apps.drawing": {
-    compressible: false,
-    extensions: ["gdraw"]
-  },
-  "application/vnd.google-apps.drive-sdk": {
-    compressible: false
-  },
-  "application/vnd.google-apps.file": {},
-  "application/vnd.google-apps.folder": {
-    compressible: false
-  },
-  "application/vnd.google-apps.form": {
-    compressible: false,
-    extensions: ["gform"]
-  },
-  "application/vnd.google-apps.fusiontable": {},
-  "application/vnd.google-apps.jam": {
-    compressible: false,
-    extensions: ["gjam"]
-  },
-  "application/vnd.google-apps.mail-layout": {},
-  "application/vnd.google-apps.map": {
-    compressible: false,
-    extensions: ["gmap"]
-  },
-  "application/vnd.google-apps.photo": {},
   "application/vnd.google-apps.presentation": {
     compressible: false,
     extensions: ["gslides"]
-  },
-  "application/vnd.google-apps.script": {
-    compressible: false,
-    extensions: ["gscript"]
-  },
-  "application/vnd.google-apps.shortcut": {},
-  "application/vnd.google-apps.site": {
-    compressible: false,
-    extensions: ["gsite"]
   },
   "application/vnd.google-apps.spreadsheet": {
     compressible: false,
     extensions: ["gsheet"]
   },
-  "application/vnd.google-apps.unknown": {},
-  "application/vnd.google-apps.video": {},
   "application/vnd.google-earth.kml+xml": {
     source: "iana",
     compressible: true,
@@ -19224,7 +18723,7 @@ var require$$0 = {
     extensions: ["kmz"]
   },
   "application/vnd.gov.sk.e-form+xml": {
-    source: "apache",
+    source: "iana",
     compressible: true
   },
   "application/vnd.gov.sk.e-form+zip": {
@@ -19232,11 +18731,6 @@ var require$$0 = {
     compressible: false
   },
   "application/vnd.gov.sk.xmldatacontainer+xml": {
-    source: "iana",
-    compressible: true,
-    extensions: ["xdcf"]
-  },
-  "application/vnd.gpxsee.map+xml": {
     source: "iana",
     compressible: true
   },
@@ -19311,6 +18805,16 @@ var require$$0 = {
     source: "iana",
     extensions: ["les"]
   },
+  "application/vnd.hl7cda+xml": {
+    source: "iana",
+    charset: "UTF-8",
+    compressible: true
+  },
+  "application/vnd.hl7v2+xml": {
+    source: "iana",
+    charset: "UTF-8",
+    compressible: true
+  },
   "application/vnd.hp-hpgl": {
     source: "iana",
     extensions: ["hpgl"]
@@ -19335,9 +18839,6 @@ var require$$0 = {
     source: "iana",
     extensions: ["pclxl"]
   },
-  "application/vnd.hsl": {
-    source: "iana"
-  },
   "application/vnd.httphone": {
     source: "iana"
   },
@@ -19361,7 +18862,7 @@ var require$$0 = {
     source: "iana"
   },
   "application/vnd.ibm.afplinedata": {
-    source: "apache"
+    source: "iana"
   },
   "application/vnd.ibm.electronic-media": {
     source: "iana"
@@ -19371,7 +18872,7 @@ var require$$0 = {
     extensions: ["mpy"]
   },
   "application/vnd.ibm.modcap": {
-    source: "apache",
+    source: "iana",
     extensions: ["afp", "listafp", "list3820"]
   },
   "application/vnd.ibm.rights-management": {
@@ -19447,7 +18948,7 @@ var require$$0 = {
     compressible: true
   },
   "application/vnd.informix-visionary": {
-    source: "apache"
+    source: "iana"
   },
   "application/vnd.infotech.project": {
     source: "iana"
@@ -19484,21 +18985,6 @@ var require$$0 = {
   "application/vnd.intu.qfx": {
     source: "iana",
     extensions: ["qfx"]
-  },
-  "application/vnd.ipfs.ipns-record": {
-    source: "iana"
-  },
-  "application/vnd.ipld.car": {
-    source: "iana"
-  },
-  "application/vnd.ipld.dag-cbor": {
-    source: "iana"
-  },
-  "application/vnd.ipld.dag-json": {
-    source: "iana"
-  },
-  "application/vnd.ipld.raw": {
-    source: "iana"
   },
   "application/vnd.iptc.g2.catalogitem+xml": {
     source: "iana",
@@ -19628,19 +19114,9 @@ var require$$0 = {
     source: "iana",
     extensions: ["kwd", "kwt"]
   },
-  "application/vnd.kdl": {
-    source: "iana"
-  },
   "application/vnd.kenameaapp": {
     source: "iana",
     extensions: ["htke"]
-  },
-  "application/vnd.keyman.kmp+zip": {
-    source: "iana",
-    compressible: false
-  },
-  "application/vnd.keyman.kmx": {
-    source: "iana"
   },
   "application/vnd.kidspiration": {
     source: "iana",
@@ -19671,9 +19147,6 @@ var require$$0 = {
     extensions: ["lasxml"]
   },
   "application/vnd.laszip": {
-    source: "iana"
-  },
-  "application/vnd.ldev.productlicensing": {
     source: "iana"
   },
   "application/vnd.leap+json": {
@@ -19766,12 +19239,6 @@ var require$$0 = {
     source: "iana",
     extensions: ["mcd"]
   },
-  "application/vnd.mdl": {
-    source: "iana"
-  },
-  "application/vnd.mdl-mbsdf": {
-    source: "iana"
-  },
   "application/vnd.medcalcdata": {
     source: "iana",
     extensions: ["mc1"]
@@ -19780,13 +19247,7 @@ var require$$0 = {
     source: "iana",
     extensions: ["cdkey"]
   },
-  "application/vnd.medicalholodeck.recordxr": {
-    source: "iana"
-  },
   "application/vnd.meridian-slingshot": {
-    source: "iana"
-  },
-  "application/vnd.mermaid": {
     source: "iana"
   },
   "application/vnd.mfer": {
@@ -19856,9 +19317,6 @@ var require$$0 = {
   "application/vnd.mobius.txf": {
     source: "iana",
     extensions: ["txf"]
-  },
-  "application/vnd.modl": {
-    source: "iana"
   },
   "application/vnd.mophun.application": {
     source: "iana",
@@ -20027,9 +19485,6 @@ var require$$0 = {
   "application/vnd.ms-tnef": {
     source: "iana"
   },
-  "application/vnd.ms-visio.viewer": {
-    extensions: ["vdx"]
-  },
   "application/vnd.ms-windows.devicepairing": {
     source: "iana"
   },
@@ -20082,9 +19537,6 @@ var require$$0 = {
     source: "iana",
     extensions: ["mseq"]
   },
-  "application/vnd.msgpack": {
-    source: "iana"
-  },
   "application/vnd.msign": {
     source: "iana"
   },
@@ -20112,22 +19564,6 @@ var require$$0 = {
   "application/vnd.nacamar.ybrid+json": {
     source: "iana",
     compressible: true
-  },
-  "application/vnd.nato.bindingdataobject+cbor": {
-    source: "iana"
-  },
-  "application/vnd.nato.bindingdataobject+json": {
-    source: "iana",
-    compressible: true
-  },
-  "application/vnd.nato.bindingdataobject+xml": {
-    source: "iana",
-    compressible: true,
-    extensions: ["bdo"]
-  },
-  "application/vnd.nato.openxmlformats-package.iepd+zip": {
-    source: "iana",
-    compressible: false
   },
   "application/vnd.ncd.control": {
     source: "iana"
@@ -20215,7 +19651,7 @@ var require$$0 = {
     extensions: ["ngdat"]
   },
   "application/vnd.nokia.n-gage.symbian.install": {
-    source: "apache",
+    source: "iana",
     extensions: ["n-gage"]
   },
   "application/vnd.nokia.ncd": {
@@ -20263,19 +19699,6 @@ var require$$0 = {
   "application/vnd.ntt-local.sip-ta_tcp_stream": {
     source: "iana"
   },
-  "application/vnd.oai.workflows": {
-    source: "iana"
-  },
-  "application/vnd.oai.workflows+json": {
-    source: "iana",
-    compressible: true
-  },
-  "application/vnd.oai.workflows+yaml": {
-    source: "iana"
-  },
-  "application/vnd.oasis.opendocument.base": {
-    source: "iana"
-  },
   "application/vnd.oasis.opendocument.chart": {
     source: "iana",
     extensions: ["odc"]
@@ -20285,7 +19708,7 @@ var require$$0 = {
     extensions: ["otc"]
   },
   "application/vnd.oasis.opendocument.database": {
-    source: "apache",
+    source: "iana",
     extensions: ["odb"]
   },
   "application/vnd.oasis.opendocument.formula": {
@@ -20339,9 +19762,6 @@ var require$$0 = {
   "application/vnd.oasis.opendocument.text-master": {
     source: "iana",
     extensions: ["odm"]
-  },
-  "application/vnd.oasis.opendocument.text-master-template": {
-    source: "iana"
   },
   "application/vnd.oasis.opendocument.text-template": {
     source: "iana",
@@ -20425,7 +19845,7 @@ var require$$0 = {
     compressible: true
   },
   "application/vnd.oma.bcast.drm-trigger+xml": {
-    source: "apache",
+    source: "iana",
     compressible: true
   },
   "application/vnd.oma.bcast.imd+xml": {
@@ -20456,7 +19876,7 @@ var require$$0 = {
     source: "iana"
   },
   "application/vnd.oma.bcast.smartcard-trigger+xml": {
-    source: "apache",
+    source: "iana",
     compressible: true
   },
   "application/vnd.oma.bcast.sprov+xml": {
@@ -20586,9 +20006,6 @@ var require$$0 = {
   "application/vnd.onepagertatx": {
     source: "iana"
   },
-  "application/vnd.onvif.metadata": {
-    source: "iana"
-  },
   "application/vnd.openblox.game+xml": {
     source: "iana",
     compressible: true,
@@ -20611,10 +20028,6 @@ var require$$0 = {
   },
   "application/vnd.opentimestamps.ots": {
     source: "iana"
-  },
-  "application/vnd.openvpi.dspx+json": {
-    source: "iana",
-    compressible: true
   },
   "application/vnd.openxmlformats-officedocument.custom-properties+xml": {
     source: "iana",
@@ -21026,23 +20439,11 @@ var require$$0 = {
     source: "iana",
     extensions: ["box"]
   },
-  "application/vnd.procrate.brushset": {
-    extensions: ["brushset"]
-  },
-  "application/vnd.procreate.brush": {
-    extensions: ["brush"]
-  },
-  "application/vnd.procreate.dream": {
-    extensions: ["drm"]
-  },
   "application/vnd.proteus.magazine": {
     source: "iana",
     extensions: ["mgz"]
   },
   "application/vnd.psfs": {
-    source: "iana"
-  },
-  "application/vnd.pt.mundusmundi": {
     source: "iana"
   },
   "application/vnd.publishare-delta-tree": {
@@ -21058,8 +20459,7 @@ var require$$0 = {
   },
   "application/vnd.pwg-xhtml-print+xml": {
     source: "iana",
-    compressible: true,
-    extensions: ["xhtm"]
+    compressible: true
   },
   "application/vnd.qualcomm.brew-app-res": {
     source: "iana"
@@ -21156,9 +20556,6 @@ var require$$0 = {
     source: "iana",
     compressible: true,
     extensions: ["musicxml"]
-  },
-  "application/vnd.relpipe": {
-    source: "iana"
   },
   "application/vnd.renlearn.rlprint": {
     source: "iana"
@@ -21313,9 +20710,6 @@ var require$$0 = {
     source: "iana",
     compressible: true
   },
-  "application/vnd.sketchometry": {
-    source: "iana"
-  },
   "application/vnd.smaf": {
     source: "iana",
     extensions: ["mmf"]
@@ -21326,9 +20720,6 @@ var require$$0 = {
   "application/vnd.smart.teacher": {
     source: "iana",
     extensions: ["teacher"]
-  },
-  "application/vnd.smintio.portals.archive": {
-    source: "iana"
   },
   "application/vnd.snesdev-page-table": {
     source: "iana"
@@ -21457,9 +20848,6 @@ var require$$0 = {
   "application/vnd.swiftview-ics": {
     source: "iana"
   },
-  "application/vnd.sybyl.mol2": {
-    source: "iana"
-  },
   "application/vnd.sycle+xml": {
     source: "iana",
     compressible: true
@@ -21564,10 +20952,6 @@ var require$$0 = {
     source: "iana",
     extensions: ["ufd", "ufdl"]
   },
-  "application/vnd.uic.osdm+json": {
-    source: "iana",
-    compressible: true
-  },
   "application/vnd.uiq.theme": {
     source: "iana",
     extensions: ["utz"]
@@ -21583,7 +20967,7 @@ var require$$0 = {
   "application/vnd.uoml+xml": {
     source: "iana",
     compressible: true,
-    extensions: ["uoml", "uo"]
+    extensions: ["uoml"]
   },
   "application/vnd.uplanet.alert": {
     source: "iana"
@@ -21644,13 +21028,6 @@ var require$$0 = {
     source: "iana",
     compressible: true
   },
-  "application/vnd.veraison.tsm-report+cbor": {
-    source: "iana"
-  },
-  "application/vnd.veraison.tsm-report+json": {
-    source: "iana",
-    compressible: true
-  },
   "application/vnd.verimatrix.vcas": {
     source: "iana"
   },
@@ -21669,16 +21046,13 @@ var require$$0 = {
   },
   "application/vnd.visio": {
     source: "iana",
-    extensions: ["vsd", "vst", "vss", "vsw", "vsdx", "vtx"]
+    extensions: ["vsd", "vst", "vss", "vsw"]
   },
   "application/vnd.visionary": {
     source: "iana",
     extensions: ["vis"]
   },
   "application/vnd.vividence.scriptfile": {
-    source: "iana"
-  },
-  "application/vnd.vocalshaper.vsp4": {
     source: "iana"
   },
   "application/vnd.vsf": {
@@ -21703,9 +21077,6 @@ var require$$0 = {
   "application/vnd.wap.wmlscriptc": {
     source: "iana",
     extensions: ["wmlsc"]
-  },
-  "application/vnd.wasmflow.wafl": {
-    source: "iana"
   },
   "application/vnd.webturbo": {
     source: "iana",
@@ -21738,9 +21109,6 @@ var require$$0 = {
   "application/vnd.wolfram.player": {
     source: "iana",
     extensions: ["nbp"]
-  },
-  "application/vnd.wordlift": {
-    source: "iana"
   },
   "application/vnd.wordperfect": {
     source: "iana",
@@ -21775,12 +21143,6 @@ var require$$0 = {
   "application/vnd.xara": {
     source: "iana",
     extensions: ["xar"]
-  },
-  "application/vnd.xarin.cpj": {
-    source: "iana"
-  },
-  "application/vnd.xecrets-encrypted": {
-    source: "iana"
   },
   "application/vnd.xfdl": {
     source: "iana",
@@ -21853,6 +21215,9 @@ var require$$0 = {
     source: "iana",
     extensions: ["cmp"]
   },
+  "application/vnd.youtube.yt": {
+    source: "iana"
+  },
   "application/vnd.zul": {
     source: "iana",
     extensions: ["zir", "zirz"]
@@ -21870,19 +21235,6 @@ var require$$0 = {
   "application/voucher-cms+json": {
     source: "iana",
     compressible: true
-  },
-  "application/voucher-jws+json": {
-    source: "iana",
-    compressible: true
-  },
-  "application/vp": {
-    source: "iana"
-  },
-  "application/vp+cose": {
-    source: "iana"
-  },
-  "application/vp+jwt": {
-    source: "iana"
   },
   "application/vq-rtcpxr": {
     source: "iana"
@@ -21979,9 +21331,6 @@ var require$$0 = {
     source: "apache",
     extensions: ["torrent"]
   },
-  "application/x-blender": {
-    extensions: ["blend"]
-  },
   "application/x-blorb": {
     source: "apache",
     extensions: ["blb", "blorb"]
@@ -22025,9 +21374,6 @@ var require$$0 = {
   },
   "application/x-compress": {
     source: "apache"
-  },
-  "application/x-compressed": {
-    extensions: ["rar"]
   },
   "application/x-conference": {
     source: "apache",
@@ -22172,10 +21518,6 @@ var require$$0 = {
   "application/x-install-instructions": {
     source: "apache",
     extensions: ["install"]
-  },
-  "application/x-ipynb+json": {
-    compressible: true,
-    extensions: ["ipynb"]
   },
   "application/x-iso9660-image": {
     source: "apache",
@@ -22508,9 +21850,6 @@ var require$$0 = {
     source: "apache",
     extensions: ["xz"]
   },
-  "application/x-zip-compressed": {
-    extensions: ["zip"]
-  },
   "application/x-zmachine": {
     source: "apache",
     extensions: ["z1", "z2", "z3", "z4", "z5", "z6", "z7", "z8"]
@@ -22568,10 +21907,6 @@ var require$$0 = {
     source: "iana",
     compressible: true,
     extensions: ["xenc"]
-  },
-  "application/xfdf": {
-    source: "iana",
-    extensions: ["xfdf"]
   },
   "application/xhtml+xml": {
     source: "iana",
@@ -22633,15 +21968,9 @@ var require$$0 = {
     compressible: true,
     extensions: ["mxml", "xhvml", "xvml", "xvm"]
   },
-  "application/yaml": {
-    source: "iana"
-  },
   "application/yang": {
     source: "iana",
     extensions: ["yang"]
-  },
-  "application/yang-data+cbor": {
-    source: "iana"
   },
   "application/yang-data+json": {
     source: "iana",
@@ -22659,10 +21988,6 @@ var require$$0 = {
     source: "iana",
     compressible: true
   },
-  "application/yang-sid+json": {
-    source: "iana",
-    compressible: true
-  },
   "application/yin+xml": {
     source: "iana",
     compressible: true,
@@ -22672,9 +21997,6 @@ var require$$0 = {
     source: "iana",
     compressible: false,
     extensions: ["zip"]
-  },
-  "application/zip+dotlottie": {
-    extensions: ["lottie"]
   },
   "application/zlib": {
     source: "iana"
@@ -22697,8 +22019,7 @@ var require$$0 = {
     source: "iana"
   },
   "audio/aac": {
-    source: "iana",
-    extensions: ["adts", "aac"]
+    source: "iana"
   },
   "audio/ac3": {
     source: "iana"
@@ -22821,9 +22142,6 @@ var require$$0 = {
   "audio/evs": {
     source: "iana"
   },
-  "audio/flac": {
-    source: "iana"
-  },
   "audio/flexfec": {
     source: "iana"
   },
@@ -22906,9 +22224,6 @@ var require$$0 = {
   "audio/lpc": {
     source: "iana"
   },
-  "audio/matroska": {
-    source: "iana"
-  },
   "audio/melp": {
     source: "iana"
   },
@@ -22928,9 +22243,6 @@ var require$$0 = {
     source: "apache",
     extensions: ["mid", "midi", "kar", "rmi"]
   },
-  "audio/midi-clip": {
-    source: "iana"
-  },
   "audio/mobile-xmf": {
     source: "iana",
     extensions: ["mxmf"]
@@ -22942,7 +22254,7 @@ var require$$0 = {
   "audio/mp4": {
     source: "iana",
     compressible: false,
-    extensions: ["m4a", "mp4a", "m4b"]
+    extensions: ["m4a", "mp4a"]
   },
   "audio/mp4a-latm": {
     source: "iana"
@@ -23192,7 +22504,7 @@ var require$$0 = {
     source: "iana"
   },
   "audio/vnd.qcelp": {
-    source: "apache"
+    source: "iana"
   },
   "audio/vnd.rhetorex.32kadpcm": {
     source: "iana"
@@ -23351,7 +22663,6 @@ var require$$0 = {
     extensions: ["exr"]
   },
   "image/apng": {
-    source: "iana",
     compressible: false,
     extensions: ["apng"]
   },
@@ -23371,7 +22682,7 @@ var require$$0 = {
   "image/bmp": {
     source: "iana",
     compressible: true,
-    extensions: ["bmp", "dib"]
+    extensions: ["bmp"]
   },
   "image/cgm": {
     source: "iana",
@@ -23380,10 +22691,6 @@ var require$$0 = {
   "image/dicom-rle": {
     source: "iana",
     extensions: ["drle"]
-  },
-  "image/dpx": {
-    source: "iana",
-    extensions: ["dpx"]
   },
   "image/emf": {
     source: "iana",
@@ -23422,20 +22729,13 @@ var require$$0 = {
     source: "iana",
     extensions: ["hej2"]
   },
+  "image/hsj2": {
+    source: "iana",
+    extensions: ["hsj2"]
+  },
   "image/ief": {
     source: "iana",
     extensions: ["ief"]
-  },
-  "image/j2c": {
-    source: "iana"
-  },
-  "image/jaii": {
-    source: "iana",
-    extensions: ["jaii"]
-  },
-  "image/jais": {
-    source: "iana",
-    extensions: ["jais"]
   },
   "image/jls": {
     source: "iana",
@@ -23449,7 +22749,7 @@ var require$$0 = {
   "image/jpeg": {
     source: "iana",
     compressible: false,
-    extensions: ["jpg", "jpeg", "jpe"]
+    extensions: ["jpeg", "jpg", "jpe"]
   },
   "image/jph": {
     source: "iana",
@@ -23462,16 +22762,12 @@ var require$$0 = {
   "image/jpm": {
     source: "iana",
     compressible: false,
-    extensions: ["jpm", "jpgm"]
+    extensions: ["jpm"]
   },
   "image/jpx": {
     source: "iana",
     compressible: false,
     extensions: ["jpx", "jpf"]
-  },
-  "image/jxl": {
-    source: "iana",
-    extensions: ["jxl"]
   },
   "image/jxr": {
     source: "iana",
@@ -23513,8 +22809,7 @@ var require$$0 = {
     source: "iana"
   },
   "image/pjpeg": {
-    compressible: false,
-    extensions: ["jfif"]
+    compressible: false
   },
   "image/png": {
     source: "iana",
@@ -23523,7 +22818,7 @@ var require$$0 = {
   },
   "image/prs.btif": {
     source: "iana",
-    extensions: ["btif", "btf"]
+    extensions: ["btif"]
   },
   "image/prs.pti": {
     source: "iana",
@@ -23562,9 +22857,6 @@ var require$$0 = {
   "image/vnd.airzip.accelerator.azv": {
     source: "iana",
     extensions: ["azv"]
-  },
-  "image/vnd.clip": {
-    source: "iana"
   },
   "image/vnd.cns.inf2": {
     source: "iana"
@@ -23679,7 +22971,7 @@ var require$$0 = {
     extensions: ["pcx"]
   },
   "image/webp": {
-    source: "iana",
+    source: "apache",
     extensions: ["webp"]
   },
   "image/wmf": {
@@ -23690,9 +22982,6 @@ var require$$0 = {
     source: "apache",
     extensions: ["3ds"]
   },
-  "image/x-adobe-dng": {
-    extensions: ["dng"]
-  },
   "image/x-cmu-raster": {
     source: "apache",
     extensions: ["ras"]
@@ -23700,9 +22989,6 @@ var require$$0 = {
   "image/x-cmx": {
     source: "apache",
     extensions: ["cmx"]
-  },
-  "image/x-emf": {
-    source: "iana"
   },
   "image/x-freehand": {
     source: "apache",
@@ -23758,9 +23044,6 @@ var require$$0 = {
     source: "apache",
     extensions: ["tga"]
   },
-  "image/x-wmf": {
-    source: "iana"
-  },
   "image/x-xbitmap": {
     source: "apache",
     extensions: ["xbm"]
@@ -23775,9 +23058,6 @@ var require$$0 = {
   "image/x-xwindowdump": {
     source: "apache",
     extensions: ["xwd"]
-  },
-  "message/bhttp": {
-    source: "iana"
   },
   "message/cpim": {
     source: "iana"
@@ -23819,16 +23099,7 @@ var require$$0 = {
     source: "iana",
     compressible: true
   },
-  "message/mls": {
-    source: "iana"
-  },
   "message/news": {
-    source: "apache"
-  },
-  "message/ohttp-req": {
-    source: "iana"
-  },
-  "message/ohttp-res": {
     source: "iana"
   },
   "message/partial": {
@@ -23838,10 +23109,10 @@ var require$$0 = {
   "message/rfc822": {
     source: "iana",
     compressible: true,
-    extensions: ["eml", "mime", "mht", "mhtml"]
+    extensions: ["eml", "mime"]
   },
   "message/s-http": {
-    source: "apache"
+    source: "iana"
   },
   "message/sip": {
     source: "iana"
@@ -23853,7 +23124,7 @@ var require$$0 = {
     source: "iana"
   },
   "message/vnd.si.simp": {
-    source: "apache"
+    source: "iana"
   },
   "message/vnd.wfa.wsc": {
     source: "iana",
@@ -23881,10 +23152,6 @@ var require$$0 = {
     compressible: false,
     extensions: ["igs", "iges"]
   },
-  "model/jt": {
-    source: "iana",
-    extensions: ["jt"]
-  },
   "model/mesh": {
     source: "iana",
     compressible: false,
@@ -23898,13 +23165,8 @@ var require$$0 = {
     source: "iana",
     extensions: ["obj"]
   },
-  "model/prc": {
-    source: "iana",
-    extensions: ["prc"]
-  },
   "model/step": {
-    source: "iana",
-    extensions: ["step", "stp", "stpnc", "p21", "210"]
+    source: "iana"
   },
   "model/step+xml": {
     source: "iana",
@@ -23924,18 +23186,6 @@ var require$$0 = {
   "model/stl": {
     source: "iana",
     extensions: ["stl"]
-  },
-  "model/u3d": {
-    source: "iana",
-    extensions: ["u3d"]
-  },
-  "model/vnd.bary": {
-    source: "iana",
-    extensions: ["bary"]
-  },
-  "model/vnd.cld": {
-    source: "iana",
-    extensions: ["cld"]
   },
   "model/vnd.collada+xml": {
     source: "iana",
@@ -23984,8 +23234,7 @@ var require$$0 = {
     extensions: ["x_t"]
   },
   "model/vnd.pytha.pyox": {
-    source: "iana",
-    extensions: ["pyo", "pyox"]
+    source: "iana"
   },
   "model/vnd.rosette.annotated-data-model": {
     source: "iana"
@@ -23993,10 +23242,6 @@ var require$$0 = {
   "model/vnd.sap.vds": {
     source: "iana",
     extensions: ["vds"]
-  },
-  "model/vnd.usda": {
-    source: "iana",
-    extensions: ["usda"]
   },
   "model/vnd.usdz+zip": {
     source: "iana",
@@ -24143,7 +23388,7 @@ var require$$0 = {
     source: "iana"
   },
   "text/ecmascript": {
-    source: "apache"
+    source: "iana"
   },
   "text/encaprtp": {
     source: "iana"
@@ -24166,9 +23411,6 @@ var require$$0 = {
   "text/grammar-ref-list": {
     source: "iana"
   },
-  "text/hl7v2": {
-    source: "iana"
-  },
   "text/html": {
     source: "iana",
     compressible: true,
@@ -24179,9 +23421,7 @@ var require$$0 = {
   },
   "text/javascript": {
     source: "iana",
-    charset: "UTF-8",
-    compressible: true,
-    extensions: ["js", "mjs"]
+    compressible: true
   },
   "text/jcr-cnd": {
     source: "iana"
@@ -24197,7 +23437,7 @@ var require$$0 = {
   "text/markdown": {
     source: "iana",
     compressible: true,
-    extensions: ["md", "markdown"]
+    extensions: ["markdown", "md"]
   },
   "text/mathml": {
     source: "nginx",
@@ -24240,9 +23480,6 @@ var require$$0 = {
     extensions: ["dsc"]
   },
   "text/prs.prop.logic": {
-    source: "iana"
-  },
-  "text/prs.texi": {
     source: "iana"
   },
   "text/raptorfec": {
@@ -24367,9 +23604,6 @@ var require$$0 = {
     source: "iana",
     charset: "UTF-8"
   },
-  "text/vnd.exchangeable": {
-    source: "iana"
-  },
   "text/vnd.familysearch.gedcom": {
     source: "iana",
     extensions: ["ged"]
@@ -24431,7 +23665,7 @@ var require$$0 = {
     source: "iana"
   },
   "text/vnd.si.uricatalogue": {
-    source: "apache"
+    source: "iana"
   },
   "text/vnd.sosi": {
     source: "iana"
@@ -24444,9 +23678,6 @@ var require$$0 = {
   "text/vnd.trolltech.linguist": {
     source: "iana",
     charset: "UTF-8"
-  },
-  "text/vnd.vcf": {
-    source: "iana"
   },
   "text/vnd.wap.si": {
     source: "iana"
@@ -24462,18 +23693,11 @@ var require$$0 = {
     source: "iana",
     extensions: ["wmls"]
   },
-  "text/vnd.zoo.kcl": {
-    source: "iana"
-  },
   "text/vtt": {
     source: "iana",
     charset: "UTF-8",
     compressible: true,
     extensions: ["vtt"]
-  },
-  "text/wgsl": {
-    source: "iana",
-    extensions: ["wgsl"]
   },
   "text/x-asm": {
     source: "apache",
@@ -24605,9 +23829,6 @@ var require$$0 = {
   "video/encaprtp": {
     source: "iana"
   },
-  "video/evc": {
-    source: "iana"
-  },
   "video/ffv1": {
     source: "iana"
   },
@@ -24641,9 +23862,6 @@ var require$$0 = {
   "video/h265": {
     source: "iana"
   },
-  "video/h266": {
-    source: "iana"
-  },
   "video/iso.segment": {
     source: "iana",
     extensions: ["m4s"]
@@ -24662,16 +23880,6 @@ var require$$0 = {
   "video/jxsv": {
     source: "iana"
   },
-  "video/lottie+json": {
-    source: "iana",
-    compressible: true
-  },
-  "video/matroska": {
-    source: "iana"
-  },
-  "video/matroska-3d": {
-    source: "iana"
-  },
   "video/mj2": {
     source: "iana",
     extensions: ["mj2", "mjp2"]
@@ -24684,7 +23892,7 @@ var require$$0 = {
   },
   "video/mp2t": {
     source: "iana",
-    extensions: ["ts", "m2t", "m2ts", "mts"]
+    extensions: ["ts"]
   },
   "video/mp4": {
     source: "iana",
@@ -24847,14 +24055,11 @@ var require$$0 = {
   "video/vnd.objectvideo": {
     source: "iana"
   },
-  "video/vnd.planar": {
-    source: "iana"
-  },
   "video/vnd.radgamettools.bink": {
     source: "iana"
   },
   "video/vnd.radgamettools.smacker": {
-    source: "apache"
+    source: "iana"
   },
   "video/vnd.sealed.mpeg1": {
     source: "iana"
@@ -24984,66 +24189,6 @@ function requireMimeDb() {
   mimeDb = require$$0;
   return mimeDb;
 }
-var mimeScore;
-var hasRequiredMimeScore;
-function requireMimeScore() {
-  if (hasRequiredMimeScore) return mimeScore;
-  hasRequiredMimeScore = 1;
-  // 'mime-score' back-ported to CommonJS
-
-  // Score RFC facets (see https://tools.ietf.org/html/rfc6838#section-3)
-  var FACET_SCORES = {
-    'prs.': 100,
-    'x-': 200,
-    'x.': 300,
-    'vnd.': 400,
-    default: 900
-  };
-
-  // Score mime source (Logic originally from `jshttp/mime-types` module)
-  var SOURCE_SCORES = {
-    nginx: 10,
-    apache: 20,
-    iana: 40,
-    default: 30 // definitions added by `jshttp/mime-db` project?
-  };
-  var TYPE_SCORES = {
-    // prefer application/xml over text/xml
-    // prefer application/rtf over text/rtf
-    application: 1,
-    // prefer font/woff over application/font-woff
-    font: 2,
-    // prefer video/mp4 over audio/mp4 over application/mp4
-    // See https://www.rfc-editor.org/rfc/rfc4337.html#section-2
-    audio: 2,
-    video: 3,
-    default: 0
-  };
-
-  /**
-   * Get each component of the score for a mime type.  The sum of these is the
-   * total score.  The higher the score, the more "official" the type.
-   */
-  mimeScore = function mimeScore(mimeType) {
-    var source = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 'default';
-    if (mimeType === 'application/octet-stream') {
-      return 0;
-    }
-    var _mimeType$split = mimeType.split('/'),
-      _mimeType$split2 = _slicedToArray(_mimeType$split, 2),
-      type = _mimeType$split2[0],
-      subtype = _mimeType$split2[1];
-    var facet = subtype.replace(/(\.|x-).*/, '$1');
-    var facetScore = FACET_SCORES[facet] || FACET_SCORES.default;
-    var sourceScore = SOURCE_SCORES[source] || SOURCE_SCORES.default;
-    var typeScore = TYPE_SCORES[type] || TYPE_SCORES.default;
-
-    // All else being equal prefer shorter types
-    var lengthScore = 1 - mimeType.length / 100;
-    return facetScore + sourceScore + typeScore + lengthScore;
-  };
-  return mimeScore;
-}
 
 /*!
  * mime-types
@@ -25063,8 +24208,7 @@ function requireMimeTypes() {
      */
 
     var db = requireMimeDb();
-    var extname = require$$1$2.extname;
-    var mimeScore = requireMimeScore();
+    var extname = require$$1$3.extname;
 
     /**
      * Module variables.
@@ -25088,7 +24232,6 @@ function requireMimeTypes() {
     exports.extensions = Object.create(null);
     exports.lookup = lookup;
     exports.types = Object.create(null);
-    exports._extensionConflicts = [];
 
     // Populate the extensions/types maps
     populateMaps(exports.extensions, exports.types);
@@ -25097,7 +24240,7 @@ function requireMimeTypes() {
      * Get the default charset for a MIME type.
      *
      * @param {string} type
-     * @return {false|string}
+     * @return {boolean|string}
      */
 
     function charset(type) {
@@ -25123,7 +24266,7 @@ function requireMimeTypes() {
      * Create a full Content-Type header given a MIME type or extension.
      *
      * @param {string} str
-     * @return {false|string}
+     * @return {boolean|string}
      */
 
     function contentType(str) {
@@ -25148,7 +24291,7 @@ function requireMimeTypes() {
      * Get the default extension for a MIME type.
      *
      * @param {string} type
-     * @return {false|string}
+     * @return {boolean|string}
      */
 
     function extension(type) {
@@ -25171,7 +24314,7 @@ function requireMimeTypes() {
      * Lookup the MIME type for a file path/extension.
      *
      * @param {string} path
-     * @return {false|string}
+     * @return {boolean|string}
      */
 
     function lookup(path) {
@@ -25180,7 +24323,7 @@ function requireMimeTypes() {
       }
 
       // get the extension ("ext" or ".ext" or full path)
-      var extension = extname('x.' + path).toLowerCase().slice(1);
+      var extension = extname('x.' + path).toLowerCase().substr(1);
       if (!extension) {
         return false;
       }
@@ -25193,6 +24336,8 @@ function requireMimeTypes() {
      */
 
     function populateMaps(extensions, types) {
+      // source preference (least -> most)
+      var preference = ['nginx', 'apache', undefined, 'iana'];
       Object.keys(db).forEach(function forEachMimeType(type) {
         var mime = db[type];
         var exts = mime.extensions;
@@ -25206,171 +24351,22 @@ function requireMimeTypes() {
         // extension -> mime
         for (var i = 0; i < exts.length; i++) {
           var extension = exts[i];
-          types[extension] = _preferredType(extension, types[extension], type);
-
-          // DELETE (eventually): Capture extension->type maps that change as a
-          // result of switching to mime-score.  This is just to help make reviewing
-          // PR #119 easier, and can be removed once that PR is approved.
-          var legacyType = _preferredTypeLegacy(extension, types[extension], type);
-          if (legacyType !== types[extension]) {
-            exports._extensionConflicts.push([extension, legacyType, types[extension]]);
+          if (types[extension]) {
+            var from = preference.indexOf(db[types[extension]].source);
+            var to = preference.indexOf(mime.source);
+            if (types[extension] !== 'application/octet-stream' && (from > to || from === to && types[extension].substr(0, 12) === 'application/')) {
+              // skip the remapping
+              continue;
+            }
           }
+
+          // set the extension -> mime
+          types[extension] = type;
         }
       });
     }
-
-    // Resolve type conflict using mime-score
-    function _preferredType(ext, type0, type1) {
-      var score0 = type0 ? mimeScore(type0, db[type0].source) : 0;
-      var score1 = type1 ? mimeScore(type1, db[type1].source) : 0;
-      return score0 > score1 ? type0 : type1;
-    }
-
-    // Resolve type conflict using pre-mime-score logic
-    function _preferredTypeLegacy(ext, type0, type1) {
-      var _exports$types$extens;
-      var SOURCE_RANK = ['nginx', 'apache', undefined, 'iana'];
-      var score0 = type0 ? SOURCE_RANK.indexOf(db[type0].source) : 0;
-      var score1 = type1 ? SOURCE_RANK.indexOf(db[type1].source) : 0;
-      if (exports.types[extension] !== 'application/octet-stream' && (score0 > score1 || score0 === score1 && ((_exports$types$extens = exports.types[extension]) === null || _exports$types$extens === void 0 ? void 0 : _exports$types$extens.slice(0, 12)) === 'application/')) {
-        return type0;
-      }
-      return score0 > score1 ? type0 : type1;
-    }
   })(mimeTypes);
   return mimeTypes;
-}
-var mediaTyper = {};
-
-/*!
- * media-typer
- * Copyright(c) 2014-2017 Douglas Christopher Wilson
- * MIT Licensed
- */
-
-var hasRequiredMediaTyper;
-function requireMediaTyper() {
-  if (hasRequiredMediaTyper) return mediaTyper;
-  hasRequiredMediaTyper = 1;
-
-  /**
-   * RegExp to match type in RFC 6838
-   *
-   * type-name = restricted-name
-   * subtype-name = restricted-name
-   * restricted-name = restricted-name-first *126restricted-name-chars
-   * restricted-name-first  = ALPHA / DIGIT
-   * restricted-name-chars  = ALPHA / DIGIT / "!" / "#" /
-   *                          "$" / "&" / "-" / "^" / "_"
-   * restricted-name-chars =/ "." ; Characters before first dot always
-   *                              ; specify a facet name
-   * restricted-name-chars =/ "+" ; Characters after last plus always
-   *                              ; specify a structured syntax suffix
-   * ALPHA =  %x41-5A / %x61-7A   ; A-Z / a-z
-   * DIGIT =  %x30-39             ; 0-9
-   */
-  var SUBTYPE_NAME_REGEXP = /^[A-Za-z0-9][A-Za-z0-9!#$&^_.-]{0,126}$/;
-  var TYPE_NAME_REGEXP = /^[A-Za-z0-9][A-Za-z0-9!#$&^_-]{0,126}$/;
-  var TYPE_REGEXP = /^ *([A-Za-z0-9][A-Za-z0-9!#$&^_-]{0,126})\/([A-Za-z0-9][A-Za-z0-9!#$&^_.+-]{0,126}) *$/;
-
-  /**
-   * Module exports.
-   */
-
-  mediaTyper.format = format;
-  mediaTyper.parse = parse;
-  mediaTyper.test = test;
-
-  /**
-   * Format object to media type.
-   *
-   * @param {object} obj
-   * @return {string}
-   * @public
-   */
-
-  function format(obj) {
-    if (!obj || _typeof(obj) !== 'object') {
-      throw new TypeError('argument obj is required');
-    }
-    var subtype = obj.subtype;
-    var suffix = obj.suffix;
-    var type = obj.type;
-    if (!type || !TYPE_NAME_REGEXP.test(type)) {
-      throw new TypeError('invalid type');
-    }
-    if (!subtype || !SUBTYPE_NAME_REGEXP.test(subtype)) {
-      throw new TypeError('invalid subtype');
-    }
-
-    // format as type/subtype
-    var string = type + '/' + subtype;
-
-    // append +suffix
-    if (suffix) {
-      if (!TYPE_NAME_REGEXP.test(suffix)) {
-        throw new TypeError('invalid suffix');
-      }
-      string += '+' + suffix;
-    }
-    return string;
-  }
-
-  /**
-   * Test media type.
-   *
-   * @param {string} string
-   * @return {object}
-   * @public
-   */
-
-  function test(string) {
-    if (typeof string !== 'string') {
-      throw new TypeError('argument string is required to be a string');
-    }
-    return TYPE_REGEXP.test(string.toLowerCase());
-  }
-
-  /**
-   * Parse media type to object.
-   *
-   * @param {string} string
-   * @return {object}
-   * @public
-   */
-
-  function parse(string) {
-    if (typeof string !== 'string') {
-      throw new TypeError('argument string is required to be a string');
-    }
-    var match = TYPE_REGEXP.exec(string.toLowerCase());
-    if (!match) {
-      throw new TypeError('invalid media type');
-    }
-    var type = match[1];
-    var subtype = match[2];
-    var suffix;
-
-    // suffix after last +
-    var index = subtype.lastIndexOf('+');
-    if (index !== -1) {
-      suffix = subtype.substr(index + 1);
-      subtype = subtype.substr(0, index);
-    }
-    return new MediaType(type, subtype, suffix);
-  }
-
-  /**
-   * Class for MediaType object.
-   * @public
-   */
-
-  function MediaType(type, subtype, suffix) {
-    this.type = type;
-    this.subtype = subtype;
-    this.suffix = suffix;
-  }
-  return mediaTyper;
 }
 
 /*!
@@ -25390,9 +24386,8 @@ function requireTypeIs() {
    * @private
    */
 
-  var contentType = requireDist$2();
-  var mime = requireMimeTypes();
   var typer = requireMediaTyper();
+  var mime = requireMimeTypes();
 
   /**
    * Module exports.
@@ -25420,15 +24415,11 @@ function requireTypeIs() {
    */
 
   function typeis(value, types_) {
-    // Backward compatibility. TODO: Remove.
-    if (value && _typeof(value) === 'object') {
-      value = value.headers['content-type'];
-    }
     var i;
     var types = types_;
 
     // remove parameters and normalize
-    var val = normalizeType(value);
+    var val = tryNormalizeType(value);
 
     // no type or invalid
     if (!val) {
@@ -25494,17 +24485,27 @@ function requireTypeIs() {
    *
    *     this.is('html'); // => false
    *
-   * @param {Object} req
-   * @param {(String|Array)} types...
-   * @return {(String|false|null)}
+   * @param {String|Array} types...
+   * @return {String|false|null}
    * @public
    */
 
   function typeofrequest(req, types_) {
+    var types = types_;
+
     // no body
-    if (!hasbody(req)) return null;
+    if (!hasbody(req)) {
+      return null;
+    }
+
     // support flattened arguments
-    var types = arguments.length > 2 ? Array.prototype.slice.call(arguments, 1) : types_;
+    if (arguments.length > 2) {
+      types = new Array(arguments.length - 1);
+      for (var i = 0; i < types.length; i++) {
+        types[i] = arguments[i + 1];
+      }
+    }
+
     // request content type
     var value = req.headers['content-type'];
     return typeis(value, types);
@@ -25523,8 +24524,7 @@ function requireTypeIs() {
    * and are thus ensured to work.
    *
    * @param {String} type
-   * @return {String|false|null}
-   * @public
+   * @private
    */
 
   function normalize(type) {
@@ -25553,7 +24553,7 @@ function requireTypeIs() {
    * @param {String} expected
    * @param {String} actual
    * @return {Boolean}
-   * @public
+   * @private
    */
 
   function mimeMatch(expected, actual) {
@@ -25577,8 +24577,8 @@ function requireTypeIs() {
     }
 
     // validate suffix wildcard
-    if (expectedParts[1].slice(0, 2) === '*+') {
-      return expectedParts[1].length <= actualParts[1].length + 1 && expectedParts[1].slice(1) === actualParts[1].slice(1 - expectedParts[1].length);
+    if (expectedParts[1].substr(0, 2) === '*+') {
+      return expectedParts[1].length <= actualParts[1].length + 1 && expectedParts[1].substr(1) === actualParts[1].substr(1 - expectedParts[1].length);
     }
 
     // validate subtype
@@ -25592,361 +24592,40 @@ function requireTypeIs() {
    * Normalize a type and remove parameters.
    *
    * @param {string} value
-   * @return {(string|null)}
+   * @return {string}
    * @private
    */
+
   function normalizeType(value) {
-    if (!value) return null;
-    var type = contentType.parse(value, {
-      parameters: false
-    }).type;
-    return typer.test(type) ? type : null;
+    // parse the type
+    var type = typer.parse(value);
+
+    // remove the parameters
+    type.parameters = undefined;
+
+    // reformat it
+    return typer.format(type);
   }
-  return typeIs.exports;
-}
-
-/*!
- * body-parser
- * Copyright(c) 2014-2015 Douglas Christopher Wilson
- * MIT Licensed
- */
-
-var read_1;
-var hasRequiredRead;
-function requireRead() {
-  if (hasRequiredRead) return read_1;
-  hasRequiredRead = 1;
 
   /**
-   * Module dependencies.
-   * @private
-   */
-
-  var createError = requireHttpErrors();
-  var getBody = requireRawBody();
-  var iconv = requireLib$1();
-  var onFinished = requireOnFinished();
-  var zlib = require$$4$2;
-  var hasBody = requireTypeIs().hasBody;
-  var contentType = requireDist$2();
-
-  /**
-   * Module exports.
-   */
-
-  read_1 = read;
-
-  /**
-   * @const
-   * whether current node version has zstandard support
-   */
-  var hasZstandardSupport = 'createZstdDecompress' in zlib;
-
-  /**
-   * Read a request into a buffer and parse.
+   * Try to normalize a type and remove parameters.
    *
-   * @param {Object} req
-   * @param {Object} res
-   * @param {Function} next
-   * @param {Function} parse
-   * @param {Function} debug
-   * @param {Object} options
+   * @param {string} value
+   * @return {string}
    * @private
    */
-  function read(req, res, next, parse, debug, options) {
-    if (onFinished.isFinished(req)) {
-      debug('body already parsed');
-      next();
-      return;
-    }
-    if (!('body' in req)) {
-      req.body = undefined;
-    }
 
-    // skip requests without bodies
-    if (!hasBody(req)) {
-      debug('skip empty body');
-      next();
-      return;
-    }
-    debug('content-type %j', req.headers['content-type']);
-
-    // determine if request should be parsed
-    if (!options.shouldParse(req)) {
-      debug('skip parsing');
-      next();
-      return;
-    }
-    var encoding = null;
-    if ((options === null || options === void 0 ? void 0 : options.skipCharset) !== true) {
-      encoding = getCharset(req) || options.defaultCharset;
-
-      // validate charset
-      if (!!(options !== null && options !== void 0 && options.isValidCharset) && !options.isValidCharset(encoding)) {
-        debug('invalid charset');
-        next(createError(415, 'unsupported charset "' + encoding.toUpperCase() + '"', {
-          charset: encoding,
-          type: 'charset.unsupported'
-        }));
-        return;
-      }
-    }
-    var length;
-    var stream;
-    var verify = options.verify;
-
-    // assert charset is supported before creating the decompression stream, so an
-    // unsupported charset cannot leave a decoder piped with no error listener
-    if (verify && encoding !== null && !iconv.encodingExists(encoding)) {
-      return next(createError(415, 'unsupported charset "' + encoding.toUpperCase() + '"', {
-        charset: encoding.toLowerCase(),
-        type: 'charset.unsupported'
-      }));
+  function tryNormalizeType(value) {
+    if (!value) {
+      return null;
     }
     try {
-      var contentEncoding = (req.headers['content-encoding'] || 'identity').toLowerCase();
-      debug('content-encoding "%s"', contentEncoding);
-      if (options.inflate === false && contentEncoding !== 'identity') {
-        throw createError(415, 'content encoding unsupported', {
-          encoding: contentEncoding,
-          type: 'encoding.unsupported'
-        });
-      }
-
-      // get the content stream
-      if (contentEncoding === 'identity') {
-        length = req.headers['content-length'];
-        stream = req;
-      } else {
-        stream = createDecompressionStream(contentEncoding, debug);
-        req.pipe(stream);
-      }
+      return normalizeType(value);
     } catch (err) {
-      return next(err);
-    }
-
-    // set raw-body options
-    var rawBodyOptions = {
-      length: length,
-      encoding: verify ? null : encoding,
-      limit: options.limit
-    };
-
-    // read body
-    debug('read body');
-    getBody(stream, rawBodyOptions, function (error, body) {
-      if (error) {
-        var _error;
-        if (error.type === 'encoding.unsupported') {
-          // echo back charset
-          _error = createError(415, 'unsupported charset "' + encoding.toUpperCase() + '"', {
-            charset: encoding.toLowerCase(),
-            type: 'charset.unsupported'
-          });
-        } else {
-          // set status code on error
-          _error = createError(400, error);
-        }
-
-        // unpipe from stream and destroy
-        if (stream !== req) {
-          req.unpipe();
-          stream.destroy();
-        }
-
-        // read off entire request
-        dump(req, function onfinished() {
-          next(createError(400, _error));
-        });
-        return;
-      }
-
-      // detach and destroy the decompression stream to
-      // avoid decompression errors on the finished stream
-      if (stream !== req) {
-        req.unpipe(stream);
-        stream.on('error', function () {});
-        stream.destroy();
-
-        // consume any remaining bytes so the HTTP request can finish
-        req.resume();
-      }
-
-      // verify
-      if (verify) {
-        try {
-          debug('verify body');
-          verify(req, res, body, encoding);
-        } catch (err) {
-          next(createError(403, err, {
-            body: body,
-            type: err.type || 'entity.verify.failed'
-          }));
-          return;
-        }
-      }
-
-      // parse
-      var str = body;
-      try {
-        debug('parse body');
-        str = typeof body !== 'string' && encoding !== null ? iconv.decode(body, encoding) : body;
-        req.body = parse(str, encoding);
-      } catch (err) {
-        next(createError(400, err, {
-          body: str,
-          type: err.type || 'entity.parse.failed'
-        }));
-        return;
-      }
-      next();
-    });
-  }
-
-  /**
-   * Create a decompression stream for the given encoding.
-   * @param {string} encoding
-   * @param {Function} debug
-   * @returns {Object}
-   * @private
-   */
-  function createDecompressionStream(encoding, debug) {
-    switch (encoding) {
-      case 'deflate':
-        debug('inflate body');
-        return zlib.createInflate();
-      case 'gzip':
-        debug('gunzip body');
-        return zlib.createGunzip();
-      case 'br':
-        debug('brotli decompress body');
-        return zlib.createBrotliDecompress();
-      case 'zstd':
-        if (hasZstandardSupport) {
-          debug('zstd decompress body');
-          return zlib.createZstdDecompress();
-        }
-    }
-    throw createError(415, 'unsupported content encoding "' + encoding + '"', {
-      encoding: encoding,
-      type: 'encoding.unsupported'
-    });
-  }
-
-  /**
-   * Dump the contents of a request.
-   *
-   * @param {Object} req
-   * @param {Function} callback
-   * @private
-   */
-  function dump(req, callback) {
-    if (onFinished.isFinished(req)) {
-      callback(null);
-    } else {
-      onFinished(req, callback);
-      req.resume();
+      return null;
     }
   }
-
-  /**
-   * Get the charset of a request.
-   *
-   * @param {Object} req
-   * @returns {string | undefined}
-   * @private
-   */
-  function getCharset(req) {
-    var _contentType$parse$pa;
-    var header = req.headers['content-type'];
-    if (!header) return undefined;
-    return (_contentType$parse$pa = contentType.parse(header).parameters.charset) === null || _contentType$parse$pa === void 0 ? void 0 : _contentType$parse$pa.toLowerCase();
-  }
-  return read_1;
-}
-var utils$2;
-var hasRequiredUtils$2;
-function requireUtils$2() {
-  if (hasRequiredUtils$2) return utils$2;
-  hasRequiredUtils$2 = 1;
-
-  /**
-   * Module dependencies.
-   */
-
-  var bytes = requireBytes();
-  var typeis = requireTypeIs();
-
-  /**
-   * Module exports.
-   */
-  utils$2 = {
-    normalizeOptions: normalizeOptions,
-    passthrough: passthrough
-  };
-
-  /**
-   * Get the simple type checker.
-   *
-   * @param {string | string[]} type
-   * @returns {Function}
-   * @private
-   */
-  function typeChecker(type) {
-    return function checkType(req) {
-      return Boolean(typeis(req, type));
-    };
-  }
-
-  /**
-   * Normalizes the common options for all parsers.
-   *
-   * @param {Object} options options to normalize
-   * @param {string | string[] | Function} defaultType default content type(s) or a function to determine it
-   * @returns {Object}
-   * @private
-   */
-  function normalizeOptions(options, defaultType) {
-    if (!defaultType) {
-      // Parsers must define a default content type
-      throw new TypeError('defaultType must be provided');
-    }
-    var inflate = (options === null || options === void 0 ? void 0 : options.inflate) !== false;
-    var limit = typeof (options === null || options === void 0 ? void 0 : options.limit) === 'undefined' || (options === null || options === void 0 ? void 0 : options.limit) === null ? 102400 // 100kb default
-    : bytes.parse(options.limit);
-    var type = (options === null || options === void 0 ? void 0 : options.type) || defaultType;
-    var verify = (options === null || options === void 0 ? void 0 : options.verify) || false;
-    var defaultCharset = (options === null || options === void 0 ? void 0 : options.defaultCharset) || 'utf-8';
-    if (limit === null) {
-      throw new TypeError("option limit \"".concat(String(options.limit), "\" is invalid"));
-    }
-    if (verify !== false && typeof verify !== 'function') {
-      throw new TypeError('option verify must be function');
-    }
-
-    // create the appropriate type checking function
-    var shouldParse = typeof type !== 'function' ? typeChecker(type) : type;
-    return {
-      inflate: inflate,
-      limit: limit,
-      verify: verify,
-      defaultCharset: defaultCharset,
-      shouldParse: shouldParse
-    };
-  }
-
-  /**
-   * Passthrough function that returns input unchanged.
-   * Used by parsers that don't need to transform the data.
-   *
-   * @param {*} value
-   * @returns {*}
-   * @private
-   */
-  function passthrough(value) {
-    return value;
-  }
-  return utils$2;
+  return typeIs.exports;
 }
 
 /*!
@@ -25967,10 +24646,12 @@ function requireJson() {
    * @private
    */
 
+  var bytes = requireBytes();
+  var contentType = requireContentType();
+  var createError = requireHttpErrors();
   var debug = requireSrc()('body-parser:json');
   var read = requireRead();
-  var _requireUtils$ = requireUtils$2(),
-    normalizeOptions = _requireUtils$.normalizeOptions;
+  var typeis = requireTypeIs();
 
   /**
    * Module exports.
@@ -25979,7 +24660,7 @@ function requireJson() {
   json_1 = json;
 
   /**
-   * RegExp to match the first non-whitespace character in a string.
+   * RegExp to match the first non-space in a string.
    *
    * Allowed whitespace is defined in RFC 7159:
    *
@@ -25989,7 +24670,8 @@ function requireJson() {
    *            %x0A /              ; Line feed or New line
    *            %x0D )              ; Carriage return
    */
-  var FIRST_NON_WHITESPACE_REGEXP = /^[\x20\x09\x0a\x0d]*([^\x20\x09\x0a\x0d]|$)/; // eslint-disable-line no-control-regex
+
+  var FIRST_CHAR_REGEXP = /^[\x20\x09\x0a\x0d]*([^\x20\x09\x0a\x0d])/; // eslint-disable-line no-control-regex
 
   var JSON_SYNTAX_CHAR = '#';
   var JSON_SYNTAX_REGEXP = /#+/g;
@@ -25997,64 +24679,37 @@ function requireJson() {
   /**
    * Create a middleware to parse JSON bodies.
    *
-   * @param {Object} [options]
-   * @returns {Function}
-   * @public
-   */
-  function json(options) {
-    var normalizedOptions = normalizeOptions(options, 'application/json');
-    var parse = createJsonParser(options);
-    var readOptions = _objectSpread(_objectSpread({}, normalizedOptions), {}, {
-      // assert charset per RFC 7159 sec 8.1
-      isValidCharset: function isValidCharset(charset) {
-        return charset.slice(0, 4) === 'utf-';
-      }
-    });
-    return function jsonParser(req, res, next) {
-      read(req, res, next, parse, debug, readOptions);
-    };
-  }
-
-  /**
-   * Create a JSON parse function
-   *
    * @param {object} [options]
    * @return {function}
-   * @private
+   * @public
    */
-  function createJsonParser(options) {
-    var reviver = options === null || options === void 0 ? void 0 : options.reviver;
-    var strict = (options === null || options === void 0 ? void 0 : options.strict) !== false;
-    if (strict) {
-      return function parse(body) {
-        if (body.length === 0) {
-          // special-case empty json body, as it's a common client-side mistake
-          // TODO: maybe make this configurable or part of "strict" option
-          return {};
-        }
-        if (body[0] !== '{' && body[0] !== '[') {
-          var first = firstNonWhitespaceChar(body);
-          if (first !== '{' && first !== '[') {
-            debug('strict violation');
-            throw createStrictSyntaxError(body, first);
-          }
-        }
-        try {
-          debug('parse json');
-          return JSON.parse(body, reviver);
-        } catch (e) {
-          throw normalizeJsonSyntaxError(e, {
-            message: e.message,
-            stack: e.stack
-          });
-        }
-      };
+
+  function json(options) {
+    var opts = options || {};
+    var limit = typeof opts.limit !== 'number' ? bytes.parse(opts.limit || '100kb') : opts.limit;
+    var inflate = opts.inflate !== false;
+    var reviver = opts.reviver;
+    var strict = opts.strict !== false;
+    var type = opts.type || 'application/json';
+    var verify = opts.verify || false;
+    if (verify !== false && typeof verify !== 'function') {
+      throw new TypeError('option verify must be function');
     }
-    return function parse(body) {
+
+    // create the appropriate type checking function
+    var shouldParse = typeof type !== 'function' ? typeChecker(type) : type;
+    function parse(body) {
       if (body.length === 0) {
         // special-case empty json body, as it's a common client-side mistake
         // TODO: maybe make this configurable or part of "strict" option
         return {};
+      }
+      if (strict) {
+        var first = firstchar(body);
+        if (first !== '{' && first !== '[') {
+          debug('strict violation');
+          throw createStrictSyntaxError(body, first);
+        }
       }
       try {
         debug('parse json');
@@ -26065,6 +24720,48 @@ function requireJson() {
           stack: e.stack
         });
       }
+    }
+    return function jsonParser(req, res, next) {
+      if (req._body) {
+        debug('body already parsed');
+        next();
+        return;
+      }
+      req.body = req.body || {};
+
+      // skip requests without bodies
+      if (!typeis.hasBody(req)) {
+        debug('skip empty body');
+        next();
+        return;
+      }
+      debug('content-type %j', req.headers['content-type']);
+
+      // determine if request should be parsed
+      if (!shouldParse(req)) {
+        debug('skip parsing');
+        next();
+        return;
+      }
+
+      // assert charset per RFC 7159 sec 8.1
+      var charset = getCharset(req) || 'utf-8';
+      if (charset.slice(0, 4) !== 'utf-') {
+        debug('invalid charset');
+        next(createError(415, 'unsupported charset "' + charset.toUpperCase() + '"', {
+          charset: charset,
+          type: 'charset.unsupported'
+        }));
+        return;
+      }
+
+      // read
+      read(req, res, next, parse, debug, {
+        encoding: charset,
+        inflate: inflate,
+        limit: limit,
+        verify: verify
+      });
     };
   }
 
@@ -26073,14 +24770,18 @@ function requireJson() {
    *
    * @param {string} str
    * @param {string} char
-   * @returns {Error}
+   * @return {Error}
    * @private
    */
+
   function createStrictSyntaxError(str, char) {
     var index = str.indexOf(char);
     var partial = '';
     if (index !== -1) {
-      partial = str.substring(0, index) + JSON_SYNTAX_CHAR.repeat(str.length - index);
+      partial = str.substring(0, index) + JSON_SYNTAX_CHAR;
+      for (var i = index + 1; i < str.length; i++) {
+        partial += JSON_SYNTAX_CHAR;
+      }
     }
     try {
       JSON.parse(partial); /* istanbul ignore next */
@@ -26099,26 +24800,42 @@ function requireJson() {
    * Get the first non-whitespace character in a string.
    *
    * @param {string} str
-   * @returns {string|undefined}
+   * @return {function}
    * @private
    */
-  function firstNonWhitespaceChar(str) {
-    var match = FIRST_NON_WHITESPACE_REGEXP.exec(str);
-    return match && match[1] ? match[1] : undefined;
+
+  function firstchar(str) {
+    var match = FIRST_CHAR_REGEXP.exec(str);
+    return match ? match[1] : undefined;
+  }
+
+  /**
+   * Get the charset of a request.
+   *
+   * @param {object} req
+   * @api private
+   */
+
+  function getCharset(req) {
+    try {
+      return (contentType.parse(req).parameters.charset || '').toLowerCase();
+    } catch (e) {
+      return undefined;
+    }
   }
 
   /**
    * Normalize a SyntaxError for JSON.parse.
    *
    * @param {SyntaxError} error
-   * @param {Object} obj
-   * @returns {SyntaxError}
-   * @private
+   * @param {object} obj
+   * @return {SyntaxError}
    */
+
   function normalizeJsonSyntaxError(error, obj) {
     var keys = Object.getOwnPropertyNames(error);
-    for (var _i12 = 0; _i12 < keys.length; _i12++) {
-      var key = keys[_i12];
+    for (var i = 0; i < keys.length; i++) {
+      var key = keys[i];
       if (key !== 'stack' && key !== 'message') {
         delete error[key];
       }
@@ -26128,6 +24845,19 @@ function requireJson() {
     error.stack = obj.stack.replace(error.message, obj.message);
     error.message = obj.message;
     return error;
+  }
+
+  /**
+   * Get the simple type checker.
+   *
+   * @param {string} type
+   * @return {function}
+   */
+
+  function typeChecker(type) {
+    return function checkType(req) {
+      return Boolean(typeis(req, type));
+    };
   }
   return json_1;
 }
@@ -26148,11 +24878,10 @@ function requireRaw() {
    * Module dependencies.
    */
 
+  var bytes = requireBytes();
   var debug = requireSrc()('body-parser:raw');
   var read = requireRead();
-  var _requireUtils$2 = requireUtils$2(),
-    normalizeOptions = _requireUtils$2.normalizeOptions,
-    passthrough = _requireUtils$2.passthrough;
+  var typeis = requireTypeIs();
 
   /**
    * Module exports.
@@ -26163,18 +24892,69 @@ function requireRaw() {
   /**
    * Create a middleware to parse raw bodies.
    *
-   * @param {Object} [options]
-   * @returns {Function}
-   * @public
+   * @param {object} [options]
+   * @return {function}
+   * @api public
    */
+
   function raw(options) {
-    var normalizedOptions = normalizeOptions(options, 'application/octet-stream');
-    var readOptions = _objectSpread(_objectSpread({}, normalizedOptions), {}, {
-      // Skip charset validation and parse the body as is
-      skipCharset: true
-    });
+    var opts = options || {};
+    var inflate = opts.inflate !== false;
+    var limit = typeof opts.limit !== 'number' ? bytes.parse(opts.limit || '100kb') : opts.limit;
+    var type = opts.type || 'application/octet-stream';
+    var verify = opts.verify || false;
+    if (verify !== false && typeof verify !== 'function') {
+      throw new TypeError('option verify must be function');
+    }
+
+    // create the appropriate type checking function
+    var shouldParse = typeof type !== 'function' ? typeChecker(type) : type;
+    function parse(buf) {
+      return buf;
+    }
     return function rawParser(req, res, next) {
-      read(req, res, next, passthrough, debug, readOptions);
+      if (req._body) {
+        debug('body already parsed');
+        next();
+        return;
+      }
+      req.body = req.body || {};
+
+      // skip requests without bodies
+      if (!typeis.hasBody(req)) {
+        debug('skip empty body');
+        next();
+        return;
+      }
+      debug('content-type %j', req.headers['content-type']);
+
+      // determine if request should be parsed
+      if (!shouldParse(req)) {
+        debug('skip parsing');
+        next();
+        return;
+      }
+
+      // read
+      read(req, res, next, parse, debug, {
+        encoding: null,
+        inflate: inflate,
+        limit: limit,
+        verify: verify
+      });
+    };
+  }
+
+  /**
+   * Get the simple type checker.
+   *
+   * @param {string} type
+   * @return {function}
+   */
+
+  function typeChecker(type) {
+    return function checkType(req) {
+      return Boolean(typeis(req, type));
     };
   }
   return raw_1;
@@ -26196,11 +24976,11 @@ function requireText() {
    * Module dependencies.
    */
 
+  var bytes = requireBytes();
+  var contentType = requireContentType();
   var debug = requireSrc()('body-parser:text');
   var read = requireRead();
-  var _requireUtils$3 = requireUtils$2(),
-    normalizeOptions = _requireUtils$3.normalizeOptions,
-    passthrough = _requireUtils$3.passthrough;
+  var typeis = requireTypeIs();
 
   /**
    * Module exports.
@@ -26211,14 +24991,88 @@ function requireText() {
   /**
    * Create a middleware to parse text bodies.
    *
-   * @param {Object} [options]
-   * @returns {Function}
-   * @public
+   * @param {object} [options]
+   * @return {function}
+   * @api public
    */
+
   function text(options) {
-    var normalizedOptions = normalizeOptions(options, 'text/plain');
+    var opts = options || {};
+    var defaultCharset = opts.defaultCharset || 'utf-8';
+    var inflate = opts.inflate !== false;
+    var limit = typeof opts.limit !== 'number' ? bytes.parse(opts.limit || '100kb') : opts.limit;
+    var type = opts.type || 'text/plain';
+    var verify = opts.verify || false;
+    if (verify !== false && typeof verify !== 'function') {
+      throw new TypeError('option verify must be function');
+    }
+
+    // create the appropriate type checking function
+    var shouldParse = typeof type !== 'function' ? typeChecker(type) : type;
+    function parse(buf) {
+      return buf;
+    }
     return function textParser(req, res, next) {
-      read(req, res, next, passthrough, debug, normalizedOptions);
+      if (req._body) {
+        debug('body already parsed');
+        next();
+        return;
+      }
+      req.body = req.body || {};
+
+      // skip requests without bodies
+      if (!typeis.hasBody(req)) {
+        debug('skip empty body');
+        next();
+        return;
+      }
+      debug('content-type %j', req.headers['content-type']);
+
+      // determine if request should be parsed
+      if (!shouldParse(req)) {
+        debug('skip parsing');
+        next();
+        return;
+      }
+
+      // get charset
+      var charset = getCharset(req) || defaultCharset;
+
+      // read
+      read(req, res, next, parse, debug, {
+        encoding: charset,
+        inflate: inflate,
+        limit: limit,
+        verify: verify
+      });
+    };
+  }
+
+  /**
+   * Get the charset of a request.
+   *
+   * @param {object} req
+   * @api private
+   */
+
+  function getCharset(req) {
+    try {
+      return (contentType.parse(req).parameters.charset || '').toLowerCase();
+    } catch (e) {
+      return undefined;
+    }
+  }
+
+  /**
+   * Get the simple type checker.
+   *
+   * @param {string} type
+   * @return {function}
+   */
+
+  function typeChecker(type) {
+    return function checkType(req) {
+      return Boolean(typeis(req, type));
     };
   }
   return text_1;
@@ -28360,8 +27214,7 @@ function requireFormats() {
   var percentTwenties = /%20/g;
   var Format = {
     RFC1738: 'RFC1738',
-    RFC3986: 'RFC3986',
-    WHATWG: 'WHATWG'
+    RFC3986: 'RFC3986'
   };
   formats = {
     'default': Format.RFC3986,
@@ -28371,14 +27224,10 @@ function requireFormats() {
       },
       RFC3986: function RFC3986(value) {
         return String(value);
-      },
-      WHATWG: function WHATWG(value) {
-        return replace.call(value, percentTwenties, '+');
       }
     },
     RFC1738: Format.RFC1738,
-    RFC3986: Format.RFC3986,
-    WHATWG: Format.WHATWG
+    RFC3986: Format.RFC3986
   };
   return formats;
 }
@@ -28388,83 +27237,24 @@ function requireUtils$1() {
   if (hasRequiredUtils$1) return utils$1;
   hasRequiredUtils$1 = 1;
   var formats = /*@__PURE__*/requireFormats();
-  var getSideChannel = requireSideChannel();
-  var defineProperty = /*@__PURE__*/requireEsDefineProperty();
   var has = Object.prototype.hasOwnProperty;
   var isArray = Array.isArray;
-  var objectToString = Object.prototype.toString;
-
-  // Track objects created from arrayLimit overflow using side-channel
-  // Stores the current max numeric index for O(1) lookup
-  var overflowChannel = getSideChannel();
-  var markOverflow = function markOverflow(obj, maxIndex) {
-    overflowChannel.set(obj, maxIndex);
-    return obj;
-  };
-  var isOverflow = function isOverflow(obj) {
-    return overflowChannel.has(obj);
-  };
-  var getMaxIndex = function getMaxIndex(obj) {
-    return overflowChannel.get(obj);
-  };
-  var setMaxIndex = function setMaxIndex(obj, maxIndex) {
-    overflowChannel.set(obj, maxIndex);
-  };
-
-  // Track containers produced by a `strictMerge` conflict wrap, and their current max numeric index,
-  // so repeated conflicts on one path append instead of nesting a new wrapper each time
-  var conflictChannel = getSideChannel();
-  var markConflict = function markConflict(obj, maxIndex) {
-    conflictChannel.set(obj, maxIndex);
-    return obj;
-  };
-  var isConflict = function isConflict(obj) {
-    return conflictChannel.has(obj);
-  };
-  var getConflictIndex = function getConflictIndex(obj) {
-    return conflictChannel.get(obj);
-  };
-
-  // an overflow object that began as an object, or that holds a named key, is an object past `arrayLimit`, not a stand-in for an array
-  var namedOverflowChannel = getSideChannel();
-  var markNamedOverflow = function markNamedOverflow(obj) {
-    namedOverflowChannel.set(obj, true);
-  };
-  var isIndexKey = function isIndexKey(key) {
-    var index = parseInt(key, 10);
-    return String(index) === key && index >= 0;
-  };
   var hexTable = function () {
     var array = [];
     for (var i = 0; i < 256; ++i) {
-      array[array.length] = '%' + ((i < 16 ? '0' : '') + i.toString(16)).toUpperCase();
+      array.push('%' + ((i < 16 ? '0' : '') + i.toString(16)).toUpperCase());
     }
     return array;
   }();
-
-  // parsed arrays stay sparse until `compact`, and `a[n]` alone yields one element with `n` holes before it,
-  // so walk the indices that hold elements rather than every index below `length`
-  var arrayIndices = function arrayIndices(arr) {
-    var keys = Object.keys(arr);
-    var indices = [];
-    for (var i = 0; i < keys.length; ++i) {
-      var index = parseInt(keys[i], 10);
-      if (String(index) === keys[i] && index >= 0 && index < arr.length) {
-        indices[indices.length] = index;
-      }
-    }
-    return indices;
-  };
   var compactQueue = function compactQueue(queue) {
     while (queue.length > 1) {
       var item = queue.pop();
       var obj = item.obj[item.prop];
       if (isArray(obj)) {
         var compacted = [];
-        var indices = arrayIndices(obj);
-        for (var j = 0; j < indices.length; ++j) {
-          if (typeof obj[indices[j]] !== 'undefined') {
-            compacted[compacted.length] = obj[indices[j]];
+        for (var j = 0; j < obj.length; ++j) {
+          if (typeof obj[j] !== 'undefined') {
+            compacted.push(obj[j]);
           }
         }
         item.obj[item.prop] = compacted;
@@ -28472,268 +27262,70 @@ function requireUtils$1() {
     }
   };
   var arrayToObject = function arrayToObject(source, options) {
-    var obj = options && options.plainObjects ? {
-      __proto__: null
-    } : {};
-    var indices = arrayIndices(source);
-    for (var i = 0; i < indices.length; ++i) {
-      if (typeof source[indices[i]] !== 'undefined') {
-        obj[indices[i]] = source[indices[i]];
+    var obj = options && options.plainObjects ? Object.create(null) : {};
+    for (var i = 0; i < source.length; ++i) {
+      if (typeof source[i] !== 'undefined') {
+        obj[i] = source[i];
       }
     }
     return obj;
   };
-  var setProperty = function setProperty(obj, key, value) {
-    if (key === '__proto__' && defineProperty) {
-      defineProperty(obj, key, {
-        configurable: true,
-        enumerable: true,
-        value: value,
-        writable: true
-      });
-    } else {
-      obj[key] = value;
-    }
-  };
-  var maxNumericIndex = function maxNumericIndex(obj, min) {
-    var max = min;
-    var keys = Object.keys(obj);
-    for (var i = 0; i < keys.length; ++i) {
-      var num = parseInt(keys[i], 10);
-      if (String(num) === keys[i] && num > max) {
-        max = num;
-      }
-    }
-    return max;
-  };
-
-  // parsed arrays stay sparse until `compact`, so `length` would count the holes left by indices like `a[19]`
-  var countElements = function countElements(arr) {
-    var count = 0;
-    for (var i = 0; i < arr.length; ++i) {
-      if (has.call(arr, i)) {
-        count += 1;
-      }
-    }
-    return count;
-  };
-  var limitedPair = function limitedPair(first, second, options) {
-    var pair = [first, second];
-    if (options && typeof options.arrayLimit === 'number' && pair.length > options.arrayLimit) {
-      if (options.throwOnLimitExceeded) {
-        throw new RangeError('Array limit exceeded. Only ' + options.arrayLimit + ' element' + (options.arrayLimit === 1 ? '' : 's') + ' allowed in an array.');
-      }
-      return markOverflow(arrayToObject(pair, options), 1);
-    }
-    return pair;
-  };
-
-  // a Date, a RegExp, a Buffer, or another built-in object is a value, like a primitive: `merge` neither merges into it nor reads its keys
-  var isOpaqueObject = function isOpaqueObject(value) {
-    return !!value && _typeof(value) === 'object' && !isArray(value) && objectToString.call(value) !== '[object Object]';
-  };
-
-  // an overflow object stands for an array past `arrayLimit`, so an array (or overflow) merges into it the way an array merges into an array:
-  // a free index takes the value, two objects at the same index merge, and any other value at a taken index is appended after the highest one
-  var mergeIntoOverflow = function mergeIntoOverflow(merge, target, source, options, merging) {
-    var keys = Object.keys(source);
-    for (var i = 0; i < keys.length; i++) {
-      var key = keys[i];
-      var item = source[key];
-      if (has.call(target, key)) {
-        var targetItem = target[key];
-        if (targetItem && _typeof(targetItem) === 'object' && item && _typeof(item) === 'object') {
-          setProperty(target, key, merge(targetItem, item, options, merging));
-        } else {
-          var next = getMaxIndex(target) + 1;
-          target[next] = item;
-          setMaxIndex(target, next);
-        }
-      } else {
-        setProperty(target, key, item);
-        if (!isIndexKey(key)) {
-          markNamedOverflow(target);
-        } else if (parseInt(key, 10) > getMaxIndex(target)) {
-          setMaxIndex(target, parseInt(key, 10));
-        }
-      }
-    }
-    return target;
-  };
-
-  // an array, or an overflow object that stands for one, merged into another is merged as an array (see `mergeIntoOverflow`),
-  // so this returns the overflow object to merge into, converting an array target, or nothing when the pair is not two arrays
-  var arrayLikeOverflowTarget = function arrayLikeOverflowTarget(target, source, options) {
-    if (!isArray(source)) {
-      if (!isOverflow(source) || isConflict(target)) {
-        return void undefined;
-      }
-      if (isArray(target)) {
-        return markOverflow(arrayToObject(target, options), target.length - 1);
-      }
-    }
-    return isOverflow(target) && !namedOverflowChannel.has(target) ? target : void undefined;
-  };
-
-  // cyclic object input can bring the same pair back while it is still being merged, so that pair is skipped
-  var mergeOnce = function mergeOnce(merge, target, source, options, merging) {
-    var inProgress = merging.get(target) || [];
-    for (var i = 0; i < inProgress.length; i++) {
-      if (inProgress[i] === source) {
-        return target;
-      }
-    }
-    inProgress[inProgress.length] = source;
-    merging.set(target, inProgress);
-    var merged = merge(target, source, options, merging, true);
-    inProgress.length -= 1;
-    return merged;
-  };
-  var merge = function merge(target, source, options, merging, entered) {
+  var merge = function merge(target, source, options) {
     /* eslint no-param-reassign: 0 */
-    if (typeof source === 'undefined') {
+    if (!source) {
       return target;
     }
-
-    // `null`, like `''`, `0`, and `false`, is a value to merge, not the absence of one
-    if (source === null || _typeof(source) !== 'object' && typeof source !== 'function' || isOpaqueObject(source)) {
+    if (_typeof(source) !== 'object') {
       if (isArray(target)) {
-        var nextIndex = target.length;
-        if (options && typeof options.arrayLimit === 'number' && target.length >= options.arrayLimit && countElements(target) >= options.arrayLimit) {
-          if (options.throwOnLimitExceeded) {
-            throw new RangeError('Array limit exceeded. Only ' + options.arrayLimit + ' element' + (options.arrayLimit === 1 ? '' : 's') + ' allowed in an array.');
-          }
-          return markOverflow(arrayToObject(target.concat(source), options), nextIndex);
-        }
-        target[nextIndex] = source;
-      } else if (target && _typeof(target) === 'object' && !isOpaqueObject(target)) {
-        if (isOverflow(target)) {
-          // Add at next numeric index for overflow objects
-          var newIndex = getMaxIndex(target) + 1;
-          target[newIndex] = source;
-          setMaxIndex(target, newIndex);
-        } else if (options && options.strictMerge && isConflict(target)) {
-          var nextConflict = getConflictIndex(target) + 1;
-          if (options.throwOnLimitExceeded && typeof options.arrayLimit === 'number' && nextConflict >= options.arrayLimit) {
-            throw new RangeError('Array limit exceeded. Only ' + options.arrayLimit + ' element' + (options.arrayLimit === 1 ? '' : 's') + ' allowed in an array.');
-          }
-          target[nextConflict] = source;
-          markConflict(target, nextConflict);
-        } else if (options && options.strictMerge) {
-          var conflict = limitedPair(target, source, options);
-          return isArray(conflict) ? markConflict(conflict, 1) : conflict;
-        } else if (isOpaqueObject(source)) {
-          return limitedPair(target, source, options);
-        } else if (source !== null && source !== '' && (options && (options.plainObjects || options.allowPrototypes) || !has.call(Object.prototype, source))) {
+        target.push(source);
+      } else if (target && _typeof(target) === 'object') {
+        if (options && (options.plainObjects || options.allowPrototypes) || !has.call(Object.prototype, source)) {
           target[source] = true;
         }
       } else {
-        return limitedPair(target, source, options);
+        return [target, source];
       }
       return target;
     }
-    if (!target || _typeof(target) !== 'object' || isOpaqueObject(target)) {
-      if (isOverflow(source)) {
-        // the target goes at 0; a source that already holds 0 is an appended list and shifts by 1,
-        // but one without 0 (like `a[20]` past `arrayLimit`) keeps the indices it was given
-        var shift = has.call(source, 0) ? 1 : 0;
-        var sourceKeys = Object.keys(source);
-        var result = options && options.plainObjects ? {
-          __proto__: null,
-          0: target
-        } : {
-          0: target
-        };
-        for (var m = 0; m < sourceKeys.length; m++) {
-          var oldKey = parseInt(sourceKeys[m], 10);
-          result[oldKey + shift] = source[sourceKeys[m]];
-        }
-        return markOverflow(result, getMaxIndex(source) + shift);
-      }
-      var combined = [target].concat(source);
-      if (options && typeof options.arrayLimit === 'number' && countElements(combined) > options.arrayLimit) {
-        if (options.throwOnLimitExceeded) {
-          throw new RangeError('Array limit exceeded. Only ' + options.arrayLimit + ' element' + (options.arrayLimit === 1 ? '' : 's') + ' allowed in an array.');
-        }
-        return markOverflow(arrayToObject(combined, options), combined.length - 1);
-      }
-      if (options && options.strictMerge && !isArray(source)) {
-        markConflict(combined, combined.length - 1);
-      }
-      return combined;
+    if (!target || _typeof(target) !== 'object') {
+      return [target].concat(source);
     }
-    if (merging && !entered) {
-      return mergeOnce(merge, target, source, options, merging);
-    }
-    var overflowTarget = arrayLikeOverflowTarget(target, source, options);
-    if (overflowTarget) {
-      return mergeIntoOverflow(merge, overflowTarget, source, options, merging);
-    }
-    var mergeTarget = isArray(target) && !isArray(source) ? arrayToObject(target, options) : target;
-    if (mergeTarget !== target && isConflict(target)) {
-      // the array may have grown past its last conflict, so continue after its last index
-      markConflict(mergeTarget, target.length - 1);
+    var mergeTarget = target;
+    if (isArray(target) && !isArray(source)) {
+      mergeTarget = arrayToObject(target, options);
     }
     if (isArray(target) && isArray(source)) {
-      Object.keys(source).forEach(function (i) {
-        var item = source[i];
+      source.forEach(function (item, i) {
         if (has.call(target, i)) {
           var targetItem = target[i];
           if (targetItem && _typeof(targetItem) === 'object' && item && _typeof(item) === 'object') {
-            target[i] = merge(targetItem, item, options, merging);
+            target[i] = merge(targetItem, item, options);
           } else {
-            target[target.length] = item;
+            target.push(item);
           }
         } else {
           target[i] = item;
         }
       });
-      if (options && typeof options.arrayLimit === 'number' && target.length > options.arrayLimit && countElements(target) > options.arrayLimit) {
-        if (options.throwOnLimitExceeded) {
-          throw new RangeError('Array limit exceeded. Only ' + options.arrayLimit + ' element' + (options.arrayLimit === 1 ? '' : 's') + ' allowed in an array.');
-        }
-        return markOverflow(arrayToObject(target, options), target.length - 1);
-      }
       return target;
     }
     return Object.keys(source).reduce(function (acc, key) {
       var value = source[key];
       if (has.call(acc, key)) {
-        setProperty(acc, key, merge(acc[key], value, options, merging));
+        acc[key] = merge(acc[key], value, options);
       } else {
-        setProperty(acc, key, value);
-      }
-      if (isOverflow(source) && !isOverflow(acc)) {
-        markOverflow(acc, maxNumericIndex(acc, getMaxIndex(source)));
-      }
-      if (isOverflow(acc)) {
-        markNamedOverflow(acc);
-        if (isIndexKey(key) && parseInt(key, 10) > getMaxIndex(acc)) {
-          setMaxIndex(acc, parseInt(key, 10));
-        }
-      }
-      if (isConflict(acc)) {
-        var conflictKey = parseInt(key, 10);
-        if (String(conflictKey) === key && conflictKey > getConflictIndex(acc)) {
-          markConflict(acc, conflictKey);
-        }
+        acc[key] = value;
       }
       return acc;
     }, mergeTarget);
   };
   var assign = function assignSingleSource(target, source) {
     return Object.keys(source).reduce(function (acc, key) {
-      setProperty(acc, key, source[key]);
+      acc[key] = source[key];
       return acc;
     }, target);
   };
-  var decode = function decode(str, defaultDecoder, charset) {
-    // With no `%` there is no escape to expand, in either charset: `unescape` has
-    // nothing to match, and `decodeURIComponent` is the identity on such a string
-    // (and cannot throw). So only `+` -> ' ' remains, and often not even that.
-    if (typeof str === 'string' && str.indexOf('%') === -1) {
-      return str.indexOf('+') === -1 ? str : str.replace(/\+/g, ' ');
-    }
+  var decode = function decode(str, decoder, charset) {
     var strWithoutPlus = str.replace(/\+/g, ' ');
     if (charset === 'iso-8859-1') {
       // unescape never throws, no try...catch needed:
@@ -28746,167 +27338,62 @@ function requireUtils$1() {
       return strWithoutPlus;
     }
   };
-  var hasToPrimitive = typeof Symbol === 'function' && _typeof(Symbol.toPrimitive) === 'symbol';
-  var arrayJoin = Array.prototype.join;
-  var arrayToString = Array.prototype.toString;
-
-  // an object with no callable toString (eg, from JSON, or null-prototype) would make String() or join() throw,
-  // so it becomes its primitive valueOf or else Object.prototype.toString; arrays are walked like join walks them,
-  // copied only once an element changes, with an array already being joined becoming '' as engines do for cycles
-  var toCoercible = function toCoercible(value, joining) {
-    if (_typeof(value) === 'symbol') {
-      return Symbol.prototype.toString.call(value);
-    }
-    if (!value || _typeof(value) !== 'object' && typeof value !== 'function') {
-      return value;
-    }
-    if (hasToPrimitive && value[Symbol.toPrimitive] != null) {
-      return value;
-    }
-    if (isArray(value) && value.toString === arrayToString && value.join === arrayJoin) {
-      var ancestors = joining || getSideChannel();
-      if (ancestors.has(value)) {
-        return '';
-      }
-      ancestors.set(value, true);
-      var copy;
-      for (var i = 0; i < value.length; i += 1) {
-        var item = value[i];
-        var coerced = toCoercible(item, ancestors);
-        if (!copy && coerced !== item) {
-          copy = [];
-          for (var j = 0; j < i; j += 1) {
-            copy[j] = value[j];
-          }
-        }
-        if (copy) {
-          copy[i] = coerced;
-        }
-      }
-      ancestors['delete'](value);
-      return copy || value;
-    }
-    if (typeof value.toString === 'function') {
-      return value;
-    }
-    var valueOf = value.valueOf;
-    if (typeof valueOf === 'function') {
-      var primitive = valueOf.call(value);
-      if (!primitive || _typeof(primitive) !== 'object' && typeof primitive !== 'function') {
-        return String(primitive);
-      }
-    }
-    return objectToString.call(value);
-  };
   var limit = 1024;
-
-  // `[A-Za-z0-9_.-]` is left as-is by every format
-  var reservedChar = /[^\w.-]/;
-  var isUnreserved = function isUnreserved(c) {
-    return c >= 0x61 && c <= 0x7A || c >= 0x41 && c <= 0x5A || c >= 0x30 && c <= 0x39 || c === 0x2D || c === 0x2E || c === 0x5F;
-  };
 
   /* eslint operator-linebreak: [2, "before"] */
 
   var encode = function encode(str, defaultEncoder, charset, kind, format) {
     // This code was originally written by Brian White (mscdex) for the io.js core querystring library.
     // It has been adapted here for stricter adherence to RFC 3986
-    if (str.length === 0 && (typeof str === 'string' || isArray(str))) {
+    if (str.length === 0) {
       return str;
     }
     var string = str;
     if (_typeof(str) === 'symbol') {
       string = Symbol.prototype.toString.call(str);
     } else if (typeof str !== 'string') {
-      string = String(toCoercible(str));
+      string = String(str);
     }
     if (charset === 'iso-8859-1') {
-      // `escape` leaves `+` untouched, but a literal `+` is decoded back to a space,
-      // so it must be percent-encoded to round-trip (the utf-8 path already does this).
-      // `escape` writes each UTF-16 code unit outside latin1 as `%uXXXX`. Browsers write one numeric entity per
-      // code point instead, so a surrogate pair becomes a single entity, and a lone surrogate becomes U+FFFD.
-      return escape(string).replace(/%u(D[89AB][0-9A-F]{2})%u(D[C-F][0-9A-F]{2})|%u([0-9A-F]{4})/gi, function ($0, high, low, unit) {
-        var codePoint;
-        if (high) {
-          codePoint = 0x10000 + (parseInt(high, 16) - 0xD800 << 10) + (parseInt(low, 16) - 0xDC00);
-        } else {
-          codePoint = parseInt(unit, 16);
-          if (codePoint >= 0xD800 && codePoint <= 0xDFFF) {
-            codePoint = 0xFFFD;
-          }
-        }
-        return '%26%23' + codePoint + '%3B';
-      }).replace(/\+/g, '%2B');
+      return escape(string).replace(/%u[0-9a-f]{4}/gi, function ($0) {
+        return '%26%23' + parseInt($0.slice(2), 16) + '%3B';
+      });
     }
-
-    // a char loop is cheaper than a regex call on short values, the regex wins on long ones
-    var start = 0;
-    if (string.length > 16) {
-      start = string.search(reservedChar);
-      if (start === -1) {
-        start = string.length;
-      }
-    } else {
-      while (start < string.length && isUnreserved(string.charCodeAt(start))) {
-        start += 1;
-      }
-    }
-    if (start === string.length) {
-      return string;
-    }
-    var out = string.slice(0, start);
-    for (var j = start; j < string.length; j += limit) {
-      var segment = string.slice(j, j + limit);
-      if (j + limit < string.length) {
-        var last = segment.charCodeAt(segment.length - 1);
-        if (last >= 0xD800 && last <= 0xDBFF) {
-          segment = segment.slice(0, -1);
-          j -= 1;
-        }
-      }
-      // a string shorter than `limit` is one segment, so build it with `+=` and skip allocating an array;
-      // longer strings join each segment's pieces, which keeps the result flat instead of a deep rope of tiny strings
-      var arr = string.length >= limit ? [] : null;
+    var out = '';
+    for (var j = 0; j < string.length; j += limit) {
+      var segment = string.length >= limit ? string.slice(j, j + limit) : string;
+      var arr = [];
       for (var i = 0; i < segment.length; ++i) {
         var c = segment.charCodeAt(i);
-        var piece;
         if (c === 0x2D // -
         || c === 0x2E // .
         || c === 0x5F // _
-        || c === 0x7E && format !== formats.WHATWG // ~
+        || c === 0x7E // ~
         || c >= 0x30 && c <= 0x39 // 0-9
         || c >= 0x41 && c <= 0x5A // a-z
         || c >= 0x61 && c <= 0x7A // A-Z
         || format === formats.RFC1738 && (c === 0x28 || c === 0x29) // ( )
-        || format === formats.WHATWG && c === 0x2A // *
         ) {
-          piece = segment.charAt(i);
-        } else if (c < 0x80) {
-          piece = hexTable[c];
-        } else if (c < 0x800) {
-          piece = hexTable[0xC0 | c >> 6] + hexTable[0x80 | c & 0x3F];
-        } else if (c < 0xD800 || c >= 0xE000) {
-          piece = hexTable[0xE0 | c >> 12] + hexTable[0x80 | c >> 6 & 0x3F] + hexTable[0x80 | c & 0x3F];
-        } else {
-          var next = segment.charCodeAt(i + 1);
-          if (c <= 0xDBFF && next >= 0xDC00 && next <= 0xDFFF) {
-            i += 1;
-            c = 0x10000 + ((c & 0x3FF) << 10 | next & 0x3FF);
-            piece = hexTable[0xF0 | c >> 18] + hexTable[0x80 | c >> 12 & 0x3F] + hexTable[0x80 | c >> 6 & 0x3F] + hexTable[0x80 | c & 0x3F];
-          } else {
-            // a lone surrogate has no UTF-8 encoding; like `URLSearchParams` and `TextEncoder`, emit U+FFFD
-            piece = '%EF%BF%BD';
-          }
+          arr[arr.length] = segment.charAt(i);
+          continue;
         }
-        if (arr) {
-          arr[arr.length] = piece;
-        } else {
-          out += piece;
+        if (c < 0x80) {
+          arr[arr.length] = hexTable[c];
+          continue;
         }
+        if (c < 0x800) {
+          arr[arr.length] = hexTable[0xC0 | c >> 6] + hexTable[0x80 | c & 0x3F];
+          continue;
+        }
+        if (c < 0xD800 || c >= 0xE000) {
+          arr[arr.length] = hexTable[0xE0 | c >> 12] + hexTable[0x80 | c >> 6 & 0x3F] + hexTable[0x80 | c & 0x3F];
+          continue;
+        }
+        i += 1;
+        c = 0x10000 + ((c & 0x3FF) << 10 | segment.charCodeAt(i) & 0x3FF);
+        arr[arr.length] = hexTable[0xF0 | c >> 18] + hexTable[0x80 | c >> 12 & 0x3F] + hexTable[0x80 | c >> 6 & 0x3F] + hexTable[0x80 | c & 0x3F];
       }
-      if (arr) {
-        out += arr.join('');
-      }
+      out += arr.join('');
     }
     return out;
   };
@@ -28917,7 +27404,7 @@ function requireUtils$1() {
       },
       prop: 'o'
     }];
-    var refs = getSideChannel();
+    var refs = [];
     for (var i = 0; i < queue.length; ++i) {
       var item = queue[i];
       var obj = item.obj[item.prop];
@@ -28925,12 +27412,12 @@ function requireUtils$1() {
       for (var j = 0; j < keys.length; ++j) {
         var key = keys[j];
         var val = obj[key];
-        if (_typeof(val) === 'object' && val !== null && !refs.has(val)) {
-          queue[queue.length] = {
+        if (_typeof(val) === 'object' && val !== null && refs.indexOf(val) === -1) {
+          queue.push({
             obj: obj,
             prop: key
-          };
-          refs.set(val, true);
+          });
+          refs.push(val);
         }
       }
     }
@@ -28944,65 +27431,16 @@ function requireUtils$1() {
     if (!obj || _typeof(obj) !== 'object') {
       return false;
     }
-    return !!(obj.constructor && typeof obj.constructor.isBuffer === 'function' && obj.constructor.isBuffer(obj));
+    return !!(obj.constructor && obj.constructor.isBuffer && obj.constructor.isBuffer(obj));
   };
-  var isPrimitive = function isPrimitive(value) {
-    return value === null || _typeof(value) !== 'object' && typeof value !== 'function';
-  };
-
-  // an overflow object stands for an array past `arrayLimit`, so append its values the way `concat` spreads an array
-  var appendOverflow = function appendOverflow(target, offset, source) {
-    var keys = Object.keys(source);
-    for (var i = 0; i < keys.length; ++i) {
-      target[offset + parseInt(keys[i], 10)] = source[keys[i]];
-    }
-    return markOverflow(target, offset + getMaxIndex(source));
-  };
-  var combine = function combine(a, b, arrayLimit, plainObjects, throwOnLimitExceeded) {
-    // If 'a' is already an overflow object, add to it
-    if (isOverflow(a)) {
-      if (throwOnLimitExceeded) {
-        throw new RangeError('Array limit exceeded. Only ' + arrayLimit + ' element' + (arrayLimit === 1 ? '' : 's') + ' allowed in an array.');
-      }
-      if (isOverflow(b)) {
-        return appendOverflow(a, getMaxIndex(a) + 1, b);
-      }
-      // spread `b` one level, matching the `[].concat(a, b)` used below, so a
-      // collection appended to an already-overflowed object is flattened
-      // rather than nested under a single index
-      var bValues = isArray(b) ? b : [b];
-      var newIndex = getMaxIndex(a);
-      for (var i = 0; i < bValues.length; ++i) {
-        newIndex += 1;
-        a[newIndex] = bValues[i];
-      }
-      setMaxIndex(a, newIndex);
-      return a;
-    }
-    if (isOverflow(b)) {
-      var head = [].concat(a);
-      return appendOverflow(arrayToObject(head, {
-        plainObjects: plainObjects
-      }), head.length, b);
-    }
-
-    // `concat` is slow, and two primitives leave it nothing to spread
-    var result = isPrimitive(a) && isPrimitive(b) ? [a, b] : [].concat(a, b);
-    if (result.length > arrayLimit) {
-      if (throwOnLimitExceeded) {
-        throw new RangeError('Array limit exceeded. Only ' + arrayLimit + ' element' + (arrayLimit === 1 ? '' : 's') + ' allowed in an array.');
-      }
-      return markOverflow(arrayToObject(result, {
-        plainObjects: plainObjects
-      }), result.length - 1);
-    }
-    return result;
+  var combine = function combine(a, b) {
+    return [].concat(a, b);
   };
   var maybeMap = function maybeMap(val, fn) {
     if (isArray(val)) {
       var mapped = [];
       for (var i = 0; i < val.length; i += 1) {
-        mapped[mapped.length] = fn(val[i]);
+        mapped.push(fn(val[i]));
       }
       return mapped;
     }
@@ -29016,14 +27454,9 @@ function requireUtils$1() {
     decode: decode,
     encode: encode,
     isBuffer: isBuffer,
-    isOverflow: isOverflow,
-    isPrimitive: isPrimitive,
     isRegExp: isRegExp,
-    markOverflow: markOverflow,
     maybeMap: maybeMap,
-    merge: merge,
-    setProperty: setProperty,
-    toCoercible: toCoercible
+    merge: merge
   };
   return utils$1;
 }
@@ -29054,39 +27487,6 @@ function requireStringify() {
     push.apply(arr, isArray(valueOrArray) ? valueOrArray : [valueOrArray]);
   };
   var toISO = Date.prototype.toISOString;
-  var arrayJoin = Array.prototype.join;
-  var arrayToString = Array.prototype.toString;
-
-  // the comma format joins a nested array into the same value, so the Dates in it are serialized the same way,
-  // and an array that is already being joined renders as empty, as in `utils.toCoercible`
-  var serializeJoinedDates = function serializeJoinedDates(value, serializeDate, ancestors) {
-    if (value instanceof Date) {
-      return serializeDate(value);
-    }
-    if (!isArray(value) || value.toString !== arrayToString || value.join !== arrayJoin) {
-      return value;
-    }
-    var joining = ancestors || getSideChannel();
-    if (joining.has(value)) {
-      return '';
-    }
-    joining.set(value, true);
-    var copy;
-    for (var i = 0; i < value.length; i += 1) {
-      var serialized = serializeJoinedDates(value[i], serializeDate, joining);
-      if (!copy && serialized !== value[i]) {
-        copy = [];
-        for (var j = 0; j < i; j += 1) {
-          copy[j] = value[j];
-        }
-      }
-      if (copy) {
-        copy[i] = serialized;
-      }
-    }
-    joining['delete'](value);
-    return copy || value;
-  };
   var defaultFormat = formats['default'];
   var defaults = {
     addQueryPrefix: false,
@@ -29095,14 +27495,11 @@ function requireStringify() {
     arrayFormat: 'indices',
     charset: 'utf-8',
     charsetSentinel: false,
-    commaRoundTrip: false,
     delimiter: '&',
-    depth: Infinity,
     encode: true,
     encodeDotInKeys: false,
     encoder: utils.encode,
     encodeValuesOnly: false,
-    filter: void undefined,
     format: defaultFormat,
     formatter: formats.formatters[defaultFormat],
     // deprecated
@@ -29116,44 +27513,42 @@ function requireStringify() {
   var isNonNullishPrimitive = function isNonNullishPrimitive(v) {
     return typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean' || _typeof(v) === 'symbol' || typeof v === 'bigint';
   };
-
-  // only an object can be part of a cycle, and without a `filter` function a primitive value stays primitive
-  var cannotCycle = function cannotCycle(value, filter) {
-    return typeof filter !== 'function' && (!value || _typeof(value) !== 'object' && typeof value !== 'function');
-  };
-  var encodeKeysOnly = function encodeKeysOnly(encoder, encodedValue) {
-    return function (str, defaultEncoder, charset, type, format) {
-      return type === 'value' && str === encodedValue ? str : encoder(str, defaultEncoder, charset, type, format);
-    };
-  };
-  var stringify = function stringify(object, prefix, generateArrayPrefix, commaRoundTrip, allowEmptyArrays, strictNullHandling, skipNulls, encodeDotInKeys, encoder, filter, sort, allowDots, serializeDate, format, formatter, encodeValuesOnly, charset, sideChannel, depth, currentDepth) {
+  var sentinel = {};
+  var stringify = function stringify(object, prefix, generateArrayPrefix, commaRoundTrip, allowEmptyArrays, strictNullHandling, skipNulls, encodeDotInKeys, encoder, filter, sort, allowDots, serializeDate, format, formatter, encodeValuesOnly, charset, sideChannel) {
     var obj = object;
-    if (currentDepth > depth) {
-      throw new RangeError('Input depth exceeded depth option of ' + depth);
-    }
-
-    // `sideChannel` maps each object being recursed into to its nearest enclosing occurrence on the current path.
-    // `step` is the distance back to the previous occurrence of `object`; a cycle throws once `object` repeats at that
-    // same distance again, and a top-level value doesn't count as an occurrence.
-    var ancestor = cannotCycle(object, filter) ? void undefined : sideChannel.get(object);
+    var tmpSc = sideChannel;
     var step = 0;
-    if (ancestor && ancestor.depth > 0) {
-      step = currentDepth - ancestor.depth;
-      if (ancestor.step === step) {
-        throw new RangeError('Cyclic object value');
+    var findFlag = false;
+    while ((tmpSc = tmpSc.get(sentinel)) !== void undefined && !findFlag) {
+      // Where object last appeared in the ref tree
+      var pos = tmpSc.get(object);
+      step += 1;
+      if (typeof pos !== 'undefined') {
+        if (pos === step) {
+          throw new RangeError('Cyclic object value');
+        } else {
+          findFlag = true; // Break while
+        }
+      }
+      if (typeof tmpSc.get(sentinel) === 'undefined') {
+        step = 0;
       }
     }
-    obj = typeof filter === 'function' ? filter(prefix, obj) : obj;
-    if (obj instanceof Date) {
+    if (typeof filter === 'function') {
+      obj = filter(prefix, obj);
+    } else if (obj instanceof Date) {
       obj = serializeDate(obj);
     } else if (generateArrayPrefix === 'comma' && isArray(obj)) {
       obj = utils.maybeMap(obj, function (value) {
-        return serializeJoinedDates(value, serializeDate);
+        if (value instanceof Date) {
+          return serializeDate(value);
+        }
+        return value;
       });
     }
     if (obj === null) {
       if (strictNullHandling) {
-        return formatter(encoder && !encodeValuesOnly ? encoder(prefix, defaults.encoder, charset, 'key', format) : prefix);
+        return encoder && !encodeValuesOnly ? encoder(prefix, defaults.encoder, charset, 'key', format) : prefix;
       }
       obj = '';
     }
@@ -29171,13 +27566,11 @@ function requireStringify() {
     var objKeys;
     if (generateArrayPrefix === 'comma' && isArray(obj)) {
       // we need to join elements in
-      if (encoder) {
-        obj = utils.maybeMap(obj, function (v) {
-          return v == null ? v : encoder(v, defaults.encoder, charset, 'value', format);
-        });
+      if (encodeValuesOnly && encoder) {
+        obj = utils.maybeMap(obj, encoder);
       }
       objKeys = [{
-        value: obj.length > 0 ? obj.length === 1 && obj[0] == null ? null : utils.toCoercible(obj).join(',') : void undefined
+        value: obj.length > 0 ? obj.join(',') || null : void undefined
       }];
     } else if (isArray(filter)) {
       objKeys = filter;
@@ -29185,29 +27578,23 @@ function requireStringify() {
       var keys = Object.keys(obj);
       objKeys = sort ? keys.sort(sort) : keys;
     }
-    var encodedPrefix = String(prefix);
+    var encodedPrefix = encodeDotInKeys ? prefix.replace(/\./g, '%2E') : prefix;
     var adjustedPrefix = commaRoundTrip && isArray(obj) && obj.length === 1 ? encodedPrefix + '[]' : encodedPrefix;
-    if (allowEmptyArrays && isArray(obj) && obj.length === 0 && Object.keys(obj).length === 0) {
-      return formatter(encoder && !encodeValuesOnly ? encoder(adjustedPrefix, defaults.encoder, charset, 'key', format) : adjustedPrefix) + '[]';
+    if (allowEmptyArrays && isArray(obj) && obj.length === 0) {
+      return adjustedPrefix + '[]';
     }
-    sideChannel.set(object, {
-      depth: currentDepth,
-      step: step
-    });
     for (var j = 0; j < objKeys.length; ++j) {
       var key = objKeys[j];
-      var value = _typeof(key) === 'object' && key && typeof key.value !== 'undefined' ? key.value : obj[key];
-      if (key == null || skipNulls && value === null) {
+      var value = _typeof(key) === 'object' && typeof key.value !== 'undefined' ? key.value : obj[key];
+      if (skipNulls && value === null) {
         continue;
       }
-      var encodedKey = allowDots && encodeDotInKeys ? String(key).replace(/\./g, '%2E') : String(key);
+      var encodedKey = allowDots && encodeDotInKeys ? key.replace(/\./g, '%2E') : key;
       var keyPrefix = isArray(obj) ? typeof generateArrayPrefix === 'function' ? generateArrayPrefix(adjustedPrefix, encodedKey) : adjustedPrefix : adjustedPrefix + (allowDots ? '.' + encodedKey : '[' + encodedKey + ']');
-      pushToArray(values, stringify(value, keyPrefix, generateArrayPrefix, commaRoundTrip, allowEmptyArrays, strictNullHandling, skipNulls, encodeDotInKeys, generateArrayPrefix === 'comma' && encoder && isArray(obj) ? !encodeValuesOnly && encodeKeysOnly(encoder, value) || null : encoder, filter, sort, allowDots, serializeDate, format, formatter, encodeValuesOnly, charset, sideChannel, depth, currentDepth + 1));
-    }
-    if (ancestor) {
-      sideChannel.set(object, ancestor);
-    } else {
-      sideChannel['delete'](object);
+      sideChannel.set(object, step);
+      var valueSideChannel = getSideChannel();
+      valueSideChannel.set(sentinel, sideChannel);
+      pushToArray(values, stringify(value, keyPrefix, generateArrayPrefix, commaRoundTrip, allowEmptyArrays, strictNullHandling, skipNulls, encodeDotInKeys, generateArrayPrefix === 'comma' && encodeValuesOnly && isArray(obj) ? null : encoder, filter, sort, allowDots, serializeDate, format, formatter, encodeValuesOnly, charset, valueSideChannel));
     }
     return values;
   };
@@ -29241,14 +27628,14 @@ function requireStringify() {
       filter = opts.filter;
     }
     var arrayFormat;
-    if (has.call(arrayPrefixGenerators, opts.arrayFormat)) {
+    if (opts.arrayFormat in arrayPrefixGenerators) {
       arrayFormat = opts.arrayFormat;
     } else if ('indices' in opts) {
       arrayFormat = opts.indices ? 'indices' : 'repeat';
     } else {
       arrayFormat = defaults.arrayFormat;
     }
-    if (typeof opts.commaRoundTrip !== 'undefined' && typeof opts.commaRoundTrip !== 'boolean') {
+    if ('commaRoundTrip' in opts && typeof opts.commaRoundTrip !== 'boolean') {
       throw new TypeError('`commaRoundTrip` must be a boolean, or absent');
     }
     var allowDots = typeof opts.allowDots === 'undefined' ? opts.encodeDotInKeys === true ? true : defaults.allowDots : !!opts.allowDots;
@@ -29259,9 +27646,8 @@ function requireStringify() {
       arrayFormat: arrayFormat,
       charset: charset,
       charsetSentinel: typeof opts.charsetSentinel === 'boolean' ? opts.charsetSentinel : defaults.charsetSentinel,
-      commaRoundTrip: !!opts.commaRoundTrip,
+      commaRoundTrip: opts.commaRoundTrip,
       delimiter: typeof opts.delimiter === 'undefined' ? defaults.delimiter : opts.delimiter,
-      depth: typeof opts.depth === 'number' ? opts.depth : defaults.depth,
       encode: typeof opts.encode === 'boolean' ? opts.encode : defaults.encode,
       encodeDotInKeys: typeof opts.encodeDotInKeys === 'boolean' ? opts.encodeDotInKeys : defaults.encodeDotInKeys,
       encoder: typeof opts.encoder === 'function' ? opts.encoder : defaults.encoder,
@@ -29284,9 +27670,7 @@ function requireStringify() {
       filter = options.filter;
       obj = filter('', obj);
     } else if (isArray(options.filter)) {
-      // a copy: `sort` below must not reorder the caller's array, and nested
-      // levels take their key order from the sorted copy
-      filter = options.filter.slice();
+      filter = options.filter;
       objKeys = filter;
     }
     var keys = [];
@@ -29304,25 +27688,20 @@ function requireStringify() {
     var sideChannel = getSideChannel();
     for (var i = 0; i < objKeys.length; ++i) {
       var key = objKeys[i];
-      if (typeof key === 'undefined' || key === null) {
+      if (options.skipNulls && obj[key] === null) {
         continue;
       }
-      var value = obj[key];
-      if (options.skipNulls && value === null) {
-        continue;
-      }
-      var encodedKey = options.encodeDotInKeys ? String(key).replace(/\./g, '%2E') : String(key);
-      pushToArray(keys, stringify(value, encodedKey, generateArrayPrefix, commaRoundTrip, options.allowEmptyArrays, options.strictNullHandling, options.skipNulls, options.encodeDotInKeys, options.encode ? options.encoder : null, filter, options.sort, options.allowDots, options.serializeDate, options.format, options.formatter, options.encodeValuesOnly, options.charset, sideChannel, options.depth, 0));
+      pushToArray(keys, stringify(obj[key], key, generateArrayPrefix, commaRoundTrip, options.allowEmptyArrays, options.strictNullHandling, options.skipNulls, options.encodeDotInKeys, options.encode ? options.encoder : null, options.filter, options.sort, options.allowDots, options.serializeDate, options.format, options.formatter, options.encodeValuesOnly, options.charset, sideChannel));
     }
     var joined = keys.join(options.delimiter);
     var prefix = options.addQueryPrefix === true ? '?' : '';
     if (options.charsetSentinel) {
       if (options.charset === 'iso-8859-1') {
         // encodeURIComponent('&#10003;'), the "numeric entity" representation of a checkmark
-        prefix += 'utf8=%26%2310003%3B' + options.delimiter;
+        prefix += 'utf8=%26%2310003%3B&';
       } else {
         // encodeURIComponent('✓')
-        prefix += 'utf8=%E2%9C%93' + options.delimiter;
+        prefix += 'utf8=%E2%9C%93&';
       }
     }
     return joined.length > 0 ? prefix + joined : '';
@@ -29334,65 +27713,9 @@ var hasRequiredParse;
 function requireParse() {
   if (hasRequiredParse) return parse$1;
   hasRequiredParse = 1;
-  var getSideChannel = requireSideChannel();
   var utils = /*@__PURE__*/requireUtils$1();
   var has = Object.prototype.hasOwnProperty;
   var isArray = Array.isArray;
-  var getPrototypeOf = Object.getPrototypeOf;
-  var fromCharCode = String.fromCharCode;
-  var isPlainContainer = function isPlainContainer(value) {
-    if (!value || _typeof(value) !== 'object') {
-      return false;
-    }
-    if (isArray(value)) {
-      return true;
-    }
-    var proto = getPrototypeOf(value);
-    return proto === Object.prototype || proto === null;
-  };
-  var emptyCopyOf = function emptyCopyOf(value, options) {
-    if (isArray(value)) {
-      var arr = [];
-      arr.length = value.length;
-      return arr;
-    }
-    return options.plainObjects || getPrototypeOf(value) === null ? {
-      __proto__: null
-    } : {};
-  };
-
-  // `merge` and `compact` modify the containers they are given, so copy the caller's arrays and plain objects first
-  var copyInput = function copyInput(input, options) {
-    var copies = getSideChannel();
-    var result = {};
-    var queue = [{
-      source: input,
-      target: result
-    }];
-    for (var i = 0; i < queue.length; ++i) {
-      var source = queue[i].source;
-      var target = queue[i].target;
-      var keys = Object.keys(source);
-      for (var j = 0; j < keys.length; ++j) {
-        var value = source[keys[j]];
-        // `target[key] =` would invoke the `__proto__` setter. `setProperty` stores that key as data.
-        if (isPlainContainer(value)) {
-          if (!copies.has(value)) {
-            var copy = emptyCopyOf(value, options);
-            copies.set(value, copy);
-            queue[queue.length] = {
-              source: value,
-              target: copy
-            };
-          }
-          utils.setProperty(target, keys[j], copies.get(value));
-        } else {
-          utils.setProperty(target, keys[j], value);
-        }
-      }
-    }
-    return result;
-  };
   var defaults = {
     allowDots: false,
     allowEmptyArrays: false,
@@ -29413,76 +27736,18 @@ function requireParse() {
     parseArrays: true,
     plainObjects: false,
     strictDepth: false,
-    strictMerge: true,
-    strictNullHandling: false,
-    throwOnLimitExceeded: false
+    strictNullHandling: false
   };
   var interpretNumericEntities = function interpretNumericEntities(str) {
-    var skipLowSurrogate = false;
-    return str.replace(/&#(\d+);(?=(?:&#(\d+);)?)/g, function ($0, numberStr, nextStr) {
-      if (skipLowSurrogate) {
-        skipLowSurrogate = false;
-        return '';
-      }
-      var c = parseInt(numberStr, 10);
-      if (c > 0x10FFFF) {
-        // not a code point; `fromCharCode` would keep only the low 16 bits (`&#1114172;` -> `<`), so emit U+FFFD as HTML does
-        return "\uFFFD";
-      }
-      if (c > 0xFFFF) {
-        // `String.fromCodePoint` is not available in every supported engine, so build the surrogate pair by hand
-        c -= 0x10000;
-        return fromCharCode(0xD800 | c >> 10, 0xDC00 | c & 0x3FF);
-      }
-      if (c >= 0xD800 && c <= 0xDFFF) {
-        var next = nextStr ? parseInt(nextStr, 10) : 0;
-        if (c <= 0xDBFF && next >= 0xDC00 && next <= 0xDFFF) {
-          // older iso-8859-1 `stringify` output wrote an astral character as two surrogate-half entities
-          skipLowSurrogate = true;
-          return fromCharCode(c, next);
-        }
-        // a lone surrogate half is not a character, so emit U+FFFD as HTML does
-        return '�';
-      }
-      return fromCharCode(c);
+    return str.replace(/&#(\d+);/g, function ($0, numberStr) {
+      return String.fromCharCode(parseInt(numberStr, 10));
     });
   };
-  var parseArrayValue = function parseArrayValue(val, options, currentArrayLength) {
+  var parseArrayValue = function parseArrayValue(val, options) {
     if (val && typeof val === 'string' && options.comma && val.indexOf(',') > -1) {
-      if (options.throwOnLimitExceeded) {
-        var commaCount = 0;
-        var commaIndex = val.indexOf(',');
-        while (commaIndex > -1) {
-          commaCount += 1;
-          if (commaCount >= options.arrayLimit) {
-            throw new RangeError('Array limit exceeded. Only ' + options.arrayLimit + ' element' + (options.arrayLimit === 1 ? '' : 's') + ' allowed in an array.');
-          }
-          commaIndex = val.indexOf(',', commaIndex + 1);
-        }
-      }
       return val.split(',');
     }
-    if (options.throwOnLimitExceeded && currentArrayLength >= options.arrayLimit && currentArrayLength > 0) {
-      throw new RangeError('Array limit exceeded. Only ' + options.arrayLimit + ' element' + (options.arrayLimit === 1 ? '' : 's') + ' allowed in an array.');
-    }
     return val;
-  };
-
-  // `utils.combine` copies its first argument, so folding every duplicate of a key through it is quadratic.
-  // `own` means `existing` is the array it returned for this key earlier in this parse, which nothing else references.
-  var combineDuplicate = function combineDuplicate(existing, val, own, options) {
-    var values = isArray(val) ? val : [val];
-    if (own && isArray(existing) && !utils.isOverflow(val) && existing.length + values.length <= options.arrayLimit) {
-      var offset = existing.length;
-      for (var i = 0; i < values.length; ++i) {
-        if (has.call(values, i)) {
-          existing[offset + i] = values[i]; // eslint-disable-line no-param-reassign
-        }
-      }
-      existing.length = offset + values.length; // eslint-disable-line no-param-reassign
-      return existing;
-    }
-    return utils.combine(existing, val, options.arrayLimit, options.plainObjects, options.throwOnLimitExceeded);
   };
 
   // This is what browsers will submit when the ✓ character occurs in an
@@ -29490,82 +27755,28 @@ function requireParse() {
   // the form is iso-8859-1, or when the submitted form has an accept-charset
   // attribute of iso-8859-1. Presumably also with other charsets that do not contain
   // the ✓ character, such as us-ascii.
-  var isoSentinel = 'utf8=%26%2310003%3b'; // encodeURIComponent('&#10003;'), lowercased
+  var isoSentinel = 'utf8=%26%2310003%3B'; // encodeURIComponent('&#10003;')
 
   // These are the percent-encoded utf-8 octets representing a checkmark, indicating that the request actually is utf-8 encoded.
-  var charsetSentinel = 'utf8=%e2%9c%93'; // encodeURIComponent('✓'), lowercased
+  var charsetSentinel = 'utf8=%E2%9C%93'; // encodeURIComponent('✓')
 
-  // Behaves like `key.replace(/\.([^.[]+)/g, '[$1]')`, but only rewrites a dot
-  // that sits at bracket depth 0. A literal dot already inside a `[...]` segment
-  // is left untouched instead of corrupting the key (e.g. "outer[a.b]"). (#617)
-  var topLevelDotsToBrackets = function topLevelDotsToBrackets(key) {
-    var result = '';
-    var depth = 0;
-    for (var i = 0; i < key.length; i += 1) {
-      var cu = key.charCodeAt(i);
-      if (cu === 0x5B) {
-        // '['
-        depth += 1;
-        result += '[';
-      } else if (cu === 0x5D) {
-        // ']'
-        if (depth > 0) {
-          depth -= 1;
-        }
-        result += ']';
-      } else if (cu === 0x2E // '.'
-      && depth === 0 && i + 1 < key.length && key.charCodeAt(i + 1) !== 0x2E // not another '.'
-      && key.charCodeAt(i + 1) !== 0x5B // not '['
-      ) {
-        var start = i + 1;
-        var j = start;
-        while (j < key.length && key.charCodeAt(j) !== 0x2E && key.charCodeAt(j) !== 0x5B) {
-          j += 1;
-        }
-        result += '[' + key.slice(start, j) + ']';
-        i = j - 1;
-      } else {
-        result += key.charAt(i);
-      }
-    }
-    return result;
-  };
   var parseValues = function parseQueryStringValues(str, options) {
     var obj = {
       __proto__: null
     };
-    var combined = {
-      __proto__: null
-    };
     var cleanStr = options.ignoreQueryPrefix ? str.replace(/^\?/, '') : str;
-    var rawStr = cleanStr;
     cleanStr = cleanStr.replace(/%5B/gi, '[').replace(/%5D/gi, ']');
-    var limit = options.parameterLimit === Infinity ? void undefined : options.parameterLimit;
-    var splitLimit = options.throwOnLimitExceeded && typeof limit !== 'undefined' ? limit + 1 : limit;
-    var parts = cleanStr.split(options.delimiter, splitLimit);
-
-    // only a literal `]=` still ends the key after the first `=`; splitting the raw string is deferred to the rare part that needs it
-    var rawParts;
-    var hasLiteralBracketEquals = function hasLiteralBracketEquals(index) {
-      if (!rawParts) {
-        rawParts = rawStr.split(options.delimiter, splitLimit);
-      }
-      return rawParts.length !== parts.length || rawParts[index].indexOf(']=') !== -1;
-    };
-    if (options.throwOnLimitExceeded && typeof limit !== 'undefined' && parts.length > limit) {
-      throw new RangeError('Parameter limit exceeded. Only ' + limit + ' parameter' + (limit === 1 ? '' : 's') + ' allowed.');
-    }
+    var limit = options.parameterLimit === Infinity ? undefined : options.parameterLimit;
+    var parts = cleanStr.split(options.delimiter, limit);
     var skipIndex = -1; // Keep track of where the utf8 sentinel was found
     var i;
     var charset = options.charset;
     if (options.charsetSentinel) {
       for (i = 0; i < parts.length; ++i) {
         if (parts[i].indexOf('utf8=') === 0) {
-          // percent escapes are case-insensitive, so the sentinel matches in either hex case
-          var sentinel = parts[i].toLowerCase();
-          if (sentinel === charsetSentinel) {
+          if (parts[i] === charsetSentinel) {
             charset = 'utf-8';
-          } else if (sentinel === isoSentinel) {
+          } else if (parts[i] === isoSentinel) {
             charset = 'iso-8859-1';
           }
           skipIndex = i;
@@ -29578,103 +27789,52 @@ function requireParse() {
         continue;
       }
       var part = parts[i];
-
-      // `]=` lets a bracket group contain `=` (`a[>=]=23`), but only a group that opens before the first `=`
-      var equalsPos = part.indexOf('=');
       var bracketEqualsPos = part.indexOf(']=');
-      var pos = bracketEqualsPos === -1 || bracketEqualsPos + 1 === equalsPos || part.lastIndexOf('[', equalsPos) === -1 && !hasLiteralBracketEquals(i) ? equalsPos : bracketEqualsPos + 1;
-
-      // `[]` belongs to the key, so look for it at the split point, not anywhere in the part
-      var keyEnd = pos === -1 ? part.length : pos;
-      var isEmptyBracketKey = keyEnd > 1 && part.slice(keyEnd - 2, keyEnd) === '[]';
-      var key;
-      var val;
+      var pos = bracketEqualsPos === -1 ? part.indexOf('=') : bracketEqualsPos + 1;
+      var key, val;
       if (pos === -1) {
         key = options.decoder(part, defaults.decoder, charset, 'key');
-        if (key === null) {
-          continue;
-        }
         val = options.strictNullHandling ? null : '';
       } else {
         key = options.decoder(part.slice(0, pos), defaults.decoder, charset, 'key');
-        if (key === null) {
-          continue;
-        }
-      }
-
-      // these escapes are decoded case-insensitively later, so give each one a single spelling for `duplicates`
-      if (typeof key === 'string' && options.decodeDotInKeys) {
-        key = key.replace(/%2e/g, '%2E');
-      }
-      if (pos !== -1) {
-        val = utils.maybeMap(parseArrayValue(part.slice(pos + 1), options, isArray(obj[key]) && (options.duplicates === 'combine' || isEmptyBracketKey) ? obj[key].length : 0), function (encodedVal) {
+        val = utils.maybeMap(parseArrayValue(part.slice(pos + 1), options), function (encodedVal) {
           return options.decoder(encodedVal, defaults.decoder, charset, 'value');
         });
       }
       if (val && options.interpretNumericEntities && charset === 'iso-8859-1') {
-        val = utils.maybeMap(val, function (value) {
-          return value ? interpretNumericEntities(String(value)) : value;
-        });
+        val = interpretNumericEntities(val);
       }
-      if (isEmptyBracketKey) {
+      if (part.indexOf('[]=') > -1) {
         val = isArray(val) ? [val] : val;
       }
-      if (options.comma && isArray(val) && val.length > options.arrayLimit) {
-        val = utils.combine([], val, options.arrayLimit, options.plainObjects, options.throwOnLimitExceeded);
-      }
       var existing = has.call(obj, key);
-      if (existing && (options.duplicates === 'combine' || isEmptyBracketKey)) {
-        obj[key] = combineDuplicate(obj[key], val, obj[key] === combined[key], options);
-        combined[key] = obj[key];
+      if (existing && options.duplicates === 'combine') {
+        obj[key] = utils.combine(obj[key], val);
       } else if (!existing || options.duplicates === 'last') {
         obj[key] = val;
       }
     }
     return obj;
   };
-  var stripWrappingBrackets = function stripWrappingBrackets(key) {
-    return key.charAt(0) === '[' && key.charAt(key.length - 1) === ']' ? key.slice(1, -1) : key;
-  };
   var parseObject = function parseObject(chain, val, options, valuesParsed) {
-    var currentArrayLength = 0;
-    if (chain.length > 0 && chain[chain.length - 1] === '[]') {
-      var parentKey = chain.slice(0, -1).join('');
-      currentArrayLength = Array.isArray(val) && val[parentKey] ? val[parentKey].length : 0;
-    }
-    var leaf = valuesParsed ? val : parseArrayValue(val, options, currentArrayLength);
-    if (leaf !== val && isArray(leaf) && leaf.length > options.arrayLimit) {
-      leaf = utils.combine([], leaf, options.arrayLimit, options.plainObjects, options.throwOnLimitExceeded);
-    }
+    var leaf = valuesParsed ? val : parseArrayValue(val, options);
     for (var i = chain.length - 1; i >= 0; --i) {
       var obj;
       var root = chain[i];
       if (root === '[]' && options.parseArrays) {
-        if (utils.isOverflow(leaf)) {
-          // leaf is already an overflow object, preserve it
-          obj = leaf;
-        } else {
-          obj = options.allowEmptyArrays && (leaf === '' || options.strictNullHandling && leaf === null) ? []
-          // `utils.combine([], leaf)` without its slow `concat`, when there is nothing to spread and no limit to hit
-          : utils.isPrimitive(leaf) && options.arrayLimit >= 1 ? [leaf] : utils.combine([], leaf, options.arrayLimit, options.plainObjects, options.throwOnLimitExceeded);
-        }
+        obj = options.allowEmptyArrays && (leaf === '' || options.strictNullHandling && leaf === null) ? [] : [].concat(leaf);
       } else {
-        obj = options.plainObjects ? {
-          __proto__: null
-        } : {};
-        var cleanRoot = stripWrappingBrackets(root);
-        var decodedRoot = options.decodeDotInKeys ? cleanRoot.replace(/%2E/gi, '.') : cleanRoot;
+        obj = options.plainObjects ? Object.create(null) : {};
+        var cleanRoot = root.charAt(0) === '[' && root.charAt(root.length - 1) === ']' ? root.slice(1, -1) : root;
+        var decodedRoot = options.decodeDotInKeys ? cleanRoot.replace(/%2E/g, '.') : cleanRoot;
         var index = parseInt(decodedRoot, 10);
-        var isValidArrayIndex = !isNaN(index) && root !== decodedRoot && String(index) === decodedRoot && index >= 0 && options.parseArrays;
         if (!options.parseArrays && decodedRoot === '') {
-          obj[0] = leaf;
-        } else if (isValidArrayIndex && index < options.arrayLimit) {
+          obj = {
+            0: leaf
+          };
+        } else if (!isNaN(index) && root !== decodedRoot && String(index) === decodedRoot && index >= 0 && options.parseArrays && index <= options.arrayLimit) {
           obj = [];
           obj[index] = leaf;
-        } else if (isValidArrayIndex && options.throwOnLimitExceeded) {
-          throw new RangeError('Array limit exceeded. Only ' + options.arrayLimit + ' element' + (options.arrayLimit === 1 ? '' : 's') + ' allowed in an array.');
-        } else if (isValidArrayIndex) {
-          obj[index] = leaf;
-          utils.markOverflow(obj, index);
         } else if (decodedRoot !== '__proto__') {
           obj[decodedRoot] = leaf;
         }
@@ -29683,96 +27843,57 @@ function requireParse() {
     }
     return leaf;
   };
-
-  // Split a key like "a[b][c[]]" into ['a', '[b]', '[c[]]'] while preserving
-  // qs parse semantics for depth/prototype guards.
-  var splitKeyIntoSegments = function splitKeyIntoSegments(originalKey, options) {
-    var key = options.allowDots ? topLevelDotsToBrackets(originalKey) : originalKey;
-
-    // depth <= 0 keeps the whole key as one segment
-    if (options.depth <= 0) {
-      // `parseObject` strips one wrapping bracket pair, so guard the key it will store ("[toString]" -> "toString")
-      if (!options.plainObjects && has.call(Object.prototype, stripWrappingBrackets(key))) {
-        if (!options.allowPrototypes) {
-          return;
-        }
-      }
-      return [key];
+  var parseKeys = function parseQueryStringKeys(givenKey, val, options, valuesParsed) {
+    if (!givenKey) {
+      return;
     }
-    var segments = [];
 
-    // parent before the first '[' (may be empty if key starts with '[')
-    var first = key.indexOf('[');
-    var parent = first >= 0 ? key.slice(0, first) : key;
+    // Transform dot notation to bracket notation
+    var key = options.allowDots ? givenKey.replace(/\.([^.[]+)/g, '[$1]') : givenKey;
+
+    // The regex chunks
+
+    var brackets = /(\[[^[\]]*])/;
+    var child = /(\[[^[\]]*])/g;
+
+    // Get the parent
+
+    var segment = options.depth > 0 && brackets.exec(key);
+    var parent = segment ? key.slice(0, segment.index) : key;
+
+    // Stash the parent if it exists
+
+    var keys = [];
     if (parent) {
+      // If we aren't using plain objects, optionally prefix keys that would overwrite object prototype properties
       if (!options.plainObjects && has.call(Object.prototype, parent)) {
         if (!options.allowPrototypes) {
           return;
         }
       }
-      segments[segments.length] = parent;
+      keys.push(parent);
     }
-    var n = key.length;
-    var open = first;
-    var collected = 0;
-    while (open >= 0 && collected < options.depth) {
-      var level = 1;
-      var i = open + 1;
-      var close = -1;
 
-      // balance nested '[' and ']' inside this bracket group using a nesting level counter
-      while (i < n && close < 0) {
-        var cu = key.charCodeAt(i);
-        if (cu === 0x5B) {
-          // '['
-          level += 1;
-        } else if (cu === 0x5D) {
-          // ']'
-          level -= 1;
-          if (level === 0) {
-            close = i; // found matching close; loop will exit by condition
-          }
+    // Loop through children appending to the array until we hit depth
+
+    var i = 0;
+    while (options.depth > 0 && (segment = child.exec(key)) !== null && i < options.depth) {
+      i += 1;
+      if (!options.plainObjects && has.call(Object.prototype, segment[1].slice(1, -1))) {
+        if (!options.allowPrototypes) {
+          return;
         }
-        i += 1;
       }
-      if (close < 0) {
-        // Unterminated group: wrap the raw remainder in one bracket pair so it stays
-        // a single literal segment (e.g. "[[]b" -> "[[]b]"); we do not infer missing ']'.
-        segments[segments.length] = '[' + key.slice(open) + ']';
-        return segments;
-      }
-      var seg = key.slice(open, close + 1);
-      // prototype guard for the content of this group
-      var content = seg.slice(1, -1);
-      if (!options.plainObjects && has.call(Object.prototype, content) && !options.allowPrototypes) {
-        return;
-      }
-      segments[segments.length] = seg;
-      collected += 1;
-
-      // find the next '[' after this balanced group
-      open = key.indexOf('[', close + 1);
+      keys.push(segment[1]);
     }
-    if (open >= 0) {
+
+    // If there's a remainder, check strictDepth option for throw, else just add whatever is left
+
+    if (segment) {
       if (options.strictDepth === true) {
         throw new RangeError('Input depth exceeded depth option of ' + options.depth + ' and strictDepth is true');
       }
-      segments[segments.length] = '[' + key.slice(open) + ']';
-    }
-    return segments;
-  };
-
-  // a key that `parseKeys` would store unchanged at the top level, so it can skip splitting and merging
-  var isFlatKey = function isFlatKey(key, options) {
-    return key !== '' && key !== '__proto__' && key.indexOf('[') === -1 && (!options.allowDots || key.indexOf('.') === -1) && (!options.decodeDotInKeys || key.indexOf('%') === -1) && (options.plainObjects || options.allowPrototypes || !has.call(Object.prototype, key));
-  };
-  var parseKeys = function parseQueryStringKeys(givenKey, val, options, valuesParsed) {
-    if (!givenKey) {
-      return;
-    }
-    var keys = splitKeyIntoSegments(givenKey, options);
-    if (!keys) {
-      return;
+      keys.push('[' + key.slice(segment.index) + ']');
     }
     return parseObject(keys, val, options, valuesParsed);
   };
@@ -29791,9 +27912,6 @@ function requireParse() {
     }
     if (typeof opts.charset !== 'undefined' && opts.charset !== 'utf-8' && opts.charset !== 'iso-8859-1') {
       throw new TypeError('The charset option must be either utf-8, iso-8859-1, or undefined');
-    }
-    if (typeof opts.throwOnLimitExceeded !== 'undefined' && typeof opts.throwOnLimitExceeded !== 'boolean') {
-      throw new TypeError('`throwOnLimitExceeded` option must be a boolean');
     }
     var charset = typeof opts.charset === 'undefined' ? defaults.charset : opts.charset;
     var duplicates = typeof opts.duplicates === 'undefined' ? defaults.duplicates : opts.duplicates;
@@ -29822,36 +27940,24 @@ function requireParse() {
       parseArrays: opts.parseArrays !== false,
       plainObjects: typeof opts.plainObjects === 'boolean' ? opts.plainObjects : defaults.plainObjects,
       strictDepth: typeof opts.strictDepth === 'boolean' ? !!opts.strictDepth : defaults.strictDepth,
-      strictMerge: typeof opts.strictMerge === 'boolean' ? !!opts.strictMerge : defaults.strictMerge,
-      strictNullHandling: typeof opts.strictNullHandling === 'boolean' ? opts.strictNullHandling : defaults.strictNullHandling,
-      throwOnLimitExceeded: typeof opts.throwOnLimitExceeded === 'boolean' ? opts.throwOnLimitExceeded : false
+      strictNullHandling: typeof opts.strictNullHandling === 'boolean' ? opts.strictNullHandling : defaults.strictNullHandling
     };
   };
   parse$1 = function parse$1(str, opts) {
     var options = normalizeParseOptions(opts);
     if (str === '' || str === null || typeof str === 'undefined') {
-      return options.plainObjects ? {
-        __proto__: null
-      } : {};
+      return options.plainObjects ? Object.create(null) : {};
     }
-    var isString = typeof str === 'string';
-    var tempObj = isString ? parseValues(str, options) : copyInput(str, options);
-    var obj = options.plainObjects ? {
-      __proto__: null
-    } : {};
+    var tempObj = typeof str === 'string' ? parseValues(str, options) : str;
+    var obj = options.plainObjects ? Object.create(null) : {};
 
     // Iterate over the keys and setup the new object
 
-    // only object input can hold cycles, so string input skips tracking them
-    var merging = isString ? null : getSideChannel();
     var keys = Object.keys(tempObj);
     for (var i = 0; i < keys.length; ++i) {
       var key = keys[i];
-      if (isString && isFlatKey(key, options)) {
-        obj[key] = has.call(obj, key) ? utils.merge(obj[key], tempObj[key], options) : tempObj[key];
-      } else {
-        obj = utils.merge(obj, parseKeys(key, tempObj[key], options, isString), options, merging);
-      }
+      var newObj = parseKeys(key, tempObj[key], options, typeof str === 'string');
+      obj = utils.merge(obj, newObj, options);
     }
     if (options.allowSparse === true) {
       return obj;
@@ -29894,12 +28000,13 @@ function requireUrlencoded() {
    * @private
    */
 
+  var bytes = requireBytes();
+  var contentType = requireContentType();
   var createError = requireHttpErrors();
   var debug = requireSrc()('body-parser:urlencoded');
+  var deprecate = requireDepd()('body-parser');
   var read = requireRead();
-  var qs = /*@__PURE__*/requireLib();
-  var _requireUtils$4 = requireUtils$2(),
-    normalizeOptions = _requireUtils$4.normalizeOptions;
+  var typeis = requireTypeIs();
 
   /**
    * Module exports.
@@ -29908,44 +28015,100 @@ function requireUrlencoded() {
   urlencoded_1 = urlencoded;
 
   /**
+   * Cache of parser modules.
+   */
+
+  var parsers = Object.create(null);
+
+  /**
    * Create a middleware to parse urlencoded bodies.
    *
-   * @param {Object} [options]
-   * @returns {Function}
+   * @param {object} [options]
+   * @return {function}
    * @public
    */
+
   function urlencoded(options) {
-    var normalizedOptions = normalizeOptions(options, 'application/x-www-form-urlencoded');
-    if (normalizedOptions.defaultCharset !== 'utf-8' && normalizedOptions.defaultCharset !== 'iso-8859-1') {
-      throw new TypeError('option defaultCharset must be either utf-8 or iso-8859-1');
+    var opts = options || {};
+
+    // notice because option default will flip in next major
+    if (opts.extended === undefined) {
+      deprecate('undefined extended: provide extended option');
+    }
+    var extended = opts.extended !== false;
+    var inflate = opts.inflate !== false;
+    var limit = typeof opts.limit !== 'number' ? bytes.parse(opts.limit || '100kb') : opts.limit;
+    var type = opts.type || 'application/x-www-form-urlencoded';
+    var verify = opts.verify || false;
+    var depth = typeof opts.depth !== 'number' ? Number(opts.depth || 32) : opts.depth;
+    if (verify !== false && typeof verify !== 'function') {
+      throw new TypeError('option verify must be function');
     }
 
     // create the appropriate query parser
-    var parse = createQueryParser(options);
-    var readOptions = _objectSpread(_objectSpread({}, normalizedOptions), {}, {
-      // assert charset
-      isValidCharset: function isValidCharset(charset) {
-        return charset === 'utf-8' || charset === 'iso-8859-1';
-      }
-    });
+    var queryparse = extended ? extendedparser(opts) : simpleparser(opts);
+
+    // create the appropriate type checking function
+    var shouldParse = typeof type !== 'function' ? typeChecker(type) : type;
+    function parse(body) {
+      return body.length ? queryparse(body) : {};
+    }
     return function urlencodedParser(req, res, next) {
-      read(req, res, next, parse, debug, readOptions);
+      if (req._body) {
+        debug('body already parsed');
+        next();
+        return;
+      }
+      req.body = req.body || {};
+
+      // skip requests without bodies
+      if (!typeis.hasBody(req)) {
+        debug('skip empty body');
+        next();
+        return;
+      }
+      debug('content-type %j', req.headers['content-type']);
+
+      // determine if request should be parsed
+      if (!shouldParse(req)) {
+        debug('skip parsing');
+        next();
+        return;
+      }
+
+      // assert charset
+      var charset = getCharset(req) || 'utf-8';
+      if (charset !== 'utf-8') {
+        debug('invalid charset');
+        next(createError(415, 'unsupported charset "' + charset.toUpperCase() + '"', {
+          charset: charset,
+          type: 'charset.unsupported'
+        }));
+        return;
+      }
+
+      // read
+      read(req, res, next, parse, debug, {
+        debug: debug,
+        encoding: charset,
+        inflate: inflate,
+        limit: limit,
+        verify: verify,
+        depth: depth
+      });
     };
   }
 
   /**
    * Get the extended query parser.
    *
-   * @param {Object} options
-   * @returns {Function}
-   * @private
+   * @param {object} options
    */
-  function createQueryParser(options) {
-    var extended = Boolean(options === null || options === void 0 ? void 0 : options.extended);
-    var parameterLimit = (options === null || options === void 0 ? void 0 : options.parameterLimit) !== undefined ? options === null || options === void 0 ? void 0 : options.parameterLimit : 1000;
-    var charsetSentinel = options === null || options === void 0 ? void 0 : options.charsetSentinel;
-    var interpretNumericEntities = options === null || options === void 0 ? void 0 : options.interpretNumericEntities;
-    var depth = extended ? (options === null || options === void 0 ? void 0 : options.depth) !== undefined ? options === null || options === void 0 ? void 0 : options.depth : 32 : 0;
+
+  function extendedparser(options) {
+    var parameterLimit = options.parameterLimit !== undefined ? options.parameterLimit : 1000;
+    var depth = typeof options.depth !== 'number' ? Number(options.depth || 32) : options.depth;
+    var parse = parser('qs');
     if (isNaN(parameterLimit) || parameterLimit < 1) {
       throw new TypeError('option parameterLimit must be a positive number');
     }
@@ -29955,8 +28118,7 @@ function requireUrlencoded() {
     if (isFinite(parameterLimit)) {
       parameterLimit = parameterLimit | 0;
     }
-    return function parse(body, encoding) {
-      if (!body.length) return {};
+    return function queryparse(body) {
       var paramCount = parameterCount(body, parameterLimit);
       if (paramCount === undefined) {
         debug('too many parameters');
@@ -29964,18 +28126,15 @@ function requireUrlencoded() {
           type: 'parameters.too.many'
         });
       }
-      var arrayLimit = extended ? Math.max(100, paramCount) : paramCount;
-      debug('parse ' + (extended ? 'extended ' : '') + 'urlencoding');
+      var arrayLimit = Math.max(100, paramCount);
+      debug('parse extended urlencoding');
       try {
-        return qs.parse(body, {
+        return parse(body, {
           allowPrototypes: true,
           arrayLimit: arrayLimit,
           depth: depth,
-          charsetSentinel: charsetSentinel,
-          interpretNumericEntities: interpretNumericEntities,
-          charset: encoding,
-          parameterLimit: parameterLimit,
-          strictDepth: true
+          strictDepth: true,
+          parameterLimit: parameterLimit
         });
       } catch (err) {
         if (err instanceof RangeError) {
@@ -29990,22 +28149,111 @@ function requireUrlencoded() {
   }
 
   /**
+   * Get the charset of a request.
+   *
+   * @param {object} req
+   * @api private
+   */
+
+  function getCharset(req) {
+    try {
+      return (contentType.parse(req).parameters.charset || '').toLowerCase();
+    } catch (e) {
+      return undefined;
+    }
+  }
+
+  /**
    * Count the number of parameters, stopping once limit reached
    *
    * @param {string} body
    * @param {number} limit
-   * @returns {number|undefined} Returns undefined if limit exceeded
-   * @private
+   * @api private
    */
+
   function parameterCount(body, limit) {
     var count = 0;
-    var index = -1;
-    do {
+    var index = 0;
+    while ((index = body.indexOf('&', index)) !== -1) {
       count++;
-      if (count > limit) return undefined; // Early exit if limit exceeded
-      index = body.indexOf('&', index + 1);
-    } while (index !== -1);
+      index++;
+      if (count === limit) {
+        return undefined;
+      }
+    }
     return count;
+  }
+
+  /**
+   * Get parser for module name dynamically.
+   *
+   * @param {string} name
+   * @return {function}
+   * @api private
+   */
+
+  function parser(name) {
+    var mod = parsers[name];
+    if (mod !== undefined) {
+      return mod.parse;
+    }
+
+    // this uses a switch for static require analysis
+    switch (name) {
+      case 'qs':
+        mod = /*@__PURE__*/requireLib();
+        break;
+      case 'querystring':
+        mod = require$$8$1;
+        break;
+    }
+
+    // store to prevent invoking require()
+    parsers[name] = mod;
+    return mod.parse;
+  }
+
+  /**
+   * Get the simple query parser.
+   *
+   * @param {object} options
+   */
+
+  function simpleparser(options) {
+    var parameterLimit = options.parameterLimit !== undefined ? options.parameterLimit : 1000;
+    var parse = parser('querystring');
+    if (isNaN(parameterLimit) || parameterLimit < 1) {
+      throw new TypeError('option parameterLimit must be a positive number');
+    }
+    if (isFinite(parameterLimit)) {
+      parameterLimit = parameterLimit | 0;
+    }
+    return function queryparse(body) {
+      var paramCount = parameterCount(body, parameterLimit);
+      if (paramCount === undefined) {
+        debug('too many parameters');
+        throw createError(413, 'too many parameters', {
+          type: 'parameters.too.many'
+        });
+      }
+      debug('parse urlencoding');
+      return parse(body, undefined, undefined, {
+        maxKeys: parameterLimit
+      });
+    };
+  }
+
+  /**
+   * Get the simple type checker.
+   *
+   * @param {string} type
+   * @return {function}
+   */
+
+  function typeChecker(type) {
+    return function checkType(req) {
+      return Boolean(typeis(req, type));
+    };
   }
   return urlencoded_1;
 }
@@ -30022,91 +28270,214 @@ function requireBodyParser() {
   hasRequiredBodyParser = 1;
   (function (module, exports) {
     /**
-     * @typedef {Object} Parsers
-     * @property {Function} json JSON parser
-     * @property {Function} raw Raw parser
-     * @property {Function} text Text parser
-     * @property {Function} urlencoded URL-encoded parser
+     * Module dependencies.
+     * @private
+     */
+
+    var deprecate = requireDepd()('body-parser');
+
+    /**
+     * Cache of loaded parsers.
+     * @private
+     */
+
+    var parsers = Object.create(null);
+
+    /**
+     * @typedef Parsers
+     * @type {function}
+     * @property {function} json
+     * @property {function} raw
+     * @property {function} text
+     * @property {function} urlencoded
      */
 
     /**
      * Module exports.
-     * @type {Function & Parsers}
+     * @type {Parsers}
      */
-    exports = module.exports = bodyParser;
+
+    exports = module.exports = deprecate.function(bodyParser, 'bodyParser: use individual json/urlencoded middlewares');
 
     /**
      * JSON parser.
      * @public
      */
-    exports.json = requireJson();
+
+    Object.defineProperty(exports, 'json', {
+      configurable: true,
+      enumerable: true,
+      get: createParserGetter('json')
+    });
 
     /**
      * Raw parser.
      * @public
      */
-    exports.raw = requireRaw();
+
+    Object.defineProperty(exports, 'raw', {
+      configurable: true,
+      enumerable: true,
+      get: createParserGetter('raw')
+    });
 
     /**
      * Text parser.
      * @public
      */
-    exports.text = requireText();
+
+    Object.defineProperty(exports, 'text', {
+      configurable: true,
+      enumerable: true,
+      get: createParserGetter('text')
+    });
 
     /**
      * URL-encoded parser.
      * @public
      */
-    exports.urlencoded = requireUrlencoded();
+
+    Object.defineProperty(exports, 'urlencoded', {
+      configurable: true,
+      enumerable: true,
+      get: createParserGetter('urlencoded')
+    });
 
     /**
      * Create a middleware to parse json and urlencoded bodies.
      *
+     * @param {object} [options]
+     * @return {function}
      * @deprecated
      * @public
      */
-    function bodyParser() {
-      throw new Error('The bodyParser() generic has been split into individual middleware to use instead.');
+
+    function bodyParser(options) {
+      // use default type for parsers
+      var opts = Object.create(options || null, {
+        type: {
+          configurable: true,
+          enumerable: true,
+          value: undefined,
+          writable: true
+        }
+      });
+      var _urlencoded = exports.urlencoded(opts);
+      var _json = exports.json(opts);
+      return function bodyParser(req, res, next) {
+        _json(req, res, function (err) {
+          if (err) return next(err);
+          _urlencoded(req, res, next);
+        });
+      };
+    }
+
+    /**
+     * Create a getter for loading a parser.
+     * @private
+     */
+
+    function createParserGetter(name) {
+      return function get() {
+        return loadParser(name);
+      };
+    }
+
+    /**
+     * Load a parser module.
+     * @private
+     */
+
+    function loadParser(parserName) {
+      var parser = parsers[parserName];
+      if (parser !== undefined) {
+        return parser;
+      }
+
+      // this uses a switch for static require analysis
+      switch (parserName) {
+        case 'json':
+          parser = requireJson();
+          break;
+        case 'raw':
+          parser = requireRaw();
+          break;
+        case 'text':
+          parser = requireText();
+          break;
+        case 'urlencoded':
+          parser = requireUrlencoded();
+          break;
+      }
+
+      // store to prevent invoking require()
+      return parsers[parserName] = parser;
     }
   })(bodyParser, bodyParser.exports);
   return bodyParser.exports;
 }
-var mergeDescriptors_1;
+
+/*!
+ * merge-descriptors
+ * Copyright(c) 2014 Jonathan Ong
+ * Copyright(c) 2015 Douglas Christopher Wilson
+ * MIT Licensed
+ */
+
+var mergeDescriptors;
 var hasRequiredMergeDescriptors;
 function requireMergeDescriptors() {
-  if (hasRequiredMergeDescriptors) return mergeDescriptors_1;
+  if (hasRequiredMergeDescriptors) return mergeDescriptors;
   hasRequiredMergeDescriptors = 1;
-  function mergeDescriptors(destination, source) {
-    var overwrite = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : true;
-    if (!destination) {
-      throw new TypeError('The `destination` argument is required.');
-    }
-    if (!source) {
-      throw new TypeError('The `source` argument is required.');
-    }
-    var _iterator4 = _createForOfIteratorHelper(Object.getOwnPropertyNames(source)),
-      _step4;
-    try {
-      for (_iterator4.s(); !(_step4 = _iterator4.n()).done;) {
-        var name = _step4.value;
-        if (!overwrite && Object.hasOwn(destination, name)) {
-          // Skip descriptor
-          continue;
-        }
 
-        // Copy descriptor
-        var descriptor = Object.getOwnPropertyDescriptor(source, name);
-        Object.defineProperty(destination, name, descriptor);
-      }
-    } catch (err) {
-      _iterator4.e(err);
-    } finally {
-      _iterator4.f();
+  /**
+   * Module exports.
+   * @public
+   */
+
+  mergeDescriptors = merge;
+
+  /**
+   * Module variables.
+   * @private
+   */
+
+  var hasOwnProperty = Object.prototype.hasOwnProperty;
+
+  /**
+   * Merge the property descriptors of `src` into `dest`
+   *
+   * @param {object} dest Object to add descriptors to
+   * @param {object} src Object to clone descriptors from
+   * @param {boolean} [redefine=true] Redefine `dest` properties with `src` properties
+   * @returns {object} Reference to dest
+   * @public
+   */
+
+  function merge(dest, src, redefine) {
+    if (!dest) {
+      throw new TypeError('argument dest is required');
     }
-    return destination;
+    if (!src) {
+      throw new TypeError('argument src is required');
+    }
+    if (redefine === undefined) {
+      // Default to true
+      redefine = true;
+    }
+    Object.getOwnPropertyNames(src).forEach(function forEachOwnPropertyName(name) {
+      if (!redefine && hasOwnProperty.call(dest, name)) {
+        // Skip descriptor
+        return;
+      }
+
+      // Copy descriptor
+      var descriptor = Object.getOwnPropertyDescriptor(src, name);
+      Object.defineProperty(dest, name, descriptor);
+    });
+    return dest;
   }
-  mergeDescriptors_1 = mergeDescriptors;
-  return mergeDescriptors_1;
+  return mergeDescriptors;
 }
 var application = {
   exports: {}
@@ -30118,18 +28489,18 @@ var application = {
  * MIT Licensed
  */
 
-var encodeurl;
-var hasRequiredEncodeurl;
-function requireEncodeurl() {
-  if (hasRequiredEncodeurl) return encodeurl;
-  hasRequiredEncodeurl = 1;
+var encodeurl$1;
+var hasRequiredEncodeurl$1;
+function requireEncodeurl$1() {
+  if (hasRequiredEncodeurl$1) return encodeurl$1;
+  hasRequiredEncodeurl$1 = 1;
 
   /**
    * Module exports.
    * @public
    */
 
-  encodeurl = encodeUrl;
+  encodeurl$1 = encodeUrl;
 
   /**
    * RegExp to match non-URL code points, *after* encoding (i.e. not including "%")
@@ -30172,7 +28543,7 @@ function requireEncodeurl() {
       return pair || "\uFFFD";
     }).replace(ENCODE_CHARS_REGEXP, encodeURI);
   }
-  return encodeurl;
+  return encodeurl$1;
 }
 
 /*!
@@ -30423,17 +28794,25 @@ function requireFinalhandler() {
    */
 
   var debug = requireSrc()('finalhandler');
-  var encodeUrl = requireEncodeurl();
+  var encodeUrl = requireEncodeurl$1();
   var escapeHtml = requireEscapeHtml();
   var onFinished = requireOnFinished();
   var parseUrl = requireParseurl();
   var statuses = requireStatuses();
+  var unpipe = requireUnpipe();
 
   /**
    * Module variables.
    * @private
    */
 
+  var DOUBLE_SPACE_REGEXP = /\x20{2}/g;
+  var NEWLINE_REGEXP = /\n/g;
+
+  /* istanbul ignore next */
+  var defer = typeof setImmediate === 'function' ? setImmediate : function (fn) {
+    process.nextTick(fn.bind.apply(fn, arguments));
+  };
   var isFinished = onFinished.isFinished;
 
   /**
@@ -30444,7 +28823,7 @@ function requireFinalhandler() {
    */
 
   function createHtmlDocument(message) {
-    var body = escapeHtml(message).replaceAll('\n', '<br>').replaceAll('  ', ' &nbsp;');
+    var body = escapeHtml(message).replace(NEWLINE_REGEXP, '<br>').replace(DOUBLE_SPACE_REGEXP, ' &nbsp;');
     return '<!DOCTYPE html>\n' + '<html lang="en">\n' + '<head>\n' + '<meta charset="utf-8">\n' + '<title>Error</title>\n' + '</head>\n' + '<body>\n' + '<pre>' + body + '</pre>\n' + '</body>\n' + '</html>\n';
   }
 
@@ -30479,7 +28858,7 @@ function requireFinalhandler() {
       var status;
 
       // ignore 404 on in-flight response
-      if (!err && res.headersSent) {
+      if (!err && headersSent(res)) {
         debug('cannot 404 after headers sent');
         return;
       }
@@ -30507,11 +28886,11 @@ function requireFinalhandler() {
 
       // schedule onerror callback
       if (err && onerror) {
-        setImmediate(onerror, err, req, res);
+        defer(onerror, err, req, res);
       }
 
       // cannot actually respond
-      if (res.headersSent) {
+      if (headersSent(res)) {
         debug('cannot %d after headers sent', status);
         if (req.socket) {
           req.socket.destroy();
@@ -30536,7 +28915,13 @@ function requireFinalhandler() {
     if (!err.headers || _typeof(err.headers) !== 'object') {
       return undefined;
     }
-    return _objectSpread({}, err.headers);
+    var headers = Object.create(null);
+    var keys = Object.keys(err.headers);
+    for (var i = 0; i < keys.length; i++) {
+      var key = keys[i];
+      headers[key] = err.headers[key];
+    }
+    return headers;
   }
 
   /**
@@ -30622,6 +29007,18 @@ function requireFinalhandler() {
   }
 
   /**
+   * Determine if the response headers have been sent.
+   *
+   * @param {object} res
+   * @returns {boolean}
+   * @private
+   */
+
+  function headersSent(res) {
+    return typeof res.headersSent !== 'boolean' ? Boolean(res._header) : res.headersSent;
+  }
+
+  /**
    * Send response.
    *
    * @param {IncomingMessage} req
@@ -30649,12 +29046,7 @@ function requireFinalhandler() {
       res.removeHeader('Content-Range');
 
       // response headers
-      for (var _i13 = 0, _Object$entries = Object.entries(headers !== null && headers !== void 0 ? headers : {}); _i13 < _Object$entries.length; _i13++) {
-        var _Object$entries$_i = _slicedToArray(_Object$entries[_i13], 2),
-          key = _Object$entries$_i[0],
-          value = _Object$entries$_i[1];
-        res.setHeader(key, value);
-      }
+      setHeaders(res, headers);
 
       // security headers
       res.setHeader('Content-Security-Policy', "default-src 'none'");
@@ -30675,13 +29067,1414 @@ function requireFinalhandler() {
     }
 
     // unpipe everything from the request
-    req.unpipe();
+    unpipe(req);
 
     // flush the request
     onFinished(req, write);
     req.resume();
   }
+
+  /**
+   * Set response headers from an object.
+   *
+   * @param {OutgoingMessage} res
+   * @param {object} headers
+   * @private
+   */
+
+  function setHeaders(res, headers) {
+    if (!headers) {
+      return;
+    }
+    var keys = Object.keys(headers);
+    for (var i = 0; i < keys.length; i++) {
+      var key = keys[i];
+      res.setHeader(key, headers[key]);
+    }
+  }
   return finalhandler_1;
+}
+var router = {
+  exports: {}
+};
+var arrayFlatten_1;
+var hasRequiredArrayFlatten;
+function requireArrayFlatten() {
+  if (hasRequiredArrayFlatten) return arrayFlatten_1;
+  hasRequiredArrayFlatten = 1;
+
+  /**
+   * Expose `arrayFlatten`.
+   */
+  arrayFlatten_1 = arrayFlatten;
+
+  /**
+   * Recursive flatten function with depth.
+   *
+   * @param  {Array}  array
+   * @param  {Array}  result
+   * @param  {Number} depth
+   * @return {Array}
+   */
+  function flattenWithDepth(array, result, depth) {
+    for (var i = 0; i < array.length; i++) {
+      var value = array[i];
+      if (depth > 0 && Array.isArray(value)) {
+        flattenWithDepth(value, result, depth - 1);
+      } else {
+        result.push(value);
+      }
+    }
+    return result;
+  }
+
+  /**
+   * Recursive flatten function. Omitting depth is slightly faster.
+   *
+   * @param  {Array} array
+   * @param  {Array} result
+   * @return {Array}
+   */
+  function flattenForever(array, result) {
+    for (var i = 0; i < array.length; i++) {
+      var value = array[i];
+      if (Array.isArray(value)) {
+        flattenForever(value, result);
+      } else {
+        result.push(value);
+      }
+    }
+    return result;
+  }
+
+  /**
+   * Flatten an array, with the ability to define a depth.
+   *
+   * @param  {Array}  array
+   * @param  {Number} depth
+   * @return {Array}
+   */
+  function arrayFlatten(array, depth) {
+    if (depth == null) {
+      return flattenForever(array, []);
+    }
+    return flattenWithDepth(array, [], depth);
+  }
+  return arrayFlatten_1;
+}
+
+/**
+ * Expose `pathToRegexp`.
+ */
+
+var pathToRegexp_1;
+var hasRequiredPathToRegexp;
+function requirePathToRegexp() {
+  if (hasRequiredPathToRegexp) return pathToRegexp_1;
+  hasRequiredPathToRegexp = 1;
+  pathToRegexp_1 = pathToRegexp;
+
+  /**
+   * Match matching groups in a regular expression.
+   */
+  var MATCHING_GROUP_REGEXP = /\\.|\((?:\?<(.*?)>)?(?!\?)/g;
+
+  /**
+   * Normalize the given path string,
+   * returning a regular expression.
+   *
+   * An empty array should be passed,
+   * which will contain the placeholder
+   * key names. For example "/user/:id" will
+   * then contain ["id"].
+   *
+   * @param  {String|RegExp|Array} path
+   * @param  {Array} keys
+   * @param  {Object} options
+   * @return {RegExp}
+   * @api private
+   */
+
+  function pathToRegexp(path, keys, options) {
+    options = options || {};
+    keys = keys || [];
+    var strict = options.strict;
+    var end = options.end !== false;
+    var flags = options.sensitive ? '' : 'i';
+    var lookahead = options.lookahead !== false;
+    var extraOffset = 0;
+    var keysOffset = keys.length;
+    var i = 0;
+    var name = 0;
+    var pos = 0;
+    var backtrack = '';
+    var m;
+    if (path instanceof RegExp) {
+      while (m = MATCHING_GROUP_REGEXP.exec(path.source)) {
+        if (m[0][0] === '\\') continue;
+        keys.push({
+          name: m[1] || name++,
+          optional: false,
+          offset: m.index
+        });
+      }
+      return path;
+    }
+    if (Array.isArray(path)) {
+      // Map array parts into regexps and return their source. We also pass
+      // the same keys and options instance into every generation to get
+      // consistent matching groups before we join the sources together.
+      path = path.map(function (value) {
+        return pathToRegexp(value, keys, options).source;
+      });
+      return new RegExp(path.join('|'), flags);
+    }
+    if (typeof path !== 'string') {
+      throw new TypeError('path must be a string, array of strings, or regular expression');
+    }
+    path = path.replace(/\\.|(\/)?(\.)?:(\w+)(\(.*?\))?(\*)?(\?)?|[.*]|\/\(/g, function (match, slash, format, key, capture, star, optional, offset) {
+      if (match[0] === '\\') {
+        backtrack += match;
+        pos += 2;
+        return match;
+      }
+      if (match === '.') {
+        backtrack += '\\.';
+        extraOffset += 1;
+        pos += 1;
+        return '\\.';
+      }
+      if (slash || format) {
+        backtrack = '';
+      } else {
+        backtrack += path.slice(pos, offset);
+      }
+      pos = offset + match.length;
+      if (match === '*') {
+        extraOffset += 3;
+        return '(.*)';
+      }
+      if (match === '/(') {
+        backtrack += '/';
+        extraOffset += 2;
+        return '/(?:';
+      }
+      slash = slash || '';
+      format = format ? '\\.' : '';
+      optional = optional || '';
+      capture = capture ? capture.replace(/\\.|\*/, function (m) {
+        return m === '*' ? '(.*)' : m;
+      }) : backtrack ? '((?:(?!/|' + backtrack + ').)+?)' : '([^/' + format + ']+?)';
+      keys.push({
+        name: key,
+        optional: !!optional,
+        offset: offset + extraOffset
+      });
+      var result = '(?:' + format + slash + capture + (star ? '((?:[/' + format + '].+?)?)' : '') + ')' + optional;
+      extraOffset += result.length - match.length;
+      return result;
+    });
+
+    // This is a workaround for handling unnamed matching groups.
+    while (m = MATCHING_GROUP_REGEXP.exec(path)) {
+      if (m[0][0] === '\\') continue;
+      if (keysOffset + i === keys.length || keys[keysOffset + i].offset > m.index) {
+        keys.splice(keysOffset + i, 0, {
+          name: name++,
+          // Unnamed matching groups must be consistently linear.
+          optional: false,
+          offset: m.index
+        });
+      }
+      i++;
+    }
+    path += strict ? '' : path[path.length - 1] === '/' ? '?' : '/?';
+
+    // If the path is non-ending, match until the end or a slash.
+    if (end) {
+      path += '$';
+    } else if (path[path.length - 1] !== '/') {
+      path += lookahead ? '(?=/|$)' : '(?:/|$)';
+    }
+    return new RegExp('^' + path, flags);
+  }
+  return pathToRegexp_1;
+}
+
+/*!
+ * express
+ * Copyright(c) 2009-2013 TJ Holowaychuk
+ * Copyright(c) 2013 Roman Shtylman
+ * Copyright(c) 2014-2015 Douglas Christopher Wilson
+ * MIT Licensed
+ */
+
+var layer;
+var hasRequiredLayer;
+function requireLayer() {
+  if (hasRequiredLayer) return layer;
+  hasRequiredLayer = 1;
+
+  /**
+   * Module dependencies.
+   * @private
+   */
+
+  var pathRegexp = requirePathToRegexp();
+  var debug = requireSrc()('express:router:layer');
+
+  /**
+   * Module variables.
+   * @private
+   */
+
+  var hasOwnProperty = Object.prototype.hasOwnProperty;
+
+  /**
+   * Module exports.
+   * @public
+   */
+
+  layer = Layer;
+  function Layer(path, options, fn) {
+    if (!(this instanceof Layer)) {
+      return new Layer(path, options, fn);
+    }
+    debug('new %o', path);
+    var opts = options || {};
+    this.handle = fn;
+    this.name = fn.name || '<anonymous>';
+    this.params = undefined;
+    this.path = undefined;
+    this.regexp = pathRegexp(path, this.keys = [], opts);
+
+    // set fast path flags
+    this.regexp.fast_star = path === '*';
+    this.regexp.fast_slash = path === '/' && opts.end === false;
+  }
+
+  /**
+   * Handle the error for the layer.
+   *
+   * @param {Error} error
+   * @param {Request} req
+   * @param {Response} res
+   * @param {function} next
+   * @api private
+   */
+
+  Layer.prototype.handle_error = function handle_error(error, req, res, next) {
+    var fn = this.handle;
+    if (fn.length !== 4) {
+      // not a standard error handler
+      return next(error);
+    }
+    try {
+      fn(error, req, res, next);
+    } catch (err) {
+      next(err);
+    }
+  };
+
+  /**
+   * Handle the request for the layer.
+   *
+   * @param {Request} req
+   * @param {Response} res
+   * @param {function} next
+   * @api private
+   */
+
+  Layer.prototype.handle_request = function handle(req, res, next) {
+    var fn = this.handle;
+    if (fn.length > 3) {
+      // not a standard request handler
+      return next();
+    }
+    try {
+      fn(req, res, next);
+    } catch (err) {
+      next(err);
+    }
+  };
+
+  /**
+   * Check if this route matches `path`, if so
+   * populate `.params`.
+   *
+   * @param {String} path
+   * @return {Boolean}
+   * @api private
+   */
+
+  Layer.prototype.match = function match(path) {
+    var match;
+    if (path != null) {
+      // fast path non-ending match for / (any path matches)
+      if (this.regexp.fast_slash) {
+        this.params = {};
+        this.path = '';
+        return true;
+      }
+
+      // fast path for * (everything matched in a param)
+      if (this.regexp.fast_star) {
+        this.params = {
+          '0': decode_param(path)
+        };
+        this.path = path;
+        return true;
+      }
+
+      // match the path
+      match = this.regexp.exec(path);
+    }
+    if (!match) {
+      this.params = undefined;
+      this.path = undefined;
+      return false;
+    }
+
+    // store values
+    this.params = {};
+    this.path = match[0];
+    var keys = this.keys;
+    var params = this.params;
+    for (var i = 1; i < match.length; i++) {
+      var key = keys[i - 1];
+      var prop = key.name;
+      var val = decode_param(match[i]);
+      if (val !== undefined || !hasOwnProperty.call(params, prop)) {
+        params[prop] = val;
+      }
+    }
+    return true;
+  };
+
+  /**
+   * Decode param value.
+   *
+   * @param {string} val
+   * @return {string}
+   * @private
+   */
+
+  function decode_param(val) {
+    if (typeof val !== 'string' || val.length === 0) {
+      return val;
+    }
+    try {
+      return decodeURIComponent(val);
+    } catch (err) {
+      if (err instanceof URIError) {
+        err.message = 'Failed to decode param \'' + val + '\'';
+        err.status = err.statusCode = 400;
+      }
+      throw err;
+    }
+  }
+  return layer;
+}
+
+/*!
+ * methods
+ * Copyright(c) 2013-2014 TJ Holowaychuk
+ * Copyright(c) 2015-2016 Douglas Christopher Wilson
+ * MIT Licensed
+ */
+
+var methods;
+var hasRequiredMethods;
+function requireMethods() {
+  if (hasRequiredMethods) return methods;
+  hasRequiredMethods = 1;
+
+  /**
+   * Module dependencies.
+   * @private
+   */
+
+  var http = require$$7$1;
+
+  /**
+   * Module exports.
+   * @public
+   */
+
+  methods = getCurrentNodeMethods() || getBasicNodeMethods();
+
+  /**
+   * Get the current Node.js methods.
+   * @private
+   */
+
+  function getCurrentNodeMethods() {
+    return http.METHODS && http.METHODS.map(function lowerCaseMethod(method) {
+      return method.toLowerCase();
+    });
+  }
+
+  /**
+   * Get the "basic" Node.js methods, a snapshot from Node.js 0.10.
+   * @private
+   */
+
+  function getBasicNodeMethods() {
+    return ['get', 'post', 'put', 'head', 'delete', 'options', 'trace', 'copy', 'lock', 'mkcol', 'move', 'purge', 'propfind', 'proppatch', 'unlock', 'report', 'mkactivity', 'checkout', 'merge', 'm-search', 'notify', 'subscribe', 'unsubscribe', 'patch', 'search', 'connect'];
+  }
+  return methods;
+}
+
+/*!
+ * express
+ * Copyright(c) 2009-2013 TJ Holowaychuk
+ * Copyright(c) 2013 Roman Shtylman
+ * Copyright(c) 2014-2015 Douglas Christopher Wilson
+ * MIT Licensed
+ */
+
+var route;
+var hasRequiredRoute;
+function requireRoute() {
+  if (hasRequiredRoute) return route;
+  hasRequiredRoute = 1;
+
+  /**
+   * Module dependencies.
+   * @private
+   */
+
+  var debug = requireSrc()('express:router:route');
+  var flatten = requireArrayFlatten();
+  var Layer = requireLayer();
+  var methods = requireMethods();
+
+  /**
+   * Module variables.
+   * @private
+   */
+
+  var slice = Array.prototype.slice;
+  var toString = Object.prototype.toString;
+
+  /**
+   * Module exports.
+   * @public
+   */
+
+  route = Route;
+
+  /**
+   * Initialize `Route` with the given `path`,
+   *
+   * @param {String} path
+   * @public
+   */
+
+  function Route(path) {
+    this.path = path;
+    this.stack = [];
+    debug('new %o', path);
+
+    // route handlers for various http methods
+    this.methods = {};
+  }
+
+  /**
+   * Determine if the route handles a given method.
+   * @private
+   */
+
+  Route.prototype._handles_method = function _handles_method(method) {
+    if (this.methods._all) {
+      return true;
+    }
+
+    // normalize name
+    var name = typeof method === 'string' ? method.toLowerCase() : method;
+    if (name === 'head' && !this.methods['head']) {
+      name = 'get';
+    }
+    return Boolean(this.methods[name]);
+  };
+
+  /**
+   * @return {Array} supported HTTP methods
+   * @private
+   */
+
+  Route.prototype._options = function _options() {
+    var methods = Object.keys(this.methods);
+
+    // append automatic head
+    if (this.methods.get && !this.methods.head) {
+      methods.push('head');
+    }
+    for (var i = 0; i < methods.length; i++) {
+      // make upper case
+      methods[i] = methods[i].toUpperCase();
+    }
+    return methods;
+  };
+
+  /**
+   * dispatch req, res into this route
+   * @private
+   */
+
+  Route.prototype.dispatch = function dispatch(req, res, done) {
+    var idx = 0;
+    var stack = this.stack;
+    var sync = 0;
+    if (stack.length === 0) {
+      return done();
+    }
+    var method = typeof req.method === 'string' ? req.method.toLowerCase() : req.method;
+    if (method === 'head' && !this.methods['head']) {
+      method = 'get';
+    }
+    req.route = this;
+    next();
+    function next(err) {
+      // signal to exit route
+      if (err && err === 'route') {
+        return done();
+      }
+
+      // signal to exit router
+      if (err && err === 'router') {
+        return done(err);
+      }
+
+      // max sync stack
+      if (++sync > 100) {
+        return setImmediate(next, err);
+      }
+      var layer = stack[idx++];
+
+      // end of layers
+      if (!layer) {
+        return done(err);
+      }
+      if (layer.method && layer.method !== method) {
+        next(err);
+      } else if (err) {
+        layer.handle_error(err, req, res, next);
+      } else {
+        layer.handle_request(req, res, next);
+      }
+      sync = 0;
+    }
+  };
+
+  /**
+   * Add a handler for all HTTP verbs to this route.
+   *
+   * Behaves just like middleware and can respond or call `next`
+   * to continue processing.
+   *
+   * You can use multiple `.all` call to add multiple handlers.
+   *
+   *   function check_something(req, res, next){
+   *     next();
+   *   };
+   *
+   *   function validate_user(req, res, next){
+   *     next();
+   *   };
+   *
+   *   route
+   *   .all(validate_user)
+   *   .all(check_something)
+   *   .get(function(req, res, next){
+   *     res.send('hello world');
+   *   });
+   *
+   * @param {function} handler
+   * @return {Route} for chaining
+   * @api public
+   */
+
+  Route.prototype.all = function all() {
+    var handles = flatten(slice.call(arguments));
+    for (var i = 0; i < handles.length; i++) {
+      var handle = handles[i];
+      if (typeof handle !== 'function') {
+        var type = toString.call(handle);
+        var msg = 'Route.all() requires a callback function but got a ' + type;
+        throw new TypeError(msg);
+      }
+      var layer = Layer('/', {}, handle);
+      layer.method = undefined;
+      this.methods._all = true;
+      this.stack.push(layer);
+    }
+    return this;
+  };
+  methods.forEach(function (method) {
+    Route.prototype[method] = function () {
+      var handles = flatten(slice.call(arguments));
+      for (var i = 0; i < handles.length; i++) {
+        var handle = handles[i];
+        if (typeof handle !== 'function') {
+          var type = toString.call(handle);
+          var msg = 'Route.' + method + '() requires a callback function but got a ' + type;
+          throw new Error(msg);
+        }
+        debug('%s %o', method, this.path);
+        var layer = Layer('/', {}, handle);
+        layer.method = method;
+        this.methods[method] = true;
+        this.stack.push(layer);
+      }
+      return this;
+    };
+  });
+  return route;
+}
+var utilsMerge = {
+  exports: {}
+};
+
+/**
+ * Merge object b with object a.
+ *
+ *     var a = { foo: 'bar' }
+ *       , b = { bar: 'baz' };
+ *
+ *     merge(a, b);
+ *     // => { foo: 'bar', bar: 'baz' }
+ *
+ * @param {Object} a
+ * @param {Object} b
+ * @return {Object}
+ * @api public
+ */
+
+var hasRequiredUtilsMerge;
+function requireUtilsMerge() {
+  if (hasRequiredUtilsMerge) return utilsMerge.exports;
+  hasRequiredUtilsMerge = 1;
+  (function (module, exports) {
+    module.exports = function (a, b) {
+      if (a && b) {
+        for (var key in b) {
+          a[key] = b[key];
+        }
+      }
+      return a;
+    };
+  })(utilsMerge);
+  return utilsMerge.exports;
+}
+
+/*!
+ * express
+ * Copyright(c) 2009-2013 TJ Holowaychuk
+ * Copyright(c) 2013 Roman Shtylman
+ * Copyright(c) 2014-2015 Douglas Christopher Wilson
+ * MIT Licensed
+ */
+
+var hasRequiredRouter;
+function requireRouter() {
+  if (hasRequiredRouter) return router.exports;
+  hasRequiredRouter = 1;
+
+  /**
+   * Module dependencies.
+   * @private
+   */
+
+  var Route = requireRoute();
+  var Layer = requireLayer();
+  var methods = requireMethods();
+  var mixin = requireUtilsMerge();
+  var debug = requireSrc()('express:router');
+  var deprecate = requireDepd()('express');
+  var flatten = requireArrayFlatten();
+  var parseUrl = requireParseurl();
+  var setPrototypeOf = requireSetprototypeof();
+
+  /**
+   * Module variables.
+   * @private
+   */
+
+  var objectRegExp = /^\[object (\S+)\]$/;
+  var slice = Array.prototype.slice;
+  var toString = Object.prototype.toString;
+
+  /**
+   * Initialize a new `Router` with the given `options`.
+   *
+   * @param {Object} [options]
+   * @return {Router} which is a callable function
+   * @public
+   */
+
+  var proto = router.exports = function (options) {
+    var opts = options || {};
+    function router(req, res, next) {
+      router.handle(req, res, next);
+    }
+
+    // mixin Router class functions
+    setPrototypeOf(router, proto);
+    router.params = {};
+    router._params = [];
+    router.caseSensitive = opts.caseSensitive;
+    router.mergeParams = opts.mergeParams;
+    router.strict = opts.strict;
+    router.stack = [];
+    return router;
+  };
+
+  /**
+   * Map the given param placeholder `name`(s) to the given callback.
+   *
+   * Parameter mapping is used to provide pre-conditions to routes
+   * which use normalized placeholders. For example a _:user_id_ parameter
+   * could automatically load a user's information from the database without
+   * any additional code,
+   *
+   * The callback uses the same signature as middleware, the only difference
+   * being that the value of the placeholder is passed, in this case the _id_
+   * of the user. Once the `next()` function is invoked, just like middleware
+   * it will continue on to execute the route, or subsequent parameter functions.
+   *
+   * Just like in middleware, you must either respond to the request or call next
+   * to avoid stalling the request.
+   *
+   *  app.param('user_id', function(req, res, next, id){
+   *    User.find(id, function(err, user){
+   *      if (err) {
+   *        return next(err);
+   *      } else if (!user) {
+   *        return next(new Error('failed to load user'));
+   *      }
+   *      req.user = user;
+   *      next();
+   *    });
+   *  });
+   *
+   * @param {String} name
+   * @param {Function} fn
+   * @return {app} for chaining
+   * @public
+   */
+
+  proto.param = function param(name, fn) {
+    // param logic
+    if (typeof name === 'function') {
+      deprecate('router.param(fn): Refactor to use path params');
+      this._params.push(name);
+      return;
+    }
+
+    // apply param functions
+    var params = this._params;
+    var len = params.length;
+    var ret;
+    if (name[0] === ':') {
+      deprecate('router.param(' + JSON.stringify(name) + ', fn): Use router.param(' + JSON.stringify(name.slice(1)) + ', fn) instead');
+      name = name.slice(1);
+    }
+    for (var i = 0; i < len; ++i) {
+      if (ret = params[i](name, fn)) {
+        fn = ret;
+      }
+    }
+
+    // ensure we end up with a
+    // middleware function
+    if ('function' !== typeof fn) {
+      throw new Error('invalid param() call for ' + name + ', got ' + fn);
+    }
+    (this.params[name] = this.params[name] || []).push(fn);
+    return this;
+  };
+
+  /**
+   * Dispatch a req, res into the router.
+   * @private
+   */
+
+  proto.handle = function handle(req, res, out) {
+    var self = this;
+    debug('dispatching %s %s', req.method, req.url);
+    var idx = 0;
+    var protohost = getProtohost(req.url) || '';
+    var removed = '';
+    var slashAdded = false;
+    var sync = 0;
+    var paramcalled = {};
+
+    // store options for OPTIONS request
+    // only used if OPTIONS request
+    var options = [];
+
+    // middleware and routes
+    var stack = self.stack;
+
+    // manage inter-router variables
+    var parentParams = req.params;
+    var parentUrl = req.baseUrl || '';
+    var done = restore(out, req, 'baseUrl', 'next', 'params');
+
+    // setup next layer
+    req.next = next;
+
+    // for options requests, respond with a default if nothing else responds
+    if (req.method === 'OPTIONS') {
+      done = wrap(done, function (old, err) {
+        if (err || options.length === 0) return old(err);
+        sendOptionsResponse(res, options, old);
+      });
+    }
+
+    // setup basic req values
+    req.baseUrl = parentUrl;
+    req.originalUrl = req.originalUrl || req.url;
+    next();
+    function next(err) {
+      var layerError = err === 'route' ? null : err;
+
+      // remove added slash
+      if (slashAdded) {
+        req.url = req.url.slice(1);
+        slashAdded = false;
+      }
+
+      // restore altered req.url
+      if (removed.length !== 0) {
+        req.baseUrl = parentUrl;
+        req.url = protohost + removed + req.url.slice(protohost.length);
+        removed = '';
+      }
+
+      // signal to exit router
+      if (layerError === 'router') {
+        setImmediate(done, null);
+        return;
+      }
+
+      // no more matching layers
+      if (idx >= stack.length) {
+        setImmediate(done, layerError);
+        return;
+      }
+
+      // max sync stack
+      if (++sync > 100) {
+        return setImmediate(next, err);
+      }
+
+      // get pathname of request
+      var path = getPathname(req);
+      if (path == null) {
+        return done(layerError);
+      }
+
+      // find next matching layer
+      var layer;
+      var match;
+      var route;
+      while (match !== true && idx < stack.length) {
+        layer = stack[idx++];
+        match = matchLayer(layer, path);
+        route = layer.route;
+        if (typeof match !== 'boolean') {
+          // hold on to layerError
+          layerError = layerError || match;
+        }
+        if (match !== true) {
+          continue;
+        }
+        if (!route) {
+          // process non-route handlers normally
+          continue;
+        }
+        if (layerError) {
+          // routes do not match with a pending error
+          match = false;
+          continue;
+        }
+        var method = req.method;
+        var has_method = route._handles_method(method);
+
+        // build up automatic options response
+        if (!has_method && method === 'OPTIONS') {
+          appendMethods(options, route._options());
+        }
+
+        // don't even bother matching route
+        if (!has_method && method !== 'HEAD') {
+          match = false;
+        }
+      }
+
+      // no match
+      if (match !== true) {
+        return done(layerError);
+      }
+
+      // store route for dispatch on change
+      if (route) {
+        req.route = route;
+      }
+
+      // Capture one-time layer values
+      req.params = self.mergeParams ? mergeParams(layer.params, parentParams) : layer.params;
+      var layerPath = layer.path;
+
+      // this should be done for the layer
+      self.process_params(layer, paramcalled, req, res, function (err) {
+        if (err) {
+          next(layerError || err);
+        } else if (route) {
+          layer.handle_request(req, res, next);
+        } else {
+          trim_prefix(layer, layerError, layerPath, path);
+        }
+        sync = 0;
+      });
+    }
+    function trim_prefix(layer, layerError, layerPath, path) {
+      if (layerPath.length !== 0) {
+        // Validate path is a prefix match
+        if (layerPath !== path.slice(0, layerPath.length)) {
+          next(layerError);
+          return;
+        }
+
+        // Validate path breaks on a path separator
+        var c = path[layerPath.length];
+        if (c && c !== '/' && c !== '.') return next(layerError);
+
+        // Trim off the part of the url that matches the route
+        // middleware (.use stuff) needs to have the path stripped
+        debug('trim prefix (%s) from url %s', layerPath, req.url);
+        removed = layerPath;
+        req.url = protohost + req.url.slice(protohost.length + removed.length);
+
+        // Ensure leading slash
+        if (!protohost && req.url[0] !== '/') {
+          req.url = '/' + req.url;
+          slashAdded = true;
+        }
+
+        // Setup base URL (no trailing slash)
+        req.baseUrl = parentUrl + (removed[removed.length - 1] === '/' ? removed.substring(0, removed.length - 1) : removed);
+      }
+      debug('%s %s : %s', layer.name, layerPath, req.originalUrl);
+      if (layerError) {
+        layer.handle_error(layerError, req, res, next);
+      } else {
+        layer.handle_request(req, res, next);
+      }
+    }
+  };
+
+  /**
+   * Process any parameters for the layer.
+   * @private
+   */
+
+  proto.process_params = function process_params(layer, called, req, res, done) {
+    var params = this.params;
+
+    // captured parameters from the layer, keys and values
+    var keys = layer.keys;
+
+    // fast track
+    if (!keys || keys.length === 0) {
+      return done();
+    }
+    var i = 0;
+    var name;
+    var paramIndex = 0;
+    var key;
+    var paramVal;
+    var paramCallbacks;
+    var paramCalled;
+
+    // process params in order
+    // param callbacks can be async
+    function param(err) {
+      if (err) {
+        return done(err);
+      }
+      if (i >= keys.length) {
+        return done();
+      }
+      paramIndex = 0;
+      key = keys[i++];
+      name = key.name;
+      paramVal = req.params[name];
+      paramCallbacks = params[name];
+      paramCalled = called[name];
+      if (paramVal === undefined || !paramCallbacks) {
+        return param();
+      }
+
+      // param previously called with same value or error occurred
+      if (paramCalled && (paramCalled.match === paramVal || paramCalled.error && paramCalled.error !== 'route')) {
+        // restore value
+        req.params[name] = paramCalled.value;
+
+        // next param
+        return param(paramCalled.error);
+      }
+      called[name] = paramCalled = {
+        error: null,
+        match: paramVal,
+        value: paramVal
+      };
+      paramCallback();
+    }
+
+    // single param callbacks
+    function paramCallback(err) {
+      var fn = paramCallbacks[paramIndex++];
+
+      // store updated value
+      paramCalled.value = req.params[key.name];
+      if (err) {
+        // store error
+        paramCalled.error = err;
+        param(err);
+        return;
+      }
+      if (!fn) return param();
+      try {
+        fn(req, res, paramCallback, paramVal, key.name);
+      } catch (e) {
+        paramCallback(e);
+      }
+    }
+    param();
+  };
+
+  /**
+   * Use the given middleware function, with optional path, defaulting to "/".
+   *
+   * Use (like `.all`) will run for any http METHOD, but it will not add
+   * handlers for those methods so OPTIONS requests will not consider `.use`
+   * functions even if they could respond.
+   *
+   * The other difference is that _route_ path is stripped and not visible
+   * to the handler function. The main effect of this feature is that mounted
+   * handlers can operate without any code changes regardless of the "prefix"
+   * pathname.
+   *
+   * @public
+   */
+
+  proto.use = function use(fn) {
+    var offset = 0;
+    var path = '/';
+
+    // default path to '/'
+    // disambiguate router.use([fn])
+    if (typeof fn !== 'function') {
+      var arg = fn;
+      while (Array.isArray(arg) && arg.length !== 0) {
+        arg = arg[0];
+      }
+
+      // first arg is the path
+      if (typeof arg !== 'function') {
+        offset = 1;
+        path = fn;
+      }
+    }
+    var callbacks = flatten(slice.call(arguments, offset));
+    if (callbacks.length === 0) {
+      throw new TypeError('Router.use() requires a middleware function');
+    }
+    for (var i = 0; i < callbacks.length; i++) {
+      var fn = callbacks[i];
+      if (typeof fn !== 'function') {
+        throw new TypeError('Router.use() requires a middleware function but got a ' + gettype(fn));
+      }
+
+      // add the middleware
+      debug('use %o %s', path, fn.name || '<anonymous>');
+      var layer = new Layer(path, {
+        sensitive: this.caseSensitive,
+        strict: false,
+        end: false
+      }, fn);
+      layer.route = undefined;
+      this.stack.push(layer);
+    }
+    return this;
+  };
+
+  /**
+   * Create a new Route for the given path.
+   *
+   * Each route contains a separate middleware stack and VERB handlers.
+   *
+   * See the Route api documentation for details on adding handlers
+   * and middleware to routes.
+   *
+   * @param {String} path
+   * @return {Route}
+   * @public
+   */
+
+  proto.route = function route(path) {
+    var route = new Route(path);
+    var layer = new Layer(path, {
+      sensitive: this.caseSensitive,
+      strict: this.strict,
+      end: true
+    }, route.dispatch.bind(route));
+    layer.route = route;
+    this.stack.push(layer);
+    return route;
+  };
+
+  // create Router#VERB functions
+  methods.concat('all').forEach(function (method) {
+    proto[method] = function (path) {
+      var route = this.route(path);
+      route[method].apply(route, slice.call(arguments, 1));
+      return this;
+    };
+  });
+
+  // append methods to a list of methods
+  function appendMethods(list, addition) {
+    for (var i = 0; i < addition.length; i++) {
+      var method = addition[i];
+      if (list.indexOf(method) === -1) {
+        list.push(method);
+      }
+    }
+  }
+
+  // get pathname of request
+  function getPathname(req) {
+    try {
+      return parseUrl(req).pathname;
+    } catch (err) {
+      return undefined;
+    }
+  }
+
+  // Get get protocol + host for a URL
+  function getProtohost(url) {
+    if (typeof url !== 'string' || url.length === 0 || url[0] === '/') {
+      return undefined;
+    }
+    var searchIndex = url.indexOf('?');
+    var pathLength = searchIndex !== -1 ? searchIndex : url.length;
+    var fqdnIndex = url.slice(0, pathLength).indexOf('://');
+    return fqdnIndex !== -1 ? url.substring(0, url.indexOf('/', 3 + fqdnIndex)) : undefined;
+  }
+
+  // get type for error message
+  function gettype(obj) {
+    var type = _typeof(obj);
+    if (type !== 'object') {
+      return type;
+    }
+
+    // inspect [[Class]] for objects
+    return toString.call(obj).replace(objectRegExp, '$1');
+  }
+
+  /**
+   * Match path to a layer.
+   *
+   * @param {Layer} layer
+   * @param {string} path
+   * @private
+   */
+
+  function matchLayer(layer, path) {
+    try {
+      return layer.match(path);
+    } catch (err) {
+      return err;
+    }
+  }
+
+  // merge params with parent params
+  function mergeParams(params, parent) {
+    if (_typeof(parent) !== 'object' || !parent) {
+      return params;
+    }
+
+    // make copy of parent for base
+    var obj = mixin({}, parent);
+
+    // simple non-numeric merging
+    if (!(0 in params) || !(0 in parent)) {
+      return mixin(obj, params);
+    }
+    var i = 0;
+    var o = 0;
+
+    // determine numeric gaps
+    while (i in params) {
+      i++;
+    }
+    while (o in parent) {
+      o++;
+    }
+
+    // offset numeric indices in params before merge
+    for (i--; i >= 0; i--) {
+      params[i + o] = params[i];
+
+      // create holes for the merge when necessary
+      if (i < o) {
+        delete params[i];
+      }
+    }
+    return mixin(obj, params);
+  }
+
+  // restore obj props after function
+  function restore(fn, obj) {
+    var props = new Array(arguments.length - 2);
+    var vals = new Array(arguments.length - 2);
+    for (var i = 0; i < props.length; i++) {
+      props[i] = arguments[i + 2];
+      vals[i] = obj[props[i]];
+    }
+    return function () {
+      // restore vals
+      for (var i = 0; i < props.length; i++) {
+        obj[props[i]] = vals[i];
+      }
+      return fn.apply(this, arguments);
+    };
+  }
+
+  // send an OPTIONS response
+  function sendOptionsResponse(res, options, next) {
+    try {
+      var body = options.join(',');
+      res.set('Allow', body);
+      res.send(body);
+    } catch (err) {
+      next(err);
+    }
+  }
+
+  // wrap a function
+  function wrap(old, fn) {
+    return function proxy() {
+      var args = new Array(arguments.length + 1);
+      args[0] = old;
+      for (var i = 0, len = arguments.length; i < len; i++) {
+        args[i + 1] = arguments[i];
+      }
+      fn.apply(this, args);
+    };
+  }
+  return router.exports;
+}
+var init = {};
+
+/*!
+ * express
+ * Copyright(c) 2009-2013 TJ Holowaychuk
+ * Copyright(c) 2013 Roman Shtylman
+ * Copyright(c) 2014-2015 Douglas Christopher Wilson
+ * MIT Licensed
+ */
+
+var hasRequiredInit;
+function requireInit() {
+  if (hasRequiredInit) return init;
+  hasRequiredInit = 1;
+
+  /**
+   * Module dependencies.
+   * @private
+   */
+
+  var setPrototypeOf = requireSetprototypeof();
+
+  /**
+   * Initialization middleware, exposing the
+   * request and response to each other, as well
+   * as defaulting the X-Powered-By header field.
+   *
+   * @param {Function} app
+   * @return {Function}
+   * @api private
+   */
+
+  init.init = function (app) {
+    return function expressInit(req, res, next) {
+      if (app.enabled('x-powered-by')) res.setHeader('X-Powered-By', 'Express');
+      req.res = res;
+      res.req = req;
+      req.next = next;
+      setPrototypeOf(req, app.request);
+      setPrototypeOf(res, app.response);
+      res.locals = res.locals || Object.create(null);
+      next();
+    };
+  };
+  return init;
+}
+
+/*!
+ * express
+ * Copyright(c) 2009-2013 TJ Holowaychuk
+ * Copyright(c) 2013 Roman Shtylman
+ * Copyright(c) 2014-2015 Douglas Christopher Wilson
+ * MIT Licensed
+ */
+
+var query;
+var hasRequiredQuery;
+function requireQuery() {
+  if (hasRequiredQuery) return query;
+  hasRequiredQuery = 1;
+
+  /**
+   * Module dependencies.
+   */
+
+  var merge = requireUtilsMerge();
+  var parseUrl = requireParseurl();
+  var qs = /*@__PURE__*/requireLib();
+
+  /**
+   * @param {Object} options
+   * @return {Function}
+   * @api public
+   */
+
+  query = function query(options) {
+    var opts = merge({}, options);
+    var queryparse = qs.parse;
+    if (typeof options === 'function') {
+      queryparse = options;
+      opts = undefined;
+    }
+    if (opts !== undefined && opts.allowPrototypes === undefined) {
+      // back-compat for qs module
+      opts.allowPrototypes = true;
+    }
+    return function query(req, res, next) {
+      if (!req.query) {
+        var val = parseUrl(req).query;
+        req.query = queryparse(val, opts);
+      }
+      next();
+    };
+  };
+  return query;
 }
 function commonjsRequire(path) {
   throw new Error('Could not dynamically require "' + path + '". Please configure the dynamicRequireTargets or/and ignoreDynamicRequires option of @rollup/plugin-commonjs appropriately for this require call to work.');
@@ -30707,8 +30500,8 @@ function requireView() {
    */
 
   var debug = requireSrc()('express:view');
-  var path = require$$8$1;
-  var fs = require$$2$2;
+  var path = require$$1$3;
+  var fs = require$$1$2;
 
   /**
    * Module variables.
@@ -30811,28 +30604,8 @@ function requireView() {
    */
 
   View.prototype.render = function render(options, callback) {
-    var sync = true;
     debug('render "%s"', this.path);
-
-    // render, normalizing sync callbacks
-    this.engine(this.path, options, function onRender() {
-      if (!sync) {
-        return callback.apply(this, arguments);
-      }
-
-      // copy arguments
-      var args = new Array(arguments.length);
-      var cntx = this;
-      for (var i = 0; i < arguments.length; i++) {
-        args[i] = arguments[i];
-      }
-
-      // force callback to be async
-      return process.nextTick(function renderTick() {
-        return callback.apply(cntx, args);
-      });
-    });
-    sync = false;
+    this.engine(this.path, options, callback);
   };
 
   /**
@@ -30880,6 +30653,569 @@ function requireView() {
   return view;
 }
 var utils = {};
+var safeBuffer = {
+  exports: {}
+};
+
+/*! safe-buffer. MIT License. Feross Aboukhadijeh <https://feross.org/opensource> */
+
+var hasRequiredSafeBuffer;
+function requireSafeBuffer() {
+  if (hasRequiredSafeBuffer) return safeBuffer.exports;
+  hasRequiredSafeBuffer = 1;
+  (function (module, exports) {
+    /* eslint-disable node/no-deprecated-api */
+    var buffer = require$$0$7;
+    var Buffer = buffer.Buffer;
+
+    // alternative to using Object.keys for old browsers
+    function copyProps(src, dst) {
+      for (var key in src) {
+        dst[key] = src[key];
+      }
+    }
+    if (Buffer.from && Buffer.alloc && Buffer.allocUnsafe && Buffer.allocUnsafeSlow) {
+      module.exports = buffer;
+    } else {
+      // Copy properties from require('buffer')
+      copyProps(buffer, exports);
+      exports.Buffer = SafeBuffer;
+    }
+    function SafeBuffer(arg, encodingOrOffset, length) {
+      return Buffer(arg, encodingOrOffset, length);
+    }
+    SafeBuffer.prototype = Object.create(Buffer.prototype);
+
+    // Copy static methods from Buffer
+    copyProps(Buffer, SafeBuffer);
+    SafeBuffer.from = function (arg, encodingOrOffset, length) {
+      if (typeof arg === 'number') {
+        throw new TypeError('Argument must not be a number');
+      }
+      return Buffer(arg, encodingOrOffset, length);
+    };
+    SafeBuffer.alloc = function (size, fill, encoding) {
+      if (typeof size !== 'number') {
+        throw new TypeError('Argument must be a number');
+      }
+      var buf = Buffer(size);
+      if (fill !== undefined) {
+        if (typeof encoding === 'string') {
+          buf.fill(fill, encoding);
+        } else {
+          buf.fill(fill);
+        }
+      } else {
+        buf.fill(0);
+      }
+      return buf;
+    };
+    SafeBuffer.allocUnsafe = function (size) {
+      if (typeof size !== 'number') {
+        throw new TypeError('Argument must be a number');
+      }
+      return Buffer(size);
+    };
+    SafeBuffer.allocUnsafeSlow = function (size) {
+      if (typeof size !== 'number') {
+        throw new TypeError('Argument must be a number');
+      }
+      return buffer.SlowBuffer(size);
+    };
+  })(safeBuffer, safeBuffer.exports);
+  return safeBuffer.exports;
+}
+var contentDisposition = {
+  exports: {}
+};
+
+/*!
+ * content-disposition
+ * Copyright(c) 2014-2017 Douglas Christopher Wilson
+ * MIT Licensed
+ */
+
+var hasRequiredContentDisposition;
+function requireContentDisposition() {
+  if (hasRequiredContentDisposition) return contentDisposition.exports;
+  hasRequiredContentDisposition = 1;
+
+  /**
+   * Module exports.
+   * @public
+   */
+
+  contentDisposition.exports = contentDisposition$1;
+  contentDisposition.exports.parse = parse;
+
+  /**
+   * Module dependencies.
+   * @private
+   */
+
+  var basename = require$$1$3.basename;
+  var Buffer = requireSafeBuffer().Buffer;
+
+  /**
+   * RegExp to match non attr-char, *after* encodeURIComponent (i.e. not including "%")
+   * @private
+   */
+
+  var ENCODE_URL_ATTR_CHAR_REGEXP = /[\x00-\x20"'()*,/:;<=>?@[\\\]{}\x7f]/g; // eslint-disable-line no-control-regex
+
+  /**
+   * RegExp to match percent encoding escape.
+   * @private
+   */
+
+  var HEX_ESCAPE_REGEXP = /%[0-9A-Fa-f]{2}/;
+  var HEX_ESCAPE_REPLACE_REGEXP = /%([0-9A-Fa-f]{2})/g;
+
+  /**
+   * RegExp to match non-latin1 characters.
+   * @private
+   */
+
+  var NON_LATIN1_REGEXP = /[^\x20-\x7e\xa0-\xff]/g;
+
+  /**
+   * RegExp to match quoted-pair in RFC 2616
+   *
+   * quoted-pair = "\" CHAR
+   * CHAR        = <any US-ASCII character (octets 0 - 127)>
+   * @private
+   */
+
+  var QESC_REGEXP = /\\([\u0000-\u007f])/g; // eslint-disable-line no-control-regex
+
+  /**
+   * RegExp to match chars that must be quoted-pair in RFC 2616
+   * @private
+   */
+
+  var QUOTE_REGEXP = /([\\"])/g;
+
+  /**
+   * RegExp for various RFC 2616 grammar
+   *
+   * parameter     = token "=" ( token | quoted-string )
+   * token         = 1*<any CHAR except CTLs or separators>
+   * separators    = "(" | ")" | "<" | ">" | "@"
+   *               | "," | ";" | ":" | "\" | <">
+   *               | "/" | "[" | "]" | "?" | "="
+   *               | "{" | "}" | SP | HT
+   * quoted-string = ( <"> *(qdtext | quoted-pair ) <"> )
+   * qdtext        = <any TEXT except <">>
+   * quoted-pair   = "\" CHAR
+   * CHAR          = <any US-ASCII character (octets 0 - 127)>
+   * TEXT          = <any OCTET except CTLs, but including LWS>
+   * LWS           = [CRLF] 1*( SP | HT )
+   * CRLF          = CR LF
+   * CR            = <US-ASCII CR, carriage return (13)>
+   * LF            = <US-ASCII LF, linefeed (10)>
+   * SP            = <US-ASCII SP, space (32)>
+   * HT            = <US-ASCII HT, horizontal-tab (9)>
+   * CTL           = <any US-ASCII control character (octets 0 - 31) and DEL (127)>
+   * OCTET         = <any 8-bit sequence of data>
+   * @private
+   */
+
+  var PARAM_REGEXP = /;[\x09\x20]*([!#$%&'*+.0-9A-Z^_`a-z|~-]+)[\x09\x20]*=[\x09\x20]*("(?:[\x20!\x23-\x5b\x5d-\x7e\x80-\xff]|\\[\x20-\x7e])*"|[!#$%&'*+.0-9A-Z^_`a-z|~-]+)[\x09\x20]*/g; // eslint-disable-line no-control-regex
+  var TEXT_REGEXP = /^[\x20-\x7e\x80-\xff]+$/;
+  var TOKEN_REGEXP = /^[!#$%&'*+.0-9A-Z^_`a-z|~-]+$/;
+
+  /**
+   * RegExp for various RFC 5987 grammar
+   *
+   * ext-value     = charset  "'" [ language ] "'" value-chars
+   * charset       = "UTF-8" / "ISO-8859-1" / mime-charset
+   * mime-charset  = 1*mime-charsetc
+   * mime-charsetc = ALPHA / DIGIT
+   *               / "!" / "#" / "$" / "%" / "&"
+   *               / "+" / "-" / "^" / "_" / "`"
+   *               / "{" / "}" / "~"
+   * language      = ( 2*3ALPHA [ extlang ] )
+   *               / 4ALPHA
+   *               / 5*8ALPHA
+   * extlang       = *3( "-" 3ALPHA )
+   * value-chars   = *( pct-encoded / attr-char )
+   * pct-encoded   = "%" HEXDIG HEXDIG
+   * attr-char     = ALPHA / DIGIT
+   *               / "!" / "#" / "$" / "&" / "+" / "-" / "."
+   *               / "^" / "_" / "`" / "|" / "~"
+   * @private
+   */
+
+  var EXT_VALUE_REGEXP = /^([A-Za-z0-9!#$%&+\-^_`{}~]+)'(?:[A-Za-z]{2,3}(?:-[A-Za-z]{3}){0,3}|[A-Za-z]{4,8}|)'((?:%[0-9A-Fa-f]{2}|[A-Za-z0-9!#$&+.^_`|~-])+)$/;
+
+  /**
+   * RegExp for various RFC 6266 grammar
+   *
+   * disposition-type = "inline" | "attachment" | disp-ext-type
+   * disp-ext-type    = token
+   * disposition-parm = filename-parm | disp-ext-parm
+   * filename-parm    = "filename" "=" value
+   *                  | "filename*" "=" ext-value
+   * disp-ext-parm    = token "=" value
+   *                  | ext-token "=" ext-value
+   * ext-token        = <the characters in token, followed by "*">
+   * @private
+   */
+
+  var DISPOSITION_TYPE_REGEXP = /^([!#$%&'*+.0-9A-Z^_`a-z|~-]+)[\x09\x20]*(?:$|;)/; // eslint-disable-line no-control-regex
+
+  /**
+   * Create an attachment Content-Disposition header.
+   *
+   * @param {string} [filename]
+   * @param {object} [options]
+   * @param {string} [options.type=attachment]
+   * @param {string|boolean} [options.fallback=true]
+   * @return {string}
+   * @public
+   */
+
+  function contentDisposition$1(filename, options) {
+    var opts = options || {};
+
+    // get type
+    var type = opts.type || 'attachment';
+
+    // get parameters
+    var params = createparams(filename, opts.fallback);
+
+    // format into string
+    return format(new ContentDisposition(type, params));
+  }
+
+  /**
+   * Create parameters object from filename and fallback.
+   *
+   * @param {string} [filename]
+   * @param {string|boolean} [fallback=true]
+   * @return {object}
+   * @private
+   */
+
+  function createparams(filename, fallback) {
+    if (filename === undefined) {
+      return;
+    }
+    var params = {};
+    if (typeof filename !== 'string') {
+      throw new TypeError('filename must be a string');
+    }
+
+    // fallback defaults to true
+    if (fallback === undefined) {
+      fallback = true;
+    }
+    if (typeof fallback !== 'string' && typeof fallback !== 'boolean') {
+      throw new TypeError('fallback must be a string or boolean');
+    }
+    if (typeof fallback === 'string' && NON_LATIN1_REGEXP.test(fallback)) {
+      throw new TypeError('fallback must be ISO-8859-1 string');
+    }
+
+    // restrict to file base name
+    var name = basename(filename);
+
+    // determine if name is suitable for quoted string
+    var isQuotedString = TEXT_REGEXP.test(name);
+
+    // generate fallback name
+    var fallbackName = typeof fallback !== 'string' ? fallback && getlatin1(name) : basename(fallback);
+    var hasFallback = typeof fallbackName === 'string' && fallbackName !== name;
+
+    // set extended filename parameter
+    if (hasFallback || !isQuotedString || HEX_ESCAPE_REGEXP.test(name)) {
+      params['filename*'] = name;
+    }
+
+    // set filename parameter
+    if (isQuotedString || hasFallback) {
+      params.filename = hasFallback ? fallbackName : name;
+    }
+    return params;
+  }
+
+  /**
+   * Format object to Content-Disposition header.
+   *
+   * @param {object} obj
+   * @param {string} obj.type
+   * @param {object} [obj.parameters]
+   * @return {string}
+   * @private
+   */
+
+  function format(obj) {
+    var parameters = obj.parameters;
+    var type = obj.type;
+    if (!type || typeof type !== 'string' || !TOKEN_REGEXP.test(type)) {
+      throw new TypeError('invalid type');
+    }
+
+    // start with normalized type
+    var string = String(type).toLowerCase();
+
+    // append parameters
+    if (parameters && _typeof(parameters) === 'object') {
+      var param;
+      var params = Object.keys(parameters).sort();
+      for (var i = 0; i < params.length; i++) {
+        param = params[i];
+        var val = param.substr(-1) === '*' ? ustring(parameters[param]) : qstring(parameters[param]);
+        string += '; ' + param + '=' + val;
+      }
+    }
+    return string;
+  }
+
+  /**
+   * Decode a RFC 5987 field value (gracefully).
+   *
+   * @param {string} str
+   * @return {string}
+   * @private
+   */
+
+  function decodefield(str) {
+    var match = EXT_VALUE_REGEXP.exec(str);
+    if (!match) {
+      throw new TypeError('invalid extended field value');
+    }
+    var charset = match[1].toLowerCase();
+    var encoded = match[2];
+    var value;
+
+    // to binary string
+    var binary = encoded.replace(HEX_ESCAPE_REPLACE_REGEXP, pdecode);
+    switch (charset) {
+      case 'iso-8859-1':
+        value = getlatin1(binary);
+        break;
+      case 'utf-8':
+        value = Buffer.from(binary, 'binary').toString('utf8');
+        break;
+      default:
+        throw new TypeError('unsupported charset in extended field');
+    }
+    return value;
+  }
+
+  /**
+   * Get ISO-8859-1 version of string.
+   *
+   * @param {string} val
+   * @return {string}
+   * @private
+   */
+
+  function getlatin1(val) {
+    // simple Unicode -> ISO-8859-1 transformation
+    return String(val).replace(NON_LATIN1_REGEXP, '?');
+  }
+
+  /**
+   * Parse Content-Disposition header string.
+   *
+   * @param {string} string
+   * @return {object}
+   * @public
+   */
+
+  function parse(string) {
+    if (!string || typeof string !== 'string') {
+      throw new TypeError('argument string is required');
+    }
+    var match = DISPOSITION_TYPE_REGEXP.exec(string);
+    if (!match) {
+      throw new TypeError('invalid type format');
+    }
+
+    // normalize type
+    var index = match[0].length;
+    var type = match[1].toLowerCase();
+    var key;
+    var names = [];
+    var params = {};
+    var value;
+
+    // calculate index to start at
+    index = PARAM_REGEXP.lastIndex = match[0].substr(-1) === ';' ? index - 1 : index;
+
+    // match parameters
+    while (match = PARAM_REGEXP.exec(string)) {
+      if (match.index !== index) {
+        throw new TypeError('invalid parameter format');
+      }
+      index += match[0].length;
+      key = match[1].toLowerCase();
+      value = match[2];
+      if (names.indexOf(key) !== -1) {
+        throw new TypeError('invalid duplicate parameter');
+      }
+      names.push(key);
+      if (key.indexOf('*') + 1 === key.length) {
+        // decode extended value
+        key = key.slice(0, -1);
+        value = decodefield(value);
+
+        // overwrite existing value
+        params[key] = value;
+        continue;
+      }
+      if (typeof params[key] === 'string') {
+        continue;
+      }
+      if (value[0] === '"') {
+        // remove quotes and escapes
+        value = value.substr(1, value.length - 2).replace(QESC_REGEXP, '$1');
+      }
+      params[key] = value;
+    }
+    if (index !== -1 && index !== string.length) {
+      throw new TypeError('invalid parameter format');
+    }
+    return new ContentDisposition(type, params);
+  }
+
+  /**
+   * Percent decode a single character.
+   *
+   * @param {string} str
+   * @param {string} hex
+   * @return {string}
+   * @private
+   */
+
+  function pdecode(str, hex) {
+    return String.fromCharCode(parseInt(hex, 16));
+  }
+
+  /**
+   * Percent encode a single character.
+   *
+   * @param {string} char
+   * @return {string}
+   * @private
+   */
+
+  function pencode(char) {
+    return '%' + String(char).charCodeAt(0).toString(16).toUpperCase();
+  }
+
+  /**
+   * Quote a string for HTTP.
+   *
+   * @param {string} val
+   * @return {string}
+   * @private
+   */
+
+  function qstring(val) {
+    var str = String(val);
+    return '"' + str.replace(QUOTE_REGEXP, '\\$1') + '"';
+  }
+
+  /**
+   * Encode a Unicode string for HTTP (RFC 5987).
+   *
+   * @param {string} val
+   * @return {string}
+   * @private
+   */
+
+  function ustring(val) {
+    var str = String(val);
+
+    // percent encode as UTF-8
+    var encoded = encodeURIComponent(str).replace(ENCODE_URL_ATTR_CHAR_REGEXP, pencode);
+    return 'UTF-8\'\'' + encoded;
+  }
+
+  /**
+   * Class for parsed Content-Disposition header for v8 optimization
+   *
+   * @public
+   * @param {string} type
+   * @param {object} parameters
+   * @constructor
+   */
+
+  function ContentDisposition(type, parameters) {
+    this.type = type;
+    this.parameters = parameters;
+  }
+  return contentDisposition.exports;
+}
+var send = {
+  exports: {}
+};
+
+/*!
+ * encodeurl
+ * Copyright(c) 2016 Douglas Christopher Wilson
+ * MIT Licensed
+ */
+
+var encodeurl;
+var hasRequiredEncodeurl;
+function requireEncodeurl() {
+  if (hasRequiredEncodeurl) return encodeurl;
+  hasRequiredEncodeurl = 1;
+
+  /**
+   * Module exports.
+   * @public
+   */
+
+  encodeurl = encodeUrl;
+
+  /**
+   * RegExp to match non-URL code points, *after* encoding (i.e. not including "%")
+   * and including invalid escape sequences.
+   * Group up to 1024 character and percent runs per replacement to reduce calls
+   * to encodeURI while bounding RegExp stack use. Character runs stay intact so
+   * surrogate pairs are never split between replacements.
+   * @private
+   */
+
+  var ENCODE_CHARS_REGEXP = /(?:[^\x21\x25\x26-\x3B\x3D\x3F-\x5B\x5D\x5F\x61-\x7A\x7E]+|%+(?![0-9A-Fa-f]{2})){1,1024}/g;
+
+  /**
+   * RegExp to match surrogate pairs and unpaired surrogates.
+   * @private
+   */
+
+  var SURROGATE_REGEXP = /([\uD800-\uDBFF][\uDC00-\uDFFF])|[\uD800-\uDFFF]/g;
+
+  /**
+   * Encode a URL to a percent-encoded form, excluding already-encoded sequences.
+   *
+   * This function will take an already-encoded URL and encode all the non-URL
+   * code points. This function will not encode the "%" character unless it is
+   * not part of a valid sequence (`%20` will be left as-is, but `%foo` will
+   * be encoded as `%25foo`).
+   *
+   * This encode is meant to be "safe" and does not throw errors. It will try as
+   * hard as it can to properly encode the given URL, including replacing any raw,
+   * unpaired surrogate pairs with the Unicode replacement character prior to
+   * encoding.
+   *
+   * @param {string} url
+   * @return {string}
+   * @public
+   */
+
+  function encodeUrl(url) {
+    return String(url).replace(SURROGATE_REGEXP, function (_, pair) {
+      return pair || "\uFFFD";
+    }).replace(ENCODE_CHARS_REGEXP, encodeURI);
+  }
+  return encodeurl;
+}
 
 /*!
  * etag
@@ -30906,7 +31242,7 @@ function requireEtag() {
    */
 
   var crypto = require$$0$8;
-  var Stats = require$$0$6.Stats;
+  var Stats = require$$1$2.Stats;
 
   /**
    * Module variables.
@@ -30998,6 +31334,2456 @@ function requireEtag() {
     return '"' + size + '-' + mtime + '"';
   }
   return etag_1;
+}
+
+/*!
+ * fresh
+ * Copyright(c) 2012 TJ Holowaychuk
+ * Copyright(c) 2016-2017 Douglas Christopher Wilson
+ * MIT Licensed
+ */
+
+var fresh_1;
+var hasRequiredFresh;
+function requireFresh() {
+  if (hasRequiredFresh) return fresh_1;
+  hasRequiredFresh = 1;
+
+  /**
+   * RegExp to check for no-cache token in Cache-Control.
+   * @private
+   */
+
+  var CACHE_CONTROL_NO_CACHE_REGEXP = /(?:^|,)\s*?no-cache\s*?(?:,|$)/;
+
+  /**
+   * Module exports.
+   * @public
+   */
+
+  fresh_1 = fresh;
+
+  /**
+   * Check freshness of the response using request and response headers.
+   *
+   * @param {Object} reqHeaders
+   * @param {Object} resHeaders
+   * @return {Boolean}
+   * @public
+   */
+
+  function fresh(reqHeaders, resHeaders) {
+    // fields
+    var modifiedSince = reqHeaders['if-modified-since'];
+    var noneMatch = reqHeaders['if-none-match'];
+
+    // unconditional request
+    if (!modifiedSince && !noneMatch) {
+      return false;
+    }
+
+    // Always return stale when Cache-Control: no-cache
+    // to support end-to-end reload requests
+    // https://tools.ietf.org/html/rfc2616#section-14.9.4
+    var cacheControl = reqHeaders['cache-control'];
+    if (cacheControl && CACHE_CONTROL_NO_CACHE_REGEXP.test(cacheControl)) {
+      return false;
+    }
+
+    // if-none-match
+    if (noneMatch && noneMatch !== '*') {
+      var etag = resHeaders['etag'];
+      if (!etag) {
+        return false;
+      }
+      var etagStale = true;
+      var matches = parseTokenList(noneMatch);
+      for (var i = 0; i < matches.length; i++) {
+        var match = matches[i];
+        if (match === etag || match === 'W/' + etag || 'W/' + match === etag) {
+          etagStale = false;
+          break;
+        }
+      }
+      if (etagStale) {
+        return false;
+      }
+    }
+
+    // if-modified-since
+    if (modifiedSince) {
+      var lastModified = resHeaders['last-modified'];
+      var modifiedStale = !lastModified || !(parseHttpDate(lastModified) <= parseHttpDate(modifiedSince));
+      if (modifiedStale) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  /**
+   * Parse an HTTP Date into a number.
+   *
+   * @param {string} date
+   * @private
+   */
+
+  function parseHttpDate(date) {
+    var timestamp = date && Date.parse(date);
+
+    // istanbul ignore next: guard against date.js Date.parse patching
+    return typeof timestamp === 'number' ? timestamp : NaN;
+  }
+
+  /**
+   * Parse a HTTP token list.
+   *
+   * @param {string} str
+   * @private
+   */
+
+  function parseTokenList(str) {
+    var end = 0;
+    var list = [];
+    var start = 0;
+
+    // gather tokens
+    for (var i = 0, len = str.length; i < len; i++) {
+      switch (str.charCodeAt(i)) {
+        case 0x20:
+          /*   */
+          if (start === end) {
+            start = end = i + 1;
+          }
+          break;
+        case 0x2c:
+          /* , */
+          list.push(str.substring(start, end));
+          start = end = i + 1;
+          break;
+        default:
+          end = i + 1;
+          break;
+      }
+    }
+
+    // final token
+    list.push(str.substring(start, end));
+    return list;
+  }
+  return fresh_1;
+}
+var require$$2 = {
+  "application/andrew-inset": ["ez"],
+  "application/applixware": ["aw"],
+  "application/atom+xml": ["atom"],
+  "application/atomcat+xml": ["atomcat"],
+  "application/atomsvc+xml": ["atomsvc"],
+  "application/bdoc": ["bdoc"],
+  "application/ccxml+xml": ["ccxml"],
+  "application/cdmi-capability": ["cdmia"],
+  "application/cdmi-container": ["cdmic"],
+  "application/cdmi-domain": ["cdmid"],
+  "application/cdmi-object": ["cdmio"],
+  "application/cdmi-queue": ["cdmiq"],
+  "application/cu-seeme": ["cu"],
+  "application/dash+xml": ["mpd"],
+  "application/davmount+xml": ["davmount"],
+  "application/docbook+xml": ["dbk"],
+  "application/dssc+der": ["dssc"],
+  "application/dssc+xml": ["xdssc"],
+  "application/ecmascript": ["ecma"],
+  "application/emma+xml": ["emma"],
+  "application/epub+zip": ["epub"],
+  "application/exi": ["exi"],
+  "application/font-tdpfr": ["pfr"],
+  "application/font-woff": [],
+  "application/font-woff2": [],
+  "application/geo+json": ["geojson"],
+  "application/gml+xml": ["gml"],
+  "application/gpx+xml": ["gpx"],
+  "application/gxf": ["gxf"],
+  "application/gzip": ["gz"],
+  "application/hyperstudio": ["stk"],
+  "application/inkml+xml": ["ink", "inkml"],
+  "application/ipfix": ["ipfix"],
+  "application/java-archive": ["jar", "war", "ear"],
+  "application/java-serialized-object": ["ser"],
+  "application/java-vm": ["class"],
+  "application/javascript": ["js", "mjs"],
+  "application/json": ["json", "map"],
+  "application/json5": ["json5"],
+  "application/jsonml+json": ["jsonml"],
+  "application/ld+json": ["jsonld"],
+  "application/lost+xml": ["lostxml"],
+  "application/mac-binhex40": ["hqx"],
+  "application/mac-compactpro": ["cpt"],
+  "application/mads+xml": ["mads"],
+  "application/manifest+json": ["webmanifest"],
+  "application/marc": ["mrc"],
+  "application/marcxml+xml": ["mrcx"],
+  "application/mathematica": ["ma", "nb", "mb"],
+  "application/mathml+xml": ["mathml"],
+  "application/mbox": ["mbox"],
+  "application/mediaservercontrol+xml": ["mscml"],
+  "application/metalink+xml": ["metalink"],
+  "application/metalink4+xml": ["meta4"],
+  "application/mets+xml": ["mets"],
+  "application/mods+xml": ["mods"],
+  "application/mp21": ["m21", "mp21"],
+  "application/mp4": ["mp4s", "m4p"],
+  "application/msword": ["doc", "dot"],
+  "application/mxf": ["mxf"],
+  "application/octet-stream": ["bin", "dms", "lrf", "mar", "so", "dist", "distz", "pkg", "bpk", "dump", "elc", "deploy", "exe", "dll", "deb", "dmg", "iso", "img", "msi", "msp", "msm", "buffer"],
+  "application/oda": ["oda"],
+  "application/oebps-package+xml": ["opf"],
+  "application/ogg": ["ogx"],
+  "application/omdoc+xml": ["omdoc"],
+  "application/onenote": ["onetoc", "onetoc2", "onetmp", "onepkg"],
+  "application/oxps": ["oxps"],
+  "application/patch-ops-error+xml": ["xer"],
+  "application/pdf": ["pdf"],
+  "application/pgp-encrypted": ["pgp"],
+  "application/pgp-signature": ["asc", "sig"],
+  "application/pics-rules": ["prf"],
+  "application/pkcs10": ["p10"],
+  "application/pkcs7-mime": ["p7m", "p7c"],
+  "application/pkcs7-signature": ["p7s"],
+  "application/pkcs8": ["p8"],
+  "application/pkix-attr-cert": ["ac"],
+  "application/pkix-cert": ["cer"],
+  "application/pkix-crl": ["crl"],
+  "application/pkix-pkipath": ["pkipath"],
+  "application/pkixcmp": ["pki"],
+  "application/pls+xml": ["pls"],
+  "application/postscript": ["ai", "eps", "ps"],
+  "application/prs.cww": ["cww"],
+  "application/pskc+xml": ["pskcxml"],
+  "application/raml+yaml": ["raml"],
+  "application/rdf+xml": ["rdf"],
+  "application/reginfo+xml": ["rif"],
+  "application/relax-ng-compact-syntax": ["rnc"],
+  "application/resource-lists+xml": ["rl"],
+  "application/resource-lists-diff+xml": ["rld"],
+  "application/rls-services+xml": ["rs"],
+  "application/rpki-ghostbusters": ["gbr"],
+  "application/rpki-manifest": ["mft"],
+  "application/rpki-roa": ["roa"],
+  "application/rsd+xml": ["rsd"],
+  "application/rss+xml": ["rss"],
+  "application/rtf": ["rtf"],
+  "application/sbml+xml": ["sbml"],
+  "application/scvp-cv-request": ["scq"],
+  "application/scvp-cv-response": ["scs"],
+  "application/scvp-vp-request": ["spq"],
+  "application/scvp-vp-response": ["spp"],
+  "application/sdp": ["sdp"],
+  "application/set-payment-initiation": ["setpay"],
+  "application/set-registration-initiation": ["setreg"],
+  "application/shf+xml": ["shf"],
+  "application/smil+xml": ["smi", "smil"],
+  "application/sparql-query": ["rq"],
+  "application/sparql-results+xml": ["srx"],
+  "application/srgs": ["gram"],
+  "application/srgs+xml": ["grxml"],
+  "application/sru+xml": ["sru"],
+  "application/ssdl+xml": ["ssdl"],
+  "application/ssml+xml": ["ssml"],
+  "application/tei+xml": ["tei", "teicorpus"],
+  "application/thraud+xml": ["tfi"],
+  "application/timestamped-data": ["tsd"],
+  "application/vnd.3gpp.pic-bw-large": ["plb"],
+  "application/vnd.3gpp.pic-bw-small": ["psb"],
+  "application/vnd.3gpp.pic-bw-var": ["pvb"],
+  "application/vnd.3gpp2.tcap": ["tcap"],
+  "application/vnd.3m.post-it-notes": ["pwn"],
+  "application/vnd.accpac.simply.aso": ["aso"],
+  "application/vnd.accpac.simply.imp": ["imp"],
+  "application/vnd.acucobol": ["acu"],
+  "application/vnd.acucorp": ["atc", "acutc"],
+  "application/vnd.adobe.air-application-installer-package+zip": ["air"],
+  "application/vnd.adobe.formscentral.fcdt": ["fcdt"],
+  "application/vnd.adobe.fxp": ["fxp", "fxpl"],
+  "application/vnd.adobe.xdp+xml": ["xdp"],
+  "application/vnd.adobe.xfdf": ["xfdf"],
+  "application/vnd.ahead.space": ["ahead"],
+  "application/vnd.airzip.filesecure.azf": ["azf"],
+  "application/vnd.airzip.filesecure.azs": ["azs"],
+  "application/vnd.amazon.ebook": ["azw"],
+  "application/vnd.americandynamics.acc": ["acc"],
+  "application/vnd.amiga.ami": ["ami"],
+  "application/vnd.android.package-archive": ["apk"],
+  "application/vnd.anser-web-certificate-issue-initiation": ["cii"],
+  "application/vnd.anser-web-funds-transfer-initiation": ["fti"],
+  "application/vnd.antix.game-component": ["atx"],
+  "application/vnd.apple.installer+xml": ["mpkg"],
+  "application/vnd.apple.mpegurl": ["m3u8"],
+  "application/vnd.apple.pkpass": ["pkpass"],
+  "application/vnd.aristanetworks.swi": ["swi"],
+  "application/vnd.astraea-software.iota": ["iota"],
+  "application/vnd.audiograph": ["aep"],
+  "application/vnd.blueice.multipass": ["mpm"],
+  "application/vnd.bmi": ["bmi"],
+  "application/vnd.businessobjects": ["rep"],
+  "application/vnd.chemdraw+xml": ["cdxml"],
+  "application/vnd.chipnuts.karaoke-mmd": ["mmd"],
+  "application/vnd.cinderella": ["cdy"],
+  "application/vnd.claymore": ["cla"],
+  "application/vnd.cloanto.rp9": ["rp9"],
+  "application/vnd.clonk.c4group": ["c4g", "c4d", "c4f", "c4p", "c4u"],
+  "application/vnd.cluetrust.cartomobile-config": ["c11amc"],
+  "application/vnd.cluetrust.cartomobile-config-pkg": ["c11amz"],
+  "application/vnd.commonspace": ["csp"],
+  "application/vnd.contact.cmsg": ["cdbcmsg"],
+  "application/vnd.cosmocaller": ["cmc"],
+  "application/vnd.crick.clicker": ["clkx"],
+  "application/vnd.crick.clicker.keyboard": ["clkk"],
+  "application/vnd.crick.clicker.palette": ["clkp"],
+  "application/vnd.crick.clicker.template": ["clkt"],
+  "application/vnd.crick.clicker.wordbank": ["clkw"],
+  "application/vnd.criticaltools.wbs+xml": ["wbs"],
+  "application/vnd.ctc-posml": ["pml"],
+  "application/vnd.cups-ppd": ["ppd"],
+  "application/vnd.curl.car": ["car"],
+  "application/vnd.curl.pcurl": ["pcurl"],
+  "application/vnd.dart": ["dart"],
+  "application/vnd.data-vision.rdz": ["rdz"],
+  "application/vnd.dece.data": ["uvf", "uvvf", "uvd", "uvvd"],
+  "application/vnd.dece.ttml+xml": ["uvt", "uvvt"],
+  "application/vnd.dece.unspecified": ["uvx", "uvvx"],
+  "application/vnd.dece.zip": ["uvz", "uvvz"],
+  "application/vnd.denovo.fcselayout-link": ["fe_launch"],
+  "application/vnd.dna": ["dna"],
+  "application/vnd.dolby.mlp": ["mlp"],
+  "application/vnd.dpgraph": ["dpg"],
+  "application/vnd.dreamfactory": ["dfac"],
+  "application/vnd.ds-keypoint": ["kpxx"],
+  "application/vnd.dvb.ait": ["ait"],
+  "application/vnd.dvb.service": ["svc"],
+  "application/vnd.dynageo": ["geo"],
+  "application/vnd.ecowin.chart": ["mag"],
+  "application/vnd.enliven": ["nml"],
+  "application/vnd.epson.esf": ["esf"],
+  "application/vnd.epson.msf": ["msf"],
+  "application/vnd.epson.quickanime": ["qam"],
+  "application/vnd.epson.salt": ["slt"],
+  "application/vnd.epson.ssf": ["ssf"],
+  "application/vnd.eszigno3+xml": ["es3", "et3"],
+  "application/vnd.ezpix-album": ["ez2"],
+  "application/vnd.ezpix-package": ["ez3"],
+  "application/vnd.fdf": ["fdf"],
+  "application/vnd.fdsn.mseed": ["mseed"],
+  "application/vnd.fdsn.seed": ["seed", "dataless"],
+  "application/vnd.flographit": ["gph"],
+  "application/vnd.fluxtime.clip": ["ftc"],
+  "application/vnd.framemaker": ["fm", "frame", "maker", "book"],
+  "application/vnd.frogans.fnc": ["fnc"],
+  "application/vnd.frogans.ltf": ["ltf"],
+  "application/vnd.fsc.weblaunch": ["fsc"],
+  "application/vnd.fujitsu.oasys": ["oas"],
+  "application/vnd.fujitsu.oasys2": ["oa2"],
+  "application/vnd.fujitsu.oasys3": ["oa3"],
+  "application/vnd.fujitsu.oasysgp": ["fg5"],
+  "application/vnd.fujitsu.oasysprs": ["bh2"],
+  "application/vnd.fujixerox.ddd": ["ddd"],
+  "application/vnd.fujixerox.docuworks": ["xdw"],
+  "application/vnd.fujixerox.docuworks.binder": ["xbd"],
+  "application/vnd.fuzzysheet": ["fzs"],
+  "application/vnd.genomatix.tuxedo": ["txd"],
+  "application/vnd.geogebra.file": ["ggb"],
+  "application/vnd.geogebra.tool": ["ggt"],
+  "application/vnd.geometry-explorer": ["gex", "gre"],
+  "application/vnd.geonext": ["gxt"],
+  "application/vnd.geoplan": ["g2w"],
+  "application/vnd.geospace": ["g3w"],
+  "application/vnd.gmx": ["gmx"],
+  "application/vnd.google-apps.document": ["gdoc"],
+  "application/vnd.google-apps.presentation": ["gslides"],
+  "application/vnd.google-apps.spreadsheet": ["gsheet"],
+  "application/vnd.google-earth.kml+xml": ["kml"],
+  "application/vnd.google-earth.kmz": ["kmz"],
+  "application/vnd.grafeq": ["gqf", "gqs"],
+  "application/vnd.groove-account": ["gac"],
+  "application/vnd.groove-help": ["ghf"],
+  "application/vnd.groove-identity-message": ["gim"],
+  "application/vnd.groove-injector": ["grv"],
+  "application/vnd.groove-tool-message": ["gtm"],
+  "application/vnd.groove-tool-template": ["tpl"],
+  "application/vnd.groove-vcard": ["vcg"],
+  "application/vnd.hal+xml": ["hal"],
+  "application/vnd.handheld-entertainment+xml": ["zmm"],
+  "application/vnd.hbci": ["hbci"],
+  "application/vnd.hhe.lesson-player": ["les"],
+  "application/vnd.hp-hpgl": ["hpgl"],
+  "application/vnd.hp-hpid": ["hpid"],
+  "application/vnd.hp-hps": ["hps"],
+  "application/vnd.hp-jlyt": ["jlt"],
+  "application/vnd.hp-pcl": ["pcl"],
+  "application/vnd.hp-pclxl": ["pclxl"],
+  "application/vnd.hydrostatix.sof-data": ["sfd-hdstx"],
+  "application/vnd.ibm.minipay": ["mpy"],
+  "application/vnd.ibm.modcap": ["afp", "listafp", "list3820"],
+  "application/vnd.ibm.rights-management": ["irm"],
+  "application/vnd.ibm.secure-container": ["sc"],
+  "application/vnd.iccprofile": ["icc", "icm"],
+  "application/vnd.igloader": ["igl"],
+  "application/vnd.immervision-ivp": ["ivp"],
+  "application/vnd.immervision-ivu": ["ivu"],
+  "application/vnd.insors.igm": ["igm"],
+  "application/vnd.intercon.formnet": ["xpw", "xpx"],
+  "application/vnd.intergeo": ["i2g"],
+  "application/vnd.intu.qbo": ["qbo"],
+  "application/vnd.intu.qfx": ["qfx"],
+  "application/vnd.ipunplugged.rcprofile": ["rcprofile"],
+  "application/vnd.irepository.package+xml": ["irp"],
+  "application/vnd.is-xpr": ["xpr"],
+  "application/vnd.isac.fcs": ["fcs"],
+  "application/vnd.jam": ["jam"],
+  "application/vnd.jcp.javame.midlet-rms": ["rms"],
+  "application/vnd.jisp": ["jisp"],
+  "application/vnd.joost.joda-archive": ["joda"],
+  "application/vnd.kahootz": ["ktz", "ktr"],
+  "application/vnd.kde.karbon": ["karbon"],
+  "application/vnd.kde.kchart": ["chrt"],
+  "application/vnd.kde.kformula": ["kfo"],
+  "application/vnd.kde.kivio": ["flw"],
+  "application/vnd.kde.kontour": ["kon"],
+  "application/vnd.kde.kpresenter": ["kpr", "kpt"],
+  "application/vnd.kde.kspread": ["ksp"],
+  "application/vnd.kde.kword": ["kwd", "kwt"],
+  "application/vnd.kenameaapp": ["htke"],
+  "application/vnd.kidspiration": ["kia"],
+  "application/vnd.kinar": ["kne", "knp"],
+  "application/vnd.koan": ["skp", "skd", "skt", "skm"],
+  "application/vnd.kodak-descriptor": ["sse"],
+  "application/vnd.las.las+xml": ["lasxml"],
+  "application/vnd.llamagraphics.life-balance.desktop": ["lbd"],
+  "application/vnd.llamagraphics.life-balance.exchange+xml": ["lbe"],
+  "application/vnd.lotus-1-2-3": ["123"],
+  "application/vnd.lotus-approach": ["apr"],
+  "application/vnd.lotus-freelance": ["pre"],
+  "application/vnd.lotus-notes": ["nsf"],
+  "application/vnd.lotus-organizer": ["org"],
+  "application/vnd.lotus-screencam": ["scm"],
+  "application/vnd.lotus-wordpro": ["lwp"],
+  "application/vnd.macports.portpkg": ["portpkg"],
+  "application/vnd.mcd": ["mcd"],
+  "application/vnd.medcalcdata": ["mc1"],
+  "application/vnd.mediastation.cdkey": ["cdkey"],
+  "application/vnd.mfer": ["mwf"],
+  "application/vnd.mfmp": ["mfm"],
+  "application/vnd.micrografx.flo": ["flo"],
+  "application/vnd.micrografx.igx": ["igx"],
+  "application/vnd.mif": ["mif"],
+  "application/vnd.mobius.daf": ["daf"],
+  "application/vnd.mobius.dis": ["dis"],
+  "application/vnd.mobius.mbk": ["mbk"],
+  "application/vnd.mobius.mqy": ["mqy"],
+  "application/vnd.mobius.msl": ["msl"],
+  "application/vnd.mobius.plc": ["plc"],
+  "application/vnd.mobius.txf": ["txf"],
+  "application/vnd.mophun.application": ["mpn"],
+  "application/vnd.mophun.certificate": ["mpc"],
+  "application/vnd.mozilla.xul+xml": ["xul"],
+  "application/vnd.ms-artgalry": ["cil"],
+  "application/vnd.ms-cab-compressed": ["cab"],
+  "application/vnd.ms-excel": ["xls", "xlm", "xla", "xlc", "xlt", "xlw"],
+  "application/vnd.ms-excel.addin.macroenabled.12": ["xlam"],
+  "application/vnd.ms-excel.sheet.binary.macroenabled.12": ["xlsb"],
+  "application/vnd.ms-excel.sheet.macroenabled.12": ["xlsm"],
+  "application/vnd.ms-excel.template.macroenabled.12": ["xltm"],
+  "application/vnd.ms-fontobject": ["eot"],
+  "application/vnd.ms-htmlhelp": ["chm"],
+  "application/vnd.ms-ims": ["ims"],
+  "application/vnd.ms-lrm": ["lrm"],
+  "application/vnd.ms-officetheme": ["thmx"],
+  "application/vnd.ms-outlook": ["msg"],
+  "application/vnd.ms-pki.seccat": ["cat"],
+  "application/vnd.ms-pki.stl": ["stl"],
+  "application/vnd.ms-powerpoint": ["ppt", "pps", "pot"],
+  "application/vnd.ms-powerpoint.addin.macroenabled.12": ["ppam"],
+  "application/vnd.ms-powerpoint.presentation.macroenabled.12": ["pptm"],
+  "application/vnd.ms-powerpoint.slide.macroenabled.12": ["sldm"],
+  "application/vnd.ms-powerpoint.slideshow.macroenabled.12": ["ppsm"],
+  "application/vnd.ms-powerpoint.template.macroenabled.12": ["potm"],
+  "application/vnd.ms-project": ["mpp", "mpt"],
+  "application/vnd.ms-word.document.macroenabled.12": ["docm"],
+  "application/vnd.ms-word.template.macroenabled.12": ["dotm"],
+  "application/vnd.ms-works": ["wps", "wks", "wcm", "wdb"],
+  "application/vnd.ms-wpl": ["wpl"],
+  "application/vnd.ms-xpsdocument": ["xps"],
+  "application/vnd.mseq": ["mseq"],
+  "application/vnd.musician": ["mus"],
+  "application/vnd.muvee.style": ["msty"],
+  "application/vnd.mynfc": ["taglet"],
+  "application/vnd.neurolanguage.nlu": ["nlu"],
+  "application/vnd.nitf": ["ntf", "nitf"],
+  "application/vnd.noblenet-directory": ["nnd"],
+  "application/vnd.noblenet-sealer": ["nns"],
+  "application/vnd.noblenet-web": ["nnw"],
+  "application/vnd.nokia.n-gage.data": ["ngdat"],
+  "application/vnd.nokia.n-gage.symbian.install": ["n-gage"],
+  "application/vnd.nokia.radio-preset": ["rpst"],
+  "application/vnd.nokia.radio-presets": ["rpss"],
+  "application/vnd.novadigm.edm": ["edm"],
+  "application/vnd.novadigm.edx": ["edx"],
+  "application/vnd.novadigm.ext": ["ext"],
+  "application/vnd.oasis.opendocument.chart": ["odc"],
+  "application/vnd.oasis.opendocument.chart-template": ["otc"],
+  "application/vnd.oasis.opendocument.database": ["odb"],
+  "application/vnd.oasis.opendocument.formula": ["odf"],
+  "application/vnd.oasis.opendocument.formula-template": ["odft"],
+  "application/vnd.oasis.opendocument.graphics": ["odg"],
+  "application/vnd.oasis.opendocument.graphics-template": ["otg"],
+  "application/vnd.oasis.opendocument.image": ["odi"],
+  "application/vnd.oasis.opendocument.image-template": ["oti"],
+  "application/vnd.oasis.opendocument.presentation": ["odp"],
+  "application/vnd.oasis.opendocument.presentation-template": ["otp"],
+  "application/vnd.oasis.opendocument.spreadsheet": ["ods"],
+  "application/vnd.oasis.opendocument.spreadsheet-template": ["ots"],
+  "application/vnd.oasis.opendocument.text": ["odt"],
+  "application/vnd.oasis.opendocument.text-master": ["odm"],
+  "application/vnd.oasis.opendocument.text-template": ["ott"],
+  "application/vnd.oasis.opendocument.text-web": ["oth"],
+  "application/vnd.olpc-sugar": ["xo"],
+  "application/vnd.oma.dd2+xml": ["dd2"],
+  "application/vnd.openofficeorg.extension": ["oxt"],
+  "application/vnd.openxmlformats-officedocument.presentationml.presentation": ["pptx"],
+  "application/vnd.openxmlformats-officedocument.presentationml.slide": ["sldx"],
+  "application/vnd.openxmlformats-officedocument.presentationml.slideshow": ["ppsx"],
+  "application/vnd.openxmlformats-officedocument.presentationml.template": ["potx"],
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": ["xlsx"],
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.template": ["xltx"],
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document": ["docx"],
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.template": ["dotx"],
+  "application/vnd.osgeo.mapguide.package": ["mgp"],
+  "application/vnd.osgi.dp": ["dp"],
+  "application/vnd.osgi.subsystem": ["esa"],
+  "application/vnd.palm": ["pdb", "pqa", "oprc"],
+  "application/vnd.pawaafile": ["paw"],
+  "application/vnd.pg.format": ["str"],
+  "application/vnd.pg.osasli": ["ei6"],
+  "application/vnd.picsel": ["efif"],
+  "application/vnd.pmi.widget": ["wg"],
+  "application/vnd.pocketlearn": ["plf"],
+  "application/vnd.powerbuilder6": ["pbd"],
+  "application/vnd.previewsystems.box": ["box"],
+  "application/vnd.proteus.magazine": ["mgz"],
+  "application/vnd.publishare-delta-tree": ["qps"],
+  "application/vnd.pvi.ptid1": ["ptid"],
+  "application/vnd.quark.quarkxpress": ["qxd", "qxt", "qwd", "qwt", "qxl", "qxb"],
+  "application/vnd.realvnc.bed": ["bed"],
+  "application/vnd.recordare.musicxml": ["mxl"],
+  "application/vnd.recordare.musicxml+xml": ["musicxml"],
+  "application/vnd.rig.cryptonote": ["cryptonote"],
+  "application/vnd.rim.cod": ["cod"],
+  "application/vnd.rn-realmedia": ["rm"],
+  "application/vnd.rn-realmedia-vbr": ["rmvb"],
+  "application/vnd.route66.link66+xml": ["link66"],
+  "application/vnd.sailingtracker.track": ["st"],
+  "application/vnd.seemail": ["see"],
+  "application/vnd.sema": ["sema"],
+  "application/vnd.semd": ["semd"],
+  "application/vnd.semf": ["semf"],
+  "application/vnd.shana.informed.formdata": ["ifm"],
+  "application/vnd.shana.informed.formtemplate": ["itp"],
+  "application/vnd.shana.informed.interchange": ["iif"],
+  "application/vnd.shana.informed.package": ["ipk"],
+  "application/vnd.simtech-mindmapper": ["twd", "twds"],
+  "application/vnd.smaf": ["mmf"],
+  "application/vnd.smart.teacher": ["teacher"],
+  "application/vnd.solent.sdkm+xml": ["sdkm", "sdkd"],
+  "application/vnd.spotfire.dxp": ["dxp"],
+  "application/vnd.spotfire.sfs": ["sfs"],
+  "application/vnd.stardivision.calc": ["sdc"],
+  "application/vnd.stardivision.draw": ["sda"],
+  "application/vnd.stardivision.impress": ["sdd"],
+  "application/vnd.stardivision.math": ["smf"],
+  "application/vnd.stardivision.writer": ["sdw", "vor"],
+  "application/vnd.stardivision.writer-global": ["sgl"],
+  "application/vnd.stepmania.package": ["smzip"],
+  "application/vnd.stepmania.stepchart": ["sm"],
+  "application/vnd.sun.wadl+xml": ["wadl"],
+  "application/vnd.sun.xml.calc": ["sxc"],
+  "application/vnd.sun.xml.calc.template": ["stc"],
+  "application/vnd.sun.xml.draw": ["sxd"],
+  "application/vnd.sun.xml.draw.template": ["std"],
+  "application/vnd.sun.xml.impress": ["sxi"],
+  "application/vnd.sun.xml.impress.template": ["sti"],
+  "application/vnd.sun.xml.math": ["sxm"],
+  "application/vnd.sun.xml.writer": ["sxw"],
+  "application/vnd.sun.xml.writer.global": ["sxg"],
+  "application/vnd.sun.xml.writer.template": ["stw"],
+  "application/vnd.sus-calendar": ["sus", "susp"],
+  "application/vnd.svd": ["svd"],
+  "application/vnd.symbian.install": ["sis", "sisx"],
+  "application/vnd.syncml+xml": ["xsm"],
+  "application/vnd.syncml.dm+wbxml": ["bdm"],
+  "application/vnd.syncml.dm+xml": ["xdm"],
+  "application/vnd.tao.intent-module-archive": ["tao"],
+  "application/vnd.tcpdump.pcap": ["pcap", "cap", "dmp"],
+  "application/vnd.tmobile-livetv": ["tmo"],
+  "application/vnd.trid.tpt": ["tpt"],
+  "application/vnd.triscape.mxs": ["mxs"],
+  "application/vnd.trueapp": ["tra"],
+  "application/vnd.ufdl": ["ufd", "ufdl"],
+  "application/vnd.uiq.theme": ["utz"],
+  "application/vnd.umajin": ["umj"],
+  "application/vnd.unity": ["unityweb"],
+  "application/vnd.uoml+xml": ["uoml"],
+  "application/vnd.vcx": ["vcx"],
+  "application/vnd.visio": ["vsd", "vst", "vss", "vsw"],
+  "application/vnd.visionary": ["vis"],
+  "application/vnd.vsf": ["vsf"],
+  "application/vnd.wap.wbxml": ["wbxml"],
+  "application/vnd.wap.wmlc": ["wmlc"],
+  "application/vnd.wap.wmlscriptc": ["wmlsc"],
+  "application/vnd.webturbo": ["wtb"],
+  "application/vnd.wolfram.player": ["nbp"],
+  "application/vnd.wordperfect": ["wpd"],
+  "application/vnd.wqd": ["wqd"],
+  "application/vnd.wt.stf": ["stf"],
+  "application/vnd.xara": ["xar"],
+  "application/vnd.xfdl": ["xfdl"],
+  "application/vnd.yamaha.hv-dic": ["hvd"],
+  "application/vnd.yamaha.hv-script": ["hvs"],
+  "application/vnd.yamaha.hv-voice": ["hvp"],
+  "application/vnd.yamaha.openscoreformat": ["osf"],
+  "application/vnd.yamaha.openscoreformat.osfpvg+xml": ["osfpvg"],
+  "application/vnd.yamaha.smaf-audio": ["saf"],
+  "application/vnd.yamaha.smaf-phrase": ["spf"],
+  "application/vnd.yellowriver-custom-menu": ["cmp"],
+  "application/vnd.zul": ["zir", "zirz"],
+  "application/vnd.zzazz.deck+xml": ["zaz"],
+  "application/voicexml+xml": ["vxml"],
+  "application/wasm": ["wasm"],
+  "application/widget": ["wgt"],
+  "application/winhlp": ["hlp"],
+  "application/wsdl+xml": ["wsdl"],
+  "application/wspolicy+xml": ["wspolicy"],
+  "application/x-7z-compressed": ["7z"],
+  "application/x-abiword": ["abw"],
+  "application/x-ace-compressed": ["ace"],
+  "application/x-apple-diskimage": [],
+  "application/x-arj": ["arj"],
+  "application/x-authorware-bin": ["aab", "x32", "u32", "vox"],
+  "application/x-authorware-map": ["aam"],
+  "application/x-authorware-seg": ["aas"],
+  "application/x-bcpio": ["bcpio"],
+  "application/x-bdoc": [],
+  "application/x-bittorrent": ["torrent"],
+  "application/x-blorb": ["blb", "blorb"],
+  "application/x-bzip": ["bz"],
+  "application/x-bzip2": ["bz2", "boz"],
+  "application/x-cbr": ["cbr", "cba", "cbt", "cbz", "cb7"],
+  "application/x-cdlink": ["vcd"],
+  "application/x-cfs-compressed": ["cfs"],
+  "application/x-chat": ["chat"],
+  "application/x-chess-pgn": ["pgn"],
+  "application/x-chrome-extension": ["crx"],
+  "application/x-cocoa": ["cco"],
+  "application/x-conference": ["nsc"],
+  "application/x-cpio": ["cpio"],
+  "application/x-csh": ["csh"],
+  "application/x-debian-package": ["udeb"],
+  "application/x-dgc-compressed": ["dgc"],
+  "application/x-director": ["dir", "dcr", "dxr", "cst", "cct", "cxt", "w3d", "fgd", "swa"],
+  "application/x-doom": ["wad"],
+  "application/x-dtbncx+xml": ["ncx"],
+  "application/x-dtbook+xml": ["dtb"],
+  "application/x-dtbresource+xml": ["res"],
+  "application/x-dvi": ["dvi"],
+  "application/x-envoy": ["evy"],
+  "application/x-eva": ["eva"],
+  "application/x-font-bdf": ["bdf"],
+  "application/x-font-ghostscript": ["gsf"],
+  "application/x-font-linux-psf": ["psf"],
+  "application/x-font-pcf": ["pcf"],
+  "application/x-font-snf": ["snf"],
+  "application/x-font-type1": ["pfa", "pfb", "pfm", "afm"],
+  "application/x-freearc": ["arc"],
+  "application/x-futuresplash": ["spl"],
+  "application/x-gca-compressed": ["gca"],
+  "application/x-glulx": ["ulx"],
+  "application/x-gnumeric": ["gnumeric"],
+  "application/x-gramps-xml": ["gramps"],
+  "application/x-gtar": ["gtar"],
+  "application/x-hdf": ["hdf"],
+  "application/x-httpd-php": ["php"],
+  "application/x-install-instructions": ["install"],
+  "application/x-iso9660-image": [],
+  "application/x-java-archive-diff": ["jardiff"],
+  "application/x-java-jnlp-file": ["jnlp"],
+  "application/x-latex": ["latex"],
+  "application/x-lua-bytecode": ["luac"],
+  "application/x-lzh-compressed": ["lzh", "lha"],
+  "application/x-makeself": ["run"],
+  "application/x-mie": ["mie"],
+  "application/x-mobipocket-ebook": ["prc", "mobi"],
+  "application/x-ms-application": ["application"],
+  "application/x-ms-shortcut": ["lnk"],
+  "application/x-ms-wmd": ["wmd"],
+  "application/x-ms-wmz": ["wmz"],
+  "application/x-ms-xbap": ["xbap"],
+  "application/x-msaccess": ["mdb"],
+  "application/x-msbinder": ["obd"],
+  "application/x-mscardfile": ["crd"],
+  "application/x-msclip": ["clp"],
+  "application/x-msdos-program": [],
+  "application/x-msdownload": ["com", "bat"],
+  "application/x-msmediaview": ["mvb", "m13", "m14"],
+  "application/x-msmetafile": ["wmf", "emf", "emz"],
+  "application/x-msmoney": ["mny"],
+  "application/x-mspublisher": ["pub"],
+  "application/x-msschedule": ["scd"],
+  "application/x-msterminal": ["trm"],
+  "application/x-mswrite": ["wri"],
+  "application/x-netcdf": ["nc", "cdf"],
+  "application/x-ns-proxy-autoconfig": ["pac"],
+  "application/x-nzb": ["nzb"],
+  "application/x-perl": ["pl", "pm"],
+  "application/x-pilot": [],
+  "application/x-pkcs12": ["p12", "pfx"],
+  "application/x-pkcs7-certificates": ["p7b", "spc"],
+  "application/x-pkcs7-certreqresp": ["p7r"],
+  "application/x-rar-compressed": ["rar"],
+  "application/x-redhat-package-manager": ["rpm"],
+  "application/x-research-info-systems": ["ris"],
+  "application/x-sea": ["sea"],
+  "application/x-sh": ["sh"],
+  "application/x-shar": ["shar"],
+  "application/x-shockwave-flash": ["swf"],
+  "application/x-silverlight-app": ["xap"],
+  "application/x-sql": ["sql"],
+  "application/x-stuffit": ["sit"],
+  "application/x-stuffitx": ["sitx"],
+  "application/x-subrip": ["srt"],
+  "application/x-sv4cpio": ["sv4cpio"],
+  "application/x-sv4crc": ["sv4crc"],
+  "application/x-t3vm-image": ["t3"],
+  "application/x-tads": ["gam"],
+  "application/x-tar": ["tar"],
+  "application/x-tcl": ["tcl", "tk"],
+  "application/x-tex": ["tex"],
+  "application/x-tex-tfm": ["tfm"],
+  "application/x-texinfo": ["texinfo", "texi"],
+  "application/x-tgif": ["obj"],
+  "application/x-ustar": ["ustar"],
+  "application/x-virtualbox-hdd": ["hdd"],
+  "application/x-virtualbox-ova": ["ova"],
+  "application/x-virtualbox-ovf": ["ovf"],
+  "application/x-virtualbox-vbox": ["vbox"],
+  "application/x-virtualbox-vbox-extpack": ["vbox-extpack"],
+  "application/x-virtualbox-vdi": ["vdi"],
+  "application/x-virtualbox-vhd": ["vhd"],
+  "application/x-virtualbox-vmdk": ["vmdk"],
+  "application/x-wais-source": ["src"],
+  "application/x-web-app-manifest+json": ["webapp"],
+  "application/x-x509-ca-cert": ["der", "crt", "pem"],
+  "application/x-xfig": ["fig"],
+  "application/x-xliff+xml": ["xlf"],
+  "application/x-xpinstall": ["xpi"],
+  "application/x-xz": ["xz"],
+  "application/x-zmachine": ["z1", "z2", "z3", "z4", "z5", "z6", "z7", "z8"],
+  "application/xaml+xml": ["xaml"],
+  "application/xcap-diff+xml": ["xdf"],
+  "application/xenc+xml": ["xenc"],
+  "application/xhtml+xml": ["xhtml", "xht"],
+  "application/xml": ["xml", "xsl", "xsd", "rng"],
+  "application/xml-dtd": ["dtd"],
+  "application/xop+xml": ["xop"],
+  "application/xproc+xml": ["xpl"],
+  "application/xslt+xml": ["xslt"],
+  "application/xspf+xml": ["xspf"],
+  "application/xv+xml": ["mxml", "xhvml", "xvml", "xvm"],
+  "application/yang": ["yang"],
+  "application/yin+xml": ["yin"],
+  "application/zip": ["zip"],
+  "audio/3gpp": [],
+  "audio/adpcm": ["adp"],
+  "audio/basic": ["au", "snd"],
+  "audio/midi": ["mid", "midi", "kar", "rmi"],
+  "audio/mp3": [],
+  "audio/mp4": ["m4a", "mp4a"],
+  "audio/mpeg": ["mpga", "mp2", "mp2a", "mp3", "m2a", "m3a"],
+  "audio/ogg": ["oga", "ogg", "spx"],
+  "audio/s3m": ["s3m"],
+  "audio/silk": ["sil"],
+  "audio/vnd.dece.audio": ["uva", "uvva"],
+  "audio/vnd.digital-winds": ["eol"],
+  "audio/vnd.dra": ["dra"],
+  "audio/vnd.dts": ["dts"],
+  "audio/vnd.dts.hd": ["dtshd"],
+  "audio/vnd.lucent.voice": ["lvp"],
+  "audio/vnd.ms-playready.media.pya": ["pya"],
+  "audio/vnd.nuera.ecelp4800": ["ecelp4800"],
+  "audio/vnd.nuera.ecelp7470": ["ecelp7470"],
+  "audio/vnd.nuera.ecelp9600": ["ecelp9600"],
+  "audio/vnd.rip": ["rip"],
+  "audio/wav": ["wav"],
+  "audio/wave": [],
+  "audio/webm": ["weba"],
+  "audio/x-aac": ["aac"],
+  "audio/x-aiff": ["aif", "aiff", "aifc"],
+  "audio/x-caf": ["caf"],
+  "audio/x-flac": ["flac"],
+  "audio/x-m4a": [],
+  "audio/x-matroska": ["mka"],
+  "audio/x-mpegurl": ["m3u"],
+  "audio/x-ms-wax": ["wax"],
+  "audio/x-ms-wma": ["wma"],
+  "audio/x-pn-realaudio": ["ram", "ra"],
+  "audio/x-pn-realaudio-plugin": ["rmp"],
+  "audio/x-realaudio": [],
+  "audio/x-wav": [],
+  "audio/xm": ["xm"],
+  "chemical/x-cdx": ["cdx"],
+  "chemical/x-cif": ["cif"],
+  "chemical/x-cmdf": ["cmdf"],
+  "chemical/x-cml": ["cml"],
+  "chemical/x-csml": ["csml"],
+  "chemical/x-xyz": ["xyz"],
+  "font/collection": ["ttc"],
+  "font/otf": ["otf"],
+  "font/ttf": ["ttf"],
+  "font/woff": ["woff"],
+  "font/woff2": ["woff2"],
+  "image/apng": ["apng"],
+  "image/bmp": ["bmp"],
+  "image/cgm": ["cgm"],
+  "image/g3fax": ["g3"],
+  "image/gif": ["gif"],
+  "image/ief": ["ief"],
+  "image/jp2": ["jp2", "jpg2"],
+  "image/jpeg": ["jpeg", "jpg", "jpe"],
+  "image/jpm": ["jpm"],
+  "image/jpx": ["jpx", "jpf"],
+  "image/ktx": ["ktx"],
+  "image/png": ["png"],
+  "image/prs.btif": ["btif"],
+  "image/sgi": ["sgi"],
+  "image/svg+xml": ["svg", "svgz"],
+  "image/tiff": ["tiff", "tif"],
+  "image/vnd.adobe.photoshop": ["psd"],
+  "image/vnd.dece.graphic": ["uvi", "uvvi", "uvg", "uvvg"],
+  "image/vnd.djvu": ["djvu", "djv"],
+  "image/vnd.dvb.subtitle": [],
+  "image/vnd.dwg": ["dwg"],
+  "image/vnd.dxf": ["dxf"],
+  "image/vnd.fastbidsheet": ["fbs"],
+  "image/vnd.fpx": ["fpx"],
+  "image/vnd.fst": ["fst"],
+  "image/vnd.fujixerox.edmics-mmr": ["mmr"],
+  "image/vnd.fujixerox.edmics-rlc": ["rlc"],
+  "image/vnd.ms-modi": ["mdi"],
+  "image/vnd.ms-photo": ["wdp"],
+  "image/vnd.net-fpx": ["npx"],
+  "image/vnd.wap.wbmp": ["wbmp"],
+  "image/vnd.xiff": ["xif"],
+  "image/webp": ["webp"],
+  "image/x-3ds": ["3ds"],
+  "image/x-cmu-raster": ["ras"],
+  "image/x-cmx": ["cmx"],
+  "image/x-freehand": ["fh", "fhc", "fh4", "fh5", "fh7"],
+  "image/x-icon": ["ico"],
+  "image/x-jng": ["jng"],
+  "image/x-mrsid-image": ["sid"],
+  "image/x-ms-bmp": [],
+  "image/x-pcx": ["pcx"],
+  "image/x-pict": ["pic", "pct"],
+  "image/x-portable-anymap": ["pnm"],
+  "image/x-portable-bitmap": ["pbm"],
+  "image/x-portable-graymap": ["pgm"],
+  "image/x-portable-pixmap": ["ppm"],
+  "image/x-rgb": ["rgb"],
+  "image/x-tga": ["tga"],
+  "image/x-xbitmap": ["xbm"],
+  "image/x-xpixmap": ["xpm"],
+  "image/x-xwindowdump": ["xwd"],
+  "message/rfc822": ["eml", "mime"],
+  "model/gltf+json": ["gltf"],
+  "model/gltf-binary": ["glb"],
+  "model/iges": ["igs", "iges"],
+  "model/mesh": ["msh", "mesh", "silo"],
+  "model/vnd.collada+xml": ["dae"],
+  "model/vnd.dwf": ["dwf"],
+  "model/vnd.gdl": ["gdl"],
+  "model/vnd.gtw": ["gtw"],
+  "model/vnd.mts": ["mts"],
+  "model/vnd.vtu": ["vtu"],
+  "model/vrml": ["wrl", "vrml"],
+  "model/x3d+binary": ["x3db", "x3dbz"],
+  "model/x3d+vrml": ["x3dv", "x3dvz"],
+  "model/x3d+xml": ["x3d", "x3dz"],
+  "text/cache-manifest": ["appcache", "manifest"],
+  "text/calendar": ["ics", "ifb"],
+  "text/coffeescript": ["coffee", "litcoffee"],
+  "text/css": ["css"],
+  "text/csv": ["csv"],
+  "text/hjson": ["hjson"],
+  "text/html": ["html", "htm", "shtml"],
+  "text/jade": ["jade"],
+  "text/jsx": ["jsx"],
+  "text/less": ["less"],
+  "text/markdown": ["markdown", "md"],
+  "text/mathml": ["mml"],
+  "text/n3": ["n3"],
+  "text/plain": ["txt", "text", "conf", "def", "list", "log", "in", "ini"],
+  "text/prs.lines.tag": ["dsc"],
+  "text/richtext": ["rtx"],
+  "text/rtf": [],
+  "text/sgml": ["sgml", "sgm"],
+  "text/slim": ["slim", "slm"],
+  "text/stylus": ["stylus", "styl"],
+  "text/tab-separated-values": ["tsv"],
+  "text/troff": ["t", "tr", "roff", "man", "me", "ms"],
+  "text/turtle": ["ttl"],
+  "text/uri-list": ["uri", "uris", "urls"],
+  "text/vcard": ["vcard"],
+  "text/vnd.curl": ["curl"],
+  "text/vnd.curl.dcurl": ["dcurl"],
+  "text/vnd.curl.mcurl": ["mcurl"],
+  "text/vnd.curl.scurl": ["scurl"],
+  "text/vnd.dvb.subtitle": ["sub"],
+  "text/vnd.fly": ["fly"],
+  "text/vnd.fmi.flexstor": ["flx"],
+  "text/vnd.graphviz": ["gv"],
+  "text/vnd.in3d.3dml": ["3dml"],
+  "text/vnd.in3d.spot": ["spot"],
+  "text/vnd.sun.j2me.app-descriptor": ["jad"],
+  "text/vnd.wap.wml": ["wml"],
+  "text/vnd.wap.wmlscript": ["wmls"],
+  "text/vtt": ["vtt"],
+  "text/x-asm": ["s", "asm"],
+  "text/x-c": ["c", "cc", "cxx", "cpp", "h", "hh", "dic"],
+  "text/x-component": ["htc"],
+  "text/x-fortran": ["f", "for", "f77", "f90"],
+  "text/x-handlebars-template": ["hbs"],
+  "text/x-java-source": ["java"],
+  "text/x-lua": ["lua"],
+  "text/x-markdown": ["mkd"],
+  "text/x-nfo": ["nfo"],
+  "text/x-opml": ["opml"],
+  "text/x-org": [],
+  "text/x-pascal": ["p", "pas"],
+  "text/x-processing": ["pde"],
+  "text/x-sass": ["sass"],
+  "text/x-scss": ["scss"],
+  "text/x-setext": ["etx"],
+  "text/x-sfv": ["sfv"],
+  "text/x-suse-ymp": ["ymp"],
+  "text/x-uuencode": ["uu"],
+  "text/x-vcalendar": ["vcs"],
+  "text/x-vcard": ["vcf"],
+  "text/xml": [],
+  "text/yaml": ["yaml", "yml"],
+  "video/3gpp": ["3gp", "3gpp"],
+  "video/3gpp2": ["3g2"],
+  "video/h261": ["h261"],
+  "video/h263": ["h263"],
+  "video/h264": ["h264"],
+  "video/jpeg": ["jpgv"],
+  "video/jpm": ["jpgm"],
+  "video/mj2": ["mj2", "mjp2"],
+  "video/mp2t": ["ts"],
+  "video/mp4": ["mp4", "mp4v", "mpg4"],
+  "video/mpeg": ["mpeg", "mpg", "mpe", "m1v", "m2v"],
+  "video/ogg": ["ogv"],
+  "video/quicktime": ["qt", "mov"],
+  "video/vnd.dece.hd": ["uvh", "uvvh"],
+  "video/vnd.dece.mobile": ["uvm", "uvvm"],
+  "video/vnd.dece.pd": ["uvp", "uvvp"],
+  "video/vnd.dece.sd": ["uvs", "uvvs"],
+  "video/vnd.dece.video": ["uvv", "uvvv"],
+  "video/vnd.dvb.file": ["dvb"],
+  "video/vnd.fvt": ["fvt"],
+  "video/vnd.mpegurl": ["mxu", "m4u"],
+  "video/vnd.ms-playready.media.pyv": ["pyv"],
+  "video/vnd.uvvu.mp4": ["uvu", "uvvu"],
+  "video/vnd.vivo": ["viv"],
+  "video/webm": ["webm"],
+  "video/x-f4v": ["f4v"],
+  "video/x-fli": ["fli"],
+  "video/x-flv": ["flv"],
+  "video/x-m4v": ["m4v"],
+  "video/x-matroska": ["mkv", "mk3d", "mks"],
+  "video/x-mng": ["mng"],
+  "video/x-ms-asf": ["asf", "asx"],
+  "video/x-ms-vob": ["vob"],
+  "video/x-ms-wm": ["wm"],
+  "video/x-ms-wmv": ["wmv"],
+  "video/x-ms-wmx": ["wmx"],
+  "video/x-ms-wvx": ["wvx"],
+  "video/x-msvideo": ["avi"],
+  "video/x-sgi-movie": ["movie"],
+  "video/x-smv": ["smv"],
+  "x-conference/x-cooltalk": ["ice"]
+};
+var mime_1;
+var hasRequiredMime;
+function requireMime() {
+  if (hasRequiredMime) return mime_1;
+  hasRequiredMime = 1;
+  var fs = require$$1$2;
+  function Mime() {
+    // Map of extension -> mime type
+    this.types = Object.create(null);
+
+    // Map of mime type -> extension
+    this.extensions = Object.create(null);
+  }
+
+  /**
+   * Define mimetype -> extension mappings.  Each key is a mime-type that maps
+   * to an array of extensions associated with the type.  The first extension is
+   * used as the default extension for the type.
+   *
+   * e.g. mime.define({'audio/ogg', ['oga', 'ogg', 'spx']});
+   *
+   * @param map (Object) type definitions
+   */
+  Mime.prototype.define = function (map) {
+    for (var type in map) {
+      var exts = map[type];
+      for (var i = 0; i < exts.length; i++) {
+        if (process.env.DEBUG_MIME && this.types[exts[i]]) {
+          console.warn((this._loading || "define()").replace(/.*\//, ''), 'changes "' + exts[i] + '" extension type from ' + this.types[exts[i]] + ' to ' + type);
+        }
+        this.types[exts[i]] = type;
+      }
+
+      // Default extension is the first one we encounter
+      if (!this.extensions[type]) {
+        this.extensions[type] = exts[0];
+      }
+    }
+  };
+
+  /**
+   * Load an Apache2-style ".types" file
+   *
+   * This may be called multiple times (it's expected).  Where files declare
+   * overlapping types/extensions, the last file wins.
+   *
+   * @param file (String) path of file to load.
+   */
+  Mime.prototype.load = function (file) {
+    this._loading = file;
+    // Read file and split into lines
+    var map = {},
+      content = fs.readFileSync(file, 'ascii'),
+      lines = content.split(/[\r\n]+/);
+    lines.forEach(function (line) {
+      // Clean up whitespace/comments, and split into fields
+      var fields = line.replace(/\s*#.*|^\s*|\s*$/g, '').split(/\s+/);
+      map[fields.shift()] = fields;
+    });
+    this.define(map);
+    this._loading = null;
+  };
+
+  /**
+   * Lookup a mime type based on extension
+   */
+  Mime.prototype.lookup = function (path, fallback) {
+    var ext = path.replace(/^.*[\.\/\\]/, '').toLowerCase();
+    return this.types[ext] || fallback || this.default_type;
+  };
+
+  /**
+   * Return file extension associated with a mime type
+   */
+  Mime.prototype.extension = function (mimeType) {
+    var type = mimeType.match(/^\s*([^;\s]*)(?:;|\s|$)/)[1].toLowerCase();
+    return this.extensions[type];
+  };
+
+  // Default instance
+  var mime = new Mime();
+
+  // Define built-in types
+  mime.define(require$$2);
+
+  // Default type
+  mime.default_type = mime.lookup('bin');
+
+  //
+  // Additional API specific to the default instance
+  //
+
+  mime.Mime = Mime;
+
+  /**
+   * Lookup a charset based on mime type.
+   */
+  mime.charsets = {
+    lookup: function lookup(mimeType, fallback) {
+      // Assume text types are utf8
+      return /^text\/|^application\/(javascript|json)/.test(mimeType) ? 'UTF-8' : fallback;
+    }
+  };
+  mime_1 = mime;
+  return mime_1;
+}
+
+/**
+ * Helpers.
+ */
+
+var ms;
+var hasRequiredMs;
+function requireMs() {
+  if (hasRequiredMs) return ms;
+  hasRequiredMs = 1;
+  var s = 1000;
+  var m = s * 60;
+  var h = m * 60;
+  var d = h * 24;
+  var w = d * 7;
+  var y = d * 365.25;
+
+  /**
+   * Parse or format the given `val`.
+   *
+   * Options:
+   *
+   *  - `long` verbose formatting [false]
+   *
+   * @param {String|Number} val
+   * @param {Object} [options]
+   * @throws {Error} throw an error if val is not a non-empty string or a number
+   * @return {String|Number}
+   * @api public
+   */
+
+  ms = function ms(val, options) {
+    options = options || {};
+    var type = _typeof(val);
+    if (type === 'string' && val.length > 0) {
+      return parse(val);
+    } else if (type === 'number' && isFinite(val)) {
+      return options.long ? fmtLong(val) : fmtShort(val);
+    }
+    throw new Error('val is not a non-empty string or a valid number. val=' + JSON.stringify(val));
+  };
+
+  /**
+   * Parse the given `str` and return milliseconds.
+   *
+   * @param {String} str
+   * @return {Number}
+   * @api private
+   */
+
+  function parse(str) {
+    str = String(str);
+    if (str.length > 100) {
+      return;
+    }
+    var match = /^(-?(?:\d+)?\.?\d+) *(milliseconds?|msecs?|ms|seconds?|secs?|s|minutes?|mins?|m|hours?|hrs?|h|days?|d|weeks?|w|years?|yrs?|y)?$/i.exec(str);
+    if (!match) {
+      return;
+    }
+    var n = parseFloat(match[1]);
+    var type = (match[2] || 'ms').toLowerCase();
+    switch (type) {
+      case 'years':
+      case 'year':
+      case 'yrs':
+      case 'yr':
+      case 'y':
+        return n * y;
+      case 'weeks':
+      case 'week':
+      case 'w':
+        return n * w;
+      case 'days':
+      case 'day':
+      case 'd':
+        return n * d;
+      case 'hours':
+      case 'hour':
+      case 'hrs':
+      case 'hr':
+      case 'h':
+        return n * h;
+      case 'minutes':
+      case 'minute':
+      case 'mins':
+      case 'min':
+      case 'm':
+        return n * m;
+      case 'seconds':
+      case 'second':
+      case 'secs':
+      case 'sec':
+      case 's':
+        return n * s;
+      case 'milliseconds':
+      case 'millisecond':
+      case 'msecs':
+      case 'msec':
+      case 'ms':
+        return n;
+      default:
+        return undefined;
+    }
+  }
+
+  /**
+   * Short format for `ms`.
+   *
+   * @param {Number} ms
+   * @return {String}
+   * @api private
+   */
+
+  function fmtShort(ms) {
+    var msAbs = Math.abs(ms);
+    if (msAbs >= d) {
+      return Math.round(ms / d) + 'd';
+    }
+    if (msAbs >= h) {
+      return Math.round(ms / h) + 'h';
+    }
+    if (msAbs >= m) {
+      return Math.round(ms / m) + 'm';
+    }
+    if (msAbs >= s) {
+      return Math.round(ms / s) + 's';
+    }
+    return ms + 'ms';
+  }
+
+  /**
+   * Long format for `ms`.
+   *
+   * @param {Number} ms
+   * @return {String}
+   * @api private
+   */
+
+  function fmtLong(ms) {
+    var msAbs = Math.abs(ms);
+    if (msAbs >= d) {
+      return plural(ms, msAbs, d, 'day');
+    }
+    if (msAbs >= h) {
+      return plural(ms, msAbs, h, 'hour');
+    }
+    if (msAbs >= m) {
+      return plural(ms, msAbs, m, 'minute');
+    }
+    if (msAbs >= s) {
+      return plural(ms, msAbs, s, 'second');
+    }
+    return ms + ' ms';
+  }
+
+  /**
+   * Pluralization helper.
+   */
+
+  function plural(ms, msAbs, n, name) {
+    var isPlural = msAbs >= n * 1.5;
+    return Math.round(ms / n) + ' ' + name + (isPlural ? 's' : '');
+  }
+  return ms;
+}
+
+/*!
+ * range-parser
+ * Copyright(c) 2012-2014 TJ Holowaychuk
+ * Copyright(c) 2015-2016 Douglas Christopher Wilson
+ * MIT Licensed
+ */
+
+var rangeParser_1;
+var hasRequiredRangeParser;
+function requireRangeParser() {
+  if (hasRequiredRangeParser) return rangeParser_1;
+  hasRequiredRangeParser = 1;
+
+  /**
+   * Module exports.
+   * @public
+   */
+
+  rangeParser_1 = rangeParser;
+
+  /**
+   * Parse "Range" header `str` relative to the given file `size`.
+   *
+   * @param {Number} size
+   * @param {String} str
+   * @param {Object} [options]
+   * @return {Array}
+   * @public
+   */
+
+  function rangeParser(size, str, options) {
+    if (typeof str !== 'string') {
+      throw new TypeError('argument str must be a string');
+    }
+    var index = str.indexOf('=');
+    if (index === -1) {
+      return -2;
+    }
+
+    // split the range string
+    var arr = str.slice(index + 1).split(',');
+    var ranges = [];
+
+    // add ranges type
+    ranges.type = str.slice(0, index);
+
+    // parse all ranges
+    for (var i = 0; i < arr.length; i++) {
+      var range = arr[i].split('-');
+      var start = parseInt(range[0], 10);
+      var end = parseInt(range[1], 10);
+
+      // -nnn
+      if (isNaN(start)) {
+        start = size - end;
+        end = size - 1;
+        // nnn-
+      } else if (isNaN(end)) {
+        end = size - 1;
+      }
+
+      // limit last-byte-pos to current length
+      if (end > size - 1) {
+        end = size - 1;
+      }
+
+      // invalid or unsatisifiable
+      if (isNaN(start) || isNaN(end) || start > end || start < 0) {
+        continue;
+      }
+
+      // add range
+      ranges.push({
+        start: start,
+        end: end
+      });
+    }
+    if (ranges.length < 1) {
+      // unsatisifiable
+      return -1;
+    }
+    return options && options.combine ? combineRanges(ranges) : ranges;
+  }
+
+  /**
+   * Combine overlapping & adjacent ranges.
+   * @private
+   */
+
+  function combineRanges(ranges) {
+    var ordered = ranges.map(mapWithIndex).sort(sortByRangeStart);
+    for (var j = 0, i = 1; i < ordered.length; i++) {
+      var range = ordered[i];
+      var current = ordered[j];
+      if (range.start > current.end + 1) {
+        // next range
+        ordered[++j] = range;
+      } else if (range.end > current.end) {
+        // extend range
+        current.end = range.end;
+        current.index = Math.min(current.index, range.index);
+      }
+    }
+
+    // trim ordered array
+    ordered.length = j + 1;
+
+    // generate combined range
+    var combined = ordered.sort(sortByRangeIndex).map(mapWithoutIndex);
+
+    // copy ranges type
+    combined.type = ranges.type;
+    return combined;
+  }
+
+  /**
+   * Map function to add index value to ranges.
+   * @private
+   */
+
+  function mapWithIndex(range, index) {
+    return {
+      start: range.start,
+      end: range.end,
+      index: index
+    };
+  }
+
+  /**
+   * Map function to remove index value from ranges.
+   * @private
+   */
+
+  function mapWithoutIndex(range) {
+    return {
+      start: range.start,
+      end: range.end
+    };
+  }
+
+  /**
+   * Sort function to sort ranges by index.
+   * @private
+   */
+
+  function sortByRangeIndex(a, b) {
+    return a.index - b.index;
+  }
+
+  /**
+   * Sort function to sort ranges by start position.
+   * @private
+   */
+
+  function sortByRangeStart(a, b) {
+    return a.start - b.start;
+  }
+  return rangeParser_1;
+}
+
+/*!
+ * send
+ * Copyright(c) 2012 TJ Holowaychuk
+ * Copyright(c) 2014-2022 Douglas Christopher Wilson
+ * MIT Licensed
+ */
+
+var hasRequiredSend;
+function requireSend() {
+  if (hasRequiredSend) return send.exports;
+  hasRequiredSend = 1;
+
+  /**
+   * Module dependencies.
+   * @private
+   */
+
+  var createError = requireHttpErrors();
+  var debug = requireSrc()('send');
+  var deprecate = requireDepd()('send');
+  var destroy = requireDestroy();
+  var encodeUrl = requireEncodeurl();
+  var escapeHtml = requireEscapeHtml();
+  var etag = requireEtag();
+  var fresh = requireFresh();
+  var fs = require$$1$2;
+  var mime = requireMime();
+  var ms = requireMs();
+  var onFinished = requireOnFinished();
+  var parseRange = requireRangeParser();
+  var path = require$$1$3;
+  var statuses = requireStatuses();
+  var Stream = require$$1$6;
+  var util = require$$0$4;
+
+  /**
+   * Path function references.
+   * @private
+   */
+
+  var extname = path.extname;
+  var join = path.join;
+  var normalize = path.normalize;
+  var resolve = path.resolve;
+  var sep = path.sep;
+
+  /**
+   * Regular expression for identifying a bytes Range header.
+   * @private
+   */
+
+  var BYTES_RANGE_REGEXP = /^ *bytes=/;
+
+  /**
+   * Maximum value allowed for the max age.
+   * @private
+   */
+
+  var MAX_MAXAGE = 60 * 60 * 24 * 365 * 1000; // 1 year
+
+  /**
+   * Regular expression to match a path with a directory up component.
+   * @private
+   */
+
+  var UP_PATH_REGEXP = /(?:^|[\\/])\.\.(?:[\\/]|$)/;
+
+  /**
+   * Module exports.
+   * @public
+   */
+
+  send.exports = send$1;
+  send.exports.mime = mime;
+
+  /**
+   * Return a `SendStream` for `req` and `path`.
+   *
+   * @param {object} req
+   * @param {string} path
+   * @param {object} [options]
+   * @return {SendStream}
+   * @public
+   */
+
+  function send$1(req, path, options) {
+    return new SendStream(req, path, options);
+  }
+
+  /**
+   * Initialize a `SendStream` with the given `path`.
+   *
+   * @param {Request} req
+   * @param {String} path
+   * @param {object} [options]
+   * @private
+   */
+
+  function SendStream(req, path, options) {
+    Stream.call(this);
+    var opts = options || {};
+    this.options = opts;
+    this.path = path;
+    this.req = req;
+    this._acceptRanges = opts.acceptRanges !== undefined ? Boolean(opts.acceptRanges) : true;
+    this._cacheControl = opts.cacheControl !== undefined ? Boolean(opts.cacheControl) : true;
+    this._etag = opts.etag !== undefined ? Boolean(opts.etag) : true;
+    this._dotfiles = opts.dotfiles !== undefined ? opts.dotfiles : 'ignore';
+    if (this._dotfiles !== 'ignore' && this._dotfiles !== 'allow' && this._dotfiles !== 'deny') {
+      throw new TypeError('dotfiles option must be "allow", "deny", or "ignore"');
+    }
+    this._hidden = Boolean(opts.hidden);
+    if (opts.hidden !== undefined) {
+      deprecate('hidden: use dotfiles: \'' + (this._hidden ? 'allow' : 'ignore') + '\' instead');
+    }
+
+    // legacy support
+    if (opts.dotfiles === undefined) {
+      this._dotfiles = undefined;
+    }
+    this._extensions = opts.extensions !== undefined ? normalizeList(opts.extensions, 'extensions option') : [];
+    this._immutable = opts.immutable !== undefined ? Boolean(opts.immutable) : false;
+    this._index = opts.index !== undefined ? normalizeList(opts.index, 'index option') : ['index.html'];
+    this._lastModified = opts.lastModified !== undefined ? Boolean(opts.lastModified) : true;
+    this._maxage = opts.maxAge || opts.maxage;
+    this._maxage = typeof this._maxage === 'string' ? ms(this._maxage) : Number(this._maxage);
+    this._maxage = !isNaN(this._maxage) ? Math.min(Math.max(0, this._maxage), MAX_MAXAGE) : 0;
+    this._root = opts.root ? resolve(opts.root) : null;
+    if (!this._root && opts.from) {
+      this.from(opts.from);
+    }
+  }
+
+  /**
+   * Inherits from `Stream`.
+   */
+
+  util.inherits(SendStream, Stream);
+
+  /**
+   * Enable or disable etag generation.
+   *
+   * @param {Boolean} val
+   * @return {SendStream}
+   * @api public
+   */
+
+  SendStream.prototype.etag = deprecate.function(function etag(val) {
+    this._etag = Boolean(val);
+    debug('etag %s', this._etag);
+    return this;
+  }, 'send.etag: pass etag as option');
+
+  /**
+   * Enable or disable "hidden" (dot) files.
+   *
+   * @param {Boolean} path
+   * @return {SendStream}
+   * @api public
+   */
+
+  SendStream.prototype.hidden = deprecate.function(function hidden(val) {
+    this._hidden = Boolean(val);
+    this._dotfiles = undefined;
+    debug('hidden %s', this._hidden);
+    return this;
+  }, 'send.hidden: use dotfiles option');
+
+  /**
+   * Set index `paths`, set to a falsy
+   * value to disable index support.
+   *
+   * @param {String|Boolean|Array} paths
+   * @return {SendStream}
+   * @api public
+   */
+
+  SendStream.prototype.index = deprecate.function(function index(paths) {
+    var index = !paths ? [] : normalizeList(paths, 'paths argument');
+    debug('index %o', paths);
+    this._index = index;
+    return this;
+  }, 'send.index: pass index as option');
+
+  /**
+   * Set root `path`.
+   *
+   * @param {String} path
+   * @return {SendStream}
+   * @api public
+   */
+
+  SendStream.prototype.root = function root(path) {
+    this._root = resolve(String(path));
+    debug('root %s', this._root);
+    return this;
+  };
+  SendStream.prototype.from = deprecate.function(SendStream.prototype.root, 'send.from: pass root as option');
+  SendStream.prototype.root = deprecate.function(SendStream.prototype.root, 'send.root: pass root as option');
+
+  /**
+   * Set max-age to `maxAge`.
+   *
+   * @param {Number} maxAge
+   * @return {SendStream}
+   * @api public
+   */
+
+  SendStream.prototype.maxage = deprecate.function(function maxage(maxAge) {
+    this._maxage = typeof maxAge === 'string' ? ms(maxAge) : Number(maxAge);
+    this._maxage = !isNaN(this._maxage) ? Math.min(Math.max(0, this._maxage), MAX_MAXAGE) : 0;
+    debug('max-age %d', this._maxage);
+    return this;
+  }, 'send.maxage: pass maxAge as option');
+
+  /**
+   * Emit error with `status`.
+   *
+   * @param {number} status
+   * @param {Error} [err]
+   * @private
+   */
+
+  SendStream.prototype.error = function error(status, err) {
+    // emit if listeners instead of responding
+    if (hasListeners(this, 'error')) {
+      return this.emit('error', createHttpError(status, err));
+    }
+    var res = this.res;
+    var msg = statuses.message[status] || String(status);
+    var doc = createHtmlDocument('Error', escapeHtml(msg));
+
+    // clear existing headers
+    clearHeaders(res);
+
+    // add error headers
+    if (err && err.headers) {
+      setHeaders(res, err.headers);
+    }
+
+    // send basic response
+    res.statusCode = status;
+    res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+    res.setHeader('Content-Length', Buffer.byteLength(doc));
+    res.setHeader('Content-Security-Policy', "default-src 'none'");
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.end(doc);
+  };
+
+  /**
+   * Check if the pathname ends with "/".
+   *
+   * @return {boolean}
+   * @private
+   */
+
+  SendStream.prototype.hasTrailingSlash = function hasTrailingSlash() {
+    return this.path[this.path.length - 1] === '/';
+  };
+
+  /**
+   * Check if this is a conditional GET request.
+   *
+   * @return {Boolean}
+   * @api private
+   */
+
+  SendStream.prototype.isConditionalGET = function isConditionalGET() {
+    return this.req.headers['if-match'] || this.req.headers['if-unmodified-since'] || this.req.headers['if-none-match'] || this.req.headers['if-modified-since'];
+  };
+
+  /**
+   * Check if the request preconditions failed.
+   *
+   * @return {boolean}
+   * @private
+   */
+
+  SendStream.prototype.isPreconditionFailure = function isPreconditionFailure() {
+    var req = this.req;
+    var res = this.res;
+
+    // if-match
+    var match = req.headers['if-match'];
+    if (match) {
+      var etag = res.getHeader('ETag');
+      return !etag || match !== '*' && parseTokenList(match).every(function (match) {
+        return match !== etag && match !== 'W/' + etag && 'W/' + match !== etag;
+      });
+    }
+
+    // if-unmodified-since
+    var unmodifiedSince = parseHttpDate(req.headers['if-unmodified-since']);
+    if (!isNaN(unmodifiedSince)) {
+      var lastModified = parseHttpDate(res.getHeader('Last-Modified'));
+      return isNaN(lastModified) || lastModified > unmodifiedSince;
+    }
+    return false;
+  };
+
+  /**
+   * Strip various content header fields for a change in entity.
+   *
+   * @private
+   */
+
+  SendStream.prototype.removeContentHeaderFields = function removeContentHeaderFields() {
+    var res = this.res;
+    res.removeHeader('Content-Encoding');
+    res.removeHeader('Content-Language');
+    res.removeHeader('Content-Length');
+    res.removeHeader('Content-Range');
+    res.removeHeader('Content-Type');
+  };
+
+  /**
+   * Respond with 304 not modified.
+   *
+   * @api private
+   */
+
+  SendStream.prototype.notModified = function notModified() {
+    var res = this.res;
+    debug('not modified');
+    this.removeContentHeaderFields();
+    res.statusCode = 304;
+    res.end();
+  };
+
+  /**
+   * Raise error that headers already sent.
+   *
+   * @api private
+   */
+
+  SendStream.prototype.headersAlreadySent = function headersAlreadySent() {
+    var err = new Error('Can\'t set headers after they are sent.');
+    debug('headers already sent');
+    this.error(500, err);
+  };
+
+  /**
+   * Check if the request is cacheable, aka
+   * responded with 2xx or 304 (see RFC 2616 section 14.2{5,6}).
+   *
+   * @return {Boolean}
+   * @api private
+   */
+
+  SendStream.prototype.isCachable = function isCachable() {
+    var statusCode = this.res.statusCode;
+    return statusCode >= 200 && statusCode < 300 || statusCode === 304;
+  };
+
+  /**
+   * Handle stat() error.
+   *
+   * @param {Error} error
+   * @private
+   */
+
+  SendStream.prototype.onStatError = function onStatError(error) {
+    switch (error.code) {
+      case 'ENAMETOOLONG':
+      case 'ENOENT':
+      case 'ENOTDIR':
+        this.error(404, error);
+        break;
+      default:
+        this.error(500, error);
+        break;
+    }
+  };
+
+  /**
+   * Check if the cache is fresh.
+   *
+   * @return {Boolean}
+   * @api private
+   */
+
+  SendStream.prototype.isFresh = function isFresh() {
+    return fresh(this.req.headers, {
+      etag: this.res.getHeader('ETag'),
+      'last-modified': this.res.getHeader('Last-Modified')
+    });
+  };
+
+  /**
+   * Check if the range is fresh.
+   *
+   * @return {Boolean}
+   * @api private
+   */
+
+  SendStream.prototype.isRangeFresh = function isRangeFresh() {
+    var ifRange = this.req.headers['if-range'];
+    if (!ifRange) {
+      return true;
+    }
+
+    // if-range as etag
+    if (ifRange.indexOf('"') !== -1) {
+      var etag = this.res.getHeader('ETag');
+      return Boolean(etag && ifRange.indexOf(etag) !== -1);
+    }
+
+    // if-range as modified date
+    var lastModified = this.res.getHeader('Last-Modified');
+    return parseHttpDate(lastModified) <= parseHttpDate(ifRange);
+  };
+
+  /**
+   * Redirect to path.
+   *
+   * @param {string} path
+   * @private
+   */
+
+  SendStream.prototype.redirect = function redirect(path) {
+    var res = this.res;
+    if (hasListeners(this, 'directory')) {
+      this.emit('directory', res, path);
+      return;
+    }
+    if (this.hasTrailingSlash()) {
+      this.error(403);
+      return;
+    }
+    var loc = encodeUrl(collapseLeadingSlashes(this.path + '/'));
+    var doc = createHtmlDocument('Redirecting', 'Redirecting to ' + escapeHtml(loc));
+
+    // redirect
+    res.statusCode = 301;
+    res.setHeader('Content-Type', 'text/html; charset=UTF-8');
+    res.setHeader('Content-Length', Buffer.byteLength(doc));
+    res.setHeader('Content-Security-Policy', "default-src 'none'");
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Location', loc);
+    res.end(doc);
+  };
+
+  /**
+   * Pipe to `res.
+   *
+   * @param {Stream} res
+   * @return {Stream} res
+   * @api public
+   */
+
+  SendStream.prototype.pipe = function pipe(res) {
+    // root path
+    var root = this._root;
+
+    // references
+    this.res = res;
+
+    // decode the path
+    var path = decode(this.path);
+    if (path === -1) {
+      this.error(400);
+      return res;
+    }
+
+    // null byte(s)
+    if (~path.indexOf('\0')) {
+      this.error(400);
+      return res;
+    }
+    var parts;
+    if (root !== null) {
+      // normalize
+      if (path) {
+        path = normalize('.' + sep + path);
+      }
+
+      // malicious path
+      if (UP_PATH_REGEXP.test(path)) {
+        debug('malicious path "%s"', path);
+        this.error(403);
+        return res;
+      }
+
+      // explode path parts
+      parts = path.split(sep);
+
+      // join / normalize from optional root dir
+      path = normalize(join(root, path));
+    } else {
+      // ".." is malicious without "root"
+      if (UP_PATH_REGEXP.test(path)) {
+        debug('malicious path "%s"', path);
+        this.error(403);
+        return res;
+      }
+
+      // explode path parts
+      parts = normalize(path).split(sep);
+
+      // resolve the path
+      path = resolve(path);
+    }
+
+    // dotfile handling
+    if (containsDotFile(parts)) {
+      var access = this._dotfiles;
+
+      // legacy support
+      if (access === undefined) {
+        access = parts[parts.length - 1][0] === '.' ? this._hidden ? 'allow' : 'ignore' : 'allow';
+      }
+      debug('%s dotfile "%s"', access, path);
+      switch (access) {
+        case 'allow':
+          break;
+        case 'deny':
+          this.error(403);
+          return res;
+        case 'ignore':
+        default:
+          this.error(404);
+          return res;
+      }
+    }
+
+    // index file support
+    if (this._index.length && this.hasTrailingSlash()) {
+      this.sendIndex(path);
+      return res;
+    }
+    this.sendFile(path);
+    return res;
+  };
+
+  /**
+   * Transfer `path`.
+   *
+   * @param {String} path
+   * @api public
+   */
+
+  SendStream.prototype.send = function send(path, stat) {
+    var len = stat.size;
+    var options = this.options;
+    var opts = {};
+    var res = this.res;
+    var req = this.req;
+    var ranges = req.headers.range;
+    var offset = options.start || 0;
+    if (headersSent(res)) {
+      // impossible to send now
+      this.headersAlreadySent();
+      return;
+    }
+    debug('pipe "%s"', path);
+
+    // set header fields
+    this.setHeader(path, stat);
+
+    // set content-type
+    this.type(path);
+
+    // conditional GET support
+    if (this.isConditionalGET()) {
+      if (this.isPreconditionFailure()) {
+        this.error(412);
+        return;
+      }
+      if (this.isCachable() && this.isFresh()) {
+        this.notModified();
+        return;
+      }
+    }
+
+    // adjust len to start/end options
+    len = Math.max(0, len - offset);
+    if (options.end !== undefined) {
+      var bytes = options.end - offset + 1;
+      if (len > bytes) len = bytes;
+    }
+
+    // Range support
+    if (this._acceptRanges && BYTES_RANGE_REGEXP.test(ranges)) {
+      // parse
+      ranges = parseRange(len, ranges, {
+        combine: true
+      });
+
+      // If-Range support
+      if (!this.isRangeFresh()) {
+        debug('range stale');
+        ranges = -2;
+      }
+
+      // unsatisfiable
+      if (ranges === -1) {
+        debug('range unsatisfiable');
+
+        // Content-Range
+        res.setHeader('Content-Range', contentRange('bytes', len));
+
+        // 416 Requested Range Not Satisfiable
+        return this.error(416, {
+          headers: {
+            'Content-Range': res.getHeader('Content-Range')
+          }
+        });
+      }
+
+      // valid (syntactically invalid/multiple ranges are treated as a regular response)
+      if (ranges !== -2 && ranges.length === 1) {
+        debug('range %j', ranges);
+
+        // Content-Range
+        res.statusCode = 206;
+        res.setHeader('Content-Range', contentRange('bytes', len, ranges[0]));
+
+        // adjust for requested range
+        offset += ranges[0].start;
+        len = ranges[0].end - ranges[0].start + 1;
+      }
+    }
+
+    // clone options
+    for (var prop in options) {
+      opts[prop] = options[prop];
+    }
+
+    // set read options
+    opts.start = offset;
+    opts.end = Math.max(offset, offset + len - 1);
+
+    // content-length
+    res.setHeader('Content-Length', len);
+
+    // HEAD support
+    if (req.method === 'HEAD') {
+      res.end();
+      return;
+    }
+    this.stream(path, opts);
+  };
+
+  /**
+   * Transfer file for `path`.
+   *
+   * @param {String} path
+   * @api private
+   */
+  SendStream.prototype.sendFile = function sendFile(path) {
+    var i = 0;
+    var self = this;
+    debug('stat "%s"', path);
+    fs.stat(path, function onstat(err, stat) {
+      if (err && err.code === 'ENOENT' && !extname(path) && path[path.length - 1] !== sep) {
+        // not found, check extensions
+        return next(err);
+      }
+      if (err) return self.onStatError(err);
+      if (stat.isDirectory()) return self.redirect(path);
+      self.emit('file', path, stat);
+      self.send(path, stat);
+    });
+    function next(err) {
+      if (self._extensions.length <= i) {
+        return err ? self.onStatError(err) : self.error(404);
+      }
+      var p = path + '.' + self._extensions[i++];
+      debug('stat "%s"', p);
+      fs.stat(p, function (err, stat) {
+        if (err) return next(err);
+        if (stat.isDirectory()) return next();
+        self.emit('file', p, stat);
+        self.send(p, stat);
+      });
+    }
+  };
+
+  /**
+   * Transfer index for `path`.
+   *
+   * @param {String} path
+   * @api private
+   */
+  SendStream.prototype.sendIndex = function sendIndex(path) {
+    var i = -1;
+    var self = this;
+    function next(err) {
+      if (++i >= self._index.length) {
+        if (err) return self.onStatError(err);
+        return self.error(404);
+      }
+      var p = join(path, self._index[i]);
+      debug('stat "%s"', p);
+      fs.stat(p, function (err, stat) {
+        if (err) return next(err);
+        if (stat.isDirectory()) return next();
+        self.emit('file', p, stat);
+        self.send(p, stat);
+      });
+    }
+    next();
+  };
+
+  /**
+   * Stream `path` to the response.
+   *
+   * @param {String} path
+   * @param {Object} options
+   * @api private
+   */
+
+  SendStream.prototype.stream = function stream(path, options) {
+    var self = this;
+    var res = this.res;
+
+    // pipe
+    var stream = fs.createReadStream(path, options);
+    this.emit('stream', stream);
+    stream.pipe(res);
+
+    // cleanup
+    function cleanup() {
+      destroy(stream, true);
+    }
+
+    // response finished, cleanup
+    onFinished(res, cleanup);
+
+    // error handling
+    stream.on('error', function onerror(err) {
+      // clean up stream early
+      cleanup();
+
+      // error
+      self.onStatError(err);
+    });
+
+    // end
+    stream.on('end', function onend() {
+      self.emit('end');
+    });
+  };
+
+  /**
+   * Set content-type based on `path`
+   * if it hasn't been explicitly set.
+   *
+   * @param {String} path
+   * @api private
+   */
+
+  SendStream.prototype.type = function type(path) {
+    var res = this.res;
+    if (res.getHeader('Content-Type')) return;
+    var type = mime.lookup(path);
+    if (!type) {
+      debug('no content-type');
+      return;
+    }
+    var charset = mime.charsets.lookup(type);
+    debug('content-type %s', type);
+    res.setHeader('Content-Type', type + (charset ? '; charset=' + charset : ''));
+  };
+
+  /**
+   * Set response header fields, most
+   * fields may be pre-defined.
+   *
+   * @param {String} path
+   * @param {Object} stat
+   * @api private
+   */
+
+  SendStream.prototype.setHeader = function setHeader(path, stat) {
+    var res = this.res;
+    this.emit('headers', res, path, stat);
+    if (this._acceptRanges && !res.getHeader('Accept-Ranges')) {
+      debug('accept ranges');
+      res.setHeader('Accept-Ranges', 'bytes');
+    }
+    if (this._cacheControl && !res.getHeader('Cache-Control')) {
+      var cacheControl = 'public, max-age=' + Math.floor(this._maxage / 1000);
+      if (this._immutable) {
+        cacheControl += ', immutable';
+      }
+      debug('cache-control %s', cacheControl);
+      res.setHeader('Cache-Control', cacheControl);
+    }
+    if (this._lastModified && !res.getHeader('Last-Modified')) {
+      var modified = stat.mtime.toUTCString();
+      debug('modified %s', modified);
+      res.setHeader('Last-Modified', modified);
+    }
+    if (this._etag && !res.getHeader('ETag')) {
+      var val = etag(stat);
+      debug('etag %s', val);
+      res.setHeader('ETag', val);
+    }
+  };
+
+  /**
+   * Clear all headers from a response.
+   *
+   * @param {object} res
+   * @private
+   */
+
+  function clearHeaders(res) {
+    var headers = getHeaderNames(res);
+    for (var i = 0; i < headers.length; i++) {
+      res.removeHeader(headers[i]);
+    }
+  }
+
+  /**
+   * Collapse all leading slashes into a single slash
+   *
+   * @param {string} str
+   * @private
+   */
+  function collapseLeadingSlashes(str) {
+    for (var i = 0; i < str.length; i++) {
+      if (str[i] !== '/') {
+        break;
+      }
+    }
+    return i > 1 ? '/' + str.substr(i) : str;
+  }
+
+  /**
+   * Determine if path parts contain a dotfile.
+   *
+   * @api private
+   */
+
+  function containsDotFile(parts) {
+    for (var i = 0; i < parts.length; i++) {
+      var part = parts[i];
+      if (part.length > 1 && part[0] === '.') {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  /**
+   * Create a Content-Range header.
+   *
+   * @param {string} type
+   * @param {number} size
+   * @param {array} [range]
+   */
+
+  function contentRange(type, size, range) {
+    return type + ' ' + (range ? range.start + '-' + range.end : '*') + '/' + size;
+  }
+
+  /**
+   * Create a minimal HTML document.
+   *
+   * @param {string} title
+   * @param {string} body
+   * @private
+   */
+
+  function createHtmlDocument(title, body) {
+    return '<!DOCTYPE html>\n' + '<html lang="en">\n' + '<head>\n' + '<meta charset="utf-8">\n' + '<title>' + title + '</title>\n' + '</head>\n' + '<body>\n' + '<pre>' + body + '</pre>\n' + '</body>\n' + '</html>\n';
+  }
+
+  /**
+   * Create a HttpError object from simple arguments.
+   *
+   * @param {number} status
+   * @param {Error|object} err
+   * @private
+   */
+
+  function createHttpError(status, err) {
+    if (!err) {
+      return createError(status);
+    }
+    return err instanceof Error ? createError(status, err, {
+      expose: false
+    }) : createError(status, err);
+  }
+
+  /**
+   * decodeURIComponent.
+   *
+   * Allows V8 to only deoptimize this fn instead of all
+   * of send().
+   *
+   * @param {String} path
+   * @api private
+   */
+
+  function decode(path) {
+    try {
+      return decodeURIComponent(path);
+    } catch (err) {
+      return -1;
+    }
+  }
+
+  /**
+   * Get the header names on a respnse.
+   *
+   * @param {object} res
+   * @returns {array[string]}
+   * @private
+   */
+
+  function getHeaderNames(res) {
+    return typeof res.getHeaderNames !== 'function' ? Object.keys(res._headers || {}) : res.getHeaderNames();
+  }
+
+  /**
+   * Determine if emitter has listeners of a given type.
+   *
+   * The way to do this check is done three different ways in Node.js >= 0.8
+   * so this consolidates them into a minimal set using instance methods.
+   *
+   * @param {EventEmitter} emitter
+   * @param {string} type
+   * @returns {boolean}
+   * @private
+   */
+
+  function hasListeners(emitter, type) {
+    var count = typeof emitter.listenerCount !== 'function' ? emitter.listeners(type).length : emitter.listenerCount(type);
+    return count > 0;
+  }
+
+  /**
+   * Determine if the response headers have been sent.
+   *
+   * @param {object} res
+   * @returns {boolean}
+   * @private
+   */
+
+  function headersSent(res) {
+    return typeof res.headersSent !== 'boolean' ? Boolean(res._header) : res.headersSent;
+  }
+
+  /**
+   * Normalize the index option into an array.
+   *
+   * @param {boolean|string|array} val
+   * @param {string} name
+   * @private
+   */
+
+  function normalizeList(val, name) {
+    var list = [].concat(val || []);
+    for (var i = 0; i < list.length; i++) {
+      if (typeof list[i] !== 'string') {
+        throw new TypeError(name + ' must be array of strings or false');
+      }
+    }
+    return list;
+  }
+
+  /**
+   * Parse an HTTP Date into a number.
+   *
+   * @param {string} date
+   * @private
+   */
+
+  function parseHttpDate(date) {
+    var timestamp = date && Date.parse(date);
+    return typeof timestamp === 'number' ? timestamp : NaN;
+  }
+
+  /**
+   * Parse a HTTP token list.
+   *
+   * @param {string} str
+   * @private
+   */
+
+  function parseTokenList(str) {
+    var end = 0;
+    var list = [];
+    var start = 0;
+
+    // gather tokens
+    for (var i = 0, len = str.length; i < len; i++) {
+      switch (str.charCodeAt(i)) {
+        case 0x20:
+          /*   */
+          if (start === end) {
+            start = end = i + 1;
+          }
+          break;
+        case 0x2c:
+          /* , */
+          if (start !== end) {
+            list.push(str.substring(start, end));
+          }
+          start = end = i + 1;
+          break;
+        default:
+          end = i + 1;
+          break;
+      }
+    }
+
+    // final token
+    if (start !== end) {
+      list.push(str.substring(start, end));
+    }
+    return list;
+  }
+
+  /**
+   * Set an object of headers on a response.
+   *
+   * @param {object} res
+   * @param {object} headers
+   * @private
+   */
+
+  function setHeaders(res, headers) {
+    var keys = Object.keys(headers);
+    for (var i = 0; i < keys.length; i++) {
+      var key = keys[i];
+      res.setHeader(key, headers[key]);
+    }
+  }
+  return send.exports;
 }
 var proxyAddr = {
   exports: {}
@@ -32044,22 +34830,16 @@ function requireUtils() {
      * @api private
      */
 
-    var METHODS = require$$3$3.METHODS;
-    var contentType = requireDist$2();
+    var Buffer = requireSafeBuffer().Buffer;
+    var contentDisposition = requireContentDisposition();
+    var contentType = requireContentType();
+    var deprecate = requireDepd()('express');
+    var flatten = requireArrayFlatten();
+    var mime = requireSend().mime;
     var etag = requireEtag();
-    var mime = requireMimeTypes();
     var proxyaddr = requireProxyAddr();
     var qs = /*@__PURE__*/requireLib();
-    var querystring = require$$6$1;
-    var Buffer = require$$7$2.Buffer;
-
-    /**
-     * A list of lowercased HTTP methods that are supported by Node.js.
-     * @api private
-     */
-    exports.methods = METHODS.map(function (method) {
-      return method.toLowerCase();
-    });
+    var querystring = require$$8$1;
 
     /**
      * Return strong ETag for `body`.
@@ -32088,6 +34868,30 @@ function requireUtils() {
     });
 
     /**
+     * Check if `path` looks absolute.
+     *
+     * @param {String} path
+     * @return {Boolean}
+     * @api private
+     */
+
+    exports.isAbsolute = function (path) {
+      if ('/' === path[0]) return true;
+      if (':' === path[1] && ('\\' === path[2] || '/' === path[2])) return true; // Windows device path
+      if ('\\\\' === path.substring(0, 2)) return true; // Microsoft Azure absolute path
+    };
+
+    /**
+     * Flatten the given `arr`.
+     *
+     * @param {Array} arr
+     * @return {Array}
+     * @api private
+     */
+
+    exports.flatten = deprecate.function(flatten, 'utils.flatten: use array-flatten npm module instead');
+
+    /**
      * Normalize the given `type`, for example "html" becomes "text/html".
      *
      * @param {String} type
@@ -32097,7 +34901,7 @@ function requireUtils() {
 
     exports.normalizeType = function (type) {
       return ~type.indexOf('/') ? acceptParams(type) : {
-        value: mime.lookup(type) || 'application/octet-stream',
+        value: mime.lookup(type),
         params: {}
       };
     };
@@ -32111,8 +34915,23 @@ function requireUtils() {
      */
 
     exports.normalizeTypes = function (types) {
-      return types.map(exports.normalizeType);
+      var ret = [];
+      for (var i = 0; i < types.length; ++i) {
+        ret.push(exports.normalizeType(types[i]));
+      }
+      return ret;
     };
+
+    /**
+     * Generate Content-Disposition header appropriate for the filename.
+     * non-ascii filenames are urlencoded and a filename* parameter is added
+     *
+     * @param {String} filename
+     * @return {String}
+     * @api private
+     */
+
+    exports.contentDisposition = deprecate.function(contentDisposition, 'utils.contentDisposition: use content-disposition npm module instead');
 
     /**
      * Parse accept params `str` returning an
@@ -32124,31 +34943,19 @@ function requireUtils() {
      */
 
     function acceptParams(str) {
-      var length = str.length;
-      var colonIndex = str.indexOf(';');
-      var index = colonIndex === -1 ? length : colonIndex;
+      var parts = str.split(/ *; */);
       var ret = {
-        value: str.slice(0, index).trim(),
+        value: parts[0],
         quality: 1,
         params: {}
       };
-      while (index < length) {
-        var splitIndex = str.indexOf('=', index);
-        if (splitIndex === -1) break;
-        var colonIndex = str.indexOf(';', index);
-        var endIndex = colonIndex === -1 ? length : colonIndex;
-        if (splitIndex > endIndex) {
-          index = str.lastIndexOf(';', splitIndex - 1) + 1;
-          continue;
-        }
-        var key = str.slice(index, splitIndex).trim();
-        var value = str.slice(splitIndex + 1, endIndex).trim();
-        if (key === 'q') {
-          ret.quality = parseFloat(value);
+      for (var i = 1; i < parts.length; ++i) {
+        var pms = parts[i].split(/ *= */);
+        if ('q' === pms[0]) {
+          ret.quality = parseFloat(pms[1]);
         } else {
-          ret.params[key] = value;
+          ret.params[pms[0]] = pms[1];
         }
-        index = endIndex + 1;
       }
       return ret;
     }
@@ -32201,6 +35008,7 @@ function requireUtils() {
           fn = querystring.parse;
           break;
         case false:
+          fn = newObject;
           break;
         case 'extended':
           fn = parseExtendedQueryString;
@@ -32295,2106 +35103,19 @@ function requireUtils() {
         allowPrototypes: true
       });
     }
+
+    /**
+     * Return new empty object.
+     *
+     * @return {Object}
+     * @api private
+     */
+
+    function newObject() {
+      return {};
+    }
   })(utils);
   return utils;
-}
-var once = {
-  exports: {}
-};
-var wrappy_1;
-var hasRequiredWrappy;
-function requireWrappy() {
-  if (hasRequiredWrappy) return wrappy_1;
-  hasRequiredWrappy = 1;
-  // Returns a wrapper function that returns a wrapped callback
-  // The wrapper function should do some stuff, and return a
-  // presumably different callback function.
-  // This makes sure that own properties are retained, so that
-  // decorations and such are not lost along the way.
-  wrappy_1 = wrappy;
-  function wrappy(fn, cb) {
-    if (fn && cb) return wrappy(fn)(cb);
-    if (typeof fn !== 'function') throw new TypeError('need wrapper function');
-    Object.keys(fn).forEach(function (k) {
-      wrapper[k] = fn[k];
-    });
-    return wrapper;
-    function wrapper() {
-      var args = new Array(arguments.length);
-      for (var i = 0; i < args.length; i++) {
-        args[i] = arguments[i];
-      }
-      var ret = fn.apply(this, args);
-      var cb = args[args.length - 1];
-      if (typeof ret === 'function' && ret !== cb) {
-        Object.keys(cb).forEach(function (k) {
-          ret[k] = cb[k];
-        });
-      }
-      return ret;
-    }
-  }
-  return wrappy_1;
-}
-var hasRequiredOnce;
-function requireOnce() {
-  if (hasRequiredOnce) return once.exports;
-  hasRequiredOnce = 1;
-  var wrappy = requireWrappy();
-  once.exports = wrappy(once$1);
-  once.exports.strict = wrappy(onceStrict);
-  once$1.proto = once$1(function () {
-    Object.defineProperty(Function.prototype, 'once', {
-      value: function value() {
-        return once$1(this);
-      },
-      configurable: true
-    });
-    Object.defineProperty(Function.prototype, 'onceStrict', {
-      value: function value() {
-        return onceStrict(this);
-      },
-      configurable: true
-    });
-  });
-  function once$1(fn) {
-    var _f = function f() {
-      if (_f.called) return _f.value;
-      _f.called = true;
-      return _f.value = fn.apply(this, arguments);
-    };
-    _f.called = false;
-    return _f;
-  }
-  function onceStrict(fn) {
-    var _f2 = function f() {
-      if (_f2.called) throw new Error(_f2.onceError);
-      _f2.called = true;
-      return _f2.value = fn.apply(this, arguments);
-    };
-    var name = fn.name || 'Function wrapped with `once`';
-    _f2.onceError = name + " shouldn't be called more than once";
-    _f2.called = false;
-    return _f2;
-  }
-  return once.exports;
-}
-var router = {
-  exports: {}
-};
-var isPromise = {
-  exports: {}
-};
-var hasRequiredIsPromise;
-function requireIsPromise() {
-  if (hasRequiredIsPromise) return isPromise.exports;
-  hasRequiredIsPromise = 1;
-  isPromise.exports = isPromise$1;
-  isPromise.exports.default = isPromise$1;
-  function isPromise$1(obj) {
-    return !!obj && (_typeof(obj) === 'object' || typeof obj === 'function') && typeof obj.then === 'function';
-  }
-  return isPromise.exports;
-}
-
-/*!
- * router
- * MIT Licensed
- */
-
-var param;
-var hasRequiredParam;
-function requireParam() {
-  if (hasRequiredParam) return param;
-  hasRequiredParam = 1;
-  var isPromise = requireIsPromise();
-  var deprecate = requireDepd()('router');
-  param = callParam;
-
-  // Share invocation and promise handling between traced and untraced callbacks.
-  // A resolved promise may notify tracing, but does not call next(). onSettle gets
-  // the resolved value, or (reason, true) if the promise rejected.
-  function callParam(fn, req, res, next, value, name, onSettle) {
-    try {
-      var ret = fn(req, res, next, value, name);
-      if (isPromise(ret)) {
-        if (!(ret instanceof Promise)) {
-          deprecate('parameters that are Promise-like are deprecated, use a native Promise instead');
-        }
-        try {
-          ret.then(onSettle || noop, function (err) {
-            rejected(err || new Error('Rejected promise'));
-          });
-        } catch (err) {
-          // A `then` that throws is a rejection, forwarded verbatim as before
-          rejected(err);
-        }
-      }
-    } catch (err) {
-      next(err);
-    }
-    function rejected(err) {
-      next(err);
-      if (onSettle) onSettle(err, true);
-    }
-  }
-
-  /**
-   * Passed to then() instead of null, since some thenables call their callbacks
-   * without checking, and the traced path always passes a function.
-   */
-  function noop() {}
-  return param;
-}
-var dist$2 = {};
-var hasRequiredDist$1;
-function requireDist$1() {
-  if (hasRequiredDist$1) return dist$2;
-  hasRequiredDist$1 = 1;
-  Object.defineProperty(dist$2, "__esModule", {
-    value: true
-  });
-  dist$2.PathError = dist$2.TokenData = void 0;
-  dist$2.parse = parse;
-  dist$2.compile = compile;
-  dist$2.match = match;
-  dist$2.pathToRegexp = pathToRegexp;
-  dist$2.stringify = stringify;
-  var DEFAULT_DELIMITER = "/";
-  var NOOP_VALUE = function NOOP_VALUE(value) {
-    return value;
-  };
-  var ID_START = /^(?:[\$A-Z_a-z\xAA\xB5\xBA\xC0-\xD6\xD8-\xF6\xF8-\u02C1\u02C6-\u02D1\u02E0-\u02E4\u02EC\u02EE\u0370-\u0374\u0376\u0377\u037A-\u037D\u037F\u0386\u0388-\u038A\u038C\u038E-\u03A1\u03A3-\u03F5\u03F7-\u0481\u048A-\u052F\u0531-\u0556\u0558\u0559\u0560-\u0588\u058B\u058C\u05D0-\u05EA\u05EF-\u05F2\u0620-\u064A\u066E\u066F\u0671-\u06D3\u06D5\u06E5\u06E6\u06EE\u06EF\u06FA-\u06FC\u06FF\u0710\u0712-\u072F\u074D-\u07A5\u07B1\u07CA-\u07EA\u07F4\u07F5\u07FA\u0800-\u0815\u081A\u0824\u0828\u0840-\u0858\u0860-\u086A\u0870-\u0887\u0889-\u088F\u08A0-\u08C9\u0904-\u0939\u093D\u0950\u0958-\u0961\u0971-\u0980\u0985-\u098C\u098F\u0990\u0993-\u09A8\u09AA-\u09B0\u09B2\u09B6-\u09B9\u09BD\u09CE\u09DC\u09DD\u09DF-\u09E1\u09F0\u09F1\u09FC\u0A05-\u0A0A\u0A0F\u0A10\u0A13-\u0A28\u0A2A-\u0A30\u0A32\u0A33\u0A35\u0A36\u0A38\u0A39\u0A59-\u0A5C\u0A5E\u0A72-\u0A74\u0A85-\u0A8D\u0A8F-\u0A91\u0A93-\u0AA8\u0AAA-\u0AB0\u0AB2\u0AB3\u0AB5-\u0AB9\u0ABD\u0AD0\u0AE0\u0AE1\u0AF9\u0B05-\u0B0C\u0B0F\u0B10\u0B13-\u0B28\u0B2A-\u0B30\u0B32\u0B33\u0B35-\u0B39\u0B3D\u0B5C\u0B5D\u0B5F-\u0B61\u0B71\u0B83\u0B85-\u0B8A\u0B8E-\u0B90\u0B92-\u0B95\u0B99\u0B9A\u0B9C\u0B9E\u0B9F\u0BA3\u0BA4\u0BA8-\u0BAA\u0BAE-\u0BB9\u0BD0\u0C05-\u0C0C\u0C0E-\u0C10\u0C12-\u0C28\u0C2A-\u0C39\u0C3D\u0C58-\u0C5A\u0C5C\u0C5D\u0C60\u0C61\u0C80\u0C85-\u0C8C\u0C8E-\u0C90\u0C92-\u0CA8\u0CAA-\u0CB3\u0CB5-\u0CB9\u0CBD\u0CDC-\u0CDE\u0CE0\u0CE1\u0CF1\u0CF2\u0D04-\u0D0C\u0D0E-\u0D10\u0D12-\u0D3A\u0D3D\u0D4E\u0D54-\u0D56\u0D5F-\u0D61\u0D7A-\u0D7F\u0D85-\u0D96\u0D9A-\u0DB1\u0DB3-\u0DBB\u0DBD\u0DC0-\u0DC6\u0E01-\u0E30\u0E32\u0E33\u0E40-\u0E46\u0E81\u0E82\u0E84\u0E86-\u0E8A\u0E8C-\u0EA3\u0EA5\u0EA7-\u0EB0\u0EB2\u0EB3\u0EBD\u0EC0-\u0EC4\u0EC6\u0EDC-\u0EDF\u0F00\u0F40-\u0F47\u0F49-\u0F6C\u0F88-\u0F8C\u1000-\u102A\u103F\u1050-\u1055\u105A-\u105D\u1061\u1065\u1066\u106E-\u1070\u1075-\u1081\u108E\u10A0-\u10C5\u10C7\u10CD\u10D0-\u10FA\u10FC-\u1248\u124A-\u124D\u1250-\u1256\u1258\u125A-\u125D\u1260-\u1288\u128A-\u128D\u1290-\u12B0\u12B2-\u12B5\u12B8-\u12BE\u12C0\u12C2-\u12C5\u12C8-\u12D6\u12D8-\u1310\u1312-\u1315\u1318-\u135A\u1380-\u138F\u13A0-\u13F5\u13F8-\u13FD\u1401-\u166C\u166F-\u167F\u1681-\u169A\u16A0-\u16EA\u16EE-\u16F8\u1700-\u1711\u171F-\u1731\u1740-\u1751\u1760-\u176C\u176E-\u1770\u1780-\u17B3\u17D7\u17DC\u1820-\u1878\u1880-\u18A8\u18AA\u18B0-\u18F5\u1900-\u191E\u1950-\u196D\u1970-\u1974\u1980-\u19AB\u19B0-\u19C9\u1A00-\u1A16\u1A20-\u1A54\u1AA7\u1B05-\u1B33\u1B45-\u1B4C\u1B83-\u1BA0\u1BAE\u1BAF\u1BBA-\u1BE5\u1C00-\u1C23\u1C4D-\u1C4F\u1C5A-\u1C7D\u1C80-\u1C8A\u1C90-\u1CBA\u1CBD-\u1CBF\u1CE9-\u1CEC\u1CEE-\u1CF3\u1CF5\u1CF6\u1CFA\u1D00-\u1DBF\u1E00-\u1F15\u1F18-\u1F1D\u1F20-\u1F45\u1F48-\u1F4D\u1F50-\u1F57\u1F59\u1F5B\u1F5D\u1F5F-\u1F7D\u1F80-\u1FB4\u1FB6-\u1FBC\u1FBE\u1FC2-\u1FC4\u1FC6-\u1FCC\u1FD0-\u1FD3\u1FD6-\u1FDB\u1FE0-\u1FEC\u1FF2-\u1FF4\u1FF6-\u1FFC\u2071\u207F\u208F-\u209F\u2102\u2107\u210A-\u2113\u2115\u2118-\u211D\u2124\u2126\u2128\u212A-\u2139\u213C-\u213F\u2145-\u2149\u214E\u2160-\u2188\u2C00-\u2CE4\u2CEB-\u2CEE\u2CF2\u2CF3\u2D00-\u2D25\u2D27\u2D2D\u2D30-\u2D67\u2D6F\u2D80-\u2D96\u2DA0-\u2DA6\u2DA8-\u2DAE\u2DB0-\u2DB6\u2DB8-\u2DBE\u2DC0-\u2DC6\u2DC8-\u2DCE\u2DD0-\u2DD6\u2DD8-\u2DDE\u3005-\u3007\u3021-\u3029\u3031-\u3035\u3038-\u303C\u3041-\u3096\u309B-\u309F\u30A1-\u30FA\u30FC-\u30FF\u3105-\u312F\u3131-\u318E\u31A0-\u31BF\u31F0-\u31FF\u3400-\u4DBF\u4E00-\uA48C\uA4D0-\uA4FD\uA500-\uA60C\uA610-\uA61F\uA62A\uA62B\uA640-\uA66E\uA67F-\uA69D\uA6A0-\uA6EF\uA717-\uA71F\uA722-\uA788\uA78B-\uA7DD\uA7E2\uA7F1-\uA801\uA803-\uA805\uA807-\uA80A\uA80C-\uA822\uA840-\uA873\uA882-\uA8B3\uA8F2-\uA8F7\uA8FB\uA8FD\uA8FE\uA90A-\uA925\uA930-\uA946\uA960-\uA97C\uA984-\uA9B2\uA9CF\uA9E0-\uA9E4\uA9E6-\uA9EF\uA9FA-\uA9FE\uAA00-\uAA28\uAA40-\uAA42\uAA44-\uAA4B\uAA60-\uAA76\uAA7A\uAA7E-\uAAAF\uAAB1\uAAB5\uAAB6\uAAB9-\uAABD\uAAC0\uAAC2\uAADB-\uAADD\uAAE0-\uAAEA\uAAF2-\uAAF4\uAB01-\uAB06\uAB09-\uAB0E\uAB11-\uAB16\uAB20-\uAB26\uAB28-\uAB2E\uAB30-\uAB5A\uAB5C-\uAB69\uAB6C\uAB6D\uAB70-\uABE2\uAC00-\uD7A3\uD7B0-\uD7C6\uD7CB-\uD7FB\uF900-\uFA6D\uFA70-\uFAD9\uFB00-\uFB06\uFB13-\uFB17\uFB1D\uFB1F-\uFB28\uFB2A-\uFB36\uFB38-\uFB3C\uFB3E\uFB40\uFB41\uFB43\uFB44\uFB46-\uFBB1\uFBD3-\uFD3D\uFD50-\uFD8F\uFD92-\uFDC7\uFDF0-\uFDFB\uFE70-\uFE74\uFE76-\uFEFC\uFF21-\uFF3A\uFF41-\uFF5A\uFF66-\uFFBE\uFFC2-\uFFC7\uFFCA-\uFFCF\uFFD2-\uFFD7\uFFDA-\uFFDC]|\uD800[\uDC00-\uDC0B\uDC0D-\uDC26\uDC28-\uDC3A\uDC3C\uDC3D\uDC3F-\uDC4D\uDC50-\uDC5D\uDC80-\uDCFA\uDD40-\uDD74\uDE80-\uDE9C\uDEA0-\uDED0\uDF00-\uDF1F\uDF2D-\uDF4A\uDF50-\uDF75\uDF80-\uDF9D\uDFA0-\uDFC3\uDFC8-\uDFCF\uDFD1-\uDFD5]|\uD801[\uDC00-\uDC9D\uDCB0-\uDCD3\uDCD8-\uDCFB\uDD00-\uDD27\uDD30-\uDD63\uDD70-\uDD7A\uDD7C-\uDD8A\uDD8C-\uDD92\uDD94\uDD95\uDD97-\uDDA1\uDDA3-\uDDB1\uDDB3-\uDDB9\uDDBB\uDDBC\uDDC0-\uDDF3\uDE00-\uDF36\uDF40-\uDF55\uDF60-\uDF67\uDF80-\uDF85\uDF87-\uDFB0\uDFB2-\uDFBF]|\uD802[\uDC00-\uDC05\uDC08\uDC0A-\uDC35\uDC37\uDC38\uDC3C\uDC3F-\uDC55\uDC60-\uDC76\uDC80-\uDC9E\uDCE0-\uDCF2\uDCF4\uDCF5\uDD00-\uDD15\uDD20-\uDD39\uDD40-\uDD59\uDD80-\uDDB7\uDDBE\uDDBF\uDE00\uDE10-\uDE13\uDE15-\uDE17\uDE19-\uDE35\uDE60-\uDE7C\uDE80-\uDE9C\uDEC0-\uDEC7\uDEC9-\uDEE4\uDF00-\uDF35\uDF40-\uDF55\uDF60-\uDF72\uDF80-\uDF91]|\uD803[\uDC00-\uDC48\uDC80-\uDCB2\uDCC0-\uDCF2\uDD00-\uDD23\uDD4A-\uDD65\uDD6F-\uDD85\uDE80-\uDEA9\uDEB0\uDEB1\uDEC2-\uDEC7\uDED9-\uDEEE\uDF00-\uDF1C\uDF27\uDF30-\uDF45\uDF70-\uDF81\uDFB0-\uDFC4\uDFE0-\uDFF6]|\uD804[\uDC03-\uDC37\uDC71\uDC72\uDC75\uDC83-\uDCAF\uDCD0-\uDCE8\uDD03-\uDD26\uDD44\uDD47\uDD50-\uDD72\uDD76\uDD83-\uDDB2\uDDC1-\uDDC4\uDDDA\uDDDC\uDE00-\uDE11\uDE13-\uDE2B\uDE3F\uDE40\uDE80-\uDE86\uDE88\uDE8A-\uDE8D\uDE8F-\uDE9D\uDE9F-\uDEA8\uDEB0-\uDEDE\uDF05-\uDF0C\uDF0F\uDF10\uDF13-\uDF28\uDF2A-\uDF30\uDF32\uDF33\uDF35-\uDF39\uDF3D\uDF50\uDF5D-\uDF61\uDF80-\uDF89\uDF8B\uDF8E\uDF90-\uDFB5\uDFB7\uDFD1\uDFD3]|\uD805[\uDC00-\uDC34\uDC47-\uDC4A\uDC5F-\uDC61\uDC80-\uDCAF\uDCC4\uDCC5\uDCC7\uDD80-\uDDAE\uDDD8-\uDDDB\uDE00-\uDE2F\uDE44\uDE80-\uDEAA\uDEB8\uDF00-\uDF1A\uDF40-\uDF46]|\uD806[\uDC00-\uDC2B\uDCA0-\uDCDF\uDCFF-\uDD06\uDD09\uDD0C-\uDD13\uDD15\uDD16\uDD18-\uDD2F\uDD3F\uDD41\uDDA0-\uDDA7\uDDAA-\uDDD0\uDDE1\uDDE3\uDE00\uDE0B-\uDE32\uDE3A\uDE50\uDE5C-\uDE89\uDE9D\uDEB0-\uDEF8\uDF0A\uDFC0-\uDFE0]|\uD807[\uDC00-\uDC08\uDC0A-\uDC2E\uDC40\uDC72-\uDC8F\uDD00-\uDD06\uDD08\uDD09\uDD0B-\uDD30\uDD46\uDD60-\uDD65\uDD67\uDD68\uDD6A-\uDD89\uDD98\uDDB0-\uDDDB\uDDF1\uDEE0-\uDEF2\uDF02\uDF04-\uDF10\uDF12-\uDF33\uDFB0]|\uD808[\uDC00-\uDF99]|\uD809[\uDC00-\uDC6F\uDC75-\uDD43\uDD50-\uDE86]|\uD80B[\uDF90-\uDFF0]|[\uD80C\uD80E\uD80F\uD81C-\uD822\uD840-\uD868\uD86A-\uD86D\uD86F-\uD872\uD874-\uD879\uD880-\uD883\uD885-\uD88C\uD8B4-\uD8BE][\uDC00-\uDFFF]|\uD80D[\uDC00-\uDC2F\uDC41-\uDC46\uDC60-\uDFFF]|\uD810[\uDC00-\uDFFA]|\uD811[\uDC00-\uDE46]|\uD818[\uDD00-\uDD1D]|\uD81A[\uDC00-\uDE38\uDE40-\uDE5E\uDE70-\uDEBE\uDED0-\uDEED\uDF00-\uDF2F\uDF40-\uDF43\uDF63-\uDF77\uDF7D-\uDF8F]|\uD81B[\uDD40-\uDD6C\uDE40-\uDE7F\uDEA0-\uDEB8\uDEBB-\uDED3\uDF00-\uDF4A\uDF50\uDF93-\uDF9F\uDFE0\uDFE1\uDFE3\uDFF2-\uDFF6]|\uD823[\uDC00-\uDCDA\uDCFF-\uDD20\uDD80-\uDDF2\uDE00-\uDFFF]|\uD824[\uDC00-\uDD91\uDDA0-\uDDD2]|\uD82B[\uDFF0-\uDFF3\uDFF5-\uDFFB\uDFFD\uDFFE]|\uD82C[\uDC00-\uDD28\uDD32\uDD50-\uDD52\uDD55\uDD64-\uDD68\uDD70-\uDEFB]|\uD82F[\uDC00-\uDC6A\uDC70-\uDC7C\uDC80-\uDC88\uDC90-\uDC99]|\uD835[\uDC00-\uDC54\uDC56-\uDC9C\uDC9E\uDC9F\uDCA2\uDCA5\uDCA6\uDCA9-\uDCAC\uDCAE-\uDCB9\uDCBB\uDCBD-\uDCC3\uDCC5-\uDD05\uDD07-\uDD0A\uDD0D-\uDD14\uDD16-\uDD1C\uDD1E-\uDD39\uDD3B-\uDD3E\uDD40-\uDD44\uDD46\uDD4A-\uDD50\uDD52-\uDEA6\uDEA8-\uDEC0\uDEC2-\uDEDA\uDEDC-\uDEFA\uDEFC-\uDF14\uDF16-\uDF34\uDF36-\uDF4E\uDF50-\uDF6E\uDF70-\uDF88\uDF8A-\uDFA8\uDFAA-\uDFC2\uDFC4-\uDFCB]|\uD837[\uDF00-\uDF81\uDF90-\uDF96\uDFCD-\uDFFF]|\uD838[\uDC30-\uDC6D\uDD00-\uDD2C\uDD37-\uDD3D\uDD4E\uDE90-\uDEAD\uDEC0-\uDEEB]|\uD839[\uDCD0-\uDCEB\uDDD0-\uDDED\uDDF0\uDEC0-\uDEDE\uDEE0-\uDEE2\uDEE4\uDEE5\uDEE7-\uDEED\uDEF0-\uDEF4\uDEFE\uDEFF\uDFE0-\uDFE6\uDFE8-\uDFEB\uDFED\uDFEE\uDFF0-\uDFFE]|\uD83A[\uDC00-\uDCC4\uDD00-\uDD43\uDD4B]|\uD83B[\uDE00-\uDE03\uDE05-\uDE1F\uDE21\uDE22\uDE24\uDE27\uDE29-\uDE32\uDE34-\uDE37\uDE39\uDE3B\uDE42\uDE47\uDE49\uDE4B\uDE4D-\uDE4F\uDE51\uDE52\uDE54\uDE57\uDE59\uDE5B\uDE5D\uDE5F\uDE61\uDE62\uDE64\uDE67-\uDE6A\uDE6C-\uDE72\uDE74-\uDE77\uDE79-\uDE7C\uDE7E\uDE80-\uDE89\uDE8B-\uDE9B\uDEA1-\uDEA3\uDEA5-\uDEA9\uDEAB-\uDEBB]|\uD869[\uDC00-\uDEDF\uDF00-\uDFFF]|\uD86E[\uDC00-\uDC1E\uDC20-\uDFFF]|\uD873[\uDC00-\uDEAD\uDEB0-\uDFFF]|\uD87A[\uDC00-\uDFE0\uDFF0-\uDFFF]|\uD87B[\uDC00-\uDE5D]|\uD87E[\uDC00-\uDE1D]|\uD884[\uDC00-\uDF4A\uDF50-\uDFFF]|\uD88D[\uDC00-\uDC79]|\uD8BF[\uDC00-\uDC3F])$/;
-  var ID_CONTINUE = /^(?:[\$0-9A-Z_a-z\xAA\xB5\xB7\xBA\xC0-\xD6\xD8-\xF6\xF8-\u02C1\u02C6-\u02D1\u02E0-\u02E4\u02EC\u02EE\u0300-\u0374\u0376\u0377\u037A-\u037D\u037F\u0386-\u038A\u038C\u038E-\u03A1\u03A3-\u03F5\u03F7-\u0481\u0483-\u0487\u048A-\u052F\u0531-\u0556\u0558\u0559\u0560-\u0588\u058B\u058C\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7-\u05C9\u05D0-\u05EA\u05EF-\u05F2\u0610-\u061A\u0620-\u0669\u066E-\u06D3\u06D5-\u06DC\u06DF-\u06E8\u06EA-\u06FC\u06FF\u0710-\u074A\u074D-\u07B1\u07C0-\u07F5\u07FA\u07FD\u0800-\u082D\u0840-\u085B\u0860-\u086A\u0870-\u0887\u0889-\u088F\u0897-\u08E1\u08E3-\u0963\u0966-\u096F\u0971-\u0983\u0985-\u098C\u098F\u0990\u0993-\u09A8\u09AA-\u09B0\u09B2\u09B6-\u09B9\u09BC-\u09C4\u09C7\u09C8\u09CB-\u09CE\u09D7\u09DC\u09DD\u09DF-\u09E3\u09E6-\u09F1\u09FC\u09FE\u0A01-\u0A03\u0A05-\u0A0A\u0A0F\u0A10\u0A13-\u0A28\u0A2A-\u0A30\u0A32\u0A33\u0A35\u0A36\u0A38\u0A39\u0A3C\u0A3E-\u0A42\u0A47\u0A48\u0A4B-\u0A4D\u0A51\u0A59-\u0A5C\u0A5E\u0A66-\u0A75\u0A81-\u0A83\u0A85-\u0A8D\u0A8F-\u0A91\u0A93-\u0AA8\u0AAA-\u0AB0\u0AB2\u0AB3\u0AB5-\u0AB9\u0ABC-\u0AC5\u0AC7-\u0AC9\u0ACB-\u0ACD\u0AD0\u0AE0-\u0AE3\u0AE6-\u0AEF\u0AF9-\u0AFF\u0B01-\u0B03\u0B05-\u0B0C\u0B0F\u0B10\u0B13-\u0B28\u0B2A-\u0B30\u0B32\u0B33\u0B35-\u0B39\u0B3C-\u0B44\u0B47\u0B48\u0B4B-\u0B4D\u0B53-\u0B57\u0B5C\u0B5D\u0B5F-\u0B63\u0B66-\u0B6F\u0B71\u0B82\u0B83\u0B85-\u0B8A\u0B8E-\u0B90\u0B92-\u0B95\u0B99\u0B9A\u0B9C\u0B9E\u0B9F\u0BA3\u0BA4\u0BA8-\u0BAA\u0BAE-\u0BB9\u0BBE-\u0BC2\u0BC6-\u0BC8\u0BCA-\u0BCD\u0BD0\u0BD7\u0BE6-\u0BEF\u0C00-\u0C0C\u0C0E-\u0C10\u0C12-\u0C28\u0C2A-\u0C39\u0C3C-\u0C44\u0C46-\u0C48\u0C4A-\u0C4D\u0C55\u0C56\u0C58-\u0C5A\u0C5C\u0C5D\u0C60-\u0C63\u0C66-\u0C6F\u0C80-\u0C83\u0C85-\u0C8C\u0C8E-\u0C90\u0C92-\u0CA8\u0CAA-\u0CB3\u0CB5-\u0CB9\u0CBC-\u0CC4\u0CC6-\u0CC8\u0CCA-\u0CCD\u0CD5\u0CD6\u0CDC-\u0CDE\u0CE0-\u0CE3\u0CE6-\u0CEF\u0CF1-\u0CF3\u0D00-\u0D0C\u0D0E-\u0D10\u0D12-\u0D44\u0D46-\u0D48\u0D4A-\u0D4E\u0D54-\u0D57\u0D5F-\u0D63\u0D66-\u0D6F\u0D7A-\u0D7F\u0D81-\u0D83\u0D85-\u0D96\u0D9A-\u0DB1\u0DB3-\u0DBB\u0DBD\u0DC0-\u0DC6\u0DCA\u0DCF-\u0DD4\u0DD6\u0DD8-\u0DDF\u0DE6-\u0DEF\u0DF2\u0DF3\u0E01-\u0E3A\u0E40-\u0E4E\u0E50-\u0E59\u0E81\u0E82\u0E84\u0E86-\u0E8A\u0E8C-\u0EA3\u0EA5\u0EA7-\u0EBD\u0EC0-\u0EC4\u0EC6\u0EC8-\u0ECE\u0ED0-\u0ED9\u0EDC-\u0EDF\u0F00\u0F18\u0F19\u0F20-\u0F29\u0F35\u0F37\u0F39\u0F3E-\u0F47\u0F49-\u0F6C\u0F71-\u0F84\u0F86-\u0F97\u0F99-\u0FBC\u0FC6\u1000-\u1049\u1050-\u109D\u10A0-\u10C5\u10C7\u10CD\u10D0-\u10FA\u10FC-\u1248\u124A-\u124D\u1250-\u1256\u1258\u125A-\u125D\u1260-\u1288\u128A-\u128D\u1290-\u12B0\u12B2-\u12B5\u12B8-\u12BE\u12C0\u12C2-\u12C5\u12C8-\u12D6\u12D8-\u1310\u1312-\u1315\u1318-\u135A\u135D-\u135F\u1369-\u1371\u1380-\u138F\u13A0-\u13F5\u13F8-\u13FD\u1401-\u166C\u166F-\u167F\u1681-\u169A\u16A0-\u16EA\u16EE-\u16F8\u1700-\u1715\u171F-\u1734\u1740-\u1753\u1760-\u176C\u176E-\u1770\u1772\u1773\u1780-\u17D3\u17D7\u17DC\u17DD\u17E0-\u17E9\u180B-\u180D\u180F-\u1819\u1820-\u1878\u1880-\u18AA\u18B0-\u18F5\u1900-\u191E\u1920-\u192B\u1930-\u193B\u1946-\u196D\u1970-\u1974\u1980-\u19AB\u19B0-\u19C9\u19D0-\u19DA\u1A00-\u1A1B\u1A20-\u1A5E\u1A60-\u1A7C\u1A7F-\u1A89\u1A90-\u1A99\u1AA7\u1AB0-\u1ABD\u1ABF-\u1AF0\u1B00-\u1B4C\u1B50-\u1B59\u1B6B-\u1B73\u1B80-\u1BF3\u1C00-\u1C37\u1C40-\u1C49\u1C4D-\u1C7D\u1C80-\u1C8A\u1C90-\u1CBA\u1CBD-\u1CBF\u1CD0-\u1CD2\u1CD4-\u1CFA\u1D00-\u1F15\u1F18-\u1F1D\u1F20-\u1F45\u1F48-\u1F4D\u1F50-\u1F57\u1F59\u1F5B\u1F5D\u1F5F-\u1F7D\u1F80-\u1FB4\u1FB6-\u1FBC\u1FBE\u1FC2-\u1FC4\u1FC6-\u1FCC\u1FD0-\u1FD3\u1FD6-\u1FDB\u1FE0-\u1FEC\u1FF2-\u1FF4\u1FF6-\u1FFC\u200C\u200D\u203F\u2040\u2054\u2071\u207F\u208F-\u209F\u20D0-\u20DC\u20E1\u20E5-\u20F0\u2102\u2107\u210A-\u2113\u2115\u2118-\u211D\u2124\u2126\u2128\u212A-\u2139\u213C-\u213F\u2145-\u2149\u214E\u2160-\u2188\u2C00-\u2CE4\u2CEB-\u2CF3\u2D00-\u2D25\u2D27\u2D2D\u2D30-\u2D67\u2D6F\u2D7F-\u2D96\u2DA0-\u2DA6\u2DA8-\u2DAE\u2DB0-\u2DB6\u2DB8-\u2DBE\u2DC0-\u2DC6\u2DC8-\u2DCE\u2DD0-\u2DD6\u2DD8-\u2DDE\u2DE0-\u2DFF\u3005-\u3007\u3021-\u302F\u3031-\u3035\u3038-\u303C\u3041-\u3096\u3099-\u309F\u30A1-\u30FF\u3105-\u312F\u3131-\u318E\u31A0-\u31BF\u31F0-\u31FF\u3400-\u4DBF\u4E00-\uA48C\uA4D0-\uA4FD\uA500-\uA60C\uA610-\uA62B\uA640-\uA66F\uA674-\uA67D\uA67F-\uA6F1\uA717-\uA71F\uA722-\uA788\uA78B-\uA7DD\uA7E2\uA7F1-\uA827\uA82C\uA840-\uA873\uA880-\uA8C5\uA8D0-\uA8D9\uA8E0-\uA8F7\uA8FB\uA8FD-\uA92D\uA930-\uA953\uA960-\uA97C\uA980-\uA9C0\uA9CF-\uA9D9\uA9E0-\uA9FE\uAA00-\uAA36\uAA40-\uAA4D\uAA50-\uAA59\uAA60-\uAA76\uAA7A-\uAAC2\uAADB-\uAADD\uAAE0-\uAAEF\uAAF2-\uAAF6\uAB01-\uAB06\uAB09-\uAB0E\uAB11-\uAB16\uAB20-\uAB26\uAB28-\uAB2E\uAB30-\uAB5A\uAB5C-\uAB69\uAB6C\uAB6D\uAB70-\uABEA\uABEC\uABED\uABF0-\uABF9\uAC00-\uD7A3\uD7B0-\uD7C6\uD7CB-\uD7FB\uF900-\uFA6D\uFA70-\uFAD9\uFB00-\uFB06\uFB13-\uFB17\uFB1D-\uFB28\uFB2A-\uFB36\uFB38-\uFB3C\uFB3E\uFB40\uFB41\uFB43\uFB44\uFB46-\uFBB1\uFBD3-\uFD3D\uFD50-\uFD8F\uFD92-\uFDC7\uFDF0-\uFDFB\uFE00-\uFE0F\uFE20-\uFE2F\uFE33\uFE34\uFE4D-\uFE4F\uFE70-\uFE74\uFE76-\uFEFC\uFF10-\uFF19\uFF21-\uFF3A\uFF3F\uFF41-\uFF5A\uFF65-\uFFBE\uFFC2-\uFFC7\uFFCA-\uFFCF\uFFD2-\uFFD7\uFFDA-\uFFDC]|\uD800[\uDC00-\uDC0B\uDC0D-\uDC26\uDC28-\uDC3A\uDC3C\uDC3D\uDC3F-\uDC4D\uDC50-\uDC5D\uDC80-\uDCFA\uDD40-\uDD74\uDDFD\uDE80-\uDE9C\uDEA0-\uDED0\uDEE0\uDF00-\uDF1F\uDF2D-\uDF4A\uDF50-\uDF7A\uDF80-\uDF9D\uDFA0-\uDFC3\uDFC8-\uDFCF\uDFD1-\uDFD5]|\uD801[\uDC00-\uDC9D\uDCA0-\uDCA9\uDCB0-\uDCD3\uDCD8-\uDCFB\uDD00-\uDD27\uDD30-\uDD63\uDD70-\uDD7A\uDD7C-\uDD8A\uDD8C-\uDD92\uDD94\uDD95\uDD97-\uDDA1\uDDA3-\uDDB1\uDDB3-\uDDB9\uDDBB\uDDBC\uDDC0-\uDDF3\uDE00-\uDF36\uDF40-\uDF55\uDF60-\uDF67\uDF80-\uDF85\uDF87-\uDFB0\uDFB2-\uDFBF]|\uD802[\uDC00-\uDC05\uDC08\uDC0A-\uDC35\uDC37\uDC38\uDC3C\uDC3F-\uDC55\uDC60-\uDC76\uDC80-\uDC9E\uDCE0-\uDCF2\uDCF4\uDCF5\uDD00-\uDD15\uDD20-\uDD39\uDD40-\uDD59\uDD80-\uDDB7\uDDBE\uDDBF\uDE00-\uDE03\uDE05\uDE06\uDE0C-\uDE13\uDE15-\uDE17\uDE19-\uDE35\uDE38-\uDE3A\uDE3F\uDE60-\uDE7C\uDE80-\uDE9C\uDEC0-\uDEC7\uDEC9-\uDEE6\uDF00-\uDF35\uDF40-\uDF55\uDF60-\uDF72\uDF80-\uDF91]|\uD803[\uDC00-\uDC48\uDC80-\uDCB2\uDCC0-\uDCF2\uDD00-\uDD27\uDD30-\uDD39\uDD40-\uDD65\uDD69-\uDD6D\uDD6F-\uDD85\uDE80-\uDEA9\uDEAB\uDEAC\uDEB0\uDEB1\uDEC2-\uDEC7\uDECB-\uDECF\uDED9-\uDEEE\uDEF0-\uDF1C\uDF27\uDF30-\uDF50\uDF70-\uDF85\uDFB0-\uDFC4\uDFE0-\uDFF6]|\uD804[\uDC00-\uDC46\uDC66-\uDC75\uDC7F-\uDCBA\uDCC2\uDCD0-\uDCE8\uDCF0-\uDCF9\uDD00-\uDD34\uDD36-\uDD3F\uDD44-\uDD47\uDD50-\uDD73\uDD76\uDD80-\uDDC4\uDDC9-\uDDCC\uDDCE-\uDDDA\uDDDC\uDE00-\uDE11\uDE13-\uDE37\uDE3E-\uDE41\uDE80-\uDE86\uDE88\uDE8A-\uDE8D\uDE8F-\uDE9D\uDE9F-\uDEA8\uDEB0-\uDEEA\uDEF0-\uDEF9\uDF00-\uDF03\uDF05-\uDF0C\uDF0F\uDF10\uDF13-\uDF28\uDF2A-\uDF30\uDF32\uDF33\uDF35-\uDF39\uDF3B-\uDF44\uDF47\uDF48\uDF4B-\uDF4D\uDF50\uDF57\uDF5D-\uDF63\uDF66-\uDF6C\uDF70-\uDF74\uDF80-\uDF89\uDF8B\uDF8E\uDF90-\uDFB5\uDFB7-\uDFC0\uDFC2\uDFC5\uDFC7-\uDFCA\uDFCC-\uDFD3\uDFE1\uDFE2]|\uD805[\uDC00-\uDC4A\uDC50-\uDC59\uDC5E-\uDC61\uDC80-\uDCC5\uDCC7\uDCD0-\uDCD9\uDD80-\uDDB5\uDDB8-\uDDC0\uDDD8-\uDDDD\uDE00-\uDE40\uDE44\uDE50-\uDE59\uDE80-\uDEB8\uDEC0-\uDEC9\uDED0-\uDEE3\uDF00-\uDF1A\uDF1D-\uDF2B\uDF30-\uDF39\uDF40-\uDF46]|\uD806[\uDC00-\uDC3A\uDCA0-\uDCE9\uDCFF-\uDD06\uDD09\uDD0C-\uDD13\uDD15\uDD16\uDD18-\uDD35\uDD37\uDD38\uDD3B-\uDD43\uDD50-\uDD59\uDDA0-\uDDA7\uDDAA-\uDDD7\uDDDA-\uDDE1\uDDE3\uDDE4\uDE00-\uDE3E\uDE47\uDE50-\uDE99\uDE9D\uDEB0-\uDEF8\uDF0A\uDF60-\uDF67\uDFC0-\uDFE0\uDFF0-\uDFF9]|\uD807[\uDC00-\uDC08\uDC0A-\uDC36\uDC38-\uDC40\uDC50-\uDC59\uDC72-\uDC8F\uDC92-\uDCA7\uDCA9-\uDCB6\uDD00-\uDD06\uDD08\uDD09\uDD0B-\uDD36\uDD3A\uDD3C\uDD3D\uDD3F-\uDD47\uDD50-\uDD59\uDD60-\uDD65\uDD67\uDD68\uDD6A-\uDD8E\uDD90\uDD91\uDD93-\uDD98\uDDA0-\uDDA9\uDDB0-\uDDDB\uDDE0-\uDDE9\uDDF0\uDDF1\uDEE0-\uDEF6\uDF00-\uDF10\uDF12-\uDF3A\uDF3E-\uDF42\uDF50-\uDF5A\uDFB0]|\uD808[\uDC00-\uDF99]|\uD809[\uDC00-\uDC6F\uDC75-\uDD43\uDD50-\uDE86]|\uD80B[\uDF90-\uDFF0]|[\uD80C\uD80E\uD80F\uD81C-\uD822\uD840-\uD868\uD86A-\uD86D\uD86F-\uD872\uD874-\uD879\uD880-\uD883\uD885-\uD88C\uD8B4-\uD8BE][\uDC00-\uDFFF]|\uD80D[\uDC00-\uDC2F\uDC40-\uDC55\uDC60-\uDFFF]|\uD810[\uDC00-\uDFFA]|\uD811[\uDC00-\uDE46]|\uD818[\uDD00-\uDD39]|\uD81A[\uDC00-\uDE38\uDE40-\uDE5E\uDE60-\uDE69\uDE70-\uDEBE\uDEC0-\uDEC9\uDED0-\uDEED\uDEF0-\uDEF4\uDF00-\uDF36\uDF40-\uDF43\uDF50-\uDF59\uDF63-\uDF77\uDF7D-\uDF8F]|\uD81B[\uDD40-\uDD6C\uDD70-\uDD79\uDE40-\uDE7F\uDEA0-\uDEB8\uDEBB-\uDED3\uDF00-\uDF4A\uDF4F-\uDF87\uDF8F-\uDF9F\uDFE0\uDFE1\uDFE3\uDFE4\uDFF0-\uDFF6]|\uD823[\uDC00-\uDCDA\uDCFF-\uDD20\uDD80-\uDDF2\uDE00-\uDFFF]|\uD824[\uDC00-\uDD91\uDDA0-\uDDD2]|\uD82B[\uDFF0-\uDFF3\uDFF5-\uDFFB\uDFFD\uDFFE]|\uD82C[\uDC00-\uDD28\uDD32\uDD50-\uDD52\uDD55\uDD64-\uDD68\uDD70-\uDEFB]|\uD82F[\uDC00-\uDC6A\uDC70-\uDC7C\uDC80-\uDC88\uDC90-\uDC99\uDC9D\uDC9E]|\uD833[\uDCF0-\uDCF9\uDF00-\uDF2D\uDF30-\uDF46]|\uD834[\uDD27\uDD28\uDD65-\uDD69\uDD6D-\uDD72\uDD7B-\uDD82\uDD85-\uDD8B\uDDAA-\uDDAD\uDE42-\uDE44\uDE50-\uDE52\uDE5B\uDE5C\uDE5F\uDE80\uDE81]|\uD835[\uDC00-\uDC54\uDC56-\uDC9C\uDC9E\uDC9F\uDCA2\uDCA5\uDCA6\uDCA9-\uDCAC\uDCAE-\uDCB9\uDCBB\uDCBD-\uDCC3\uDCC5-\uDD05\uDD07-\uDD0A\uDD0D-\uDD14\uDD16-\uDD1C\uDD1E-\uDD39\uDD3B-\uDD3E\uDD40-\uDD44\uDD46\uDD4A-\uDD50\uDD52-\uDEA6\uDEA8-\uDEC0\uDEC2-\uDEDA\uDEDC-\uDEFA\uDEFC-\uDF14\uDF16-\uDF34\uDF36-\uDF4E\uDF50-\uDF6E\uDF70-\uDF88\uDF8A-\uDFA8\uDFAA-\uDFC2\uDFC4-\uDFCB\uDFCE-\uDFFF]|\uD836[\uDE00-\uDE36\uDE3B-\uDE6C\uDE75\uDE84\uDE9B-\uDE9F\uDEA1-\uDEAF]|\uD837[\uDF00-\uDF81\uDF90-\uDF96\uDFCD-\uDFFF]|\uD838[\uDC00-\uDC06\uDC08-\uDC18\uDC1B-\uDC21\uDC23\uDC24\uDC26-\uDC2A\uDC30-\uDC6D\uDC8F\uDD00-\uDD2C\uDD30-\uDD3D\uDD40-\uDD49\uDD4E\uDE90-\uDEAE\uDEC0-\uDEF9]|\uD839[\uDCD0-\uDCF9\uDDD0-\uDDFA\uDEC0-\uDEDE\uDEE0-\uDEF5\uDEFE\uDEFF\uDFE0-\uDFE6\uDFE8-\uDFEB\uDFED\uDFEE\uDFF0-\uDFFE]|\uD83A[\uDC00-\uDCC4\uDCD0-\uDCD6\uDD00-\uDD4B\uDD50-\uDD59]|\uD83B[\uDE00-\uDE03\uDE05-\uDE1F\uDE21\uDE22\uDE24\uDE27\uDE29-\uDE32\uDE34-\uDE37\uDE39\uDE3B\uDE42\uDE47\uDE49\uDE4B\uDE4D-\uDE4F\uDE51\uDE52\uDE54\uDE57\uDE59\uDE5B\uDE5D\uDE5F\uDE61\uDE62\uDE64\uDE67-\uDE6A\uDE6C-\uDE72\uDE74-\uDE77\uDE79-\uDE7C\uDE7E\uDE80-\uDE89\uDE8B-\uDE9B\uDEA1-\uDEA3\uDEA5-\uDEA9\uDEAB-\uDEBB]|\uD83E[\uDFF0-\uDFF9]|\uD869[\uDC00-\uDEDF\uDF00-\uDFFF]|\uD86E[\uDC00-\uDC1E\uDC20-\uDFFF]|\uD873[\uDC00-\uDEAD\uDEB0-\uDFFF]|\uD87A[\uDC00-\uDFE0\uDFF0-\uDFFF]|\uD87B[\uDC00-\uDE5D]|\uD87E[\uDC00-\uDE1D]|\uD884[\uDC00-\uDF4A\uDF50-\uDFFF]|\uD88D[\uDC00-\uDC79]|\uD8BF[\uDC00-\uDC3F]|\uDB40[\uDD00-\uDDEF])$/;
-  var ID = /^(?:[\$A-Z_a-z\xAA\xB5\xBA\xC0-\xD6\xD8-\xF6\xF8-\u02C1\u02C6-\u02D1\u02E0-\u02E4\u02EC\u02EE\u0370-\u0374\u0376\u0377\u037A-\u037D\u037F\u0386\u0388-\u038A\u038C\u038E-\u03A1\u03A3-\u03F5\u03F7-\u0481\u048A-\u052F\u0531-\u0556\u0558\u0559\u0560-\u0588\u058B\u058C\u05D0-\u05EA\u05EF-\u05F2\u0620-\u064A\u066E\u066F\u0671-\u06D3\u06D5\u06E5\u06E6\u06EE\u06EF\u06FA-\u06FC\u06FF\u0710\u0712-\u072F\u074D-\u07A5\u07B1\u07CA-\u07EA\u07F4\u07F5\u07FA\u0800-\u0815\u081A\u0824\u0828\u0840-\u0858\u0860-\u086A\u0870-\u0887\u0889-\u088F\u08A0-\u08C9\u0904-\u0939\u093D\u0950\u0958-\u0961\u0971-\u0980\u0985-\u098C\u098F\u0990\u0993-\u09A8\u09AA-\u09B0\u09B2\u09B6-\u09B9\u09BD\u09CE\u09DC\u09DD\u09DF-\u09E1\u09F0\u09F1\u09FC\u0A05-\u0A0A\u0A0F\u0A10\u0A13-\u0A28\u0A2A-\u0A30\u0A32\u0A33\u0A35\u0A36\u0A38\u0A39\u0A59-\u0A5C\u0A5E\u0A72-\u0A74\u0A85-\u0A8D\u0A8F-\u0A91\u0A93-\u0AA8\u0AAA-\u0AB0\u0AB2\u0AB3\u0AB5-\u0AB9\u0ABD\u0AD0\u0AE0\u0AE1\u0AF9\u0B05-\u0B0C\u0B0F\u0B10\u0B13-\u0B28\u0B2A-\u0B30\u0B32\u0B33\u0B35-\u0B39\u0B3D\u0B5C\u0B5D\u0B5F-\u0B61\u0B71\u0B83\u0B85-\u0B8A\u0B8E-\u0B90\u0B92-\u0B95\u0B99\u0B9A\u0B9C\u0B9E\u0B9F\u0BA3\u0BA4\u0BA8-\u0BAA\u0BAE-\u0BB9\u0BD0\u0C05-\u0C0C\u0C0E-\u0C10\u0C12-\u0C28\u0C2A-\u0C39\u0C3D\u0C58-\u0C5A\u0C5C\u0C5D\u0C60\u0C61\u0C80\u0C85-\u0C8C\u0C8E-\u0C90\u0C92-\u0CA8\u0CAA-\u0CB3\u0CB5-\u0CB9\u0CBD\u0CDC-\u0CDE\u0CE0\u0CE1\u0CF1\u0CF2\u0D04-\u0D0C\u0D0E-\u0D10\u0D12-\u0D3A\u0D3D\u0D4E\u0D54-\u0D56\u0D5F-\u0D61\u0D7A-\u0D7F\u0D85-\u0D96\u0D9A-\u0DB1\u0DB3-\u0DBB\u0DBD\u0DC0-\u0DC6\u0E01-\u0E30\u0E32\u0E33\u0E40-\u0E46\u0E81\u0E82\u0E84\u0E86-\u0E8A\u0E8C-\u0EA3\u0EA5\u0EA7-\u0EB0\u0EB2\u0EB3\u0EBD\u0EC0-\u0EC4\u0EC6\u0EDC-\u0EDF\u0F00\u0F40-\u0F47\u0F49-\u0F6C\u0F88-\u0F8C\u1000-\u102A\u103F\u1050-\u1055\u105A-\u105D\u1061\u1065\u1066\u106E-\u1070\u1075-\u1081\u108E\u10A0-\u10C5\u10C7\u10CD\u10D0-\u10FA\u10FC-\u1248\u124A-\u124D\u1250-\u1256\u1258\u125A-\u125D\u1260-\u1288\u128A-\u128D\u1290-\u12B0\u12B2-\u12B5\u12B8-\u12BE\u12C0\u12C2-\u12C5\u12C8-\u12D6\u12D8-\u1310\u1312-\u1315\u1318-\u135A\u1380-\u138F\u13A0-\u13F5\u13F8-\u13FD\u1401-\u166C\u166F-\u167F\u1681-\u169A\u16A0-\u16EA\u16EE-\u16F8\u1700-\u1711\u171F-\u1731\u1740-\u1751\u1760-\u176C\u176E-\u1770\u1780-\u17B3\u17D7\u17DC\u1820-\u1878\u1880-\u18A8\u18AA\u18B0-\u18F5\u1900-\u191E\u1950-\u196D\u1970-\u1974\u1980-\u19AB\u19B0-\u19C9\u1A00-\u1A16\u1A20-\u1A54\u1AA7\u1B05-\u1B33\u1B45-\u1B4C\u1B83-\u1BA0\u1BAE\u1BAF\u1BBA-\u1BE5\u1C00-\u1C23\u1C4D-\u1C4F\u1C5A-\u1C7D\u1C80-\u1C8A\u1C90-\u1CBA\u1CBD-\u1CBF\u1CE9-\u1CEC\u1CEE-\u1CF3\u1CF5\u1CF6\u1CFA\u1D00-\u1DBF\u1E00-\u1F15\u1F18-\u1F1D\u1F20-\u1F45\u1F48-\u1F4D\u1F50-\u1F57\u1F59\u1F5B\u1F5D\u1F5F-\u1F7D\u1F80-\u1FB4\u1FB6-\u1FBC\u1FBE\u1FC2-\u1FC4\u1FC6-\u1FCC\u1FD0-\u1FD3\u1FD6-\u1FDB\u1FE0-\u1FEC\u1FF2-\u1FF4\u1FF6-\u1FFC\u2071\u207F\u208F-\u209F\u2102\u2107\u210A-\u2113\u2115\u2118-\u211D\u2124\u2126\u2128\u212A-\u2139\u213C-\u213F\u2145-\u2149\u214E\u2160-\u2188\u2C00-\u2CE4\u2CEB-\u2CEE\u2CF2\u2CF3\u2D00-\u2D25\u2D27\u2D2D\u2D30-\u2D67\u2D6F\u2D80-\u2D96\u2DA0-\u2DA6\u2DA8-\u2DAE\u2DB0-\u2DB6\u2DB8-\u2DBE\u2DC0-\u2DC6\u2DC8-\u2DCE\u2DD0-\u2DD6\u2DD8-\u2DDE\u3005-\u3007\u3021-\u3029\u3031-\u3035\u3038-\u303C\u3041-\u3096\u309B-\u309F\u30A1-\u30FA\u30FC-\u30FF\u3105-\u312F\u3131-\u318E\u31A0-\u31BF\u31F0-\u31FF\u3400-\u4DBF\u4E00-\uA48C\uA4D0-\uA4FD\uA500-\uA60C\uA610-\uA61F\uA62A\uA62B\uA640-\uA66E\uA67F-\uA69D\uA6A0-\uA6EF\uA717-\uA71F\uA722-\uA788\uA78B-\uA7DD\uA7E2\uA7F1-\uA801\uA803-\uA805\uA807-\uA80A\uA80C-\uA822\uA840-\uA873\uA882-\uA8B3\uA8F2-\uA8F7\uA8FB\uA8FD\uA8FE\uA90A-\uA925\uA930-\uA946\uA960-\uA97C\uA984-\uA9B2\uA9CF\uA9E0-\uA9E4\uA9E6-\uA9EF\uA9FA-\uA9FE\uAA00-\uAA28\uAA40-\uAA42\uAA44-\uAA4B\uAA60-\uAA76\uAA7A\uAA7E-\uAAAF\uAAB1\uAAB5\uAAB6\uAAB9-\uAABD\uAAC0\uAAC2\uAADB-\uAADD\uAAE0-\uAAEA\uAAF2-\uAAF4\uAB01-\uAB06\uAB09-\uAB0E\uAB11-\uAB16\uAB20-\uAB26\uAB28-\uAB2E\uAB30-\uAB5A\uAB5C-\uAB69\uAB6C\uAB6D\uAB70-\uABE2\uAC00-\uD7A3\uD7B0-\uD7C6\uD7CB-\uD7FB\uF900-\uFA6D\uFA70-\uFAD9\uFB00-\uFB06\uFB13-\uFB17\uFB1D\uFB1F-\uFB28\uFB2A-\uFB36\uFB38-\uFB3C\uFB3E\uFB40\uFB41\uFB43\uFB44\uFB46-\uFBB1\uFBD3-\uFD3D\uFD50-\uFD8F\uFD92-\uFDC7\uFDF0-\uFDFB\uFE70-\uFE74\uFE76-\uFEFC\uFF21-\uFF3A\uFF41-\uFF5A\uFF66-\uFFBE\uFFC2-\uFFC7\uFFCA-\uFFCF\uFFD2-\uFFD7\uFFDA-\uFFDC]|\uD800[\uDC00-\uDC0B\uDC0D-\uDC26\uDC28-\uDC3A\uDC3C\uDC3D\uDC3F-\uDC4D\uDC50-\uDC5D\uDC80-\uDCFA\uDD40-\uDD74\uDE80-\uDE9C\uDEA0-\uDED0\uDF00-\uDF1F\uDF2D-\uDF4A\uDF50-\uDF75\uDF80-\uDF9D\uDFA0-\uDFC3\uDFC8-\uDFCF\uDFD1-\uDFD5]|\uD801[\uDC00-\uDC9D\uDCB0-\uDCD3\uDCD8-\uDCFB\uDD00-\uDD27\uDD30-\uDD63\uDD70-\uDD7A\uDD7C-\uDD8A\uDD8C-\uDD92\uDD94\uDD95\uDD97-\uDDA1\uDDA3-\uDDB1\uDDB3-\uDDB9\uDDBB\uDDBC\uDDC0-\uDDF3\uDE00-\uDF36\uDF40-\uDF55\uDF60-\uDF67\uDF80-\uDF85\uDF87-\uDFB0\uDFB2-\uDFBF]|\uD802[\uDC00-\uDC05\uDC08\uDC0A-\uDC35\uDC37\uDC38\uDC3C\uDC3F-\uDC55\uDC60-\uDC76\uDC80-\uDC9E\uDCE0-\uDCF2\uDCF4\uDCF5\uDD00-\uDD15\uDD20-\uDD39\uDD40-\uDD59\uDD80-\uDDB7\uDDBE\uDDBF\uDE00\uDE10-\uDE13\uDE15-\uDE17\uDE19-\uDE35\uDE60-\uDE7C\uDE80-\uDE9C\uDEC0-\uDEC7\uDEC9-\uDEE4\uDF00-\uDF35\uDF40-\uDF55\uDF60-\uDF72\uDF80-\uDF91]|\uD803[\uDC00-\uDC48\uDC80-\uDCB2\uDCC0-\uDCF2\uDD00-\uDD23\uDD4A-\uDD65\uDD6F-\uDD85\uDE80-\uDEA9\uDEB0\uDEB1\uDEC2-\uDEC7\uDED9-\uDEEE\uDF00-\uDF1C\uDF27\uDF30-\uDF45\uDF70-\uDF81\uDFB0-\uDFC4\uDFE0-\uDFF6]|\uD804[\uDC03-\uDC37\uDC71\uDC72\uDC75\uDC83-\uDCAF\uDCD0-\uDCE8\uDD03-\uDD26\uDD44\uDD47\uDD50-\uDD72\uDD76\uDD83-\uDDB2\uDDC1-\uDDC4\uDDDA\uDDDC\uDE00-\uDE11\uDE13-\uDE2B\uDE3F\uDE40\uDE80-\uDE86\uDE88\uDE8A-\uDE8D\uDE8F-\uDE9D\uDE9F-\uDEA8\uDEB0-\uDEDE\uDF05-\uDF0C\uDF0F\uDF10\uDF13-\uDF28\uDF2A-\uDF30\uDF32\uDF33\uDF35-\uDF39\uDF3D\uDF50\uDF5D-\uDF61\uDF80-\uDF89\uDF8B\uDF8E\uDF90-\uDFB5\uDFB7\uDFD1\uDFD3]|\uD805[\uDC00-\uDC34\uDC47-\uDC4A\uDC5F-\uDC61\uDC80-\uDCAF\uDCC4\uDCC5\uDCC7\uDD80-\uDDAE\uDDD8-\uDDDB\uDE00-\uDE2F\uDE44\uDE80-\uDEAA\uDEB8\uDF00-\uDF1A\uDF40-\uDF46]|\uD806[\uDC00-\uDC2B\uDCA0-\uDCDF\uDCFF-\uDD06\uDD09\uDD0C-\uDD13\uDD15\uDD16\uDD18-\uDD2F\uDD3F\uDD41\uDDA0-\uDDA7\uDDAA-\uDDD0\uDDE1\uDDE3\uDE00\uDE0B-\uDE32\uDE3A\uDE50\uDE5C-\uDE89\uDE9D\uDEB0-\uDEF8\uDF0A\uDFC0-\uDFE0]|\uD807[\uDC00-\uDC08\uDC0A-\uDC2E\uDC40\uDC72-\uDC8F\uDD00-\uDD06\uDD08\uDD09\uDD0B-\uDD30\uDD46\uDD60-\uDD65\uDD67\uDD68\uDD6A-\uDD89\uDD98\uDDB0-\uDDDB\uDDF1\uDEE0-\uDEF2\uDF02\uDF04-\uDF10\uDF12-\uDF33\uDFB0]|\uD808[\uDC00-\uDF99]|\uD809[\uDC00-\uDC6F\uDC75-\uDD43\uDD50-\uDE86]|\uD80B[\uDF90-\uDFF0]|[\uD80C\uD80E\uD80F\uD81C-\uD822\uD840-\uD868\uD86A-\uD86D\uD86F-\uD872\uD874-\uD879\uD880-\uD883\uD885-\uD88C\uD8B4-\uD8BE][\uDC00-\uDFFF]|\uD80D[\uDC00-\uDC2F\uDC41-\uDC46\uDC60-\uDFFF]|\uD810[\uDC00-\uDFFA]|\uD811[\uDC00-\uDE46]|\uD818[\uDD00-\uDD1D]|\uD81A[\uDC00-\uDE38\uDE40-\uDE5E\uDE70-\uDEBE\uDED0-\uDEED\uDF00-\uDF2F\uDF40-\uDF43\uDF63-\uDF77\uDF7D-\uDF8F]|\uD81B[\uDD40-\uDD6C\uDE40-\uDE7F\uDEA0-\uDEB8\uDEBB-\uDED3\uDF00-\uDF4A\uDF50\uDF93-\uDF9F\uDFE0\uDFE1\uDFE3\uDFF2-\uDFF6]|\uD823[\uDC00-\uDCDA\uDCFF-\uDD20\uDD80-\uDDF2\uDE00-\uDFFF]|\uD824[\uDC00-\uDD91\uDDA0-\uDDD2]|\uD82B[\uDFF0-\uDFF3\uDFF5-\uDFFB\uDFFD\uDFFE]|\uD82C[\uDC00-\uDD28\uDD32\uDD50-\uDD52\uDD55\uDD64-\uDD68\uDD70-\uDEFB]|\uD82F[\uDC00-\uDC6A\uDC70-\uDC7C\uDC80-\uDC88\uDC90-\uDC99]|\uD835[\uDC00-\uDC54\uDC56-\uDC9C\uDC9E\uDC9F\uDCA2\uDCA5\uDCA6\uDCA9-\uDCAC\uDCAE-\uDCB9\uDCBB\uDCBD-\uDCC3\uDCC5-\uDD05\uDD07-\uDD0A\uDD0D-\uDD14\uDD16-\uDD1C\uDD1E-\uDD39\uDD3B-\uDD3E\uDD40-\uDD44\uDD46\uDD4A-\uDD50\uDD52-\uDEA6\uDEA8-\uDEC0\uDEC2-\uDEDA\uDEDC-\uDEFA\uDEFC-\uDF14\uDF16-\uDF34\uDF36-\uDF4E\uDF50-\uDF6E\uDF70-\uDF88\uDF8A-\uDFA8\uDFAA-\uDFC2\uDFC4-\uDFCB]|\uD837[\uDF00-\uDF81\uDF90-\uDF96\uDFCD-\uDFFF]|\uD838[\uDC30-\uDC6D\uDD00-\uDD2C\uDD37-\uDD3D\uDD4E\uDE90-\uDEAD\uDEC0-\uDEEB]|\uD839[\uDCD0-\uDCEB\uDDD0-\uDDED\uDDF0\uDEC0-\uDEDE\uDEE0-\uDEE2\uDEE4\uDEE5\uDEE7-\uDEED\uDEF0-\uDEF4\uDEFE\uDEFF\uDFE0-\uDFE6\uDFE8-\uDFEB\uDFED\uDFEE\uDFF0-\uDFFE]|\uD83A[\uDC00-\uDCC4\uDD00-\uDD43\uDD4B]|\uD83B[\uDE00-\uDE03\uDE05-\uDE1F\uDE21\uDE22\uDE24\uDE27\uDE29-\uDE32\uDE34-\uDE37\uDE39\uDE3B\uDE42\uDE47\uDE49\uDE4B\uDE4D-\uDE4F\uDE51\uDE52\uDE54\uDE57\uDE59\uDE5B\uDE5D\uDE5F\uDE61\uDE62\uDE64\uDE67-\uDE6A\uDE6C-\uDE72\uDE74-\uDE77\uDE79-\uDE7C\uDE7E\uDE80-\uDE89\uDE8B-\uDE9B\uDEA1-\uDEA3\uDEA5-\uDEA9\uDEAB-\uDEBB]|\uD869[\uDC00-\uDEDF\uDF00-\uDFFF]|\uD86E[\uDC00-\uDC1E\uDC20-\uDFFF]|\uD873[\uDC00-\uDEAD\uDEB0-\uDFFF]|\uD87A[\uDC00-\uDFE0\uDFF0-\uDFFF]|\uD87B[\uDC00-\uDE5D]|\uD87E[\uDC00-\uDE1D]|\uD884[\uDC00-\uDF4A\uDF50-\uDFFF]|\uD88D[\uDC00-\uDC79]|\uD8BF[\uDC00-\uDC3F])(?:[\$0-9A-Z_a-z\xAA\xB5\xB7\xBA\xC0-\xD6\xD8-\xF6\xF8-\u02C1\u02C6-\u02D1\u02E0-\u02E4\u02EC\u02EE\u0300-\u0374\u0376\u0377\u037A-\u037D\u037F\u0386-\u038A\u038C\u038E-\u03A1\u03A3-\u03F5\u03F7-\u0481\u0483-\u0487\u048A-\u052F\u0531-\u0556\u0558\u0559\u0560-\u0588\u058B\u058C\u0591-\u05BD\u05BF\u05C1\u05C2\u05C4\u05C5\u05C7-\u05C9\u05D0-\u05EA\u05EF-\u05F2\u0610-\u061A\u0620-\u0669\u066E-\u06D3\u06D5-\u06DC\u06DF-\u06E8\u06EA-\u06FC\u06FF\u0710-\u074A\u074D-\u07B1\u07C0-\u07F5\u07FA\u07FD\u0800-\u082D\u0840-\u085B\u0860-\u086A\u0870-\u0887\u0889-\u088F\u0897-\u08E1\u08E3-\u0963\u0966-\u096F\u0971-\u0983\u0985-\u098C\u098F\u0990\u0993-\u09A8\u09AA-\u09B0\u09B2\u09B6-\u09B9\u09BC-\u09C4\u09C7\u09C8\u09CB-\u09CE\u09D7\u09DC\u09DD\u09DF-\u09E3\u09E6-\u09F1\u09FC\u09FE\u0A01-\u0A03\u0A05-\u0A0A\u0A0F\u0A10\u0A13-\u0A28\u0A2A-\u0A30\u0A32\u0A33\u0A35\u0A36\u0A38\u0A39\u0A3C\u0A3E-\u0A42\u0A47\u0A48\u0A4B-\u0A4D\u0A51\u0A59-\u0A5C\u0A5E\u0A66-\u0A75\u0A81-\u0A83\u0A85-\u0A8D\u0A8F-\u0A91\u0A93-\u0AA8\u0AAA-\u0AB0\u0AB2\u0AB3\u0AB5-\u0AB9\u0ABC-\u0AC5\u0AC7-\u0AC9\u0ACB-\u0ACD\u0AD0\u0AE0-\u0AE3\u0AE6-\u0AEF\u0AF9-\u0AFF\u0B01-\u0B03\u0B05-\u0B0C\u0B0F\u0B10\u0B13-\u0B28\u0B2A-\u0B30\u0B32\u0B33\u0B35-\u0B39\u0B3C-\u0B44\u0B47\u0B48\u0B4B-\u0B4D\u0B53-\u0B57\u0B5C\u0B5D\u0B5F-\u0B63\u0B66-\u0B6F\u0B71\u0B82\u0B83\u0B85-\u0B8A\u0B8E-\u0B90\u0B92-\u0B95\u0B99\u0B9A\u0B9C\u0B9E\u0B9F\u0BA3\u0BA4\u0BA8-\u0BAA\u0BAE-\u0BB9\u0BBE-\u0BC2\u0BC6-\u0BC8\u0BCA-\u0BCD\u0BD0\u0BD7\u0BE6-\u0BEF\u0C00-\u0C0C\u0C0E-\u0C10\u0C12-\u0C28\u0C2A-\u0C39\u0C3C-\u0C44\u0C46-\u0C48\u0C4A-\u0C4D\u0C55\u0C56\u0C58-\u0C5A\u0C5C\u0C5D\u0C60-\u0C63\u0C66-\u0C6F\u0C80-\u0C83\u0C85-\u0C8C\u0C8E-\u0C90\u0C92-\u0CA8\u0CAA-\u0CB3\u0CB5-\u0CB9\u0CBC-\u0CC4\u0CC6-\u0CC8\u0CCA-\u0CCD\u0CD5\u0CD6\u0CDC-\u0CDE\u0CE0-\u0CE3\u0CE6-\u0CEF\u0CF1-\u0CF3\u0D00-\u0D0C\u0D0E-\u0D10\u0D12-\u0D44\u0D46-\u0D48\u0D4A-\u0D4E\u0D54-\u0D57\u0D5F-\u0D63\u0D66-\u0D6F\u0D7A-\u0D7F\u0D81-\u0D83\u0D85-\u0D96\u0D9A-\u0DB1\u0DB3-\u0DBB\u0DBD\u0DC0-\u0DC6\u0DCA\u0DCF-\u0DD4\u0DD6\u0DD8-\u0DDF\u0DE6-\u0DEF\u0DF2\u0DF3\u0E01-\u0E3A\u0E40-\u0E4E\u0E50-\u0E59\u0E81\u0E82\u0E84\u0E86-\u0E8A\u0E8C-\u0EA3\u0EA5\u0EA7-\u0EBD\u0EC0-\u0EC4\u0EC6\u0EC8-\u0ECE\u0ED0-\u0ED9\u0EDC-\u0EDF\u0F00\u0F18\u0F19\u0F20-\u0F29\u0F35\u0F37\u0F39\u0F3E-\u0F47\u0F49-\u0F6C\u0F71-\u0F84\u0F86-\u0F97\u0F99-\u0FBC\u0FC6\u1000-\u1049\u1050-\u109D\u10A0-\u10C5\u10C7\u10CD\u10D0-\u10FA\u10FC-\u1248\u124A-\u124D\u1250-\u1256\u1258\u125A-\u125D\u1260-\u1288\u128A-\u128D\u1290-\u12B0\u12B2-\u12B5\u12B8-\u12BE\u12C0\u12C2-\u12C5\u12C8-\u12D6\u12D8-\u1310\u1312-\u1315\u1318-\u135A\u135D-\u135F\u1369-\u1371\u1380-\u138F\u13A0-\u13F5\u13F8-\u13FD\u1401-\u166C\u166F-\u167F\u1681-\u169A\u16A0-\u16EA\u16EE-\u16F8\u1700-\u1715\u171F-\u1734\u1740-\u1753\u1760-\u176C\u176E-\u1770\u1772\u1773\u1780-\u17D3\u17D7\u17DC\u17DD\u17E0-\u17E9\u180B-\u180D\u180F-\u1819\u1820-\u1878\u1880-\u18AA\u18B0-\u18F5\u1900-\u191E\u1920-\u192B\u1930-\u193B\u1946-\u196D\u1970-\u1974\u1980-\u19AB\u19B0-\u19C9\u19D0-\u19DA\u1A00-\u1A1B\u1A20-\u1A5E\u1A60-\u1A7C\u1A7F-\u1A89\u1A90-\u1A99\u1AA7\u1AB0-\u1ABD\u1ABF-\u1AF0\u1B00-\u1B4C\u1B50-\u1B59\u1B6B-\u1B73\u1B80-\u1BF3\u1C00-\u1C37\u1C40-\u1C49\u1C4D-\u1C7D\u1C80-\u1C8A\u1C90-\u1CBA\u1CBD-\u1CBF\u1CD0-\u1CD2\u1CD4-\u1CFA\u1D00-\u1F15\u1F18-\u1F1D\u1F20-\u1F45\u1F48-\u1F4D\u1F50-\u1F57\u1F59\u1F5B\u1F5D\u1F5F-\u1F7D\u1F80-\u1FB4\u1FB6-\u1FBC\u1FBE\u1FC2-\u1FC4\u1FC6-\u1FCC\u1FD0-\u1FD3\u1FD6-\u1FDB\u1FE0-\u1FEC\u1FF2-\u1FF4\u1FF6-\u1FFC\u200C\u200D\u203F\u2040\u2054\u2071\u207F\u208F-\u209F\u20D0-\u20DC\u20E1\u20E5-\u20F0\u2102\u2107\u210A-\u2113\u2115\u2118-\u211D\u2124\u2126\u2128\u212A-\u2139\u213C-\u213F\u2145-\u2149\u214E\u2160-\u2188\u2C00-\u2CE4\u2CEB-\u2CF3\u2D00-\u2D25\u2D27\u2D2D\u2D30-\u2D67\u2D6F\u2D7F-\u2D96\u2DA0-\u2DA6\u2DA8-\u2DAE\u2DB0-\u2DB6\u2DB8-\u2DBE\u2DC0-\u2DC6\u2DC8-\u2DCE\u2DD0-\u2DD6\u2DD8-\u2DDE\u2DE0-\u2DFF\u3005-\u3007\u3021-\u302F\u3031-\u3035\u3038-\u303C\u3041-\u3096\u3099-\u309F\u30A1-\u30FF\u3105-\u312F\u3131-\u318E\u31A0-\u31BF\u31F0-\u31FF\u3400-\u4DBF\u4E00-\uA48C\uA4D0-\uA4FD\uA500-\uA60C\uA610-\uA62B\uA640-\uA66F\uA674-\uA67D\uA67F-\uA6F1\uA717-\uA71F\uA722-\uA788\uA78B-\uA7DD\uA7E2\uA7F1-\uA827\uA82C\uA840-\uA873\uA880-\uA8C5\uA8D0-\uA8D9\uA8E0-\uA8F7\uA8FB\uA8FD-\uA92D\uA930-\uA953\uA960-\uA97C\uA980-\uA9C0\uA9CF-\uA9D9\uA9E0-\uA9FE\uAA00-\uAA36\uAA40-\uAA4D\uAA50-\uAA59\uAA60-\uAA76\uAA7A-\uAAC2\uAADB-\uAADD\uAAE0-\uAAEF\uAAF2-\uAAF6\uAB01-\uAB06\uAB09-\uAB0E\uAB11-\uAB16\uAB20-\uAB26\uAB28-\uAB2E\uAB30-\uAB5A\uAB5C-\uAB69\uAB6C\uAB6D\uAB70-\uABEA\uABEC\uABED\uABF0-\uABF9\uAC00-\uD7A3\uD7B0-\uD7C6\uD7CB-\uD7FB\uF900-\uFA6D\uFA70-\uFAD9\uFB00-\uFB06\uFB13-\uFB17\uFB1D-\uFB28\uFB2A-\uFB36\uFB38-\uFB3C\uFB3E\uFB40\uFB41\uFB43\uFB44\uFB46-\uFBB1\uFBD3-\uFD3D\uFD50-\uFD8F\uFD92-\uFDC7\uFDF0-\uFDFB\uFE00-\uFE0F\uFE20-\uFE2F\uFE33\uFE34\uFE4D-\uFE4F\uFE70-\uFE74\uFE76-\uFEFC\uFF10-\uFF19\uFF21-\uFF3A\uFF3F\uFF41-\uFF5A\uFF65-\uFFBE\uFFC2-\uFFC7\uFFCA-\uFFCF\uFFD2-\uFFD7\uFFDA-\uFFDC]|\uD800[\uDC00-\uDC0B\uDC0D-\uDC26\uDC28-\uDC3A\uDC3C\uDC3D\uDC3F-\uDC4D\uDC50-\uDC5D\uDC80-\uDCFA\uDD40-\uDD74\uDDFD\uDE80-\uDE9C\uDEA0-\uDED0\uDEE0\uDF00-\uDF1F\uDF2D-\uDF4A\uDF50-\uDF7A\uDF80-\uDF9D\uDFA0-\uDFC3\uDFC8-\uDFCF\uDFD1-\uDFD5]|\uD801[\uDC00-\uDC9D\uDCA0-\uDCA9\uDCB0-\uDCD3\uDCD8-\uDCFB\uDD00-\uDD27\uDD30-\uDD63\uDD70-\uDD7A\uDD7C-\uDD8A\uDD8C-\uDD92\uDD94\uDD95\uDD97-\uDDA1\uDDA3-\uDDB1\uDDB3-\uDDB9\uDDBB\uDDBC\uDDC0-\uDDF3\uDE00-\uDF36\uDF40-\uDF55\uDF60-\uDF67\uDF80-\uDF85\uDF87-\uDFB0\uDFB2-\uDFBF]|\uD802[\uDC00-\uDC05\uDC08\uDC0A-\uDC35\uDC37\uDC38\uDC3C\uDC3F-\uDC55\uDC60-\uDC76\uDC80-\uDC9E\uDCE0-\uDCF2\uDCF4\uDCF5\uDD00-\uDD15\uDD20-\uDD39\uDD40-\uDD59\uDD80-\uDDB7\uDDBE\uDDBF\uDE00-\uDE03\uDE05\uDE06\uDE0C-\uDE13\uDE15-\uDE17\uDE19-\uDE35\uDE38-\uDE3A\uDE3F\uDE60-\uDE7C\uDE80-\uDE9C\uDEC0-\uDEC7\uDEC9-\uDEE6\uDF00-\uDF35\uDF40-\uDF55\uDF60-\uDF72\uDF80-\uDF91]|\uD803[\uDC00-\uDC48\uDC80-\uDCB2\uDCC0-\uDCF2\uDD00-\uDD27\uDD30-\uDD39\uDD40-\uDD65\uDD69-\uDD6D\uDD6F-\uDD85\uDE80-\uDEA9\uDEAB\uDEAC\uDEB0\uDEB1\uDEC2-\uDEC7\uDECB-\uDECF\uDED9-\uDEEE\uDEF0-\uDF1C\uDF27\uDF30-\uDF50\uDF70-\uDF85\uDFB0-\uDFC4\uDFE0-\uDFF6]|\uD804[\uDC00-\uDC46\uDC66-\uDC75\uDC7F-\uDCBA\uDCC2\uDCD0-\uDCE8\uDCF0-\uDCF9\uDD00-\uDD34\uDD36-\uDD3F\uDD44-\uDD47\uDD50-\uDD73\uDD76\uDD80-\uDDC4\uDDC9-\uDDCC\uDDCE-\uDDDA\uDDDC\uDE00-\uDE11\uDE13-\uDE37\uDE3E-\uDE41\uDE80-\uDE86\uDE88\uDE8A-\uDE8D\uDE8F-\uDE9D\uDE9F-\uDEA8\uDEB0-\uDEEA\uDEF0-\uDEF9\uDF00-\uDF03\uDF05-\uDF0C\uDF0F\uDF10\uDF13-\uDF28\uDF2A-\uDF30\uDF32\uDF33\uDF35-\uDF39\uDF3B-\uDF44\uDF47\uDF48\uDF4B-\uDF4D\uDF50\uDF57\uDF5D-\uDF63\uDF66-\uDF6C\uDF70-\uDF74\uDF80-\uDF89\uDF8B\uDF8E\uDF90-\uDFB5\uDFB7-\uDFC0\uDFC2\uDFC5\uDFC7-\uDFCA\uDFCC-\uDFD3\uDFE1\uDFE2]|\uD805[\uDC00-\uDC4A\uDC50-\uDC59\uDC5E-\uDC61\uDC80-\uDCC5\uDCC7\uDCD0-\uDCD9\uDD80-\uDDB5\uDDB8-\uDDC0\uDDD8-\uDDDD\uDE00-\uDE40\uDE44\uDE50-\uDE59\uDE80-\uDEB8\uDEC0-\uDEC9\uDED0-\uDEE3\uDF00-\uDF1A\uDF1D-\uDF2B\uDF30-\uDF39\uDF40-\uDF46]|\uD806[\uDC00-\uDC3A\uDCA0-\uDCE9\uDCFF-\uDD06\uDD09\uDD0C-\uDD13\uDD15\uDD16\uDD18-\uDD35\uDD37\uDD38\uDD3B-\uDD43\uDD50-\uDD59\uDDA0-\uDDA7\uDDAA-\uDDD7\uDDDA-\uDDE1\uDDE3\uDDE4\uDE00-\uDE3E\uDE47\uDE50-\uDE99\uDE9D\uDEB0-\uDEF8\uDF0A\uDF60-\uDF67\uDFC0-\uDFE0\uDFF0-\uDFF9]|\uD807[\uDC00-\uDC08\uDC0A-\uDC36\uDC38-\uDC40\uDC50-\uDC59\uDC72-\uDC8F\uDC92-\uDCA7\uDCA9-\uDCB6\uDD00-\uDD06\uDD08\uDD09\uDD0B-\uDD36\uDD3A\uDD3C\uDD3D\uDD3F-\uDD47\uDD50-\uDD59\uDD60-\uDD65\uDD67\uDD68\uDD6A-\uDD8E\uDD90\uDD91\uDD93-\uDD98\uDDA0-\uDDA9\uDDB0-\uDDDB\uDDE0-\uDDE9\uDDF0\uDDF1\uDEE0-\uDEF6\uDF00-\uDF10\uDF12-\uDF3A\uDF3E-\uDF42\uDF50-\uDF5A\uDFB0]|\uD808[\uDC00-\uDF99]|\uD809[\uDC00-\uDC6F\uDC75-\uDD43\uDD50-\uDE86]|\uD80B[\uDF90-\uDFF0]|[\uD80C\uD80E\uD80F\uD81C-\uD822\uD840-\uD868\uD86A-\uD86D\uD86F-\uD872\uD874-\uD879\uD880-\uD883\uD885-\uD88C\uD8B4-\uD8BE][\uDC00-\uDFFF]|\uD80D[\uDC00-\uDC2F\uDC40-\uDC55\uDC60-\uDFFF]|\uD810[\uDC00-\uDFFA]|\uD811[\uDC00-\uDE46]|\uD818[\uDD00-\uDD39]|\uD81A[\uDC00-\uDE38\uDE40-\uDE5E\uDE60-\uDE69\uDE70-\uDEBE\uDEC0-\uDEC9\uDED0-\uDEED\uDEF0-\uDEF4\uDF00-\uDF36\uDF40-\uDF43\uDF50-\uDF59\uDF63-\uDF77\uDF7D-\uDF8F]|\uD81B[\uDD40-\uDD6C\uDD70-\uDD79\uDE40-\uDE7F\uDEA0-\uDEB8\uDEBB-\uDED3\uDF00-\uDF4A\uDF4F-\uDF87\uDF8F-\uDF9F\uDFE0\uDFE1\uDFE3\uDFE4\uDFF0-\uDFF6]|\uD823[\uDC00-\uDCDA\uDCFF-\uDD20\uDD80-\uDDF2\uDE00-\uDFFF]|\uD824[\uDC00-\uDD91\uDDA0-\uDDD2]|\uD82B[\uDFF0-\uDFF3\uDFF5-\uDFFB\uDFFD\uDFFE]|\uD82C[\uDC00-\uDD28\uDD32\uDD50-\uDD52\uDD55\uDD64-\uDD68\uDD70-\uDEFB]|\uD82F[\uDC00-\uDC6A\uDC70-\uDC7C\uDC80-\uDC88\uDC90-\uDC99\uDC9D\uDC9E]|\uD833[\uDCF0-\uDCF9\uDF00-\uDF2D\uDF30-\uDF46]|\uD834[\uDD27\uDD28\uDD65-\uDD69\uDD6D-\uDD72\uDD7B-\uDD82\uDD85-\uDD8B\uDDAA-\uDDAD\uDE42-\uDE44\uDE50-\uDE52\uDE5B\uDE5C\uDE5F\uDE80\uDE81]|\uD835[\uDC00-\uDC54\uDC56-\uDC9C\uDC9E\uDC9F\uDCA2\uDCA5\uDCA6\uDCA9-\uDCAC\uDCAE-\uDCB9\uDCBB\uDCBD-\uDCC3\uDCC5-\uDD05\uDD07-\uDD0A\uDD0D-\uDD14\uDD16-\uDD1C\uDD1E-\uDD39\uDD3B-\uDD3E\uDD40-\uDD44\uDD46\uDD4A-\uDD50\uDD52-\uDEA6\uDEA8-\uDEC0\uDEC2-\uDEDA\uDEDC-\uDEFA\uDEFC-\uDF14\uDF16-\uDF34\uDF36-\uDF4E\uDF50-\uDF6E\uDF70-\uDF88\uDF8A-\uDFA8\uDFAA-\uDFC2\uDFC4-\uDFCB\uDFCE-\uDFFF]|\uD836[\uDE00-\uDE36\uDE3B-\uDE6C\uDE75\uDE84\uDE9B-\uDE9F\uDEA1-\uDEAF]|\uD837[\uDF00-\uDF81\uDF90-\uDF96\uDFCD-\uDFFF]|\uD838[\uDC00-\uDC06\uDC08-\uDC18\uDC1B-\uDC21\uDC23\uDC24\uDC26-\uDC2A\uDC30-\uDC6D\uDC8F\uDD00-\uDD2C\uDD30-\uDD3D\uDD40-\uDD49\uDD4E\uDE90-\uDEAE\uDEC0-\uDEF9]|\uD839[\uDCD0-\uDCF9\uDDD0-\uDDFA\uDEC0-\uDEDE\uDEE0-\uDEF5\uDEFE\uDEFF\uDFE0-\uDFE6\uDFE8-\uDFEB\uDFED\uDFEE\uDFF0-\uDFFE]|\uD83A[\uDC00-\uDCC4\uDCD0-\uDCD6\uDD00-\uDD4B\uDD50-\uDD59]|\uD83B[\uDE00-\uDE03\uDE05-\uDE1F\uDE21\uDE22\uDE24\uDE27\uDE29-\uDE32\uDE34-\uDE37\uDE39\uDE3B\uDE42\uDE47\uDE49\uDE4B\uDE4D-\uDE4F\uDE51\uDE52\uDE54\uDE57\uDE59\uDE5B\uDE5D\uDE5F\uDE61\uDE62\uDE64\uDE67-\uDE6A\uDE6C-\uDE72\uDE74-\uDE77\uDE79-\uDE7C\uDE7E\uDE80-\uDE89\uDE8B-\uDE9B\uDEA1-\uDEA3\uDEA5-\uDEA9\uDEAB-\uDEBB]|\uD83E[\uDFF0-\uDFF9]|\uD869[\uDC00-\uDEDF\uDF00-\uDFFF]|\uD86E[\uDC00-\uDC1E\uDC20-\uDFFF]|\uD873[\uDC00-\uDEAD\uDEB0-\uDFFF]|\uD87A[\uDC00-\uDFE0\uDFF0-\uDFFF]|\uD87B[\uDC00-\uDE5D]|\uD87E[\uDC00-\uDE1D]|\uD884[\uDC00-\uDF4A\uDF50-\uDFFF]|\uD88D[\uDC00-\uDC79]|\uD8BF[\uDC00-\uDC3F]|\uDB40[\uDD00-\uDDEF])*$/;
-  /**
-   * Escape text for stringify to path.
-   */
-  function escapeText(str) {
-    return str.replace(/[{}()\[\]+?!:*\\]/g, "\\$&");
-  }
-  /**
-   * Escape a regular expression string.
-   */
-  function escape(str) {
-    return str.replace(/[.+*?^${}()[\]|/\\]/g, "\\$&");
-  }
-  /**
-   * Tokenized path instance.
-   */
-  var TokenData = /*#__PURE__*/_createClass(function TokenData(tokens, originalPath) {
-    _classCallCheck(this, TokenData);
-    this.tokens = tokens;
-    this.originalPath = originalPath;
-  });
-  dist$2.TokenData = TokenData;
-  /**
-   * ParseError is thrown when there is an error processing the path.
-   */
-  var PathError = /*#__PURE__*/function (_TypeError) {
-    function PathError(message, originalPath) {
-      var _this2;
-      _classCallCheck(this, PathError);
-      var text = message;
-      if (originalPath) text += ": ".concat(originalPath);
-      text += "; visit https://git.new/pathToRegexpError for info";
-      _this2 = _callSuper(this, PathError, [text]);
-      _this2.originalPath = originalPath;
-      return _this2;
-    }
-    _inherits(PathError, _TypeError);
-    return _createClass(PathError);
-  }(/*#__PURE__*/_wrapNativeSuper(TypeError));
-  dist$2.PathError = PathError;
-  /**
-   * Parse a string for the raw tokens.
-   */
-  function parse(str) {
-    var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
-    var _options$encodePath = options.encodePath,
-      encodePath = _options$encodePath === void 0 ? NOOP_VALUE : _options$encodePath;
-    var chars = _toConsumableArray(str);
-    var index = 0;
-    function consumeUntil(end) {
-      var output = [];
-      var path = "";
-      function writePath() {
-        if (!path) return;
-        output.push({
-          type: "text",
-          value: encodePath(path)
-        });
-        path = "";
-      }
-      while (index < chars.length) {
-        var value = chars[index++];
-        if (value === end) {
-          writePath();
-          return output;
-        }
-        if (value === "\\") {
-          if (index === chars.length) {
-            throw new PathError("Unexpected end after \\ at index ".concat(index), str);
-          }
-          path += chars[index++];
-          continue;
-        }
-        if (value === ":" || value === "*") {
-          var _type = value === ":" ? "param" : "wildcard";
-          var name = "";
-          if (ID_START.test(chars[index])) {
-            do {
-              name += chars[index++];
-            } while (ID_CONTINUE.test(chars[index]));
-          } else if (chars[index] === '"') {
-            var quoteStart = index;
-            while (index < chars.length) {
-              if (chars[++index] === '"') {
-                index++;
-                quoteStart = 0;
-                break;
-              }
-              // Increment over escape characters.
-              if (chars[index] === "\\") index++;
-              name += chars[index];
-            }
-            if (quoteStart) {
-              throw new PathError("Unterminated quote at index ".concat(quoteStart), str);
-            }
-          }
-          if (!name) {
-            throw new PathError("Missing parameter name at index ".concat(index), str);
-          }
-          writePath();
-          output.push({
-            type: _type,
-            name: name
-          });
-          continue;
-        }
-        if (value === "{") {
-          writePath();
-          output.push({
-            type: "group",
-            tokens: consumeUntil("}")
-          });
-          continue;
-        }
-        if (value === "}" || value === "(" || value === ")" || value === "[" || value === "]" || value === "+" || value === "?" || value === "!") {
-          throw new PathError("Unexpected ".concat(value, " at index ").concat(index - 1), str);
-        }
-        path += value;
-      }
-      if (end) {
-        throw new PathError("Unexpected end at index ".concat(index, ", expected ").concat(end), str);
-      }
-      writePath();
-      return output;
-    }
-    return new TokenData(consumeUntil(""), str);
-  }
-  /**
-   * Compile a string to a template function for the path.
-   */
-  function compile(path) {
-    var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
-    var _options$encode = options.encode,
-      encode = _options$encode === void 0 ? encodeURIComponent : _options$encode,
-      _options$delimiter = options.delimiter,
-      delimiter = _options$delimiter === void 0 ? DEFAULT_DELIMITER : _options$delimiter;
-    var data = _typeof(path) === "object" ? path : parse(path, options);
-    var fn = tokensToFunction(data.tokens, delimiter, encode);
-    return function path() {
-      var params = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : {};
-      var missing = [];
-      var path = fn(params, missing);
-      if (missing.length) {
-        throw new TypeError("Missing parameters: ".concat(missing.join(", ")));
-      }
-      return path;
-    };
-  }
-  function tokensToFunction(tokens, delimiter, encode) {
-    var encoders = tokens.map(function (token) {
-      return tokenToFunction(token, delimiter, encode);
-    });
-    return function (data, missing) {
-      var result = "";
-      var _iterator5 = _createForOfIteratorHelper(encoders),
-        _step5;
-      try {
-        for (_iterator5.s(); !(_step5 = _iterator5.n()).done;) {
-          var encoder = _step5.value;
-          result += encoder(data, missing);
-        }
-      } catch (err) {
-        _iterator5.e(err);
-      } finally {
-        _iterator5.f();
-      }
-      return result;
-    };
-  }
-  /**
-   * Convert a single token into a path building function.
-   */
-  function tokenToFunction(token, delimiter, encode) {
-    if (token.type === "text") return function () {
-      return token.value;
-    };
-    if (token.type === "group") {
-      var fn = tokensToFunction(token.tokens, delimiter, encode);
-      return function (data, missing) {
-        var len = missing.length;
-        var value = fn(data, missing);
-        if (missing.length === len) return value;
-        missing.length = len; // Reset optional group.
-        return "";
-      };
-    }
-    var encodeValue = encode || NOOP_VALUE;
-    if (token.type === "wildcard" && encode !== false) {
-      return function (data, missing) {
-        var value = data[token.name];
-        if (value == null) {
-          missing.push(token.name);
-          return "";
-        }
-        if (!Array.isArray(value) || value.length === 0) {
-          throw new TypeError("Expected \"".concat(token.name, "\" to be a non-empty array"));
-        }
-        var result = "";
-        for (var _i14 = 0; _i14 < value.length; _i14++) {
-          if (typeof value[_i14] !== "string") {
-            throw new TypeError("Expected \"".concat(token.name, "/").concat(_i14, "\" to be a string"));
-          }
-          if (_i14 > 0) result += delimiter;
-          result += encodeValue(value[_i14]);
-        }
-        return result;
-      };
-    }
-    return function (data, missing) {
-      var value = data[token.name];
-      if (value == null) {
-        missing.push(token.name);
-        return "";
-      }
-      if (typeof value !== "string") {
-        throw new TypeError("Expected \"".concat(token.name, "\" to be a string"));
-      }
-      return encodeValue(value);
-    };
-  }
-  /**
-   * Transform a path into a match function.
-   */
-  function match(path) {
-    var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
-    var _options$decode = options.decode,
-      decode = _options$decode === void 0 ? decodeURIComponent : _options$decode,
-      _options$delimiter2 = options.delimiter,
-      delimiter = _options$delimiter2 === void 0 ? DEFAULT_DELIMITER : _options$delimiter2;
-    var _pathToRegexp = pathToRegexp(path, options),
-      regexp = _pathToRegexp.regexp,
-      keys = _pathToRegexp.keys;
-    var decoders = keys.map(function (key) {
-      if (decode === false) return NOOP_VALUE;
-      if (key.type === "param") return decode;
-      return function (value) {
-        return value.split(delimiter).map(decode);
-      };
-    });
-    return function match(input) {
-      var m = regexp.exec(input);
-      if (!m) return false;
-      var path = m[0];
-      var params = Object.create(null);
-      for (var _i15 = 1; _i15 < m.length; _i15++) {
-        if (m[_i15] === undefined) continue;
-        var key = keys[_i15 - 1];
-        var decoder = decoders[_i15 - 1];
-        params[key.name] = decoder(m[_i15]);
-      }
-      return {
-        path: path,
-        params: params
-      };
-    };
-  }
-  /**
-   * Transform a path into a regular expression and capture keys.
-   */
-  function pathToRegexp(path) {
-    var options = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
-    var _options$delimiter3 = options.delimiter,
-      delimiter = _options$delimiter3 === void 0 ? DEFAULT_DELIMITER : _options$delimiter3,
-      _options$end = options.end,
-      end = _options$end === void 0 ? true : _options$end,
-      _options$sensitive = options.sensitive,
-      sensitive = _options$sensitive === void 0 ? false : _options$sensitive,
-      _options$trailing = options.trailing,
-      trailing = _options$trailing === void 0 ? true : _options$trailing;
-    var keys = [];
-    var source = "";
-    var combinations = 0;
-    function process(path) {
-      if (Array.isArray(path)) {
-        var _iterator6 = _createForOfIteratorHelper(path),
-          _step6;
-        try {
-          for (_iterator6.s(); !(_step6 = _iterator6.n()).done;) {
-            var p = _step6.value;
-            process(p);
-          }
-        } catch (err) {
-          _iterator6.e(err);
-        } finally {
-          _iterator6.f();
-        }
-        return;
-      }
-      var data = _typeof(path) === "object" ? path : parse(path, options);
-      flatten(data.tokens, 0, [], function (tokens) {
-        if (combinations >= 256) {
-          throw new PathError("Too many path combinations", data.originalPath);
-        }
-        if (combinations > 0) source += "|";
-        source += toRegExpSource(tokens, delimiter, keys, data.originalPath);
-        combinations++;
-      });
-    }
-    process(path);
-    var pattern = "^(?:".concat(source, ")");
-    if (trailing) pattern += "(?:" + escape(delimiter) + "$)?";
-    pattern += end ? "$" : "(?=" + escape(delimiter) + "|$)";
-    return {
-      regexp: new RegExp(pattern, sensitive ? "" : "i"),
-      keys: keys
-    };
-  }
-  /**
-   * Generate a flat list of sequence tokens from the given tokens.
-   */
-  function flatten(tokens, index, result, callback) {
-    while (index < tokens.length) {
-      var token = tokens[index++];
-      if (token.type === "group") {
-        var len = result.length;
-        flatten(token.tokens, 0, result, function (seq) {
-          return flatten(tokens, index, seq, callback);
-        });
-        result.length = len;
-        continue;
-      }
-      result.push(token);
-    }
-    callback(result);
-  }
-  /**
-   * Transform a flat sequence of tokens into a regular expression.
-   */
-  function toRegExpSource(tokens, delimiter, keys, originalPath) {
-    var result = "";
-    var backtrack = "";
-    var wildcardBacktrack = "";
-    var prevCaptureType = 0;
-    var hasSegmentCapture = 0;
-    var index = 0;
-    function hasInSegment(index, type) {
-      while (index < tokens.length) {
-        var token = tokens[index++];
-        if (token.type === type) return true;
-        if (token.type === "text") {
-          if (token.value.includes(delimiter)) break;
-        }
-      }
-      return false;
-    }
-    function peekText(index) {
-      var result = "";
-      while (index < tokens.length) {
-        var token = tokens[index++];
-        if (token.type !== "text") break;
-        result += token.value;
-      }
-      return result;
-    }
-    while (index < tokens.length) {
-      var token = tokens[index++];
-      if (token.type === "text") {
-        result += escape(token.value);
-        backtrack += token.value;
-        if (prevCaptureType === 2) wildcardBacktrack += token.value;
-        if (token.value.includes(delimiter)) hasSegmentCapture = 0;
-        continue;
-      }
-      if (token.type === "param" || token.type === "wildcard") {
-        if (prevCaptureType && !backtrack) {
-          throw new PathError("Missing text before \"".concat(token.name, "\" ").concat(token.type), originalPath);
-        }
-        if (token.type === "param") {
-          result += hasSegmentCapture & 2 // Seen wildcard in segment.
-          ? "(".concat(negate(delimiter, backtrack), "+)") : hasInSegment(index, "wildcard") // See wildcard later in segment.
-          ? "(".concat(negate(delimiter, peekText(index)), "+)") : hasSegmentCapture & 1 // Seen parameter in segment.
-          ? "(".concat(negate(delimiter, backtrack), "+|").concat(escape(backtrack), ")") : "(".concat(negate(delimiter, ""), "+)");
-          hasSegmentCapture |= prevCaptureType = 1;
-        } else {
-          result += hasSegmentCapture & 2 // Seen wildcard in segment.
-          ? "(".concat(negate(backtrack, ""), "+)") : wildcardBacktrack // No capture in segment, seen wildcard in path.
-          ? "(".concat(negate(wildcardBacktrack, ""), "+|").concat(negate(delimiter, ""), "+)") : "([^]+)";
-          wildcardBacktrack = "";
-          hasSegmentCapture |= prevCaptureType = 2;
-        }
-        keys.push(token);
-        backtrack = "";
-        continue;
-      }
-      throw new TypeError("Unknown token type: ".concat(token.type));
-    }
-    return result;
-  }
-  /**
-   * Block backtracking on previous text/delimiter.
-   */
-  function negate(a, b) {
-    if (b.length > a.length) return negate(b, a); // Longest string first.
-    if (a === b) b = ""; // Cleaner regex strings, no duplication.
-    if (b.length > 1) return "(?:(?!".concat(escape(a), "|").concat(escape(b), ")[^])");
-    if (a.length > 1) return "(?:(?!".concat(escape(a), ")[^").concat(escape(b), "])");
-    return "[^".concat(escape(a + b), "]");
-  }
-  /**
-   * Stringify an array of tokens into a path string.
-   */
-  function stringifyTokens(tokens, index) {
-    var value = "";
-    while (index < tokens.length) {
-      var token = tokens[index++];
-      if (token.type === "text") {
-        value += escapeText(token.value);
-        continue;
-      }
-      if (token.type === "group") {
-        value += "{" + stringifyTokens(token.tokens, 0) + "}";
-        continue;
-      }
-      if (token.type === "param") {
-        value += ":" + stringifyName(token.name, tokens[index]);
-        continue;
-      }
-      if (token.type === "wildcard") {
-        value += "*" + stringifyName(token.name, tokens[index]);
-        continue;
-      }
-      throw new TypeError("Unknown token type: ".concat(token.type));
-    }
-    return value;
-  }
-  /**
-   * Stringify token data into a path string.
-   */
-  function stringify(data) {
-    return stringifyTokens(data.tokens, 0);
-  }
-  /**
-   * Stringify a parameter name, escaping when it cannot be emitted directly.
-   */
-  function stringifyName(name, next) {
-    if (!ID.test(name)) return JSON.stringify(name);
-    if ((next === null || next === void 0 ? void 0 : next.type) === "text" && ID_CONTINUE.test(next.value[0])) {
-      return JSON.stringify(name);
-    }
-    return name;
-  }
-  return dist$2;
-}
-var symbols = {};
-var hasRequiredSymbols;
-function requireSymbols() {
-  if (hasRequiredSymbols) return symbols;
-  hasRequiredSymbols = 1;
-
-  // Shared by matching, tracing, and router state restoration within this copy.
-  symbols.matchedRoute = Symbol('router.tracing.matchedRoute');
-  return symbols;
-}
-var tracing = {};
-
-/*!
- * router
- * MIT Licensed
- */
-
-var hasRequiredTracing;
-function requireTracing() {
-  if (hasRequiredTracing) return tracing;
-  hasRequiredTracing = 1;
-  var dc = require$$0$9;
-  var isPromise = requireIsPromise();
-  var callParam = requireParam();
-  var requestChannel = dc.tracingChannel && dc.tracingChannel('express.router.request');
-
-  // Share error identity tracking across callbacks and router boundaries. Keep
-  // the registered symbol compatible with separately installed copies of router.
-  var seenErrors = Symbol.for('router.tracing.publishedErrors');
-  tracing.publishEnd = publishEnd;
-  tracing.recordError = recordError;
-  tracing.recordThrown = recordThrown;
-  tracing.requestChannel = requestChannel;
-  tracing.shouldTrace = shouldTrace;
-  tracing.traceAsyncEnd = traceAsyncEnd;
-  tracing.traceParam = traceParam;
-  tracing.wrapNext = wrapNext;
-
-  // TracingChannel#hasSubscribers is undefined before Node 20.13/22.
-  function shouldTrace(ch) {
-    return Boolean(ch) && (ch.start.hasSubscribers || ch.end.hasSubscribers || ch.asyncStart.hasSubscribers || ch.asyncEnd.hasSubscribers || ch.error.hasSubscribers);
-  }
-
-  // Remember errors already observed, including those from untraced code or
-  // route matching. Only the first report from a traced invocation is published.
-  function recordError(req, err) {
-    if (!err || isRoutingSignal(err)) return false;
-    var seen = req[seenErrors];
-    if (!seen) {
-      seen = req[seenErrors] = new Set();
-    } else if (seen.has(err)) {
-      return false;
-    }
-    seen.add(err);
-    return true;
-  }
-
-  /**
-   * `'route'` and `'router'` are routing signals, not errors.
-   */
-  function isRoutingSignal(err) {
-    return err === 'route' || err === 'router';
-  }
-
-  /**
-   * Record a throw or rejection on the context. A rethrown error isn't published
-   * again, but the terminal event still needs it. A routing signal isn't an
-   * error, so a sync one finishes like calling next('route') and returning.
-   */
-  function recordThrown(ctx, err, sync) {
-    if (isRoutingSignal(err)) {
-      if (sync) ctx.result = undefined;
-      return;
-    }
-    if (!('error' in ctx)) ctx.error = err;
-  }
-
-  /**
-   * Forget an error an error handler has dealt with, so a later report of the
-   * same object is published again.
-   */
-  function forgetError(req, err) {
-    var seen = req[seenErrors];
-    if (seen) seen.delete(err);
-  }
-  function wrapNext(ctx, next) {
-    // An error received by an error handler did not originate there, even if
-    // tracing was disabled at its origin. A replacement error is still reported.
-    if (ctx.errorHandler) recordError(ctx.req, ctx.incomingError);
-    return function wrappedNext(err) {
-      // An error handler that recovers or replaces the error has handled it, so
-      // the same object reported later in the request is a new failure.
-      if (ctx.errorHandler && err !== ctx.incomingError) forgetError(ctx.req, ctx.incomingError);
-      // Routing signals aren't errors. Report a real error once, at its origin,
-      // before forwarding it to another callback, layer or enclosing router.
-      if (err && recordError(ctx.req, err)) {
-        ctx.error = err;
-        requestChannel.error.publish(ctx);
-      }
-      next(err);
-    };
-  }
-
-  // An error reported before a promise is returned is published before `end`, so
-  // it's hidden during `end` to keep `result` or `error` there meaning done.
-  function publishEnd(ctx, async) {
-    if (!async || !('error' in ctx)) return requestChannel.end.publish(ctx);
-    var error = ctx.error;
-    delete ctx.error;
-    requestChannel.end.publish(ctx);
-    ctx.error = error;
-  }
-  function traceAsyncEnd(ctx) {
-    // Scope completion to asyncStart's bound stores without scheduling more work.
-    requestChannel.asyncStart.runStores(ctx, publishAsyncEnd, null, ctx);
-  }
-  function publishAsyncEnd(ctx) {
-    requestChannel.asyncEnd.publish(ctx);
-  }
-
-  // Wrap the shared parameter invocation with its tracing context and lifecycle.
-  function traceParam(fn, ctx, next, value, name) {
-    var wrappedNext = wrapNext(ctx, next);
-    var async = false;
-    var ended = false;
-    var settled = false;
-    var early;
-    requestChannel.start.runStores(ctx, function () {
-      try {
-        callParam(invoke, ctx.req, ctx.res, wrappedNext, value, name, settle);
-      } finally {
-        publishEnd(ctx, async);
-        ended = true;
-        if (early) early();
-      }
-    });
-
-    // Same as layers, a throw skips the assignment so no result is set
-    function invoke(req, res, next, value, name) {
-      var ret;
-      try {
-        ret = fn(req, res, next, value, name);
-      } catch (err) {
-        recordThrown(ctx, err, true);
-        throw err;
-      }
-      async = isPromise(ret);
-      if (!async) ctx.result = ret;
-      return ret;
-    }
-    function settle(value, rejected) {
-      // Same as tracePromise, only the first outcome settles the trace
-      if (settled) return;
-      settled = true;
-      // Same as layers, a thenable that settles synchronously still settles after `end`
-      if (!ended) {
-        early = function early() {
-          finish(value, rejected);
-        };
-        return;
-      }
-      finish(value, rejected);
-    }
-    function finish(value, rejected) {
-      if (!rejected) ctx.result = value;else recordThrown(ctx, value, false);
-      traceAsyncEnd(ctx);
-    }
-  }
-  return tracing;
-}
-
-/*!
- * router
- * Copyright(c) 2013 Roman Shtylman
- * Copyright(c) 2014-2022 Douglas Christopher Wilson
- * MIT Licensed
- */
-
-var layer;
-var hasRequiredLayer;
-function requireLayer() {
-  if (hasRequiredLayer) return layer;
-  hasRequiredLayer = 1;
-
-  /**
-   * Module dependencies.
-   * @private
-   */
-
-  var isPromise = requireIsPromise();
-  var pathRegexp = requireDist$1();
-  var debug = requireSrc()('router:layer');
-  var deprecate = requireDepd()('router');
-  var _requireSymbols = requireSymbols(),
-    matchedRoute = _requireSymbols.matchedRoute;
-  var _requireTracing = requireTracing(),
-    publishEnd = _requireTracing.publishEnd,
-    recordThrown = _requireTracing.recordThrown,
-    requestChannel = _requireTracing.requestChannel,
-    shouldTrace = _requireTracing.shouldTrace,
-    traceAsyncEnd = _requireTracing.traceAsyncEnd,
-    wrapNext = _requireTracing.wrapNext;
-
-  /**
-   * Module variables.
-   * @private
-   */
-
-  var TRAILING_SLASH_REGEXP = /\/+$/;
-  var MATCHING_GROUP_REGEXP = /\((?:\?<(.*?)>)?(?!\?)/g;
-
-  /**
-   * Expose `Layer`.
-   */
-
-  layer = Layer;
-  function Layer(path, options, fn) {
-    if (!(this instanceof Layer)) {
-      return new Layer(path, options, fn);
-    }
-    debug('new %o', path);
-    var opts = options || {};
-    this.handle = fn;
-    this.name = fn.name || '<anonymous>';
-    // flat unnests nested path arrays and snapshots the caller's array
-    this.rawPath = Array.isArray(path) ? path.flat(Infinity) : path;
-    this.slash = path === '/' && opts.end === false;
-    function matcher(_path) {
-      if (_path instanceof RegExp) {
-        var keys = [];
-        var name = 0;
-        var m;
-        // eslint-disable-next-line no-cond-assign
-        while (m = MATCHING_GROUP_REGEXP.exec(_path.source)) {
-          keys.push({
-            name: m[1] || name++,
-            offset: m.index
-          });
-        }
-        return function regexpMatcher(p) {
-          var match = _path.exec(p);
-          if (!match) {
-            return false;
-          }
-          var params = {};
-          for (var _i16 = 1; _i16 < match.length; _i16++) {
-            var key = keys[_i16 - 1];
-            var prop = key.name;
-            var val = decodeParam(match[_i16]);
-            if (val !== undefined) {
-              params[prop] = val;
-            }
-          }
-          return {
-            params: params,
-            path: match[0]
-          };
-        };
-      }
-      return pathRegexp.match(opts.strict ? _path : loosen(_path), {
-        sensitive: opts.sensitive,
-        end: opts.end,
-        trailing: !opts.strict,
-        decode: decodeParam
-      });
-    }
-    this.matchers = Array.isArray(this.rawPath) ? this.rawPath.map(matcher) : [matcher(path)];
-  }
-
-  /**
-   * Handle the error for the layer.
-   *
-   * @param {Error} error
-   * @param {Request} req
-   * @param {Response} res
-   * @param {function} next
-   * @api private
-   */
-
-  Layer.prototype.handleError = function handleError(error, req, res, next) {
-    var fn = this.handle;
-    if (fn.length !== 4) {
-      // not a standard error handler
-      return next(error);
-    }
-    if (!shouldTrace(requestChannel)) {
-      try {
-        // invoke function
-        var ret = handlePromise(fn(error, req, res, next));
-
-        // wait for returned promise
-        if (ret) {
-          ret.then(noop, function (error) {
-            next(error || new Error('Rejected promise'));
-          });
-        }
-      } catch (err) {
-        next(err);
-      }
-      return;
-    }
-    invokeWithTrace(function (wrappedNext) {
-      return fn(error, req, res, wrappedNext);
-    }, {
-      req: req,
-      res: res,
-      incomingError: error,
-      layer: this,
-      handler: fn,
-      route: req[matchedRoute],
-      errorHandler: true
-    }, next);
-  };
-
-  /**
-   * Handle the request for the layer.
-   *
-   * @param {Request} req
-   * @param {Response} res
-   * @param {function} next
-   * @api private
-   */
-
-  Layer.prototype.handleRequest = function handleRequest(req, res, next) {
-    var fn = this.handle;
-    if (fn.length > 3) {
-      // not a standard request handler
-      return next();
-    }
-
-    // Skip tracing for route dispatch wrappers (this.route is only set on the
-    // internal layer that calls route.dispatch); the user handlers inside the
-    // route are traced individually. Also skip when there are no subscribers,
-    // to avoid allocating a context object on every request.
-    if (this.route || !shouldTrace(requestChannel)) {
-      try {
-        // invoke function
-        var ret = handlePromise(fn(req, res, next));
-
-        // wait for returned promise
-        if (ret) {
-          ret.then(noop, function (error) {
-            next(error || new Error('Rejected promise'));
-          });
-        }
-      } catch (err) {
-        next(err);
-      }
-      return;
-    }
-    invokeWithTrace(function (wrappedNext) {
-      return fn(req, res, wrappedNext);
-    }, {
-      req: req,
-      res: res,
-      layer: this,
-      handler: fn,
-      route: req[matchedRoute]
-    }, next);
-  };
-
-  /**
-   * Invoke a handler wrapped in the request TracingChannel. Only called when the
-   * channel has subscribers, so ctx is always present.
-   * @private
-   */
-
-  function invokeWithTrace(exec, ctx, next) {
-    var wrappedNext = wrapNext(ctx, next);
-    var settled = false;
-
-    // runStores fires `start` and sets the async context. Synchronous layers
-    // emit only start/end. All outcomes flow through wrappedNext to keep signal
-    // filtering and dedup in one place.
-    requestChannel.start.runStores(ctx, function () {
-      var out;
-      try {
-        var ret = exec(wrappedNext);
-        out = handlePromise(ret);
-        // Same as tracePromise, a promise only gets its result once it resolves
-        if (!out) ctx.result = ret;
-      } catch (err) {
-        // A sync throw is forwarded verbatim, so a falsy value keeps routing
-        // exactly as the untraced path does.
-        wrappedNext(err);
-        recordThrown(ctx, err, true);
-        publishEnd(ctx, false);
-        return;
-      }
-      publishEnd(ctx, Boolean(out));
-      if (!out) return;
-      try {
-        out.then(function (value) {
-          // Same as tracePromise, only the first outcome settles the trace
-          if (settled) return;
-          settled = true;
-          ctx.result = value;
-          traceAsyncEnd(ctx);
-        }, function (err) {
-          // A rejected promise is an error even when the reason is falsy;
-          // normalize it to the error the router forwards to next().
-          rejected(err || new Error('Rejected promise'));
-        });
-      } catch (err) {
-        // Same as tracePromise, a `then` that throws is a rejection, forwarded
-        // verbatim as the untraced path does
-        rejected(err);
-      }
-    });
-    function rejected(err) {
-      // Routing still gets every outcome, as the untraced path does
-      wrappedNext(err);
-      if (settled) return;
-      settled = true;
-      recordThrown(ctx, err, false);
-      traceAsyncEnd(ctx);
-    }
-  }
-
-  /**
-   * Passed to then() instead of null, since some thenables call their callbacks
-   * without checking, and the traced path always passes a function.
-   *
-   * @private
-   */
-
-  function noop() {}
-
-  /**
-   * If the return value is a promise, validate it and return it.
-   * @private
-   */
-
-  function handlePromise(ret) {
-    if (isPromise(ret)) {
-      if (!(ret instanceof Promise)) {
-        deprecate('handlers that are Promise-like are deprecated, use a native Promise instead');
-      }
-      return ret;
-    }
-  }
-
-  /**
-   * Return the matched values without storing request state on the layer.
-   *
-   * @param {String} path
-   * @return {Object|false}
-   * @api private
-   */
-
-  Layer.prototype.match = function match(path) {
-    var match;
-    var i = 0;
-    if (path != null) {
-      // fast path non-ending match for / (any path matches)
-      if (this.slash) {
-        return {
-          params: {},
-          path: '',
-          keys: [],
-          pattern: this.rawPath
-        };
-      }
-      while (!match && i < this.matchers.length) {
-        // match the path
-        match = this.matchers[i](path);
-        i++;
-      }
-    }
-    if (!match) {
-      return false;
-    }
-    return {
-      params: match.params,
-      path: match.path,
-      keys: Object.keys(match.params),
-      pattern: Array.isArray(this.rawPath) ? this.rawPath[i - 1] : this.rawPath
-    };
-  };
-
-  /**
-   * Decode param value.
-   *
-   * @param {string} val
-   * @return {string}
-   * @private
-   */
-
-  function decodeParam(val) {
-    if (typeof val !== 'string' || val.length === 0 || val.indexOf('%') === -1) {
-      return val;
-    }
-    try {
-      return decodeURIComponent(val);
-    } catch (err) {
-      if (err instanceof URIError) {
-        err.message = 'Failed to decode param \'' + val + '\'';
-        err.status = err.statusCode = 400;
-      }
-      throw err;
-    }
-  }
-
-  /**
-   * Loosens the given path for path-to-regexp matching.
-   */
-  function loosen(path) {
-    if (path instanceof RegExp || path === '/') {
-      return path;
-    }
-    return Array.isArray(path) ? path.map(function (p) {
-      return loosen(p);
-    }) : String(path).replace(TRAILING_SLASH_REGEXP, '');
-  }
-  return layer;
-}
-
-/*!
- * router
- * Copyright(c) 2013 Roman Shtylman
- * Copyright(c) 2014-2022 Douglas Christopher Wilson
- * MIT Licensed
- */
-
-var route;
-var hasRequiredRoute;
-function requireRoute() {
-  if (hasRequiredRoute) return route;
-  hasRequiredRoute = 1;
-
-  /**
-   * Module dependencies.
-   * @private
-   */
-
-  var debug = requireSrc()('router:route');
-  var Layer = requireLayer();
-  var METHODS = require$$3$3.METHODS;
-
-  /**
-   * Module variables.
-   * @private
-   */
-
-  var slice = Array.prototype.slice;
-  var flatten = Array.prototype.flat;
-  var methods = METHODS.map(function (method) {
-    return method.toLowerCase();
-  });
-
-  /**
-   * Expose `Route`.
-   */
-
-  route = Route;
-
-  /**
-   * Initialize `Route` with the given `path`,
-   *
-   * @param {String} path
-   * @api private
-   */
-
-  function Route(path) {
-    debug('new %o', path);
-    this.path = path;
-    this.stack = [];
-
-    // route handlers for various http methods
-    this.methods = Object.create(null);
-  }
-
-  /**
-   * @private
-   */
-
-  Route.prototype._handlesMethod = function _handlesMethod(method) {
-    if (this.methods._all) {
-      return true;
-    }
-
-    // normalize name
-    var name = typeof method === 'string' ? method.toLowerCase() : method;
-    if (name === 'head' && !this.methods.head) {
-      name = 'get';
-    }
-    return Boolean(this.methods[name]);
-  };
-
-  /**
-   * @param {boolean} [includeAll=false] include a wildcard for `.all()` handlers
-   * @return {array} supported HTTP methods
-   * @private
-   */
-
-  Route.prototype._methods = function _methods(includeAll) {
-    var methods = [];
-    for (var _i17 = 0, _Object$keys2 = Object.keys(this.methods); _i17 < _Object$keys2.length; _i17++) {
-      var method = _Object$keys2[_i17];
-      if (method === '_all') {
-        if (includeAll) {
-          methods.push('*');
-        }
-      } else {
-        methods.push(method.toUpperCase());
-      }
-    }
-
-    // append automatic head
-    if (this.methods.get && !this.methods.head) {
-      methods.push('HEAD');
-    }
-    return methods;
-  };
-
-  /**
-   * dispatch req, res into this route
-   *
-   * @private
-   */
-
-  Route.prototype.dispatch = function dispatch(req, res, done) {
-    var idx = 0;
-    var stack = this.stack;
-    var sync = 0;
-    if (stack.length === 0) {
-      return done();
-    }
-    var method = typeof req.method === 'string' ? req.method.toLowerCase() : req.method;
-    if (method === 'head' && !this.methods.head) {
-      method = 'get';
-    }
-    req.route = this;
-    next();
-    function next(err) {
-      // signal to exit route
-      if (err && err === 'route') {
-        return done();
-      }
-
-      // signal to exit router
-      if (err && err === 'router') {
-        return done(err);
-      }
-
-      // no more matching layers
-      if (idx >= stack.length) {
-        return done(err);
-      }
-
-      // max sync stack
-      if (++sync > 100) {
-        return setImmediate(next, err);
-      }
-      var layer;
-      var match;
-
-      // find next matching layer
-      while (match !== true && idx < stack.length) {
-        layer = stack[idx++];
-        match = !layer.method || layer.method === method;
-      }
-
-      // no match
-      if (match !== true) {
-        return done(err);
-      }
-      if (err) {
-        layer.handleError(err, req, res, next);
-      } else {
-        layer.handleRequest(req, res, next);
-      }
-      sync = 0;
-    }
-  };
-
-  /**
-   * Add a handler for all HTTP verbs to this route.
-   *
-   * Behaves just like middleware and can respond or call `next`
-   * to continue processing.
-   *
-   * You can use multiple `.all` call to add multiple handlers.
-   *
-   *   function check_something(req, res, next){
-   *     next()
-   *   }
-   *
-   *   function validate_user(req, res, next){
-   *     next()
-   *   }
-   *
-   *   route
-   *   .all(validate_user)
-   *   .all(check_something)
-   *   .get(function(req, res, next){
-   *     res.send('hello world')
-   *   })
-   *
-   * @param {array|function} handler
-   * @return {Route} for chaining
-   * @api public
-   */
-
-  Route.prototype.all = function all(handler) {
-    var callbacks = flatten.call(slice.call(arguments), Infinity);
-    if (callbacks.length === 0) {
-      throw new TypeError('argument handler is required');
-    }
-    for (var _i18 = 0; _i18 < callbacks.length; _i18++) {
-      var fn = callbacks[_i18];
-      if (typeof fn !== 'function') {
-        throw new TypeError('argument handler must be a function');
-      }
-      var _layer = Layer('/', {}, fn);
-      _layer.method = undefined;
-      this.methods._all = true;
-      this.stack.push(_layer);
-    }
-    return this;
-  };
-  methods.forEach(function (method) {
-    Route.prototype[method] = function (handler) {
-      var callbacks = flatten.call(slice.call(arguments), Infinity);
-      if (callbacks.length === 0) {
-        throw new TypeError('argument handler is required');
-      }
-      for (var _i19 = 0; _i19 < callbacks.length; _i19++) {
-        var fn = callbacks[_i19];
-        if (typeof fn !== 'function') {
-          throw new TypeError('argument handler must be a function');
-        }
-        debug('%s %s', method, this.path);
-        var _layer2 = Layer('/', {}, fn);
-        _layer2.method = method;
-        this.methods[method] = true;
-        this.stack.push(_layer2);
-      }
-      return this;
-    };
-  });
-  return route;
-}
-
-/*!
- * router
- * Copyright(c) 2013 Roman Shtylman
- * Copyright(c) 2014-2022 Douglas Christopher Wilson
- * MIT Licensed
- */
-
-var hasRequiredRouter;
-function requireRouter() {
-  if (hasRequiredRouter) return router.exports;
-  hasRequiredRouter = 1;
-
-  /**
-   * Module dependencies.
-   * @private
-   */
-
-  var callParam = requireParam();
-  var Layer = requireLayer();
-  var _requireSymbols2 = requireSymbols(),
-    matchedRoute = _requireSymbols2.matchedRoute;
-  var _requireTracing2 = requireTracing(),
-    recordError = _requireTracing2.recordError,
-    requestChannel = _requireTracing2.requestChannel,
-    shouldTrace = _requireTracing2.shouldTrace,
-    traceParam = _requireTracing2.traceParam;
-  var METHODS = require$$3$3.METHODS;
-  var parseUrl = requireParseurl();
-  var Route = requireRoute();
-  var debug = requireSrc()('router');
-
-  /**
-   * Module variables.
-   * @private
-   */
-
-  var slice = Array.prototype.slice;
-  var flatten = Array.prototype.flat;
-  var methods = METHODS.map(function (method) {
-    return method.toLowerCase();
-  });
-
-  /**
-   * Expose `Router`.
-   */
-
-  router.exports = Router;
-
-  /**
-   * Expose `Route`.
-   */
-
-  router.exports.Route = Route;
-
-  /**
-   * Initialize a new `Router` with the given `options`.
-   *
-   * @param {object} [options]
-   * @return {Router} which is a callable function
-   * @public
-   */
-
-  function Router(options) {
-    if (!(this instanceof Router)) {
-      return new Router(options);
-    }
-    var opts = options || {};
-    function router(req, res, next) {
-      router.handle(req, res, next);
-    }
-
-    // inherit from the correct prototype
-    Object.setPrototypeOf(router, this);
-    router.caseSensitive = opts.caseSensitive;
-    router.mergeParams = opts.mergeParams;
-    router.params = {};
-    router.strict = opts.strict;
-    router.stack = [];
-    return router;
-  }
-
-  /**
-   * Router prototype inherits from a Function.
-   */
-
-  /* istanbul ignore next */
-  Router.prototype = function () {};
-
-  /**
-   * Map the given param placeholder `name`(s) to the given callback.
-   *
-   * Parameter mapping is used to provide pre-conditions to routes
-   * which use normalized placeholders. For example a _:user_id_ parameter
-   * could automatically load a user's information from the database without
-   * any additional code.
-   *
-   * The callback uses the same signature as middleware, the only difference
-   * being that the value of the placeholder is passed, in this case the _id_
-   * of the user. Once the `next()` function is invoked, just like middleware
-   * it will continue on to execute the route, or subsequent parameter functions.
-   *
-   * Just like in middleware, you must either respond to the request or call next
-   * to avoid stalling the request.
-   *
-   *  router.param('user_id', function(req, res, next, id){
-   *    User.find(id, function(err, user){
-   *      if (err) {
-   *        return next(err)
-   *      } else if (!user) {
-   *        return next(new Error('failed to load user'))
-   *      }
-   *      req.user = user
-   *      next()
-   *    })
-   *  })
-   *
-   * @param {string} name
-   * @param {function} fn
-   * @public
-   */
-
-  Router.prototype.param = function param(name, fn) {
-    if (!name) {
-      throw new TypeError('argument name is required');
-    }
-    if (typeof name !== 'string') {
-      throw new TypeError('argument name must be a string');
-    }
-    if (!fn) {
-      throw new TypeError('argument fn is required');
-    }
-    if (typeof fn !== 'function') {
-      throw new TypeError('argument fn must be a function');
-    }
-    var params = this.params[name];
-    if (!params) {
-      params = this.params[name] = [];
-    }
-    params.push(fn);
-    return this;
-  };
-
-  /**
-   * Dispatch a req, res into the router.
-   *
-   * @private
-   */
-
-  Router.prototype.handle = function handle(req, res, callback) {
-    if (!callback) {
-      throw new TypeError('argument callback is required');
-    }
-    debug('dispatching %s %s', req.method, req.url);
-    var idx = 0;
-    var methods;
-    var protohost = getProtohost(req.url) || '';
-    var removed = '';
-    var self = this;
-    var slashAdded = false;
-    var sync = 0;
-    var paramcalled = {};
-
-    // middleware and routes
-    var stack = this.stack;
-
-    // manage inter-router variables
-    var parentParams = req.params;
-    var parentUrl = req.baseUrl || '';
-    var done = restore(callback, req, 'baseUrl', 'next', 'params', matchedRoute);
-
-    // setup next layer
-    req.next = next;
-
-    // for options requests, respond with a default if nothing else responds
-    if (req.method === 'OPTIONS') {
-      methods = [];
-      done = wrap(done, generateOptionsResponder(res, methods));
-    }
-
-    // setup basic req values
-    req.baseUrl = parentUrl;
-    req.originalUrl = req.originalUrl || req.url;
-    next();
-    function next(err) {
-      // The error has already left its originating callback. Remember it even
-      // when that callback was not traced, so enclosing routers cannot claim it.
-      if (err) recordError(req, err);
-      var layerError = err === 'route' ? null : err;
-
-      // remove added slash, unless the layer rewrote the path under a mount
-      // path that has no trailing slash
-      if (slashAdded) {
-        var pathIsRoot = req.url === '/' || req.url.startsWith('/?');
-        if (pathIsRoot || removed.endsWith('/') && req.url[0] === '/') {
-          req.url = req.url.slice(1);
-        }
-        slashAdded = false;
-      }
-
-      // restore altered req.url
-      if (removed.length !== 0) {
-        req.baseUrl = parentUrl;
-        req.url = protohost + removed + req.url.slice(protohost.length);
-        removed = '';
-      }
-
-      // signal to exit router
-      if (layerError === 'router') {
-        setImmediate(done, null);
-        return;
-      }
-
-      // no more matching layers
-      if (idx >= stack.length) {
-        setImmediate(done, layerError);
-        return;
-      }
-
-      // max sync stack
-      if (++sync > 100) {
-        return setImmediate(next, err);
-      }
-
-      // get pathname of request
-      var path = getPathname(req);
-      if (path == null) {
-        return done(layerError);
-      }
-
-      // find next matching layer
-      var layer;
-      var match;
-      var route;
-      while (!match && idx < stack.length) {
-        layer = stack[idx++];
-        route = layer.route;
-        try {
-          match = layer.match(path);
-        } catch (err) {
-          // Matching can fail before a handler runs (for example, URI decoding).
-          // Forwarding that error must not attribute it to a later handler.
-          recordError(req, err);
-          // hold on to layerError
-          layerError = layerError || err;
-          match = false;
-        }
-        if (!match) {
-          continue;
-        }
-        if (!route) {
-          // process non-route handlers normally
-          continue;
-        }
-        if (layerError) {
-          // routes do not match with a pending error
-          match = false;
-          continue;
-        }
-        var method = req.method;
-        var hasMethod = route._handlesMethod(method);
-
-        // build up automatic options response
-        if (!hasMethod && method === 'OPTIONS' && methods) {
-          methods.push.apply(methods, route._methods());
-        }
-
-        // don't even bother matching route
-        if (!hasMethod && method !== 'HEAD') {
-          match = false;
-        }
-      }
-
-      // no match
-      if (!match) {
-        return done(layerError);
-      }
-
-      // store route for dispatch on change
-      if (route) {
-        req.route = route;
-      }
-
-      // Keep matched values local to this request before param callbacks can yield.
-      req[matchedRoute] = match.pattern;
-      req.params = self.mergeParams ? mergeParams(match.params, parentParams) : match.params;
-
-      // this should be done for the layer
-      processParams(self.params, layer, match.keys, paramcalled, req, res, function (err) {
-        if (err) {
-          next(layerError || err);
-        } else if (route) {
-          layer.handleRequest(req, res, next);
-        } else {
-          trimPrefix(layer, layerError, match.path, path);
-        }
-        sync = 0;
-      });
-    }
-    function trimPrefix(layer, layerError, layerPath, path) {
-      if (layerPath.length !== 0) {
-        // Validate path is a prefix match
-        if (layerPath !== path.substring(0, layerPath.length)) {
-          next(layerError);
-          return;
-        }
-
-        // Validate path breaks on a path separator
-        var c = path[layerPath.length];
-        if (c && c !== '/') {
-          next(layerError);
-          return;
-        }
-
-        // Trim off the part of the url that matches the route
-        // middleware (.use stuff) needs to have the path stripped
-        debug('trim prefix (%s) from url %s', layerPath, req.url);
-        removed = layerPath;
-        req.url = protohost + req.url.slice(protohost.length + removed.length);
-
-        // Ensure leading slash
-        if (!protohost && req.url[0] !== '/') {
-          req.url = '/' + req.url;
-          slashAdded = true;
-        }
-
-        // Setup base URL (no trailing slash)
-        req.baseUrl = parentUrl + (removed[removed.length - 1] === '/' ? removed.substring(0, removed.length - 1) : removed);
-      }
-      debug('%s %s : %s', layer.name, layerPath, req.originalUrl);
-      if (layerError) {
-        layer.handleError(layerError, req, res, next);
-      } else {
-        layer.handleRequest(req, res, next);
-      }
-    }
-  };
-
-  /**
-   * Use the given middleware function, with optional path, defaulting to "/".
-   *
-   * Use (like `.all`) will run for any http METHOD, but it will not add
-   * handlers for those methods so OPTIONS requests will not consider `.use`
-   * functions even if they could respond.
-   *
-   * The other difference is that _route_ path is stripped and not visible
-   * to the handler function. The main effect of this feature is that mounted
-   * handlers can operate without any code changes regardless of the "prefix"
-   * pathname.
-   *
-   * @public
-   */
-
-  Router.prototype.use = function use(handler) {
-    var offset = 0;
-    var path = '/';
-
-    // default path to '/'
-    // disambiguate router.use([handler])
-    if (typeof handler !== 'function') {
-      var arg = handler;
-      while (Array.isArray(arg) && arg.length !== 0) {
-        arg = arg[0];
-      }
-
-      // first arg is the path
-      if (typeof arg !== 'function') {
-        offset = 1;
-        path = handler;
-      }
-    }
-    var callbacks = flatten.call(slice.call(arguments, offset), Infinity);
-    if (callbacks.length === 0) {
-      throw new TypeError('argument handler is required');
-    }
-    for (var _i20 = 0; _i20 < callbacks.length; _i20++) {
-      var fn = callbacks[_i20];
-      if (typeof fn !== 'function') {
-        throw new TypeError('argument handler must be a function');
-      }
-
-      // add the middleware
-      debug('use %o %s', path, fn.name || '<anonymous>');
-      var _layer3 = new Layer(path, {
-        sensitive: this.caseSensitive,
-        strict: false,
-        end: false
-      }, fn);
-      _layer3.route = undefined;
-      this.stack.push(_layer3);
-    }
-    return this;
-  };
-
-  /**
-   * Create a new Route for the given path.
-   *
-   * Each route contains a separate middleware stack and VERB handlers.
-   *
-   * See the Route api documentation for details on adding handlers
-   * and middleware to routes.
-   *
-   * @param {string} path
-   * @return {Route}
-   * @public
-   */
-
-  Router.prototype.route = function route(path) {
-    var route = new Route(path);
-    var layer = new Layer(path, {
-      sensitive: this.caseSensitive,
-      strict: this.strict,
-      end: true
-    }, handle);
-    function handle(req, res, next) {
-      route.dispatch(req, res, next);
-    }
-    layer.route = route;
-    this.stack.push(layer);
-    return route;
-  };
-
-  /**
-   * List the routes and mounted routers registered on this router.
-   *
-   * Returns one `{ path, methods, router }` object per registered path.
-   * `methods` lists registered HTTP methods in first registration order,
-   * with `'*'` representing `.all()` handlers. The automatic `HEAD` for
-   * `GET` routes is appended unless explicitly registered. It is `undefined`
-   * for mounted routers. Plain middleware is not listed.
-   * `router` is the mounted router instance for
-   * `.use(path, router)` layers, so consumers can recurse by calling
-   * `router.listRoutes()` themselves when it is available.
-   *
-   * @return {Array<{path: string|RegExp, methods: Array<string>|undefined, router: Router|undefined}>}
-   * @public
-   */
-  Router.prototype.listRoutes = function listRoutes() {
-    var routes = [];
-    var _iterator7 = _createForOfIteratorHelper(this.stack),
-      _step7;
-    try {
-      for (_iterator7.s(); !(_step7 = _iterator7.n()).done;) {
-        var _layer4 = _step7.value;
-        var _route = _layer4.route;
-        var _router = !_route && Array.isArray(_layer4.handle.stack) ? _layer4.handle : undefined;
-        if (!_route && !_router) {
-          continue;
-        }
-        var _methods2 = _route ? _route._methods(true) : undefined;
-        if (Array.isArray(_layer4.rawPath)) {
-          var _iterator8 = _createForOfIteratorHelper(_layer4.rawPath),
-            _step8;
-          try {
-            for (_iterator8.s(); !(_step8 = _iterator8.n()).done;) {
-              var path = _step8.value;
-              routes.push({
-                path: path,
-                methods: _methods2 && _methods2.slice(),
-                router: _router
-              });
-            }
-          } catch (err) {
-            _iterator8.e(err);
-          } finally {
-            _iterator8.f();
-          }
-        } else {
-          routes.push({
-            path: _layer4.rawPath,
-            methods: _methods2,
-            router: _router
-          });
-        }
-      }
-    } catch (err) {
-      _iterator7.e(err);
-    } finally {
-      _iterator7.f();
-    }
-    return routes;
-  };
-
-  // create Router#VERB functions
-  methods.concat('all').forEach(function (method) {
-    Router.prototype[method] = function (path) {
-      var route = this.route(path);
-      route[method].apply(route, slice.call(arguments, 1));
-      return this;
-    };
-  });
-
-  /**
-   * Generate a callback that will make an OPTIONS response.
-   *
-   * @param {OutgoingMessage} res
-   * @param {array} methods
-   * @private
-   */
-
-  function generateOptionsResponder(res, methods) {
-    return function onDone(fn, err) {
-      if (err || methods.length === 0) {
-        return fn(err);
-      }
-      trySendOptionsResponse(res, methods, fn);
-    };
-  }
-
-  /**
-   * Get pathname of request.
-   *
-   * @param {IncomingMessage} req
-   * @private
-   */
-
-  function getPathname(req) {
-    try {
-      return parseUrl(req).pathname;
-    } catch (err) {
-      return undefined;
-    }
-  }
-
-  /**
-   * Get get protocol + host for a URL.
-   *
-   * @param {string} url
-   * @private
-   */
-
-  function getProtohost(url) {
-    if (typeof url !== 'string' || url.length === 0 || url[0] === '/') {
-      return undefined;
-    }
-    var searchIndex = url.indexOf('?');
-    var pathLength = searchIndex !== -1 ? searchIndex : url.length;
-    var fqdnIndex = url.substring(0, pathLength).indexOf('://');
-    return fqdnIndex !== -1 ? url.substring(0, url.indexOf('/', 3 + fqdnIndex)) : undefined;
-  }
-
-  /**
-   * Merge params with parent params
-   *
-   * @private
-   */
-
-  function mergeParams(params, parent) {
-    if (_typeof(parent) !== 'object' || !parent) {
-      return params;
-    }
-
-    // make copy of parent for base
-    var obj = Object.assign({}, parent);
-
-    // simple non-numeric merging
-    if (!(0 in params) || !(0 in parent)) {
-      return Object.assign(obj, params);
-    }
-    var i = 0;
-    var o = 0;
-
-    // determine numeric gap in params
-    while (i in params) {
-      i++;
-    }
-
-    // determine numeric gap in parent
-    while (o in parent) {
-      o++;
-    }
-
-    // offset numeric indices in params before merge
-    for (i--; i >= 0; i--) {
-      params[i + o] = params[i];
-
-      // create holes for the merge when necessary
-      if (i < o) {
-        delete params[i];
-      }
-    }
-    return Object.assign(obj, params);
-  }
-
-  /**
-   * Process any parameters for the layer.
-   *
-   * @private
-   */
-
-  function processParams(params, layer, keys, called, req, res, done) {
-    // fast track
-    if (!keys || keys.length === 0) {
-      return done();
-    }
-    var i = 0;
-    var paramIndex = 0;
-    var key;
-    var paramVal;
-    var paramCallbacks;
-    var paramCalled;
-
-    // process params in order
-    // param callbacks can be async
-    function param(err) {
-      if (err) {
-        return done(err);
-      }
-      if (i >= keys.length) {
-        return done();
-      }
-      paramIndex = 0;
-      key = keys[i++];
-      paramVal = req.params[key];
-      paramCallbacks = params[key];
-      paramCalled = called[key];
-      if (paramVal === undefined || !paramCallbacks) {
-        return param();
-      }
-
-      // param previously called with same value or error occurred
-      if (paramCalled && (paramCalled.match === paramVal || paramCalled.error && paramCalled.error !== 'route')) {
-        // restore value
-        req.params[key] = paramCalled.value;
-
-        // next param
-        return param(paramCalled.error);
-      }
-      called[key] = paramCalled = {
-        error: null,
-        match: paramVal,
-        value: paramVal
-      };
-      paramCallback();
-    }
-
-    // single param callbacks
-    function paramCallback(err) {
-      var fn = paramCallbacks[paramIndex++];
-
-      // store updated value
-      paramCalled.value = req.params[key];
-      if (err) {
-        // store error
-        paramCalled.error = err;
-        param(err);
-        return;
-      }
-      if (!fn) return param();
-      if (shouldTrace(requestChannel)) {
-        traceParam(fn, {
-          req: req,
-          res: res,
-          layer: layer,
-          handler: fn,
-          route: req[matchedRoute],
-          param: key
-        }, paramCallback, paramVal, key);
-        return;
-      }
-      callParam(fn, req, res, paramCallback, paramVal, key);
-    }
-    param();
-  }
-
-  /**
-   * Restore obj props after function
-   *
-   * @private
-   */
-
-  function restore(fn, obj) {
-    var props = new Array(arguments.length - 2);
-    var vals = new Array(arguments.length - 2);
-    for (var _i21 = 0; _i21 < props.length; _i21++) {
-      props[_i21] = arguments[_i21 + 2];
-      vals[_i21] = obj[props[_i21]];
-    }
-    return function () {
-      // restore vals
-      for (var _i22 = 0; _i22 < props.length; _i22++) {
-        obj[props[_i22]] = vals[_i22];
-      }
-      return fn.apply(this, arguments);
-    };
-  }
-
-  /**
-   * Send an OPTIONS response.
-   *
-   * @private
-   */
-
-  function sendOptionsResponse(res, methods) {
-    var options = Object.create(null);
-
-    // build unique method map
-    for (var _i23 = 0; _i23 < methods.length; _i23++) {
-      options[methods[_i23]] = true;
-    }
-
-    // construct the allow list
-    var allow = Object.keys(options).sort().join(', ');
-
-    // send response
-    res.setHeader('Allow', allow);
-    res.setHeader('Content-Length', Buffer.byteLength(allow));
-    res.setHeader('Content-Type', 'text/plain');
-    res.setHeader('X-Content-Type-Options', 'nosniff');
-    res.end(allow);
-  }
-
-  /**
-   * Try to send an OPTIONS response.
-   *
-   * @private
-   */
-
-  function trySendOptionsResponse(res, methods, next) {
-    try {
-      sendOptionsResponse(res, methods);
-    } catch (err) {
-      next(err);
-    }
-  }
-
-  /**
-   * Wrap a function
-   *
-   * @private
-   */
-
-  function wrap(old, fn) {
-    return function proxy() {
-      var args = new Array(arguments.length + 1);
-      args[0] = old;
-      for (var _i24 = 0, len = arguments.length; _i24 < len; _i24++) {
-        args[_i24 + 1] = arguments[_i24];
-      }
-      fn.apply(this, args);
-    };
-  }
-  return router.exports;
 }
 
 /*!
@@ -34416,24 +35137,29 @@ function requireApplication() {
      */
 
     var finalhandler = requireFinalhandler();
+    var Router = requireRouter();
+    var methods = requireMethods();
+    var middleware = requireInit();
+    var query = requireQuery();
     var debug = requireSrc()('express:application');
     var View = requireView();
-    var http = require$$3$3;
-    var methods = requireUtils().methods;
+    var http = require$$7$1;
     var compileETag = requireUtils().compileETag;
     var compileQueryParser = requireUtils().compileQueryParser;
     var compileTrust = requireUtils().compileTrust;
-    var resolve = require$$8$1.resolve;
-    var once = requireOnce();
-    var Router = requireRouter();
+    var deprecate = requireDepd()('express');
+    var flatten = requireArrayFlatten();
+    var merge = requireUtilsMerge();
+    var resolve = require$$1$3.resolve;
+    var setPrototypeOf = requireSetprototypeof();
 
     /**
      * Module variables.
      * @private
      */
 
+    var hasOwnProperty = Object.prototype.hasOwnProperty;
     var slice = Array.prototype.slice;
-    var flatten = Array.prototype.flat;
 
     /**
      * Application prototype.
@@ -34459,26 +35185,10 @@ function requireApplication() {
      */
 
     app.init = function init() {
-      var router = null;
-      this.cache = Object.create(null);
-      this.engines = Object.create(null);
-      this.settings = Object.create(null);
+      this.cache = {};
+      this.engines = {};
+      this.settings = {};
       this.defaultConfiguration();
-
-      // Setup getting to lazily add base router
-      Object.defineProperty(this, 'router', {
-        configurable: true,
-        enumerable: true,
-        get: function getrouter() {
-          if (router === null) {
-            router = new Router({
-              caseSensitive: this.enabled('case sensitive routing'),
-              strict: this.enabled('strict routing')
-            });
-          }
-          return router;
-        }
-      });
     };
 
     /**
@@ -34493,7 +35203,7 @@ function requireApplication() {
       this.enable('x-powered-by');
       this.set('etag', 'weak');
       this.set('env', env);
-      this.set('query parser', 'simple');
+      this.set('query parser', 'extended');
       this.set('subdomain offset', 2);
       this.set('trust proxy', false);
 
@@ -34511,10 +35221,10 @@ function requireApplication() {
         }
 
         // inherit protos
-        Object.setPrototypeOf(this.request, parent.request);
-        Object.setPrototypeOf(this.response, parent.response);
-        Object.setPrototypeOf(this.engines, parent.engines);
-        Object.setPrototypeOf(this.settings, parent.settings);
+        setPrototypeOf(this.request, parent.request);
+        setPrototypeOf(this.response, parent.response);
+        setPrototypeOf(this.engines, parent.engines);
+        setPrototypeOf(this.settings, parent.settings);
       });
 
       // setup locals
@@ -34533,6 +35243,30 @@ function requireApplication() {
       if (env === 'production') {
         this.enable('view cache');
       }
+      Object.defineProperty(this, 'router', {
+        get: function get() {
+          throw new Error('\'app.router\' is deprecated!\nPlease see the 3.x to 4.x migration guide for details on how to update your app.');
+        }
+      });
+    };
+
+    /**
+     * lazily adds the base router if it has not yet been added.
+     *
+     * We cannot add the base router in the defaultConfiguration because
+     * it reads app settings which might be set after that has run.
+     *
+     * @private
+     */
+    app.lazyrouter = function lazyrouter() {
+      if (!this._router) {
+        this._router = new Router({
+          caseSensitive: this.enabled('case sensitive routing'),
+          strict: this.enabled('strict routing')
+        });
+        this._router.use(query(this.get('query parser fn')));
+        this._router.use(middleware.init(this));
+      }
     };
 
     /**
@@ -34545,30 +35279,21 @@ function requireApplication() {
      */
 
     app.handle = function handle(req, res, callback) {
+      var router = this._router;
+
       // final handler
       var done = callback || finalhandler(req, res, {
         env: this.get('env'),
         onerror: logerror.bind(this)
       });
 
-      // set powered by header
-      if (this.enabled('x-powered-by')) {
-        res.setHeader('X-Powered-By', 'Express');
+      // no routes
+      if (!router) {
+        debug('no routes defined on app');
+        done();
+        return;
       }
-
-      // set circular references
-      req.res = res;
-      res.req = req;
-
-      // alter the prototypes
-      Object.setPrototypeOf(req, this.request);
-      Object.setPrototypeOf(res, this.response);
-
-      // setup locals
-      if (!res.locals) {
-        res.locals = Object.create(null);
-      }
-      this.router.handle(req, res, done);
+      router.handle(req, res, done);
     };
 
     /**
@@ -34599,13 +35324,14 @@ function requireApplication() {
           path = fn;
         }
       }
-      var fns = flatten.call(slice.call(arguments, offset), Infinity);
+      var fns = flatten(slice.call(arguments, offset));
       if (fns.length === 0) {
         throw new TypeError('app.use() requires a middleware function');
       }
 
-      // get router
-      var router = this.router;
+      // setup router
+      this.lazyrouter();
+      var router = this._router;
       fns.forEach(function (fn) {
         // non-express app
         if (!fn || !fn.handle || !fn.set) {
@@ -34619,8 +35345,8 @@ function requireApplication() {
         router.use(path, function mounted_app(req, res, next) {
           var orig = req.app;
           fn.handle(req, res, function (err) {
-            Object.setPrototypeOf(req, orig.request);
-            Object.setPrototypeOf(res, orig.response);
+            setPrototypeOf(req, orig.request);
+            setPrototypeOf(res, orig.response);
             next(err);
           });
         });
@@ -34642,7 +35368,8 @@ function requireApplication() {
      */
 
     app.route = function route(path) {
-      return this.router.route(path);
+      this.lazyrouter();
+      return this._router.route(path);
     };
 
     /**
@@ -34705,13 +35432,14 @@ function requireApplication() {
      */
 
     app.param = function param(name, fn) {
+      this.lazyrouter();
       if (Array.isArray(name)) {
         for (var i = 0; i < name.length; i++) {
           this.param(name[i], fn);
         }
         return this;
       }
-      this.router.param(name, fn);
+      this._router.param(name, fn);
       return this;
     };
 
@@ -34733,7 +35461,14 @@ function requireApplication() {
     app.set = function set(setting, val) {
       if (arguments.length === 1) {
         // app.get(setting)
-        return this.settings[setting];
+        var settings = this.settings;
+        while (settings && settings !== Object.prototype) {
+          if (hasOwnProperty.call(settings, setting)) {
+            return settings[setting];
+          }
+          settings = Object.getPrototypeOf(settings);
+        }
+        return undefined;
       }
       debug('set "%s" to %o', setting, val);
 
@@ -34851,7 +35586,8 @@ function requireApplication() {
           // app.get(setting)
           return this.set(path);
         }
-        var route = this.route(path);
+        this.lazyrouter();
+        var route = this._router.route(path);
         route[method].apply(route, slice.call(arguments, 1));
         return this;
       };
@@ -34868,13 +35604,18 @@ function requireApplication() {
      */
 
     app.all = function all(path) {
-      var route = this.route(path);
+      this.lazyrouter();
+      var route = this._router.route(path);
       var args = slice.call(arguments, 1);
       for (var i = 0; i < methods.length; i++) {
         route[methods[i]].apply(route, args);
       }
       return this;
     };
+
+    // del -> delete alias
+
+    app.del = deprecate.function(app.delete, 'app.del: Use app.delete instead');
 
     /**
      * Render the given view `name` name with `options`
@@ -34897,7 +35638,8 @@ function requireApplication() {
       var cache = this.cache;
       var done = callback;
       var engines = this.engines;
-      var opts = options || {};
+      var opts = options;
+      var renderOptions = {};
       var view;
 
       // support callback function as second arg
@@ -34906,8 +35648,16 @@ function requireApplication() {
         opts = {};
       }
 
+      // merge app.locals
+      merge(renderOptions, this.locals);
+
+      // merge options._locals
+      if (opts._locals) {
+        merge(renderOptions, opts._locals);
+      }
+
       // merge options
-      var renderOptions = _objectSpread(_objectSpread(_objectSpread({}, this.locals), opts._locals), opts);
+      merge(renderOptions, opts);
 
       // set .cache unless explicitly provided
       if (renderOptions.cache == null) {
@@ -34953,8 +35703,8 @@ function requireApplication() {
      * and HTTPS server you may do so with the "http"
      * and "https" modules as shown here:
      *
-     *    var http = require('node:http')
-     *      , https = require('node:https')
+     *    var http = require('http')
+     *      , https = require('https')
      *      , express = require('express')
      *      , app = express();
      *
@@ -34967,12 +35717,7 @@ function requireApplication() {
 
     app.listen = function listen() {
       var server = http.createServer(this);
-      var args = slice.call(arguments);
-      if (typeof args[args.length - 1] === 'function') {
-        var done = args[args.length - 1] = once(args[args.length - 1]);
-        server.once('error', done);
-      }
-      return server.listen.apply(server, args);
+      return server.listen.apply(server, arguments);
     };
 
     /**
@@ -34984,7 +35729,7 @@ function requireApplication() {
 
     function logerror(err) {
       /* istanbul ignore next */
-      if (this.get('env') !== 'test') console.error(err);
+      if (this.get('env') !== 'test') console.error(err.stack || err.toString());
     }
 
     /**
@@ -35009,64 +35754,6 @@ var charset = {
   exports: {}
 };
 
-/*!
- * negotiator
- * Copyright(c) 2026 Blake Embrey
- * MIT Licensed
- */
-
-var accept;
-var hasRequiredAccept;
-function requireAccept() {
-  if (hasRequiredAccept) return accept;
-  hasRequiredAccept = 1;
-  var contentType = requireDist$2();
-
-  /**
-   * Module exports.
-   * @private
-   */
-
-  accept = parseAccept;
-
-  /**
-   * Parse an Accept-style header.
-   * @private
-   */
-
-  function parseAccept(header) {
-    var values = [];
-    var index = 0;
-    while (index < header.length) {
-      var start = skipOptionalWhitespace(header, index);
-      var parsed = contentType.parse(header, {
-        comma: true,
-        start: start
-      });
-
-      // `content-type` normalizes the type, but accept methods return original casing.
-      parsed.type = header.slice(start, start + parsed.type.length);
-      values.push(parsed);
-      index = parsed.index + 1;
-    }
-    return values;
-  }
-
-  /**
-   * Skip optional whitespace.
-   * @private
-   */
-
-  function skipOptionalWhitespace(header, index) {
-    var cursor = index;
-    while (header.charCodeAt(cursor) === 0x20 || header.charCodeAt(cursor) === 0x09) {
-      cursor++;
-    }
-    return cursor;
-  }
-  return accept;
-}
-
 /**
  * negotiator
  * Copyright(c) 2012 Isaac Z. Schlueter
@@ -35079,7 +35766,6 @@ var hasRequiredCharset;
 function requireCharset() {
   if (hasRequiredCharset) return charset.exports;
   hasRequiredCharset = 1;
-  var parseAccept = requireAccept();
 
   /**
    * Module exports.
@@ -35094,26 +35780,50 @@ function requireCharset() {
    * @private
    */
 
+  var simpleCharsetRegExp = /^\s*([^\s;]+)\s*(?:;(.*))?$/;
+
+  /**
+   * Parse the Accept-Charset header.
+   * @private
+   */
+
   function parseAcceptCharset(accept) {
-    var accepts = parseAccept(accept);
+    var accepts = accept.split(',');
     for (var i = 0, j = 0; i < accepts.length; i++) {
-      var charset = formatCharset(accepts[i], i);
-      if (charset) accepts[j++] = charset;
+      var charset = parseCharset(accepts[i].trim(), i);
+      if (charset) {
+        accepts[j++] = charset;
+      }
     }
+
+    // trim accepts
     accepts.length = j;
     return accepts;
   }
 
   /**
-   * Format a parsed charset for negotiation.
+   * Parse a charset from the Accept-Charset header.
    * @private
    */
 
-  function formatCharset(parsed, i) {
-    if (!parsed.type) return null;
+  function parseCharset(str, i) {
+    var match = simpleCharsetRegExp.exec(str);
+    if (!match) return null;
+    var charset = match[1];
+    var q = 1;
+    if (match[2]) {
+      var params = match[2].split(';');
+      for (var j = 0; j < params.length; j++) {
+        var p = params[j].trim().split('=');
+        if (p[0] === 'q') {
+          q = parseFloat(p[1]);
+          break;
+        }
+      }
+    }
     return {
-      charset: parsed.type,
-      q: parsed.parameters.q ? parseFloat(parsed.parameters.q) : 1,
+      charset: charset,
+      q: q,
       i: i
     };
   }
@@ -35224,7 +35934,6 @@ var hasRequiredEncoding;
 function requireEncoding() {
   if (hasRequiredEncoding) return encoding.exports;
   hasRequiredEncoding = 1;
-  var parseAccept = requireAccept();
 
   /**
    * Module exports.
@@ -35239,12 +35948,19 @@ function requireEncoding() {
    * @private
    */
 
+  var simpleEncodingRegExp = /^\s*([^\s;]+)\s*(?:;(.*))?$/;
+
+  /**
+   * Parse the Accept-Encoding header.
+   * @private
+   */
+
   function parseAcceptEncoding(accept) {
-    var accepts = parseAccept(accept);
+    var accepts = accept.split(',');
     var hasIdentity = false;
     var minQuality = 1;
     for (var i = 0, j = 0; i < accepts.length; i++) {
-      var encoding = formatEncoding(accepts[i], i);
+      var encoding = parseEncoding(accepts[i].trim(), i);
       if (encoding) {
         accepts[j++] = encoding;
         hasIdentity = hasIdentity || specify('identity', encoding);
@@ -35262,20 +35978,35 @@ function requireEncoding() {
         i: i
       };
     }
+
+    // trim accepts
     accepts.length = j;
     return accepts;
   }
 
   /**
-   * Format a parsed encoding for negotiation.
+   * Parse an encoding from the Accept-Encoding header.
    * @private
    */
 
-  function formatEncoding(parsed, i) {
-    if (!parsed.type) return null;
+  function parseEncoding(str, i) {
+    var match = simpleEncodingRegExp.exec(str);
+    if (!match) return null;
+    var encoding = match[1];
+    var q = 1;
+    if (match[2]) {
+      var params = match[2].split(';');
+      for (var j = 0; j < params.length; j++) {
+        var p = params[j].trim().split('=');
+        if (p[0] === 'q') {
+          q = parseFloat(p[1]);
+          break;
+        }
+      }
+    }
     return {
-      encoding: parsed.type,
-      q: parsed.parameters.q ? parseFloat(parsed.parameters.q) : 1,
+      encoding: encoding,
+      q: q,
       i: i
     };
   }
@@ -35401,8 +36132,6 @@ var hasRequiredLanguage;
 function requireLanguage() {
   if (hasRequiredLanguage) return language.exports;
   hasRequiredLanguage = 1;
-  var contentType = requireDist$2();
-  var parseAccept = requireAccept();
 
   /**
    * Module exports.
@@ -35417,32 +36146,53 @@ function requireLanguage() {
    * @private
    */
 
+  var simpleLanguageRegExp = /^\s*([^\s\-;]+)(?:-([^\s;]+))?\s*(?:;(.*))?$/;
+
+  /**
+   * Parse the Accept-Language header.
+   * @private
+   */
+
   function parseAcceptLanguage(accept) {
-    var accepts = parseAccept(accept);
+    var accepts = accept.split(',');
     for (var i = 0, j = 0; i < accepts.length; i++) {
-      var language = formatLanguage(accepts[i], i);
-      if (language) accepts[j++] = language;
+      var language = parseLanguage(accepts[i].trim(), i);
+      if (language) {
+        accepts[j++] = language;
+      }
     }
+
+    // trim accepts
     accepts.length = j;
     return accepts;
   }
 
   /**
-   * Format a parsed language for negotiation.
+   * Parse a language from the Accept-Language header.
    * @private
    */
 
-  function formatLanguage(parsed, i) {
-    if (!parsed.type) return null;
-    var hyphen = parsed.type.indexOf('-');
-    var prefix = hyphen === -1 ? parsed.type : parsed.type.slice(0, hyphen);
-    var suffix = hyphen === -1 ? undefined : parsed.type.slice(hyphen + 1);
+  function parseLanguage(str, i) {
+    var match = simpleLanguageRegExp.exec(str);
+    if (!match) return null;
+    var prefix = match[1];
+    var suffix = match[2];
+    var full = prefix;
+    if (suffix) full += "-" + suffix;
+    var q = 1;
+    if (match[3]) {
+      var params = match[3].split(';');
+      for (var j = 0; j < params.length; j++) {
+        var p = params[j].split('=');
+        if (p[0] === 'q') q = parseFloat(p[1]);
+      }
+    }
     return {
       prefix: prefix,
       suffix: suffix,
-      q: parsed.parameters.q ? parseFloat(parsed.parameters.q) : 1,
+      q: q,
       i: i,
-      full: parsed.type
+      full: full
     };
   }
 
@@ -35472,7 +36222,7 @@ function requireLanguage() {
    */
 
   function specify(language, spec, index) {
-    var p = formatLanguage(contentType.parse(language), 0);
+    var p = parseLanguage(language);
     if (!p) return null;
     var s = 0;
     if (spec.full.toLowerCase() === p.full.toLowerCase()) {
@@ -35557,8 +36307,6 @@ var hasRequiredMediaType;
 function requireMediaType() {
   if (hasRequiredMediaType) return mediaType.exports;
   hasRequiredMediaType = 1;
-  var contentType = requireDist$2();
-  var parseAcceptHeader = requireAccept();
 
   /**
    * Module exports.
@@ -35573,30 +36321,61 @@ function requireMediaType() {
    * @private
    */
 
+  var simpleMediaTypeRegExp = /^\s*([^\s\/;]+)\/([^;\s]+)\s*(?:;(.*))?$/;
+
+  /**
+   * Parse the Accept header.
+   * @private
+   */
+
   function parseAccept(accept) {
-    var accepts = parseAcceptHeader(accept);
+    var accepts = splitQuoted(accept, ',');
     for (var i = 0, j = 0; i < accepts.length; i++) {
-      var mediaType = formatMediaType(accepts[i], i);
-      if (mediaType) accepts[j++] = mediaType;
+      var mediaType = parseMediaType(accepts[i].trim(), i);
+      if (mediaType) {
+        accepts[j++] = mediaType;
+      }
     }
+
+    // trim accepts
     accepts.length = j;
     return accepts;
   }
 
   /**
-   * Format a parsed content type for negotiation.
+   * Parse a media type from the Accept header.
    * @private
    */
 
-  function formatMediaType(parsed, i) {
-    var slash = parsed.type.indexOf('/');
-    if (slash === -1) return null;
-    var q = parsed.parameters.q ? parseFloat(parsed.parameters.q) : 1;
-    delete parsed.parameters.q;
+  function parseMediaType(str, i) {
+    var match = simpleMediaTypeRegExp.exec(str);
+    if (!match) return null;
+    var params = Object.create(null);
+    var q = 1;
+    var subtype = match[2];
+    var type = match[1];
+    if (match[3]) {
+      var kvps = splitParameters(match[3]).map(splitKeyValuePair);
+      for (var j = 0; j < kvps.length; j++) {
+        var pair = kvps[j];
+        var key = pair[0].toLowerCase();
+        var val = pair[1];
+
+        // get the value, unwrapping quotes
+        var value = val && val[0] === '"' && val[val.length - 1] === '"' ? val.slice(1, -1) : val;
+        if (key === 'q') {
+          q = parseFloat(value);
+          break;
+        }
+
+        // store parameter
+        params[key] = value;
+      }
+    }
     return {
-      type: parsed.type.slice(0, slash),
-      subtype: parsed.type.slice(slash + 1),
-      params: parsed.parameters,
+      type: type,
+      subtype: subtype,
+      params: params,
       q: q,
       i: i
     };
@@ -35628,7 +36407,7 @@ function requireMediaType() {
    */
 
   function specify(type, spec, index) {
-    var p = formatMediaType(contentType.parse(type), 0);
+    var p = parseMediaType(type);
     var s = 0;
     if (!p) {
       return null;
@@ -35709,6 +36488,66 @@ function requireMediaType() {
   function isQuality(spec) {
     return spec.q > 0;
   }
+
+  /**
+   * Split a key value pair.
+   * @private
+   */
+
+  function splitKeyValuePair(str) {
+    var index = str.indexOf('=');
+    var key;
+    var val;
+    if (index === -1) {
+      key = str;
+    } else {
+      key = str.slice(0, index);
+      val = str.slice(index + 1);
+    }
+    return [key, val];
+  }
+
+  /**
+   * Split a string at delimiters outside double quotes.
+   * @private
+   */
+
+  function splitQuoted(str, delimiter) {
+    var quote = str.indexOf('"');
+    if (quote === -1) {
+      return str.split(delimiter);
+    }
+    var parts = [];
+    var start = 0;
+    var end = str.indexOf(delimiter);
+    while (end !== -1) {
+      if (quote !== -1 && quote < end) {
+        var close = str.indexOf('"', quote + 1);
+        if (close === -1) break;
+        quote = str.indexOf('"', close + 1);
+        if (end < close) end = str.indexOf(delimiter, close + 1);
+      } else {
+        parts.push(str.slice(start, end));
+        start = end + 1;
+        end = str.indexOf(delimiter, start);
+      }
+    }
+    parts.push(str.slice(start));
+    return parts;
+  }
+
+  /**
+   * Split a string of parameters.
+   * @private
+   */
+
+  function splitParameters(str) {
+    var parameters = splitQuoted(str, ';');
+    for (var i = 0; i < parameters.length; i++) {
+      parameters[i] = parameters[i].trim();
+    }
+    return parameters;
+  }
   return mediaType.exports;
 }
 
@@ -35756,13 +36595,12 @@ function requireNegotiator() {
   Negotiator.prototype.charsets = function charsets(available) {
     return preferredCharsets(this.request.headers['accept-charset'], available);
   };
-  Negotiator.prototype.encoding = function encoding(available, opts) {
-    var set = this.encodings(available, opts);
+  Negotiator.prototype.encoding = function encoding(available, preferred) {
+    var set = this.encodings(available, preferred);
     return set && set[0];
   };
-  Negotiator.prototype.encodings = function encodings(available, options) {
-    var opts = options || {};
-    return preferredEncodings(this.request.headers['accept-encoding'], available, opts.preferred);
+  Negotiator.prototype.encodings = function encodings(available, preferred) {
+    return preferredEncodings(this.request.headers['accept-encoding'], available, preferred);
   };
   Negotiator.prototype.language = function language(available) {
     var set = this.languages(available);
@@ -36021,318 +36859,6 @@ function requireAccepts() {
 }
 
 /*!
- * fresh
- * Copyright(c) 2012 TJ Holowaychuk
- * Copyright(c) 2016-2017 Douglas Christopher Wilson
- * MIT Licensed
- */
-
-var fresh_1;
-var hasRequiredFresh;
-function requireFresh() {
-  if (hasRequiredFresh) return fresh_1;
-  hasRequiredFresh = 1;
-
-  /**
-   * RegExp to check for no-cache token in Cache-Control.
-   * @private
-   */
-
-  var CACHE_CONTROL_NO_CACHE_REGEXP = /(?:^|,)\s*?no-cache\s*?(?:,|$)/;
-
-  /**
-   * Module exports.
-   * @public
-   */
-
-  fresh_1 = fresh;
-
-  /**
-   * Check freshness of the response using request and response headers.
-   *
-   * @param {Object} reqHeaders
-   * @param {Object} resHeaders
-   * @return {Boolean}
-   * @public
-   */
-
-  function fresh(reqHeaders, resHeaders) {
-    // fields
-    var modifiedSince = reqHeaders['if-modified-since'];
-    var noneMatch = reqHeaders['if-none-match'];
-
-    // unconditional request
-    if (!modifiedSince && !noneMatch) {
-      return false;
-    }
-
-    // Always return stale when Cache-Control: no-cache
-    // to support end-to-end reload requests
-    // https://tools.ietf.org/html/rfc2616#section-14.9.4
-    var cacheControl = reqHeaders['cache-control'];
-    if (cacheControl && CACHE_CONTROL_NO_CACHE_REGEXP.test(cacheControl)) {
-      return false;
-    }
-
-    // if-none-match takes precedent over if-modified-since
-    if (noneMatch) {
-      if (noneMatch === '*') {
-        return true;
-      }
-      var etag = resHeaders.etag;
-      if (!etag) {
-        return false;
-      }
-      var matches = parseTokenList(noneMatch);
-      for (var i = 0; i < matches.length; i++) {
-        var match = matches[i];
-        if (match === etag || match === 'W/' + etag || 'W/' + match === etag) {
-          return true;
-        }
-      }
-      return false;
-    }
-
-    // if-modified-since
-    if (modifiedSince) {
-      var lastModified = resHeaders['last-modified'];
-      var modifiedStale = !lastModified || !(parseHttpDate(lastModified) <= parseHttpDate(modifiedSince));
-      if (modifiedStale) {
-        return false;
-      }
-    }
-    return true;
-  }
-
-  /**
-   * Parse an HTTP Date into a number.
-   *
-   * @param {string} date
-   * @private
-   */
-
-  function parseHttpDate(date) {
-    var timestamp = date && Date.parse(date);
-
-    // istanbul ignore next: guard against date.js Date.parse patching
-    return typeof timestamp === 'number' ? timestamp : NaN;
-  }
-
-  /**
-   * Parse a HTTP token list.
-   *
-   * @param {string} str
-   * @private
-   */
-
-  function parseTokenList(str) {
-    var end = 0;
-    var list = [];
-    var start = 0;
-
-    // gather tokens
-    for (var i = 0, len = str.length; i < len; i++) {
-      switch (str.charCodeAt(i)) {
-        case 0x20:
-          /*   */
-          if (start === end) {
-            start = end = i + 1;
-          }
-          break;
-        case 0x2c:
-          /* , */
-          list.push(str.substring(start, end));
-          start = end = i + 1;
-          break;
-        default:
-          end = i + 1;
-          break;
-      }
-    }
-
-    // final token
-    list.push(str.substring(start, end));
-    return list;
-  }
-  return fresh_1;
-}
-
-/*!
- * range-parser
- * Copyright(c) 2012-2014 TJ Holowaychuk
- * Copyright(c) 2015-2016 Douglas Christopher Wilson
- * MIT Licensed
- */
-
-var rangeParser_1;
-var hasRequiredRangeParser;
-function requireRangeParser() {
-  if (hasRequiredRangeParser) return rangeParser_1;
-  hasRequiredRangeParser = 1;
-
-  /**
-   * Module exports.
-   * @public
-   */
-
-  rangeParser_1 = rangeParser;
-
-  /**
-   * Parse "Range" header `str` relative to the given file `size`.
-   *
-   * @param {Number} size
-   * @param {String} str
-   * @param {Object} [options]
-   * @return {Array}
-   * @public
-   */
-
-  function rangeParser(size, str, options) {
-    if (typeof str !== 'string') {
-      throw new TypeError('argument str must be a string');
-    }
-    var index = str.indexOf('=');
-    if (index === -1) {
-      return -2;
-    }
-
-    // split the range string
-    var arr = str.slice(index + 1).split(',');
-    var ranges = [];
-
-    // add ranges type
-    ranges.type = str.slice(0, index);
-
-    // parse all ranges
-    for (var i = 0; i < arr.length; i++) {
-      var indexOf = arr[i].indexOf('-');
-      if (indexOf === -1) {
-        return -2;
-      }
-      var startStr = arr[i].slice(0, indexOf).trim();
-      var endStr = arr[i].slice(indexOf + 1).trim();
-      var start = parsePos(startStr);
-      var end = parsePos(endStr);
-      if (startStr.length === 0) {
-        start = size - end;
-        end = size - 1;
-      } else if (endStr.length === 0) {
-        end = size - 1;
-      }
-
-      // limit last-byte-pos to current length
-      if (end > size - 1) {
-        end = size - 1;
-      }
-      if (isNaN(start) || isNaN(end)) {
-        return -2;
-      }
-
-      // invalid or unsatisifiable
-      if (start > end || start < 0) {
-        continue;
-      }
-
-      // add range
-      ranges.push({
-        start: start,
-        end: end
-      });
-    }
-    if (ranges.length < 1) {
-      // unsatisifiable
-      return -1;
-    }
-    return options && options.combine ? combineRanges(ranges) : ranges;
-  }
-
-  /**
-   * Parse string to integer.
-   * @private
-   */
-
-  function parsePos(str) {
-    if (/^\d+$/.test(str)) return Number(str);
-    return NaN;
-  }
-
-  /**
-   * Combine overlapping & adjacent ranges.
-   * @private
-   */
-
-  function combineRanges(ranges) {
-    var ordered = ranges.map(mapWithIndex).sort(sortByRangeStart);
-    for (var j = 0, i = 1; i < ordered.length; i++) {
-      var range = ordered[i];
-      var current = ordered[j];
-      if (range.start > current.end + 1) {
-        // next range
-        ordered[++j] = range;
-      } else if (range.end > current.end) {
-        // extend range
-        current.end = range.end;
-        current.index = Math.min(current.index, range.index);
-      }
-    }
-
-    // trim ordered array
-    ordered.length = j + 1;
-
-    // generate combined range
-    var combined = ordered.sort(sortByRangeIndex).map(mapWithoutIndex);
-
-    // copy ranges type
-    combined.type = ranges.type;
-    return combined;
-  }
-
-  /**
-   * Map function to add index value to ranges.
-   * @private
-   */
-
-  function mapWithIndex(range, index) {
-    return {
-      start: range.start,
-      end: range.end,
-      index: index
-    };
-  }
-
-  /**
-   * Map function to remove index value from ranges.
-   * @private
-   */
-
-  function mapWithoutIndex(range) {
-    return {
-      start: range.start,
-      end: range.end
-    };
-  }
-
-  /**
-   * Sort function to sort ranges by index.
-   * @private
-   */
-
-  function sortByRangeIndex(a, b) {
-    return a.index - b.index;
-  }
-
-  /**
-   * Sort function to sort ranges by start position.
-   * @private
-   */
-
-  function sortByRangeStart(a, b) {
-    return a.start - b.start;
-  }
-  return rangeParser_1;
-}
-
-/*!
  * express
  * Copyright(c) 2009-2013 TJ Holowaychuk
  * Copyright(c) 2013 Roman Shtylman
@@ -36352,9 +36878,10 @@ function requireRequest() {
    */
 
   var accepts = requireAccepts();
-  var isIP = require$$1$6.isIP;
+  var deprecate = requireDepd()('express');
+  var isIP = require$$4$2.isIP;
   var typeis = requireTypeIs();
-  var http = require$$3$3;
+  var http = require$$7$1;
   var fresh = requireFresh();
   var parseRange = requireRangeParser();
   var parse = requireParseurl();
@@ -36416,13 +36943,16 @@ function requireRequest() {
   };
 
   /**
+   * To do: update docs.
+   *
    * Check if the given `type(s)` is acceptable, returning
-   * the best match when true, otherwise `false`, in which
+   * the best match when true, otherwise `undefined`, in which
    * case you should respond with 406 "Not Acceptable".
    *
    * The `type` value may be a single MIME type string
    * such as "application/json", an extension name
-   * such as "json", an argument list such as `"json", "html", "text/plain"`,
+   * such as "json", a comma-delimited list such as "json, html, text/plain",
+   * an argument list such as `"json", "html", "text/plain"`,
    * or an array `["json", "html", "text/plain"]`. When a list
    * or array is given, the _best_ match, if any is returned.
    *
@@ -36437,7 +36967,7 @@ function requireRequest() {
    *     // => "html"
    *     req.accepts('text/html');
    *     // => "text/html"
-   *     req.accepts('json', 'text');
+   *     req.accepts('json, text');
    *     // => "json"
    *     req.accepts('application/json');
    *     // => "application/json"
@@ -36445,11 +36975,12 @@ function requireRequest() {
    *     // Accept: text/*, application/json
    *     req.accepts('image/png');
    *     req.accepts('png');
-   *     // => false
+   *     // => undefined
    *
    *     // Accept: text/*;q=.5, application/json
    *     req.accepts(['html', 'json']);
    *     req.accepts('html', 'json');
+   *     req.accepts('html, json');
    *     // => "json"
    *
    * @param {String|Array} type(s)
@@ -36474,30 +37005,14 @@ function requireRequest() {
     var accept = accepts(this);
     return accept.encodings.apply(accept, arguments);
   };
+  req.acceptsEncoding = deprecate.function(req.acceptsEncodings, 'req.acceptsEncoding: Use acceptsEncodings instead');
 
   /**
-   * Checks if the specified `charset`s are acceptable based on the request's `Accept-Charset` header.
-   * Returns the best matching charset or an array of acceptable charsets.
+   * Check if the given `charset`s are acceptable,
+   * otherwise you should respond with 406 "Not Acceptable".
    *
-   * The `charset` argument(s) can be:
-   * - A single charset string (e.g., "utf-8")
-   * - Multiple charset strings as arguments (e.g., `"utf-8", "iso-8859-1"`)
-   * - A comma-delimited list of charsets (e.g., `"utf-8, iso-8859-1"`)
-   *
-   * Examples:
-   *
-   *     // Accept-Charset: utf-8, iso-8859-1
-   *     req.acceptsCharsets('utf-8');
-   *     // => "utf-8"
-   *
-   *     req.acceptsCharsets('utf-8', 'iso-8859-1');
-   *     // => "utf-8"
-   *
-   *     req.acceptsCharsets('utf-8, utf-16');
-   *     // => "utf-8"
-   *
-   * @param {...String} charsets - The charset(s) to check against the `Accept-Charset` header.
-   * @return {String|Array} - The best matching charset, or an array of acceptable charsets.
+   * @param {String} ...charset
+   * @return {String|Array}
    * @public
    */
 
@@ -36505,6 +37020,7 @@ function requireRequest() {
     var accept = accepts(this);
     return accept.charsets.apply(accept, arguments);
   };
+  req.acceptsCharset = deprecate.function(req.acceptsCharsets, 'req.acceptsCharset: Use acceptsCharsets instead');
 
   /**
    * Check if the given `lang`s are acceptable,
@@ -36516,9 +37032,10 @@ function requireRequest() {
    */
 
   req.acceptsLanguages = function () {
-    var _accepts;
-    return (_accepts = accepts(this)).languages.apply(_accepts, arguments);
+    var accept = accepts(this);
+    return accept.languages.apply(accept, arguments);
   };
+  req.acceptsLanguage = deprecate.function(req.acceptsLanguages, 'req.acceptsLanguage: Use acceptsLanguages instead');
 
   /**
    * Parse Range header field, capping to the given `size`.
@@ -36552,24 +37069,33 @@ function requireRequest() {
   };
 
   /**
-   * Parse the query string of `req.url`.
+   * Return the value of param `name` when present or `defaultValue`.
    *
-   * This uses the "query parser" setting to parse the raw
-   * string into an object.
+   *  - Checks route placeholders, ex: _/user/:id_
+   *  - Checks body params, ex: id=12, {"id":12}
+   *  - Checks query string params, ex: ?id=12
    *
+   * To utilize request bodies, `req.body`
+   * should be an object. This can be done by using
+   * the `bodyParser()` middleware.
+   *
+   * @param {String} name
+   * @param {Mixed} [defaultValue]
    * @return {String}
-   * @api public
+   * @public
    */
 
-  defineGetter(req, 'query', function query() {
-    var queryparse = this.app.get('query parser fn');
-    if (!queryparse) {
-      // parsing is disabled
-      return Object.create(null);
-    }
-    var querystring = parse(this).query;
-    return queryparse(querystring);
-  });
+  req.param = function param(name, defaultValue) {
+    var params = this.params || {};
+    var body = this.body || {};
+    var query = this.query || {};
+    var args = arguments.length === 1 ? 'name' : 'name, default';
+    deprecate('req.param(' + args + '): Use req.params, req.body, or req.query instead');
+    if (null != params[name] && params.hasOwnProperty(name)) return params[name];
+    if (null != body[name]) return body[name];
+    if (null != query[name]) return query[name];
+    return defaultValue;
+  };
 
   /**
    * Check if the incoming request contains the "Content-Type"
@@ -36625,9 +37151,9 @@ function requireRequest() {
    */
 
   defineGetter(req, 'protocol', function protocol() {
-    var proto = this.socket.encrypted ? 'https' : 'http';
+    var proto = this.connection.encrypted ? 'https' : 'http';
     var trust = this.app.get('trust proxy fn');
-    if (!trust(this.socket.remoteAddress, 0)) {
+    if (!trust(this.connection.remoteAddress, 0)) {
       return proto;
     }
 
@@ -36654,7 +37180,7 @@ function requireRequest() {
   /**
    * Return the remote address from the trusted proxy.
    *
-   * This is the remote address on the socket unless
+   * The is the remote address on the socket unless
    * "trust proxy" is set.
    *
    * @return {String}
@@ -36723,7 +37249,7 @@ function requireRequest() {
   });
 
   /**
-   * Parse the "Host" header field to a host.
+   * Parse the "Host" header field to a hostname.
    *
    * When the "trust proxy" setting trusts the socket
    * address, the "X-Forwarded-Host" header field will
@@ -36733,32 +37259,16 @@ function requireRequest() {
    * @public
    */
 
-  defineGetter(req, 'host', function host() {
+  defineGetter(req, 'hostname', function hostname() {
     var trust = this.app.get('trust proxy fn');
-    var val = this.get('X-Forwarded-Host');
-    if (!val || !trust(this.socket.remoteAddress, 0)) {
-      val = this.get('Host');
-    } else if (val.indexOf(',') !== -1) {
+    var host = this.get('X-Forwarded-Host');
+    if (!host || !trust(this.connection.remoteAddress, 0)) {
+      host = this.get('Host');
+    } else if (host.indexOf(',') !== -1) {
       // Note: X-Forwarded-Host is normally only ever a
       //       single value, but this is to be safe.
-      val = val.substring(0, val.indexOf(',')).trimEnd();
+      host = host.substring(0, host.indexOf(',')).trimRight();
     }
-    return val || undefined;
-  });
-
-  /**
-   * Parse the "Host" header field to a hostname.
-   *
-   * When the "trust proxy" setting trusts the socket
-   * address, the "X-Forwarded-Host" header field will
-   * be trusted.
-   *
-   * @return {String}
-   * @api public
-   */
-
-  defineGetter(req, 'hostname', function hostname() {
-    var host = this.host;
     if (!host) return;
 
     // IPv6 literal support
@@ -36767,9 +37277,15 @@ function requireRequest() {
     return index !== -1 ? host.substring(0, index) : host;
   });
 
+  // TODO: change req.host to return host in next major
+
+  defineGetter(req, 'host', deprecate.function(function host() {
+    return this.hostname;
+  }, 'req.host: Use req.hostname instead'));
+
   /**
    * Check if the request is fresh, aka
-   * Last-Modified or the ETag
+   * Last-Modified and/or the ETag
    * still match.
    *
    * @return {Boolean}
@@ -36781,8 +37297,8 @@ function requireRequest() {
     var res = this.res;
     var status = res.statusCode;
 
-    // GET, HEAD, or QUERY for weak freshness validation only
-    if ('GET' !== method && 'HEAD' !== method && 'QUERY' !== method) return false;
+    // GET or HEAD for weak freshness validation only
+    if ('GET' !== method && 'HEAD' !== method) return false;
 
     // 2xx or 304 as per rfc2616 14.26
     if (status >= 200 && status < 300 || 304 === status) {
@@ -36836,406 +37352,6 @@ function requireRequest() {
   }
   return request;
 }
-var dist$1 = {};
-var hasRequiredDist;
-function requireDist() {
-  if (hasRequiredDist) return dist$1;
-  hasRequiredDist = 1;
-  /*!
-   * content-disposition
-   * Copyright(c) 2014-2017 Douglas Christopher Wilson
-   * MIT Licensed
-   */
-  Object.defineProperty(dist$1, "__esModule", {
-    value: true
-  });
-  dist$1.create = create;
-  dist$1.parse = parse;
-  dist$1.decodeExtended = decodeExtended;
-  dist$1.format = format;
-  dist$1.encodeExtended = encodeExtended;
-  /**
-   * Null object perf optimization. Faster than `Object.create(null)` and `{ __proto__: null }`.
-   */
-  var NullObject = /* @__PURE__ */function () {
-    var C = function C() {};
-    C.prototype = Object.create(null);
-    return C;
-  }();
-  /**
-   * Create an attachment Content-Disposition header.
-   */
-  function create(filename, options) {
-    var type = (options === null || options === void 0 ? void 0 : options.type) || 'attachment';
-    var parameters = createParameters(filename, options === null || options === void 0 ? void 0 : options.fallback);
-    return format({
-      type: type,
-      parameters: parameters
-    }, {
-      extended: false
-    });
-  }
-  var SP = 32; // " "
-  var HTAB = 9; // "\t"
-  var SEMI = 59; // ";"
-  var EQ = 61; // "="
-  var DQUOTE = 34; // '"'
-  var BSLASH = 92; // "\\"
-  var ASTERISK = 42; // "*"
-  /**
-   * Parse Content-Disposition header string.
-   */
-  function parse(header, options) {
-    var len = header.length;
-    var multipart = (options === null || options === void 0 ? void 0 : options.multipart) === true;
-    var extended = (options === null || options === void 0 ? void 0 : options.extended) !== false;
-    var index = skipOWS(header, 0, header.length);
-    var typeStart = index;
-    index = parseToken(header, index, len);
-    var typeEnd = trailingOWS(header, typeStart, index);
-    var type = header.slice(typeStart, typeEnd).toLowerCase();
-    var parameters = new NullObject();
-    parameter: while (index < len) {
-      index = skipOWS(header, index + 1, len); // Skip over semicolon.
-      var keyStart = index;
-      while (index < len) {
-        var char = header.charCodeAt(index);
-        if (char === SEMI) continue parameter;
-        if (char === EQ) {
-          var keyEnd = trailingOWS(header, keyStart, index);
-          var key = header.slice(keyStart, keyEnd).toLowerCase();
-          index = skipOWS(header, index + 1, len);
-          if (index < len && header.charCodeAt(index) === DQUOTE) {
-            index++;
-            var _value = '';
-            if (multipart) {
-              while (index < len) {
-                var code = header.charCodeAt(index++);
-                if (code === DQUOTE) {
-                  index = parseToken(header, index, len);
-                  if (parameters[key] === undefined) parameters[key] = _value;
-                  break;
-                }
-                if (code === /* % */37 && index + 1 < len) {
-                  var code2 = header.charCodeAt(index);
-                  var code3 = header.charCodeAt(index + 1);
-                  if (code2 === 50 /* "2" */ && code3 === 50 /* "2" */) {
-                    _value += '"';
-                    index += 2;
-                    continue;
-                  }
-                  if (code2 === 48 /* "0" */) {
-                    if (code3 === 100 /* "d" */ || code3 === 68 /* "D" */) {
-                      _value += '\r';
-                      index += 2;
-                      continue;
-                    }
-                    if (code3 === 97 /* "a" */ || code3 === 65 /* "A" */) {
-                      _value += '\n';
-                      index += 2;
-                      continue;
-                    }
-                  }
-                }
-                _value += String.fromCharCode(code);
-              }
-            } else {
-              while (index < len) {
-                var _code2 = header.charCodeAt(index++);
-                if (_code2 === DQUOTE) {
-                  index = parseToken(header, index, len);
-                  if (parameters[key] === undefined) parameters[key] = _value;
-                  break;
-                }
-                if (_code2 === BSLASH && index < len) {
-                  _value += header[index++];
-                  continue;
-                }
-                _value += String.fromCharCode(_code2);
-              }
-            }
-            continue parameter;
-          }
-          var valueStart = index;
-          index = parseToken(header, index, len);
-          var valueEnd = trailingOWS(header, valueStart, index);
-          var value = header.slice(valueStart, valueEnd);
-          if (parameters[key] === undefined) {
-            parameters[key] = value;
-            if (extended && key.charCodeAt(key.length - 1) === ASTERISK) {
-              var normalizedKey = key.slice(0, -1);
-              var decoded = decodeExtended(value);
-              if (decoded !== undefined) parameters[normalizedKey] = decoded;
-            }
-          }
-          continue parameter;
-        }
-        index++;
-      }
-    }
-    return {
-      type: type,
-      parameters: parameters
-    };
-  }
-  /**
-   * RegExp to match non attr-char, *after* encodeURIComponent (i.e. not including "%")
-   */
-  var ENCODE_URL_ATTR_CHAR_REGEXP = /[\x00-\x20"'()*,/:;<=>?@[\\\]{}\x7f]/g; // eslint-disable-line no-control-regex
-  /**
-   * RegExp to match non-US-ASCII characters.
-   */
-  var NON_ASCII_REGEXP = /[^\x20-\x7e]/g;
-  /**
-   * RegExp to match chars that must be quoted-pair in RFC 2616
-   */
-  var QUOTE_REGEXP = /[\\"]/g;
-  /**
-   * Match chars that can't be used in the filename for compatibility.
-   */
-  var INVALID_FILENAME_REGEXP = /%[0-9A-Fa-f]{2}/;
-  /**
-   * RegExp for various RFC 2616 grammar
-   *
-   * parameter     = token "=" ( token | quoted-string )
-   * token         = 1*<any CHAR except CTLs or separators>
-   * separators    = "(" | ")" | "<" | ">" | "@"
-   *               | "," | ";" | ":" | "\" | <">
-   *               | "/" | "[" | "]" | "?" | "="
-   *               | "{" | "}" | SP | HT
-   * quoted-string = ( <"> *(qdtext | quoted-pair ) <"> )
-   * qdtext        = <any TEXT except <">>
-   * quoted-pair   = "\" CHAR
-   * CHAR          = <any US-ASCII character (octets 0 - 127)>
-   * TEXT          = <any OCTET except CTLs, but including LWS>
-   * LWS           = [CRLF] 1*( SP | HT )
-   * CRLF          = CR LF
-   * CR            = <US-ASCII CR, carriage return (13)>
-   * LF            = <US-ASCII LF, linefeed (10)>
-   * SP            = <US-ASCII SP, space (32)>
-   * HT            = <US-ASCII HT, horizontal-tab (9)>
-   * CTL           = <any US-ASCII control character (octets 0 - 31) and DEL (127)>
-   * OCTET         = <any 8-bit sequence of data>
-   */
-  var TEXT_REGEXP = /^[\x20-\x7e\x80-\xff]*$/;
-  var ASCII_TEXT_REGEXP = /^[\x20-\x7e]*$/;
-  var TOKEN_REGEXP = /^[!#$%&'*+.0-9A-Z^_`a-z|~-]+$/;
-  /**
-   * Create parameters object from filename and fallback.
-   */
-  function createParameters(filename) {
-    var fallback = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : true;
-    if (filename === undefined) return;
-    if (typeof fallback === 'string') {
-      if (!ASCII_TEXT_REGEXP.test(fallback)) {
-        throw new TypeError('Fallback must be valid US-ASCII: ' + fallback);
-      }
-      if (fallback === filename) return {
-        filename: filename
-      };
-      return {
-        filename: fallback,
-        'filename*': encodeExtended(filename)
-      };
-    }
-    // Use `filename` when possible, otherwise use `filename*`.
-    if (ASCII_TEXT_REGEXP.test(filename) && !INVALID_FILENAME_REGEXP.test(filename)) {
-      return {
-        filename: filename
-      };
-    }
-    if (fallback === false) {
-      return {
-        'filename*': encodeExtended(filename)
-      };
-    }
-    return {
-      filename: getAscii(filename),
-      'filename*': encodeExtended(filename)
-    };
-  }
-  /**
-   * Decode a RFC 8187 field value (gracefully).
-   */
-  function decodeExtended(str) {
-    var charsetEnd = str.indexOf("'");
-    if (charsetEnd <= 0) {
-      return undefined;
-    }
-    var languageEnd = str.indexOf("'", charsetEnd + 1);
-    if (languageEnd === -1) {
-      return undefined;
-    }
-    var charset = str.slice(0, charsetEnd).toLowerCase();
-    var encoded = str.slice(languageEnd + 1);
-    switch (charset) {
-      case 'iso-8859-1':
-        {
-          return decodeHexEscapes(encoded);
-        }
-      case 'utf-8':
-      case 'utf8':
-        {
-          return tryDecodeURIComponent(encoded);
-        }
-    }
-    return undefined;
-  }
-  /**
-   * Decode URI component but return `undefined` on error.
-   */
-  function tryDecodeURIComponent(str) {
-    try {
-      return decodeURIComponent(str);
-    } catch (_unused) {
-      return undefined;
-    }
-  }
-  /**
-   * Parse a token starting at the provided index.
-   */
-  function parseToken(str, index, len) {
-    while (index < len) {
-      var char = str.charCodeAt(index);
-      if (char === SEMI) break;
-      index++;
-    }
-    return index;
-  }
-  /**
-   * Skip RFC 2616 linear whitespace (space / tab).
-   */
-  function skipOWS(str, index, len) {
-    while (index < len) {
-      var char = str.charCodeAt(index);
-      if (char !== SP && char !== HTAB) break;
-      index++;
-    }
-    return index;
-  }
-  /**
-   * Skip RFC 2616 linear whitespace (space / tab) from the end of a string.
-   */
-  function trailingOWS(str, start, end) {
-    while (end > start) {
-      var char = str.charCodeAt(end - 1);
-      if (char !== SP && char !== HTAB) break;
-      end--;
-    }
-    return end;
-  }
-  /**
-   * Format object to Content-Disposition header.
-   */
-  function format(obj, options) {
-    var type = obj.type,
-      parameters = obj.parameters;
-    var multipart = (options === null || options === void 0 ? void 0 : options.multipart) === true;
-    var extended = (options === null || options === void 0 ? void 0 : options.extended) !== false;
-    if (!type || !TOKEN_REGEXP.test(type)) {
-      throw new TypeError('Invalid type: ' + type);
-    }
-    var result = type;
-    if (parameters) {
-      for (var _i25 = 0, _Object$keys3 = Object.keys(parameters); _i25 < _Object$keys3.length; _i25++) {
-        var _param2 = _Object$keys3[_i25];
-        var value = parameters[_param2];
-        if (!TOKEN_REGEXP.test(_param2)) {
-          throw new TypeError('Invalid parameter name: ' + _param2);
-        }
-        if (multipart) {
-          result += '; ' + _param2 + '=' + qmultipart(value);
-          continue;
-        }
-        if (TOKEN_REGEXP.test(value)) {
-          result += '; ' + _param2 + '=' + value;
-          continue;
-        }
-        if (TEXT_REGEXP.test(value)) {
-          result += '; ' + _param2 + '=' + qstring(value);
-          continue;
-        }
-        if (!extended) {
-          throw new TypeError('Invalid parameter value: ' + value);
-        }
-        result += '; ' + _param2 + '*=' + encodeExtended(value);
-      }
-    }
-    return result;
-  }
-  /**
-   * Get US-ASCII version of string.
-   */
-  function getAscii(val) {
-    // simple Unicode -> US-ASCII transformation
-    return val.replace(NON_ASCII_REGEXP, '?');
-  }
-  /**
-   * Percent encode a single character.
-   */
-  function pencode(char) {
-    return '%' + char.charCodeAt(0).toString(16).toUpperCase();
-  }
-  /**
-   * Quote a string for HTTP.
-   */
-  function qstring(str) {
-    return '"' + str.replace(QUOTE_REGEXP, '\\$&') + '"';
-  }
-  /**
-   * Quote a string for multipart/form-data.
-   *
-   * @see https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#multipart-form-data
-   */
-  function qmultipart(str) {
-    return '"' + str.replace(/[\n\r"]/g, multipartEscape) + '"';
-  }
-  /**
-   * Escape a multipart/form-data string character.
-   */
-  function multipartEscape(char) {
-    if (char === '\n') return '%0A';
-    if (char === '\r') return '%0D';
-    return '%22';
-  }
-  /**
-   * Encode a Unicode string for HTTP (RFC 8187).
-   */
-  function encodeExtended(str) {
-    var encoded = encodeURIComponent(str).replace(ENCODE_URL_ATTR_CHAR_REGEXP, pencode);
-    return "UTF-8''" + encoded;
-  }
-  /**
-   * Check if a character is a hex digit [0-9A-Fa-f]
-   */
-  function isHexDigit(char) {
-    var code = char.charCodeAt(0);
-    return code >= 48 && code <= 57 ||
-    // 0-9
-    code >= 65 && code <= 70 ||
-    // A-F
-    code >= 97 && code <= 102 // a-f
-;
-  }
-  /**
-   * Decode hex escapes in a string (e.g., %20 -> space)
-   */
-  function decodeHexEscapes(str) {
-    var firstEscape = str.indexOf('%');
-    if (firstEscape === -1) return str;
-    var result = str.slice(0, firstEscape);
-    for (var idx = firstEscape; idx < str.length; idx++) {
-      if (str[idx] === '%' && idx + 2 < str.length && isHexDigit(str[idx + 1]) && isHexDigit(str[idx + 2])) {
-        result += String.fromCharCode(Number.parseInt(str[idx + 1] + str[idx + 2], 16));
-        idx += 2;
-      } else {
-        result += str[idx];
-      }
-    }
-    return result;
-  }
-  return dist$1;
-}
 var cookieSignature = {};
 
 /**
@@ -37253,36 +37369,42 @@ function requireCookieSignature() {
      * Sign the given `val` with `secret`.
      *
      * @param {String} val
-     * @param {String|NodeJS.ArrayBufferView|crypto.KeyObject} secret
+     * @param {String} secret
      * @return {String}
      * @api private
      */
 
     exports.sign = function (val, secret) {
       if ('string' != typeof val) throw new TypeError("Cookie value must be provided as a string.");
-      if (null == secret) throw new TypeError("Secret key must be provided.");
+      if ('string' != typeof secret) throw new TypeError("Secret string must be provided.");
       return val + '.' + crypto.createHmac('sha256', secret).update(val).digest('base64').replace(/\=+$/, '');
     };
 
     /**
-     * Unsign and decode the given `input` with `secret`,
+     * Unsign and decode the given `val` with `secret`,
      * returning `false` if the signature is invalid.
      *
-     * @param {String} input
-     * @param {String|NodeJS.ArrayBufferView|crypto.KeyObject} secret
+     * @param {String} val
+     * @param {String} secret
      * @return {String|Boolean}
      * @api private
      */
 
-    exports.unsign = function (input, secret) {
-      if ('string' != typeof input) throw new TypeError("Signed cookie string must be provided.");
-      if (null == secret) throw new TypeError("Secret key must be provided.");
-      var tentativeValue = input.slice(0, input.lastIndexOf('.')),
-        expectedInput = exports.sign(tentativeValue, secret),
-        expectedBuffer = Buffer.from(expectedInput),
-        inputBuffer = Buffer.from(input);
-      return expectedBuffer.length === inputBuffer.length && crypto.timingSafeEqual(expectedBuffer, inputBuffer) ? tentativeValue : false;
+    exports.unsign = function (val, secret) {
+      if ('string' != typeof val) throw new TypeError("Signed cookie string must be provided.");
+      if ('string' != typeof secret) throw new TypeError("Secret string must be provided.");
+      var str = val.slice(0, val.lastIndexOf('.')),
+        mac = exports.sign(str, secret);
+      return sha1(mac) == sha1(val) ? str : false;
     };
+
+    /**
+     * Private
+     */
+
+    function sha1(str) {
+      return crypto.createHash('sha1').update(str).digest('hex');
+    }
   })(cookieSignature);
   return cookieSignature;
 }
@@ -37314,7 +37436,6 @@ function requireCookie() {
    */
 
   var __toString = Object.prototype.toString;
-  var __hasOwnProperty = Object.prototype.hasOwnProperty;
 
   /**
    * RegExp to match cookie-name in RFC 6265 sec 4.1.1
@@ -37419,7 +37540,7 @@ function requireCookie() {
       var key = str.slice(keyStartIdx, keyEndIdx);
 
       // only assign once
-      if (!__hasOwnProperty.call(obj, key)) {
+      if (!obj.hasOwnProperty(key)) {
         var valStartIdx = startIndex(str, eqIdx + 1, endIdx);
         var valEndIdx = endIndex(str, endIdx, valStartIdx);
         if (str.charCodeAt(valStartIdx) === 0x22 /* " */ && str.charCodeAt(valEndIdx - 1) === 0x22 /* " */) {
@@ -37592,927 +37713,6 @@ function requireCookie() {
 }
 
 /*!
- * send
- * Copyright(c) 2012 TJ Holowaychuk
- * Copyright(c) 2014-2022 Douglas Christopher Wilson
- * MIT Licensed
- */
-
-var send_1;
-var hasRequiredSend;
-function requireSend() {
-  if (hasRequiredSend) return send_1;
-  hasRequiredSend = 1;
-
-  /**
-   * Module dependencies.
-   * @private
-   */
-
-  var createError = requireHttpErrors();
-  var debug = requireSrc()('send');
-  var encodeUrl = requireEncodeurl();
-  var escapeHtml = requireEscapeHtml();
-  var etag = requireEtag();
-  var fresh = requireFresh();
-  var fs = require$$0$6;
-  var mime = requireMimeTypes();
-  var ms = requireMs();
-  var onFinished = requireOnFinished();
-  var parseRange = requireRangeParser();
-  var path = require$$1$2;
-  var statuses = requireStatuses();
-  var Stream = require$$13;
-  var util = require$$0$4;
-
-  /**
-   * Path function references.
-   * @private
-   */
-
-  var extname = path.extname;
-  var join = path.join;
-  var normalize = path.normalize;
-  var resolve = path.resolve;
-  var sep = path.sep;
-
-  /**
-   * Regular expression for identifying a bytes Range header.
-   * @private
-   */
-
-  var BYTES_RANGE_REGEXP = /^ *bytes=/;
-
-  /**
-   * Maximum value allowed for the max age.
-   * @private
-   */
-
-  var MAX_MAXAGE = 60 * 60 * 24 * 365 * 1000; // 1 year
-
-  /**
-   * Regular expression to match a path with a directory up component.
-   * @private
-   */
-
-  var UP_PATH_REGEXP = /(?:^|[\\/])\.\.(?:[\\/]|$)/;
-
-  /**
-   * Module exports.
-   * @public
-   */
-
-  send_1 = send;
-
-  /**
-   * Return a `SendStream` for `req` and `path`.
-   *
-   * @param {object} req
-   * @param {string} path
-   * @param {object} [options]
-   * @return {SendStream}
-   * @public
-   */
-
-  function send(req, path, options) {
-    return new SendStream(req, path, options);
-  }
-
-  /**
-   * Initialize a `SendStream` with the given `path`.
-   *
-   * @param {Request} req
-   * @param {String} path
-   * @param {object} [options]
-   * @private
-   */
-
-  function SendStream(req, path, options) {
-    Stream.call(this);
-    var opts = options || {};
-    this.options = opts;
-    this.path = path;
-    this.req = req;
-    this._acceptRanges = opts.acceptRanges !== undefined ? Boolean(opts.acceptRanges) : true;
-    this._cacheControl = opts.cacheControl !== undefined ? Boolean(opts.cacheControl) : true;
-    this._etag = opts.etag !== undefined ? Boolean(opts.etag) : true;
-    this._dotfiles = opts.dotfiles !== undefined ? opts.dotfiles : 'ignore';
-    if (this._dotfiles !== 'ignore' && this._dotfiles !== 'allow' && this._dotfiles !== 'deny') {
-      throw new TypeError('dotfiles option must be "allow", "deny", or "ignore"');
-    }
-    this._extensions = opts.extensions !== undefined ? normalizeList(opts.extensions, 'extensions option') : [];
-    this._immutable = opts.immutable !== undefined ? Boolean(opts.immutable) : false;
-    this._index = opts.index !== undefined ? normalizeList(opts.index, 'index option') : ['index.html'];
-    this._lastModified = opts.lastModified !== undefined ? Boolean(opts.lastModified) : true;
-    this._maxage = opts.maxAge || opts.maxage;
-    this._maxage = typeof this._maxage === 'string' ? ms(this._maxage) : Number(this._maxage);
-    this._maxage = !isNaN(this._maxage) ? Math.min(Math.max(0, this._maxage), MAX_MAXAGE) : 0;
-    this._root = opts.root ? resolve(opts.root) : null;
-  }
-
-  /**
-   * Inherits from `Stream`.
-   */
-
-  util.inherits(SendStream, Stream);
-
-  /**
-   * Emit error with `status`.
-   *
-   * @param {number} status
-   * @param {Error} [err]
-   * @private
-   */
-
-  SendStream.prototype.error = function error(status, err) {
-    // emit if listeners instead of responding
-    if (hasListeners(this, 'error')) {
-      return this.emit('error', createHttpError(status, err));
-    }
-    var res = this.res;
-    var msg = statuses.message[status] || String(status);
-    var doc = createHtmlDocument('Error', escapeHtml(msg));
-
-    // clear existing headers
-    clearHeaders(res);
-
-    // add error headers
-    if (err && err.headers) {
-      setHeaders(res, err.headers);
-    }
-
-    // send basic response
-    res.statusCode = status;
-    res.setHeader('Content-Type', 'text/html; charset=UTF-8');
-    res.setHeader('Content-Length', Buffer.byteLength(doc));
-    res.setHeader('Content-Security-Policy', "default-src 'none'");
-    res.setHeader('X-Content-Type-Options', 'nosniff');
-    res.end(doc);
-  };
-
-  /**
-   * Check if the pathname ends with "/".
-   *
-   * @return {boolean}
-   * @private
-   */
-
-  SendStream.prototype.hasTrailingSlash = function hasTrailingSlash() {
-    return this.path[this.path.length - 1] === '/';
-  };
-
-  /**
-   * Check if this is a conditional GET request.
-   *
-   * @return {Boolean}
-   * @api private
-   */
-
-  SendStream.prototype.isConditionalGET = function isConditionalGET() {
-    return this.req.headers['if-match'] || this.req.headers['if-unmodified-since'] || this.req.headers['if-none-match'] || this.req.headers['if-modified-since'];
-  };
-
-  /**
-   * Check if the request preconditions failed.
-   *
-   * @return {boolean}
-   * @private
-   */
-
-  SendStream.prototype.isPreconditionFailure = function isPreconditionFailure() {
-    var req = this.req;
-    var res = this.res;
-
-    // if-match
-    var match = req.headers['if-match'];
-    if (match) {
-      var etag = res.getHeader('ETag');
-      return !etag || match !== '*' && parseTokenList(match).every(function (match) {
-        return match !== etag && match !== 'W/' + etag && 'W/' + match !== etag;
-      });
-    }
-
-    // if-unmodified-since
-    var unmodifiedSince = parseHttpDate(req.headers['if-unmodified-since']);
-    if (!isNaN(unmodifiedSince)) {
-      var lastModified = parseHttpDate(res.getHeader('Last-Modified'));
-      return isNaN(lastModified) || lastModified > unmodifiedSince;
-    }
-    return false;
-  };
-
-  /**
-   * Strip various content header fields for a change in entity.
-   *
-   * @private
-   */
-
-  SendStream.prototype.removeContentHeaderFields = function removeContentHeaderFields() {
-    var res = this.res;
-    res.removeHeader('Content-Encoding');
-    res.removeHeader('Content-Language');
-    res.removeHeader('Content-Length');
-    res.removeHeader('Content-Range');
-    res.removeHeader('Content-Type');
-  };
-
-  /**
-   * Respond with 304 not modified.
-   *
-   * @api private
-   */
-
-  SendStream.prototype.notModified = function notModified() {
-    var res = this.res;
-    debug('not modified');
-    this.removeContentHeaderFields();
-    res.statusCode = 304;
-    res.end();
-  };
-
-  /**
-   * Raise error that headers already sent.
-   *
-   * @api private
-   */
-
-  SendStream.prototype.headersAlreadySent = function headersAlreadySent() {
-    var err = new Error('Can\'t set headers after they are sent.');
-    debug('headers already sent');
-    this.error(500, err);
-  };
-
-  /**
-   * Check if the request is cacheable, aka
-   * responded with 2xx or 304 (see RFC 2616 section 14.2{5,6}).
-   *
-   * @return {Boolean}
-   * @api private
-   */
-
-  SendStream.prototype.isCachable = function isCachable() {
-    var statusCode = this.res.statusCode;
-    return statusCode >= 200 && statusCode < 300 || statusCode === 304;
-  };
-
-  /**
-   * Handle stat() error.
-   *
-   * @param {Error} error
-   * @private
-   */
-
-  SendStream.prototype.onStatError = function onStatError(error) {
-    switch (error.code) {
-      case 'ENAMETOOLONG':
-      case 'ENOENT':
-      case 'ENOTDIR':
-        this.error(404, error);
-        break;
-      default:
-        this.error(500, error);
-        break;
-    }
-  };
-
-  /**
-   * Check if the cache is fresh.
-   *
-   * @return {Boolean}
-   * @api private
-   */
-
-  SendStream.prototype.isFresh = function isFresh() {
-    return fresh(this.req.headers, {
-      etag: this.res.getHeader('ETag'),
-      'last-modified': this.res.getHeader('Last-Modified')
-    });
-  };
-
-  /**
-   * Check if the range is fresh.
-   *
-   * @return {Boolean}
-   * @api private
-   */
-
-  SendStream.prototype.isRangeFresh = function isRangeFresh() {
-    var ifRange = this.req.headers['if-range'];
-    if (!ifRange) {
-      return true;
-    }
-
-    // if-range as etag
-    if (ifRange.indexOf('"') !== -1) {
-      var etag = this.res.getHeader('ETag');
-      return Boolean(etag && ifRange.indexOf(etag) !== -1);
-    }
-
-    // if-range as modified date
-    var lastModified = this.res.getHeader('Last-Modified');
-    return parseHttpDate(lastModified) <= parseHttpDate(ifRange);
-  };
-
-  /**
-   * Redirect to path.
-   *
-   * @param {string} path
-   * @private
-   */
-
-  SendStream.prototype.redirect = function redirect(path) {
-    var res = this.res;
-    if (hasListeners(this, 'directory')) {
-      this.emit('directory', res, path);
-      return;
-    }
-    if (this.hasTrailingSlash()) {
-      this.error(403);
-      return;
-    }
-    var loc = encodeUrl(collapseLeadingSlashes(this.path + '/'));
-    var doc = createHtmlDocument('Redirecting', 'Redirecting to ' + escapeHtml(loc));
-
-    // redirect
-    res.statusCode = 301;
-    res.setHeader('Content-Type', 'text/html; charset=UTF-8');
-    res.setHeader('Content-Length', Buffer.byteLength(doc));
-    res.setHeader('Content-Security-Policy', "default-src 'none'");
-    res.setHeader('X-Content-Type-Options', 'nosniff');
-    res.setHeader('Location', loc);
-    res.end(doc);
-  };
-
-  /**
-   * Pipe to `res.
-   *
-   * @param {Stream} res
-   * @return {Stream} res
-   * @api public
-   */
-
-  SendStream.prototype.pipe = function pipe(res) {
-    // root path
-    var root = this._root;
-
-    // references
-    this.res = res;
-
-    // decode the path
-    var path = decode(this.path);
-    if (path === -1) {
-      this.error(400);
-      return res;
-    }
-
-    // null byte(s)
-    if (~path.indexOf('\0')) {
-      this.error(400);
-      return res;
-    }
-    var parts;
-    if (root !== null) {
-      // normalize
-      if (path) {
-        path = normalize('.' + sep + path);
-      }
-
-      // malicious path
-      if (UP_PATH_REGEXP.test(path)) {
-        debug('malicious path "%s"', path);
-        this.error(403);
-        return res;
-      }
-
-      // explode path parts
-      parts = path.split(sep);
-
-      // join / normalize from optional root dir
-      path = normalize(join(root, path));
-    } else {
-      // ".." is malicious without "root"
-      if (UP_PATH_REGEXP.test(path)) {
-        debug('malicious path "%s"', path);
-        this.error(403);
-        return res;
-      }
-
-      // explode path parts
-      parts = normalize(path).split(sep);
-
-      // resolve the path
-      path = resolve(path);
-    }
-
-    // dotfile handling
-    if (containsDotFile(parts)) {
-      debug('%s dotfile "%s"', this._dotfiles, path);
-      switch (this._dotfiles) {
-        case 'allow':
-          break;
-        case 'deny':
-          this.error(403);
-          return res;
-        case 'ignore':
-        default:
-          this.error(404);
-          return res;
-      }
-    }
-
-    // index file support
-    if (this._index.length && this.hasTrailingSlash()) {
-      this.sendIndex(path);
-      return res;
-    }
-    this.sendFile(path);
-    return res;
-  };
-
-  /**
-   * Transfer `path`.
-   *
-   * @param {String} path
-   * @api public
-   */
-
-  SendStream.prototype.send = function send(path, stat) {
-    var len = stat.size;
-    var options = this.options;
-    var opts = {};
-    var res = this.res;
-    var req = this.req;
-    var ranges = req.headers.range;
-    var offset = options.start || 0;
-    if (res.headersSent) {
-      // impossible to send now
-      this.headersAlreadySent();
-      return;
-    }
-    debug('pipe "%s"', path);
-
-    // set header fields
-    this.setHeader(path, stat);
-
-    // set content-type
-    this.type(path);
-
-    // conditional GET support
-    if (this.isConditionalGET()) {
-      if (this.isPreconditionFailure()) {
-        this.error(412);
-        return;
-      }
-      if (this.isCachable() && this.isFresh()) {
-        this.notModified();
-        return;
-      }
-    }
-
-    // adjust len to start/end options
-    len = Math.max(0, len - offset);
-    if (options.end !== undefined) {
-      var bytes = options.end - offset + 1;
-      if (len > bytes) len = bytes;
-    }
-
-    // Range support
-    if (this._acceptRanges && BYTES_RANGE_REGEXP.test(ranges)) {
-      // parse
-      ranges = parseRange(len, ranges, {
-        combine: true
-      });
-
-      // If-Range support
-      if (!this.isRangeFresh()) {
-        debug('range stale');
-        ranges = -2;
-      }
-
-      // unsatisfiable
-      if (ranges === -1) {
-        debug('range unsatisfiable');
-
-        // Content-Range
-        res.setHeader('Content-Range', contentRange('bytes', len));
-
-        // 416 Requested Range Not Satisfiable
-        return this.error(416, {
-          headers: {
-            'Content-Range': res.getHeader('Content-Range')
-          }
-        });
-      }
-
-      // valid (syntactically invalid/multiple ranges are treated as a regular response)
-      if (ranges !== -2 && ranges.length === 1) {
-        debug('range %j', ranges);
-
-        // Content-Range
-        res.statusCode = 206;
-        res.setHeader('Content-Range', contentRange('bytes', len, ranges[0]));
-
-        // adjust for requested range
-        offset += ranges[0].start;
-        len = ranges[0].end - ranges[0].start + 1;
-      }
-    }
-
-    // clone options
-    for (var prop in options) {
-      opts[prop] = options[prop];
-    }
-
-    // set read options
-    opts.start = offset;
-    opts.end = Math.max(offset, offset + len - 1);
-
-    // content-length
-    res.setHeader('Content-Length', len);
-
-    // HEAD support
-    if (req.method === 'HEAD') {
-      res.end();
-      return;
-    }
-    this.stream(path, opts);
-  };
-
-  /**
-   * Transfer file for `path`.
-   *
-   * @param {String} path
-   * @api private
-   */
-  SendStream.prototype.sendFile = function sendFile(path) {
-    var i = 0;
-    var self = this;
-    debug('stat "%s"', path);
-    fs.stat(path, function onstat(err, stat) {
-      var pathEndsWithSep = path[path.length - 1] === sep;
-      if (err && err.code === 'ENOENT' && !extname(path) && !pathEndsWithSep) {
-        // not found, check extensions
-        return next(err);
-      }
-      if (err) return self.onStatError(err);
-      if (stat.isDirectory()) return self.redirect(path);
-      if (pathEndsWithSep) return self.error(404);
-      self.emit('file', path, stat);
-      self.send(path, stat);
-    });
-    function next(err) {
-      if (self._extensions.length <= i) {
-        return err ? self.onStatError(err) : self.error(404);
-      }
-      var p = path + '.' + self._extensions[i++];
-      debug('stat "%s"', p);
-      fs.stat(p, function (err, stat) {
-        if (err) return next(err);
-        if (stat.isDirectory()) return next();
-        self.emit('file', p, stat);
-        self.send(p, stat);
-      });
-    }
-  };
-
-  /**
-   * Transfer index for `path`.
-   *
-   * @param {String} path
-   * @api private
-   */
-  SendStream.prototype.sendIndex = function sendIndex(path) {
-    var i = -1;
-    var self = this;
-    function next(err) {
-      if (++i >= self._index.length) {
-        if (err) return self.onStatError(err);
-        return self.error(404);
-      }
-      var p = join(path, self._index[i]);
-      debug('stat "%s"', p);
-      fs.stat(p, function (err, stat) {
-        if (err) return next(err);
-        if (stat.isDirectory()) return next();
-        self.emit('file', p, stat);
-        self.send(p, stat);
-      });
-    }
-    next();
-  };
-
-  /**
-   * Stream `path` to the response.
-   *
-   * @param {String} path
-   * @param {Object} options
-   * @api private
-   */
-
-  SendStream.prototype.stream = function stream(path, options) {
-    var self = this;
-    var res = this.res;
-
-    // pipe
-    var stream = fs.createReadStream(path, options);
-    this.emit('stream', stream);
-    stream.pipe(res);
-
-    // cleanup
-    function cleanup() {
-      stream.destroy();
-    }
-
-    // response finished, cleanup
-    onFinished(res, cleanup);
-
-    // error handling
-    stream.on('error', function onerror(err) {
-      // clean up stream early
-      cleanup();
-
-      // error
-      self.onStatError(err);
-    });
-
-    // end
-    stream.on('end', function onend() {
-      self.emit('end');
-    });
-  };
-
-  /**
-   * Set content-type based on `path`
-   * if it hasn't been explicitly set.
-   *
-   * @param {String} path
-   * @api private
-   */
-
-  SendStream.prototype.type = function type(path) {
-    var res = this.res;
-    if (res.getHeader('Content-Type')) return;
-    var ext = extname(path);
-    var type = mime.contentType(ext) || 'application/octet-stream';
-    debug('content-type %s', type);
-    res.setHeader('Content-Type', type);
-  };
-
-  /**
-   * Set response header fields, most
-   * fields may be pre-defined.
-   *
-   * @param {String} path
-   * @param {Object} stat
-   * @api private
-   */
-
-  SendStream.prototype.setHeader = function setHeader(path, stat) {
-    var res = this.res;
-    this.emit('headers', res, path, stat);
-    if (this._acceptRanges && !res.getHeader('Accept-Ranges')) {
-      debug('accept ranges');
-      res.setHeader('Accept-Ranges', 'bytes');
-    }
-    if (this._cacheControl && !res.getHeader('Cache-Control')) {
-      var cacheControl = 'public, max-age=' + Math.floor(this._maxage / 1000);
-      if (this._immutable) {
-        cacheControl += ', immutable';
-      }
-      debug('cache-control %s', cacheControl);
-      res.setHeader('Cache-Control', cacheControl);
-    }
-    if (this._lastModified && !res.getHeader('Last-Modified')) {
-      var modified = stat.mtime.toUTCString();
-      debug('modified %s', modified);
-      res.setHeader('Last-Modified', modified);
-    }
-    if (this._etag && !res.getHeader('ETag')) {
-      var val = etag(stat);
-      debug('etag %s', val);
-      res.setHeader('ETag', val);
-    }
-  };
-
-  /**
-   * Clear all headers from a response.
-   *
-   * @param {object} res
-   * @private
-   */
-
-  function clearHeaders(res) {
-    var _iterator9 = _createForOfIteratorHelper(res.getHeaderNames()),
-      _step9;
-    try {
-      for (_iterator9.s(); !(_step9 = _iterator9.n()).done;) {
-        var header = _step9.value;
-        res.removeHeader(header);
-      }
-    } catch (err) {
-      _iterator9.e(err);
-    } finally {
-      _iterator9.f();
-    }
-  }
-
-  /**
-   * Collapse all leading slashes into a single slash
-   *
-   * @param {string} str
-   * @private
-   */
-  function collapseLeadingSlashes(str) {
-    for (var i = 0; i < str.length; i++) {
-      if (str[i] !== '/') {
-        break;
-      }
-    }
-    return i > 1 ? '/' + str.substr(i) : str;
-  }
-
-  /**
-   * Determine if path parts contain a dotfile.
-   *
-   * @api private
-   */
-
-  function containsDotFile(parts) {
-    for (var i = 0; i < parts.length; i++) {
-      var part = parts[i];
-      if (part.length > 1 && part[0] === '.') {
-        return true;
-      }
-    }
-    return false;
-  }
-
-  /**
-   * Create a Content-Range header.
-   *
-   * @param {string} type
-   * @param {number} size
-   * @param {array} [range]
-   */
-
-  function contentRange(type, size, range) {
-    return type + ' ' + (range ? range.start + '-' + range.end : '*') + '/' + size;
-  }
-
-  /**
-   * Create a minimal HTML document.
-   *
-   * @param {string} title
-   * @param {string} body
-   * @private
-   */
-
-  function createHtmlDocument(title, body) {
-    return '<!DOCTYPE html>\n' + '<html lang="en">\n' + '<head>\n' + '<meta charset="utf-8">\n' + '<title>' + title + '</title>\n' + '</head>\n' + '<body>\n' + '<pre>' + body + '</pre>\n' + '</body>\n' + '</html>\n';
-  }
-
-  /**
-   * Create a HttpError object from simple arguments.
-   *
-   * @param {number} status
-   * @param {Error|object} err
-   * @private
-   */
-
-  function createHttpError(status, err) {
-    if (!err) {
-      return createError(status);
-    }
-    return err instanceof Error ? createError(status, err, {
-      expose: false
-    }) : createError(status, err);
-  }
-
-  /**
-   * decodeURIComponent.
-   *
-   * Allows V8 to only deoptimize this fn instead of all
-   * of send().
-   *
-   * @param {String} path
-   * @api private
-   */
-
-  function decode(path) {
-    try {
-      return decodeURIComponent(path);
-    } catch (err) {
-      return -1;
-    }
-  }
-
-  /**
-   * Determine if emitter has listeners of a given type.
-   *
-   * The way to do this check is done three different ways in Node.js >= 0.10
-   * so this consolidates them into a minimal set using instance methods.
-   *
-   * @param {EventEmitter} emitter
-   * @param {string} type
-   * @returns {boolean}
-   * @private
-   */
-
-  function hasListeners(emitter, type) {
-    var count = typeof emitter.listenerCount !== 'function' ? emitter.listeners(type).length : emitter.listenerCount(type);
-    return count > 0;
-  }
-
-  /**
-   * Normalize the index option into an array.
-   *
-   * @param {boolean|string|array} val
-   * @param {string} name
-   * @private
-   */
-
-  function normalizeList(val, name) {
-    var list = [].concat(val || []);
-    for (var i = 0; i < list.length; i++) {
-      if (typeof list[i] !== 'string') {
-        throw new TypeError(name + ' must be array of strings or false');
-      }
-    }
-    return list;
-  }
-
-  /**
-   * Parse an HTTP Date into a number.
-   *
-   * @param {string} date
-   * @private
-   */
-
-  function parseHttpDate(date) {
-    var timestamp = date && Date.parse(date);
-    return typeof timestamp === 'number' ? timestamp : NaN;
-  }
-
-  /**
-   * Parse a HTTP token list.
-   *
-   * @param {string} str
-   * @private
-   */
-
-  function parseTokenList(str) {
-    var end = 0;
-    var list = [];
-    var start = 0;
-
-    // gather tokens
-    for (var i = 0, len = str.length; i < len; i++) {
-      switch (str.charCodeAt(i)) {
-        case 0x20:
-          /*   */
-          if (start === end) {
-            start = end = i + 1;
-          }
-          break;
-        case 0x2c:
-          /* , */
-          if (start !== end) {
-            list.push(str.substring(start, end));
-          }
-          start = end = i + 1;
-          break;
-        default:
-          end = i + 1;
-          break;
-      }
-    }
-
-    // final token
-    if (start !== end) {
-      list.push(str.substring(start, end));
-    }
-    return list;
-  }
-
-  /**
-   * Set an object of headers on a response.
-   *
-   * @param {object} res
-   * @param {object} headers
-   * @private
-   */
-
-  function setHeaders(res, headers) {
-    var keys = Object.keys(headers);
-    for (var i = 0; i < keys.length; i++) {
-      var key = keys[i];
-      res.setHeader(key, headers[key]);
-    }
-  }
-  return send_1;
-}
-
-/*!
  * express
  * Copyright(c) 2009-2013 TJ Holowaychuk
  * Copyright(c) 2014-2015 Douglas Christopher Wilson
@@ -38530,17 +37730,18 @@ function requireResponse() {
    * @private
    */
 
-  var contentDisposition = requireDist();
+  var Buffer = requireSafeBuffer().Buffer;
+  var contentDisposition = requireContentDisposition();
   var createError = requireHttpErrors();
   var deprecate = requireDepd()('express');
-  var encodeUrl = requireEncodeurl();
+  var encodeUrl = requireEncodeurl$1();
   var escapeHtml = requireEscapeHtml();
-  var http = require$$3$3;
+  var http = require$$7$1;
+  var isAbsolute = requireUtils().isAbsolute;
   var onFinished = requireOnFinished();
-  var mime = requireMimeTypes();
-  var path = require$$8$1;
-  var pathIsAbsolute = require$$8$1.isAbsolute;
+  var path = require$$1$3;
   var statuses = requireStatuses();
+  var merge = requireUtilsMerge();
   var sign = requireCookieSignature().sign;
   var normalizeType = requireUtils().normalizeType;
   var normalizeTypes = requireUtils().normalizeTypes;
@@ -38548,10 +37749,9 @@ function requireResponse() {
   var cookie = requireCookie();
   var send = requireSend();
   var extname = path.extname;
+  var mime = send.mime;
   var resolve = path.resolve;
-  var basename = path.basename;
   var vary = requireVary();
-  var Buffer = require$$7$2.Buffer;
 
   /**
    * Response prototype.
@@ -38568,26 +37768,23 @@ function requireResponse() {
   response = res;
 
   /**
-   * Set the HTTP status code for the response.
+   * Module variables.
+   * @private
+   */
+
+  var charsetRegExp = /;\s*charset\s*=/;
+
+  /**
+   * Set status `code`.
    *
-   * Expects an integer value between 100 and 999 inclusive.
-   * Throws an error if the provided status code is not an integer or if it's outside the allowable range.
-   *
-   * @param {number} code - The HTTP status code to set.
-   * @return {ServerResponse} - Returns itself for chaining methods.
-   * @throws {TypeError} If `code` is not an integer.
-   * @throws {RangeError} If `code` is outside the range 100 to 999.
+   * @param {Number} code
+   * @return {ServerResponse}
    * @public
    */
 
   res.status = function status(code) {
-    // Check if the status code is not an integer
-    if (!Number.isInteger(code)) {
-      throw new TypeError("Invalid status code: ".concat(JSON.stringify(code), ". Status code must be an integer."));
-    }
-    // Check if the status code is outside of Node's valid range
-    if (code < 100 || code > 999) {
-      throw new RangeError("Invalid status code: ".concat(JSON.stringify(code), ". Status code must be greater than 99 and less than 1000."));
+    if ((typeof code === 'string' || Math.floor(code) !== code) && code > 99 && code < 1000) {
+      deprecate('res.status(' + JSON.stringify(code) + '): use res.status(' + Math.floor(code) + ') instead');
     }
     this.statusCode = code;
     return this;
@@ -38600,11 +37797,7 @@ function requireResponse() {
    *
    *    res.links({
    *      next: 'http://api.example.com/users?page=2',
-   *      last: 'http://api.example.com/users?page=5',
-   *      pages: [
-   *        'http://api.example.com/users?page=1',
-   *        'http://api.example.com/users?page=2'
-   *      ]
+   *      last: 'http://api.example.com/users?page=5'
    *    });
    *
    * @param {Object} links
@@ -38616,14 +37809,7 @@ function requireResponse() {
     var link = this.get('Link') || '';
     if (link) link += ', ';
     return this.set('Link', link + Object.keys(links).map(function (rel) {
-      // Allow multiple links if links[rel] is an array
-      if (Array.isArray(links[rel])) {
-        return links[rel].map(function (singleLink) {
-          return "<".concat(singleLink, ">; rel=\"").concat(rel, "\"");
-        }).join(', ');
-      } else {
-        return "<".concat(links[rel], ">; rel=\"").concat(rel, "\"");
-      }
+      return '<' + links[rel] + '>; rel="' + rel + '"';
     }).join(', '));
   };
 
@@ -38644,17 +37830,38 @@ function requireResponse() {
     var chunk = body;
     var encoding;
     var req = this.req;
+    var type;
 
     // settings
     var app = this.app;
+
+    // allow status / body
+    if (arguments.length === 2) {
+      // res.send(body, status) backwards compat
+      if (typeof arguments[0] !== 'number' && typeof arguments[1] === 'number') {
+        deprecate('res.send(body, status): Use res.status(status).send(body) instead');
+        this.statusCode = arguments[1];
+      } else {
+        deprecate('res.send(status, body): Use res.status(status).send(body) instead');
+        this.statusCode = arguments[0];
+        chunk = arguments[1];
+      }
+    }
+
+    // disambiguate res.send(status) and res.send(status, num)
+    if (typeof chunk === 'number' && arguments.length === 1) {
+      // res.send(status) will set status message as text string
+      if (!this.get('Content-Type')) {
+        this.type('txt');
+      }
+      deprecate('res.send(status): Use res.sendStatus(status) instead');
+      this.statusCode = chunk;
+      chunk = statuses.message[chunk];
+    }
     switch (_typeof(chunk)) {
       // string defaulting to html
       case 'string':
-        encoding = 'utf8';
-        var _type2 = this.get('Content-Type');
-        if (typeof _type2 === 'string') {
-          this.set('Content-Type', setCharset(_type2, 'utf-8'));
-        } else {
+        if (!this.get('Content-Type')) {
           this.type('html');
         }
         break;
@@ -38663,7 +37870,7 @@ function requireResponse() {
       case 'object':
         if (chunk === null) {
           chunk = '';
-        } else if (ArrayBuffer.isView(chunk)) {
+        } else if (Buffer.isBuffer(chunk)) {
           if (!this.get('Content-Type')) {
             this.type('bin');
           }
@@ -38673,9 +37880,22 @@ function requireResponse() {
         break;
     }
 
+    // write strings in utf-8
+    if (typeof chunk === 'string') {
+      encoding = 'utf8';
+      type = this.get('Content-Type');
+
+      // reflect this in content-type
+      if (typeof type === 'string') {
+        this.set('Content-Type', setCharset(type, 'utf-8'));
+      }
+    }
+
     // determine if ETag should be generated
     var etagFn = app.get('etag fn');
     var generateETag = !this.get('ETag') && typeof etagFn === 'function';
+
+    // populate Content-Length
     var len;
     if (chunk !== undefined) {
       if (Buffer.isBuffer(chunk)) {
@@ -38690,12 +37910,7 @@ function requireResponse() {
         encoding = undefined;
         len = chunk.length;
       }
-
-      // Because Content-Length and Transfer-Encoding can't be present in the response headers together,
-      // Content-Length should be added only if there is no Transfer-Encoding header
-      if (!this.get('Transfer-Encoding')) {
-        this.set('Content-Length', len);
-      }
+      this.set('Content-Length', len);
     }
 
     // populate ETag
@@ -38707,7 +37922,7 @@ function requireResponse() {
     }
 
     // freshness
-    if (req.fresh) this.status(304);
+    if (req.fresh) this.statusCode = 304;
 
     // strip irrelevant headers
     if (204 === this.statusCode || 304 === this.statusCode) {
@@ -38746,12 +37961,27 @@ function requireResponse() {
    */
 
   res.json = function json(obj) {
+    var val = obj;
+
+    // allow status / body
+    if (arguments.length === 2) {
+      // res.json(body, status) backwards compat
+      if (typeof arguments[1] === 'number') {
+        deprecate('res.json(obj, status): Use res.status(status).json(obj) instead');
+        this.statusCode = arguments[1];
+      } else {
+        deprecate('res.json(status, obj): Use res.status(status).json(obj) instead');
+        this.statusCode = arguments[0];
+        val = arguments[1];
+      }
+    }
+
     // settings
     var app = this.app;
     var escape = app.get('json escape');
     var replacer = app.get('json replacer');
     var spaces = app.get('json spaces');
-    var body = stringify(obj, replacer, spaces, escape);
+    var body = stringify(val, replacer, spaces, escape);
 
     // content-type
     if (!this.get('Content-Type')) {
@@ -38773,12 +38003,27 @@ function requireResponse() {
    */
 
   res.jsonp = function jsonp(obj) {
+    var val = obj;
+
+    // allow status / body
+    if (arguments.length === 2) {
+      // res.jsonp(body, status) backwards compat
+      if (typeof arguments[1] === 'number') {
+        deprecate('res.jsonp(obj, status): Use res.status(status).jsonp(obj) instead');
+        this.statusCode = arguments[1];
+      } else {
+        deprecate('res.jsonp(status, obj): Use res.status(status).jsonp(obj) instead');
+        this.statusCode = arguments[0];
+        val = arguments[1];
+      }
+    }
+
     // settings
     var app = this.app;
     var escape = app.get('json escape');
     var replacer = app.get('json replacer');
     var spaces = app.get('json spaces');
-    var body = stringify(obj, replacer, spaces, escape);
+    var body = stringify(val, replacer, spaces, escape);
     var callback = this.req.query[app.get('jsonp callback name')];
 
     // content-type
@@ -38831,7 +38076,7 @@ function requireResponse() {
 
   res.sendStatus = function sendStatus(statusCode) {
     var body = statuses.message[statusCode] || String(statusCode);
-    this.status(statusCode);
+    this.statusCode = statusCode;
     this.type('txt');
     return this.send(body);
   };
@@ -38869,7 +38114,7 @@ function requireResponse() {
    *         if (yes) {
    *           res.sendFile('/uploads/' + uid + '/' + file);
    *         } else {
-   *           res.send(403, 'Sorry! you can\'t see that.');
+   *           res.send(403, 'Sorry! you cant see that.');
    *         }
    *       });
    *     });
@@ -38895,15 +38140,12 @@ function requireResponse() {
       done = options;
       opts = {};
     }
-    if (!opts.root && !pathIsAbsolute(path)) {
+    if (!opts.root && !isAbsolute(path)) {
       throw new TypeError('path must be absolute or specify root to res.sendFile');
     }
 
     // create file stream
     var pathname = encodeURI(path);
-
-    // wire application etag option to send
-    opts.etag = this.app.enabled('etag');
     var file = send(req, pathname, opts);
 
     // transfer
@@ -38917,6 +38159,76 @@ function requireResponse() {
       }
     });
   };
+
+  /**
+   * Transfer the file at the given `path`.
+   *
+   * Automatically sets the _Content-Type_ response header field.
+   * The callback `callback(err)` is invoked when the transfer is complete
+   * or when an error occurs. Be sure to check `res.headersSent`
+   * if you wish to attempt responding, as the header and some data
+   * may have already been transferred.
+   *
+   * Options:
+   *
+   *   - `maxAge`   defaulting to 0 (can be string converted by `ms`)
+   *   - `root`     root directory for relative filenames
+   *   - `headers`  object of headers to serve with file
+   *   - `dotfiles` serve dotfiles, defaulting to false; can be `"allow"` to send them
+   *
+   * Other options are passed along to `send`.
+   *
+   * Examples:
+   *
+   *  The following example illustrates how `res.sendfile()` may
+   *  be used as an alternative for the `static()` middleware for
+   *  dynamic situations. The code backing `res.sendfile()` is actually
+   *  the same code, so HTTP cache support etc is identical.
+   *
+   *     app.get('/user/:uid/photos/:file', function(req, res){
+   *       var uid = req.params.uid
+   *         , file = req.params.file;
+   *
+   *       req.user.mayViewFilesFrom(uid, function(yes){
+   *         if (yes) {
+   *           res.sendfile('/uploads/' + uid + '/' + file);
+   *         } else {
+   *           res.send(403, 'Sorry! you cant see that.');
+   *         }
+   *       });
+   *     });
+   *
+   * @public
+   */
+
+  res.sendfile = function (path, options, callback) {
+    var done = callback;
+    var req = this.req;
+    var res = this;
+    var next = req.next;
+    var opts = options || {};
+
+    // support function as second arg
+    if (typeof options === 'function') {
+      done = options;
+      opts = {};
+    }
+
+    // create file stream
+    var file = send(req, path, opts);
+
+    // transfer
+    sendfile(res, file, opts, function (err) {
+      if (done) return done(err);
+      if (err && err.code === 'EISDIR') return next();
+
+      // next() all but write errors
+      if (err && err.code !== 'ECONNABORTED' && err.syscall !== 'write') {
+        next(err);
+      }
+    });
+  };
+  res.sendfile = deprecate.function(res.sendfile, 'res.sendfile: Use res.sendFile instead');
 
   /**
    * Transfer the file at the given `path` as an attachment.
@@ -38951,7 +38263,7 @@ function requireResponse() {
       opts = null;
     }
 
-    // support optional filename, where options may be in its place
+    // support optional filename, where options may be in it's place
     if (_typeof(filename) === 'object' && (typeof options === 'function' || options === undefined)) {
       name = null;
       opts = filename;
@@ -38959,7 +38271,7 @@ function requireResponse() {
 
     // set Content-Disposition when file is sent
     var headers = {
-      'Content-Disposition': contentDisposition.create(basename(name || path))
+      'Content-Disposition': contentDisposition(name || path)
     };
 
     // merge user-provided headers
@@ -38985,10 +38297,8 @@ function requireResponse() {
   };
 
   /**
-   * Set _Content-Type_ response header with `type` through `mime.contentType()`
+   * Set _Content-Type_ response header with `type` through `mime.lookup()`
    * when it does not contain "/", or set the Content-Type to `type` otherwise.
-   * When no mapping is found through `mime.contentType()`, the type is set to
-   * "application/octet-stream".
    *
    * Examples:
    *
@@ -39004,7 +38314,7 @@ function requireResponse() {
    */
 
   res.contentType = res.type = function contentType(type) {
-    var ct = type.indexOf('/') === -1 ? mime.contentType(type) || 'application/octet-stream' : type;
+    var ct = type.indexOf('/') === -1 ? mime.lookup(type) : type;
     return this.set('Content-Type', ct);
   };
 
@@ -39012,9 +38322,8 @@ function requireResponse() {
    * Respond to the Acceptable formats using an `obj`
    * of mime-type callbacks.
    *
-   * This method uses `req.accepts()`, which returns the
-   * best match from the acceptable types ordered by
-   * their quality values.
+   * This method uses `req.accepted`, an array of
+   * acceptable types ordered by their quality values.
    * When "Accept" is not present the _first_ callback
    * is invoked, otherwise the first match is used. When
    * no match is performed the server responds with
@@ -39098,11 +38407,10 @@ function requireResponse() {
    */
 
   res.attachment = function attachment(filename) {
-    var name = filename !== undefined ? basename(filename) : undefined;
-    if (name) {
-      this.type(extname(name));
+    if (filename) {
+      this.type(extname(filename));
     }
-    this.set('Content-Disposition', contentDisposition.create(name));
+    this.set('Content-Disposition', contentDisposition(filename));
     return this;
   };
 
@@ -39143,9 +38451,6 @@ function requireResponse() {
    *
    * Aliased as `res.header()`.
    *
-   * When the set header is "Content-Type", the type is expanded to include
-   * the charset if not present using `mime.contentType()`.
-   *
    * @param {String|Object} field
    * @param {String|Array} val
    * @return {ServerResponse} for chaining
@@ -39161,7 +38466,10 @@ function requireResponse() {
         if (Array.isArray(value)) {
           throw new TypeError('Content-Type cannot be set to an Array');
         }
-        value = mime.contentType(value);
+        if (!charsetRegExp.test(value)) {
+          var charset = mime.charsets.lookup(value.split(';')[0]);
+          if (charset) value += '; charset=' + charset.toLowerCase();
+        }
       }
       this.setHeader(field, value);
     } else {
@@ -39194,14 +38502,18 @@ function requireResponse() {
    */
 
   res.clearCookie = function clearCookie(name, options) {
-    // Force cookie expiration by setting expires to the past
-    var opts = _objectSpread(_objectSpread({
+    if (options) {
+      if (options.maxAge) {
+        deprecate('res.clearCookie: Passing "options.maxAge" is deprecated. In v5.0.0 of Express, this option will be ignored, as res.clearCookie will automatically set cookies to expire immediately. Please update your code to omit this option.');
+      }
+      if (options.expires) {
+        deprecate('res.clearCookie: Passing "options.expires" is deprecated. In v5.0.0 of Express, this option will be ignored, as res.clearCookie will automatically set cookies to expire immediately. Please update your code to omit this option.');
+      }
+    }
+    var opts = merge({
+      expires: new Date(1),
       path: '/'
-    }, options), {}, {
-      expires: new Date(1)
-    });
-    // ensure maxAge is not passed
-    delete opts.maxAge;
+    }, options);
     return this.cookie(name, '', opts);
   };
 
@@ -39230,7 +38542,7 @@ function requireResponse() {
    */
 
   res.cookie = function (name, value, options) {
-    var opts = _objectSpread({}, options);
+    var opts = merge({}, options);
     var secret = this.req.secret;
     var signed = opts.signed;
     if (signed && !secret) {
@@ -39257,9 +38569,12 @@ function requireResponse() {
   /**
    * Set the location header to `url`.
    *
+   * The given `url` can also be "back", which redirects
+   * to the _Referrer_ or _Referer_ headers or "/".
+   *
    * Examples:
    *
-   *    res.location('/foo/bar');
+   *    res.location('/foo/bar').;
    *    res.location('http://example.com');
    *    res.location('../login');
    *
@@ -39269,12 +38584,25 @@ function requireResponse() {
    */
 
   res.location = function location(url) {
-    return this.set('Location', encodeUrl(url));
+    var loc;
+
+    // "back" is an alias for the referrer
+    if (url === 'back') {
+      deprecate('res.location("back"): use res.location(req.get("Referrer") || "/") and refer to https://dub.sh/security-redirect for best practices');
+      loc = this.req.get('Referrer') || '/';
+    } else {
+      loc = String(url);
+    }
+    return this.set('Location', encodeUrl(loc));
   };
 
   /**
    * Redirect to the given `url` with optional response `status`
    * defaulting to 302.
+   *
+   * The resulting `url` is determined by `res.location()`, so
+   * it will play nicely with mounted apps, relative paths,
+   * `"back"` etc.
    *
    * Examples:
    *
@@ -39293,17 +38621,13 @@ function requireResponse() {
 
     // allow status / url
     if (arguments.length === 2) {
-      status = arguments[0];
-      address = arguments[1];
-    }
-    if (!address) {
-      deprecate('Provide a url argument');
-    }
-    if (typeof address !== 'string') {
-      deprecate('Url must be a string');
-    }
-    if (typeof status !== 'number') {
-      deprecate('Status must be a number');
+      if (typeof arguments[0] === 'number') {
+        status = arguments[0];
+        address = arguments[1];
+      } else {
+        deprecate('res.redirect(url, status): Use res.redirect(status, url) instead');
+        status = arguments[1];
+      }
     }
 
     // Set location header
@@ -39316,7 +38640,7 @@ function requireResponse() {
       },
       html: function html() {
         var u = escapeHtml(address);
-        body = '<!DOCTYPE html><head><title>' + statuses.message[status] + '</title></head>' + '<body><p>' + statuses.message[status] + '. Redirecting to ' + u + '</p></body>';
+        body = '<p>' + statuses.message[status] + '. Redirecting to ' + u + '</p>';
       },
       default: function _default() {
         body = '';
@@ -39324,7 +38648,7 @@ function requireResponse() {
     });
 
     // Respond
-    this.status(status);
+    this.statusCode = status;
     this.set('Content-Length', Buffer.byteLength(body));
     if (this.req.method === 'HEAD') {
       this.end();
@@ -39343,6 +38667,11 @@ function requireResponse() {
    */
 
   res.vary = function (field) {
+    // checks for back-compat
+    if (!field || Array.isArray(field) && !field.length) {
+      deprecate('res.vary(): Provide a field name');
+      return this;
+    }
     vary(this, field);
     return this;
   };
@@ -39505,6 +38834,9 @@ function requireResponse() {
   }
   return response;
 }
+var serveStatic = {
+  exports: {}
+};
 
 /*!
  * serve-static
@@ -39514,10 +38846,9 @@ function requireResponse() {
  * MIT Licensed
  */
 
-var serveStatic_1;
 var hasRequiredServeStatic;
 function requireServeStatic() {
-  if (hasRequiredServeStatic) return serveStatic_1;
+  if (hasRequiredServeStatic) return serveStatic.exports;
   hasRequiredServeStatic = 1;
 
   /**
@@ -39525,10 +38856,10 @@ function requireServeStatic() {
    * @private
    */
 
-  var encodeUrl = requireEncodeurl();
+  var encodeUrl = requireEncodeurl$1();
   var escapeHtml = requireEscapeHtml();
   var parseUrl = requireParseurl();
-  var resolve = require$$1$2.resolve;
+  var resolve = require$$1$3.resolve;
   var send = requireSend();
   var url = require$$8;
 
@@ -39537,7 +38868,8 @@ function requireServeStatic() {
    * @public
    */
 
-  serveStatic_1 = serveStatic;
+  serveStatic.exports = serveStatic$1;
+  serveStatic.exports.mime = send.mime;
 
   /**
    * @param {string} root
@@ -39546,7 +38878,7 @@ function requireServeStatic() {
    * @public
    */
 
-  function serveStatic(root, options) {
+  function serveStatic$1(root, options) {
     if (!root) {
       throw new TypeError('root path required');
     }
@@ -39699,7 +39031,7 @@ function requireServeStatic() {
       res.end(doc);
     };
   }
-  return serveStatic_1;
+  return serveStatic.exports;
 }
 
 /*!
@@ -39720,9 +39052,10 @@ function requireExpress$1() {
      */
 
     var bodyParser = requireBodyParser();
-    var EventEmitter = require$$1$7.EventEmitter;
-    var mixin = /*@__PURE__*/requireMergeDescriptors();
+    var EventEmitter = require$$1$1.EventEmitter;
+    var mixin = requireMergeDescriptors();
     var proto = requireApplication();
+    var Route = requireRoute();
     var Router = requireRouter();
     var req = requireRequest();
     var res = requireResponse();
@@ -39782,7 +39115,7 @@ function requireExpress$1() {
      * Expose constructors.
      */
 
-    exports.Route = Router.Route;
+    exports.Route = Route;
     exports.Router = Router;
 
     /**
@@ -39790,10 +39123,25 @@ function requireExpress$1() {
      */
 
     exports.json = bodyParser.json;
+    exports.query = requireQuery();
     exports.raw = bodyParser.raw;
     exports.static = requireServeStatic();
     exports.text = bodyParser.text;
     exports.urlencoded = bodyParser.urlencoded;
+
+    /**
+     * Replace removed middleware with an appropriate error message.
+     */
+
+    var removedMiddlewares = ['bodyParser', 'compress', 'cookieSession', 'session', 'logger', 'cookieParser', 'favicon', 'responseTime', 'errorHandler', 'timeout', 'methodOverride', 'vhost', 'csrf', 'directory', 'limit', 'multipart', 'staticCache'];
+    removedMiddlewares.forEach(function (name) {
+      Object.defineProperty(exports, name, {
+        get: function get() {
+          throw new Error('Most middleware (like ' + name + ') is no longer bundled with Express and must be installed separately. Please see https://github.com/senchalabs/connect#middleware.');
+        },
+        configurable: true
+      });
+    });
   })(express$1, express$1.exports);
   return express$1.exports;
 }
@@ -39828,8 +39176,8 @@ function parse(uuid) {
   return Uint8Array.of((v = parseInt(uuid.slice(0, 8), 16)) >>> 24, v >>> 16 & 0xff, v >>> 8 & 0xff, v & 0xff, (v = parseInt(uuid.slice(9, 13), 16)) >>> 8, v & 0xff, (v = parseInt(uuid.slice(14, 18), 16)) >>> 8, v & 0xff, (v = parseInt(uuid.slice(19, 23), 16)) >>> 8, v & 0xff, (v = parseInt(uuid.slice(24, 36), 16)) / 0x10000000000 & 0xff, v / 0x100000000 & 0xff, v >>> 24 & 0xff, v >>> 16 & 0xff, v >>> 8 & 0xff, v & 0xff);
 }
 var byteToHex = [];
-for (var _i26 = 0; _i26 < 256; ++_i26) {
-  byteToHex.push((_i26 + 0x100).toString(16).slice(1));
+for (var _i1 = 0; _i1 < 256; ++_i1) {
+  byteToHex.push((_i1 + 0x100).toString(16).slice(1));
 }
 function unsafeStringify(arr) {
   var offset = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : 0;
@@ -39843,9 +39191,16 @@ function stringify(arr) {
   }
   return uuid;
 }
+var getRandomValues;
 var rnds8 = new Uint8Array(16);
 function rng() {
-  return crypto.getRandomValues(rnds8);
+  if (!getRandomValues) {
+    if (typeof crypto === 'undefined' || !crypto.getRandomValues) {
+      throw new Error('crypto.getRandomValues() not supported. See https://github.com/uuidjs/uuid#getrandomvalues-not-supported');
+    }
+    getRandomValues = crypto.getRandomValues.bind(crypto);
+  }
+  return getRandomValues(rnds8);
 }
 var _state$1 = {};
 function v1(options, buf, offset) {
@@ -39859,8 +39214,8 @@ function v1(options, buf, offset) {
     }
   }
   if (options) {
-    var _ref, _options$random, _options$rng, _options;
-    bytes = v1Bytes((_ref = (_options$random = options.random) !== null && _options$random !== void 0 ? _options$random : (_options$rng = (_options = options).rng) === null || _options$rng === void 0 ? void 0 : _options$rng.call(_options)) !== null && _ref !== void 0 ? _ref : rng(), options.msecs, options.nsecs, options.clockseq, options.node, buf, offset);
+    var _ref, _options$random, _options$rng, _options2;
+    bytes = v1Bytes((_ref = (_options$random = options.random) !== null && _options$random !== void 0 ? _options$random : (_options$rng = (_options2 = options).rng) === null || _options$rng === void 0 ? void 0 : _options$rng.call(_options2)) !== null && _ref !== void 0 ? _ref : rng(), options.msecs, options.nsecs, options.clockseq, options.node, buf, offset);
   } else {
     var now = Date.now();
     var rnds = rng();
@@ -39908,18 +39263,14 @@ function v1Bytes(rnds, msecs, nsecs, clockseq, node, buf) {
   msecs !== null && msecs !== void 0 ? msecs : msecs = Date.now();
   nsecs !== null && nsecs !== void 0 ? nsecs : nsecs = 0;
   clockseq !== null && clockseq !== void 0 ? clockseq : clockseq = (rnds[8] << 8 | rnds[9]) & 0x3fff;
-  if (node == null) {
-    node = rnds.slice(10, 16);
-    node[0] |= 0x01;
-  }
+  node !== null && node !== void 0 ? node : node = rnds.slice(10, 16);
   msecs += 12219292800000;
-  var t = (msecs & 0xfffffff) * 10000 + nsecs;
-  var tl = t >>> 0;
+  var tl = ((msecs & 0xfffffff) * 10000 + nsecs) % 0x100000000;
   buf[offset++] = tl >>> 24 & 0xff;
   buf[offset++] = tl >>> 16 & 0xff;
   buf[offset++] = tl >>> 8 & 0xff;
   buf[offset++] = tl & 0xff;
-  var tmh = (msecs / 0x10000000 | 0) * 625 + (t / 0x100000000 | 0) & 0xfffffff;
+  var tmh = msecs / 0x100000000 * 10000 & 0xfffffff;
   buf[offset++] = tmh >>> 8 & 0xff;
   buf[offset++] = tmh & 0xff;
   buf[offset++] = tmh >>> 24 & 0xf | 0x10;
@@ -39946,8 +39297,8 @@ function md5(bytes) {
 }
 function uint32ToUint8(input) {
   var bytes = new Uint8Array(input.length * 4);
-  for (var _i27 = 0; _i27 < input.length * 4; _i27++) {
-    bytes[_i27] = input[_i27 >> 2] >>> _i27 % 4 * 8 & 0xff;
+  for (var _i10 = 0; _i10 < input.length * 4; _i10++) {
+    bytes[_i10] = input[_i10 >> 2] >>> _i10 % 4 * 8 & 0xff;
   }
   return bytes;
 }
@@ -39964,75 +39315,75 @@ function wordsToMd5(x, len) {
   var b = -271733879;
   var c = -1732584194;
   var d = 271733878;
-  for (var _i28 = 0; _i28 < x.length; _i28 += 16) {
+  for (var _i11 = 0; _i11 < x.length; _i11 += 16) {
     var olda = a;
     var oldb = b;
     var oldc = c;
     var oldd = d;
-    a = md5ff(a, b, c, d, x[_i28], 7, -680876936);
-    d = md5ff(d, a, b, c, x[_i28 + 1], 12, -389564586);
-    c = md5ff(c, d, a, b, x[_i28 + 2], 17, 606105819);
-    b = md5ff(b, c, d, a, x[_i28 + 3], 22, -1044525330);
-    a = md5ff(a, b, c, d, x[_i28 + 4], 7, -176418897);
-    d = md5ff(d, a, b, c, x[_i28 + 5], 12, 1200080426);
-    c = md5ff(c, d, a, b, x[_i28 + 6], 17, -1473231341);
-    b = md5ff(b, c, d, a, x[_i28 + 7], 22, -45705983);
-    a = md5ff(a, b, c, d, x[_i28 + 8], 7, 1770035416);
-    d = md5ff(d, a, b, c, x[_i28 + 9], 12, -1958414417);
-    c = md5ff(c, d, a, b, x[_i28 + 10], 17, -42063);
-    b = md5ff(b, c, d, a, x[_i28 + 11], 22, -1990404162);
-    a = md5ff(a, b, c, d, x[_i28 + 12], 7, 1804603682);
-    d = md5ff(d, a, b, c, x[_i28 + 13], 12, -40341101);
-    c = md5ff(c, d, a, b, x[_i28 + 14], 17, -1502002290);
-    b = md5ff(b, c, d, a, x[_i28 + 15], 22, 1236535329);
-    a = md5gg(a, b, c, d, x[_i28 + 1], 5, -165796510);
-    d = md5gg(d, a, b, c, x[_i28 + 6], 9, -1069501632);
-    c = md5gg(c, d, a, b, x[_i28 + 11], 14, 643717713);
-    b = md5gg(b, c, d, a, x[_i28], 20, -373897302);
-    a = md5gg(a, b, c, d, x[_i28 + 5], 5, -701558691);
-    d = md5gg(d, a, b, c, x[_i28 + 10], 9, 38016083);
-    c = md5gg(c, d, a, b, x[_i28 + 15], 14, -660478335);
-    b = md5gg(b, c, d, a, x[_i28 + 4], 20, -405537848);
-    a = md5gg(a, b, c, d, x[_i28 + 9], 5, 568446438);
-    d = md5gg(d, a, b, c, x[_i28 + 14], 9, -1019803690);
-    c = md5gg(c, d, a, b, x[_i28 + 3], 14, -187363961);
-    b = md5gg(b, c, d, a, x[_i28 + 8], 20, 1163531501);
-    a = md5gg(a, b, c, d, x[_i28 + 13], 5, -1444681467);
-    d = md5gg(d, a, b, c, x[_i28 + 2], 9, -51403784);
-    c = md5gg(c, d, a, b, x[_i28 + 7], 14, 1735328473);
-    b = md5gg(b, c, d, a, x[_i28 + 12], 20, -1926607734);
-    a = md5hh(a, b, c, d, x[_i28 + 5], 4, -378558);
-    d = md5hh(d, a, b, c, x[_i28 + 8], 11, -2022574463);
-    c = md5hh(c, d, a, b, x[_i28 + 11], 16, 1839030562);
-    b = md5hh(b, c, d, a, x[_i28 + 14], 23, -35309556);
-    a = md5hh(a, b, c, d, x[_i28 + 1], 4, -1530992060);
-    d = md5hh(d, a, b, c, x[_i28 + 4], 11, 1272893353);
-    c = md5hh(c, d, a, b, x[_i28 + 7], 16, -155497632);
-    b = md5hh(b, c, d, a, x[_i28 + 10], 23, -1094730640);
-    a = md5hh(a, b, c, d, x[_i28 + 13], 4, 681279174);
-    d = md5hh(d, a, b, c, x[_i28], 11, -358537222);
-    c = md5hh(c, d, a, b, x[_i28 + 3], 16, -722521979);
-    b = md5hh(b, c, d, a, x[_i28 + 6], 23, 76029189);
-    a = md5hh(a, b, c, d, x[_i28 + 9], 4, -640364487);
-    d = md5hh(d, a, b, c, x[_i28 + 12], 11, -421815835);
-    c = md5hh(c, d, a, b, x[_i28 + 15], 16, 530742520);
-    b = md5hh(b, c, d, a, x[_i28 + 2], 23, -995338651);
-    a = md5ii(a, b, c, d, x[_i28], 6, -198630844);
-    d = md5ii(d, a, b, c, x[_i28 + 7], 10, 1126891415);
-    c = md5ii(c, d, a, b, x[_i28 + 14], 15, -1416354905);
-    b = md5ii(b, c, d, a, x[_i28 + 5], 21, -57434055);
-    a = md5ii(a, b, c, d, x[_i28 + 12], 6, 1700485571);
-    d = md5ii(d, a, b, c, x[_i28 + 3], 10, -1894986606);
-    c = md5ii(c, d, a, b, x[_i28 + 10], 15, -1051523);
-    b = md5ii(b, c, d, a, x[_i28 + 1], 21, -2054922799);
-    a = md5ii(a, b, c, d, x[_i28 + 8], 6, 1873313359);
-    d = md5ii(d, a, b, c, x[_i28 + 15], 10, -30611744);
-    c = md5ii(c, d, a, b, x[_i28 + 6], 15, -1560198380);
-    b = md5ii(b, c, d, a, x[_i28 + 13], 21, 1309151649);
-    a = md5ii(a, b, c, d, x[_i28 + 4], 6, -145523070);
-    d = md5ii(d, a, b, c, x[_i28 + 11], 10, -1120210379);
-    c = md5ii(c, d, a, b, x[_i28 + 2], 15, 718787259);
-    b = md5ii(b, c, d, a, x[_i28 + 9], 21, -343485551);
+    a = md5ff(a, b, c, d, x[_i11], 7, -680876936);
+    d = md5ff(d, a, b, c, x[_i11 + 1], 12, -389564586);
+    c = md5ff(c, d, a, b, x[_i11 + 2], 17, 606105819);
+    b = md5ff(b, c, d, a, x[_i11 + 3], 22, -1044525330);
+    a = md5ff(a, b, c, d, x[_i11 + 4], 7, -176418897);
+    d = md5ff(d, a, b, c, x[_i11 + 5], 12, 1200080426);
+    c = md5ff(c, d, a, b, x[_i11 + 6], 17, -1473231341);
+    b = md5ff(b, c, d, a, x[_i11 + 7], 22, -45705983);
+    a = md5ff(a, b, c, d, x[_i11 + 8], 7, 1770035416);
+    d = md5ff(d, a, b, c, x[_i11 + 9], 12, -1958414417);
+    c = md5ff(c, d, a, b, x[_i11 + 10], 17, -42063);
+    b = md5ff(b, c, d, a, x[_i11 + 11], 22, -1990404162);
+    a = md5ff(a, b, c, d, x[_i11 + 12], 7, 1804603682);
+    d = md5ff(d, a, b, c, x[_i11 + 13], 12, -40341101);
+    c = md5ff(c, d, a, b, x[_i11 + 14], 17, -1502002290);
+    b = md5ff(b, c, d, a, x[_i11 + 15], 22, 1236535329);
+    a = md5gg(a, b, c, d, x[_i11 + 1], 5, -165796510);
+    d = md5gg(d, a, b, c, x[_i11 + 6], 9, -1069501632);
+    c = md5gg(c, d, a, b, x[_i11 + 11], 14, 643717713);
+    b = md5gg(b, c, d, a, x[_i11], 20, -373897302);
+    a = md5gg(a, b, c, d, x[_i11 + 5], 5, -701558691);
+    d = md5gg(d, a, b, c, x[_i11 + 10], 9, 38016083);
+    c = md5gg(c, d, a, b, x[_i11 + 15], 14, -660478335);
+    b = md5gg(b, c, d, a, x[_i11 + 4], 20, -405537848);
+    a = md5gg(a, b, c, d, x[_i11 + 9], 5, 568446438);
+    d = md5gg(d, a, b, c, x[_i11 + 14], 9, -1019803690);
+    c = md5gg(c, d, a, b, x[_i11 + 3], 14, -187363961);
+    b = md5gg(b, c, d, a, x[_i11 + 8], 20, 1163531501);
+    a = md5gg(a, b, c, d, x[_i11 + 13], 5, -1444681467);
+    d = md5gg(d, a, b, c, x[_i11 + 2], 9, -51403784);
+    c = md5gg(c, d, a, b, x[_i11 + 7], 14, 1735328473);
+    b = md5gg(b, c, d, a, x[_i11 + 12], 20, -1926607734);
+    a = md5hh(a, b, c, d, x[_i11 + 5], 4, -378558);
+    d = md5hh(d, a, b, c, x[_i11 + 8], 11, -2022574463);
+    c = md5hh(c, d, a, b, x[_i11 + 11], 16, 1839030562);
+    b = md5hh(b, c, d, a, x[_i11 + 14], 23, -35309556);
+    a = md5hh(a, b, c, d, x[_i11 + 1], 4, -1530992060);
+    d = md5hh(d, a, b, c, x[_i11 + 4], 11, 1272893353);
+    c = md5hh(c, d, a, b, x[_i11 + 7], 16, -155497632);
+    b = md5hh(b, c, d, a, x[_i11 + 10], 23, -1094730640);
+    a = md5hh(a, b, c, d, x[_i11 + 13], 4, 681279174);
+    d = md5hh(d, a, b, c, x[_i11], 11, -358537222);
+    c = md5hh(c, d, a, b, x[_i11 + 3], 16, -722521979);
+    b = md5hh(b, c, d, a, x[_i11 + 6], 23, 76029189);
+    a = md5hh(a, b, c, d, x[_i11 + 9], 4, -640364487);
+    d = md5hh(d, a, b, c, x[_i11 + 12], 11, -421815835);
+    c = md5hh(c, d, a, b, x[_i11 + 15], 16, 530742520);
+    b = md5hh(b, c, d, a, x[_i11 + 2], 23, -995338651);
+    a = md5ii(a, b, c, d, x[_i11], 6, -198630844);
+    d = md5ii(d, a, b, c, x[_i11 + 7], 10, 1126891415);
+    c = md5ii(c, d, a, b, x[_i11 + 14], 15, -1416354905);
+    b = md5ii(b, c, d, a, x[_i11 + 5], 21, -57434055);
+    a = md5ii(a, b, c, d, x[_i11 + 12], 6, 1700485571);
+    d = md5ii(d, a, b, c, x[_i11 + 3], 10, -1894986606);
+    c = md5ii(c, d, a, b, x[_i11 + 10], 15, -1051523);
+    b = md5ii(b, c, d, a, x[_i11 + 1], 21, -2054922799);
+    a = md5ii(a, b, c, d, x[_i11 + 8], 6, 1873313359);
+    d = md5ii(d, a, b, c, x[_i11 + 15], 10, -30611744);
+    c = md5ii(c, d, a, b, x[_i11 + 6], 15, -1560198380);
+    b = md5ii(b, c, d, a, x[_i11 + 13], 21, 1309151649);
+    a = md5ii(a, b, c, d, x[_i11 + 4], 6, -145523070);
+    d = md5ii(d, a, b, c, x[_i11 + 11], 10, -1120210379);
+    c = md5ii(c, d, a, b, x[_i11 + 2], 15, 718787259);
+    b = md5ii(b, c, d, a, x[_i11 + 9], 21, -343485551);
     a = safeAdd(a, olda);
     b = safeAdd(b, oldb);
     c = safeAdd(c, oldc);
@@ -40045,8 +39396,8 @@ function uint8ToUint32(input) {
     return new Uint32Array();
   }
   var output = new Uint32Array(getOutputLength(input.length * 8)).fill(0);
-  for (var _i29 = 0; _i29 < input.length; _i29++) {
-    output[_i29 >> 2] |= (input[_i29] & 0xff) << _i29 % 4 * 8;
+  for (var _i12 = 0; _i12 < input.length; _i12++) {
+    output[_i12 >> 2] |= (input[_i12] & 0xff) << _i12 % 4 * 8;
   }
   return output;
 }
@@ -40076,8 +39427,8 @@ function md5ii(a, b, c, d, x, s, t) {
 function stringToBytes(str) {
   str = unescape(encodeURIComponent(str));
   var bytes = new Uint8Array(str.length);
-  for (var _i30 = 0; _i30 < str.length; ++_i30) {
-    bytes[_i30] = str.charCodeAt(_i30);
+  for (var _i13 = 0; _i13 < str.length; ++_i13) {
+    bytes[_i13] = str.charCodeAt(_i13);
   }
   return bytes;
 }
@@ -40099,12 +39450,12 @@ function v35(version, hash, value, namespace, buf, offset) {
   bytes[6] = bytes[6] & 0x0f | version;
   bytes[8] = bytes[8] & 0x3f | 0x80;
   if (buf) {
-    offset !== null && offset !== void 0 ? offset : offset = 0;
+    offset = offset || 0;
     if (offset < 0 || offset + 16 > buf.length) {
       throw new RangeError("UUID byte range ".concat(offset, ":").concat(offset + 15, " is out of buffer bounds"));
     }
-    for (var _i31 = 0; _i31 < 16; ++_i31) {
-      buf[offset + _i31] = bytes[_i31];
+    for (var _i14 = 0; _i14 < 16; ++_i14) {
+      buf[offset + _i14] = bytes[_i14];
     }
     return buf;
   }
@@ -40115,16 +39466,17 @@ function v3(value, namespace, buf, offset) {
 }
 v3.DNS = DNS;
 v3.URL = URL;
+var randomUUID = typeof crypto !== 'undefined' && crypto.randomUUID && crypto.randomUUID.bind(crypto);
+var native = {
+  randomUUID: randomUUID
+};
 function v4(options, buf, offset) {
-  if (!buf && !options && crypto.randomUUID) {
-    return crypto.randomUUID();
+  var _ref2, _options$random2, _options$rng2, _options3;
+  if (native.randomUUID && !buf && !options) {
+    return native.randomUUID();
   }
-  return _v4(options, buf, offset);
-}
-function _v4(options, buf, offset) {
-  var _ref2, _options$random2, _options$rng2, _options2;
   options = options || {};
-  var rnds = (_ref2 = (_options$random2 = options.random) !== null && _options$random2 !== void 0 ? _options$random2 : (_options$rng2 = (_options2 = options).rng) === null || _options$rng2 === void 0 ? void 0 : _options$rng2.call(_options2)) !== null && _ref2 !== void 0 ? _ref2 : rng();
+  var rnds = (_ref2 = (_options$random2 = options.random) !== null && _options$random2 !== void 0 ? _options$random2 : (_options$rng2 = (_options3 = options).rng) === null || _options$rng2 === void 0 ? void 0 : _options$rng2.call(_options3)) !== null && _ref2 !== void 0 ? _ref2 : rng();
   if (rnds.length < 16) {
     throw new Error('Random bytes length must be >= 16');
   }
@@ -40135,8 +39487,8 @@ function _v4(options, buf, offset) {
     if (offset < 0 || offset + 16 > buf.length) {
       throw new RangeError("UUID byte range ".concat(offset, ":").concat(offset + 15, " is out of buffer bounds"));
     }
-    for (var _i32 = 0; _i32 < 16; ++_i32) {
-      buf[offset + _i32] = rnds[_i32];
+    for (var _i15 = 0; _i15 < 16; ++_i15) {
+      buf[offset + _i15] = rnds[_i15];
     }
     return buf;
   }
@@ -40167,20 +39519,20 @@ function sha1(bytes) {
   var l = bytes.length / 4 + 2;
   var N = Math.ceil(l / 16);
   var M = new Array(N);
-  for (var _i33 = 0; _i33 < N; ++_i33) {
+  for (var _i16 = 0; _i16 < N; ++_i16) {
     var arr = new Uint32Array(16);
     for (var j = 0; j < 16; ++j) {
-      arr[j] = bytes[_i33 * 64 + j * 4] << 24 | bytes[_i33 * 64 + j * 4 + 1] << 16 | bytes[_i33 * 64 + j * 4 + 2] << 8 | bytes[_i33 * 64 + j * 4 + 3];
+      arr[j] = bytes[_i16 * 64 + j * 4] << 24 | bytes[_i16 * 64 + j * 4 + 1] << 16 | bytes[_i16 * 64 + j * 4 + 2] << 8 | bytes[_i16 * 64 + j * 4 + 3];
     }
-    M[_i33] = arr;
+    M[_i16] = arr;
   }
   M[N - 1][14] = (bytes.length - 1) * 8 / Math.pow(2, 32);
   M[N - 1][14] = Math.floor(M[N - 1][14]);
   M[N - 1][15] = (bytes.length - 1) * 8 & 0xffffffff;
-  for (var _i34 = 0; _i34 < N; ++_i34) {
+  for (var _i17 = 0; _i17 < N; ++_i17) {
     var W = new Uint32Array(80);
     for (var t = 0; t < 16; ++t) {
-      W[t] = M[_i34][t];
+      W[t] = M[_i17][t];
     }
     for (var _t3 = 16; _t3 < 80; ++_t3) {
       W[_t3] = ROTL(W[_t3 - 3] ^ W[_t3 - 8] ^ W[_t3 - 14] ^ W[_t3 - 16], 1);
@@ -40223,8 +39575,8 @@ function v6(options, buf, offset) {
     if (offset < 0 || offset + 16 > buf.length) {
       throw new RangeError("UUID byte range ".concat(offset, ":").concat(offset + 15, " is out of buffer bounds"));
     }
-    for (var _i35 = 0; _i35 < 16; _i35++) {
-      buf[offset + _i35] = bytes[_i35];
+    for (var _i18 = 0; _i18 < 16; _i18++) {
+      buf[offset + _i18] = bytes[_i18];
     }
     return buf;
   }
@@ -40257,7 +39609,7 @@ function updateV7State(state, now, rnds) {
   (_state$msecs2 = state.msecs) !== null && _state$msecs2 !== void 0 ? _state$msecs2 : state.msecs = -Infinity;
   (_state$seq = state.seq) !== null && _state$seq !== void 0 ? _state$seq : state.seq = 0;
   if (now > state.msecs) {
-    state.seq = v7Sequence(rnds);
+    state.seq = rnds[6] << 23 | rnds[7] << 16 | rnds[8] << 8 | rnds[9];
     state.msecs = now;
   } else {
     state.seq = state.seq + 1 | 0;
@@ -40281,7 +39633,7 @@ function v7Bytes(rnds, msecs, seq, buf) {
     }
   }
   msecs !== null && msecs !== void 0 ? msecs : msecs = Date.now();
-  seq !== null && seq !== void 0 ? seq : seq = v7Sequence(rnds);
+  seq !== null && seq !== void 0 ? seq : seq = rnds[6] * 0x7f << 24 | rnds[7] << 16 | rnds[8] << 8 | rnds[9];
   buf[offset++] = msecs / 0x10000000000 & 0xff;
   buf[offset++] = msecs / 0x100000000 & 0xff;
   buf[offset++] = msecs / 0x1000000 & 0xff;
@@ -40300,16 +39652,13 @@ function v7Bytes(rnds, msecs, seq, buf) {
   buf[offset++] = rnds[15];
   return buf;
 }
-function v7Sequence(rnds) {
-  return (rnds[6] & 0x7f) << 24 | rnds[7] << 16 | rnds[8] << 8 | rnds[9];
-}
 function version(uuid) {
   if (!validate(uuid)) {
     throw TypeError('Invalid UUID');
   }
   return parseInt(uuid.slice(14, 15), 16);
 }
-var dist = /*#__PURE__*/Object.freeze({
+var esmBrowser = /*#__PURE__*/Object.freeze({
   __proto__: null,
   MAX: max,
   NIL: nil,
@@ -40326,7 +39675,7 @@ var dist = /*#__PURE__*/Object.freeze({
   validate: validate,
   version: version
 });
-var require$$3 = /*@__PURE__*/getAugmentedNamespace(dist);
+var require$$3 = /*@__PURE__*/getAugmentedNamespace(esmBrowser);
 var hasRequiredService;
 function requireService() {
   if (hasRequiredService) return service$1;
