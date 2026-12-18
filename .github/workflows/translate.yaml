@@ -1,0 +1,80 @@
+name: Translate
+
+# Builds lang/<code>.json from mods/translations/en.js through the maintainer's Cloudflare Worker (a free Google Translate proxy).
+# Only strings that are new or changed since the last run are translated; lang/overrides/<code>.json always wins.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - mods/translations/en.js
+      - mods/translations/languages.js
+      - scripts/translate.mjs
+      - scripts/lib/worker.mjs
+      - scripts/lib/langpipeline.mjs
+      - lang/overrides/**
+  workflow_dispatch:
+    inputs:
+      force:
+        description: Translate every string again
+        type: boolean
+        default: false
+      langs:
+        description: Comma-separated language codes (empty = all)
+        type: string
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: translate
+  cancel-in-progress: false
+
+jobs:
+  translate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Translate
+        env:
+          # Optional: only needed if the worker is locked with GT_SECRET. TRANSLATE_WORKER_URL can point at another worker.
+          GT_SECRET: ${{ secrets.GT_SECRET }}
+          TRANSLATE_WORKER_URL: ${{ vars.TRANSLATE_WORKER_URL }}
+        run: |
+          ARGS=""
+          [ "${{ inputs.force }}" = "true" ] && ARGS="$ARGS --force"
+          [ -n "${{ inputs.langs }}" ] && ARGS="$ARGS --langs ${{ inputs.langs }}"
+          node scripts/translate.mjs $ARGS
+
+      - name: Test the generated files
+        working-directory: mods
+        run: |
+          npm ci
+          node --test tests/translatePipeline.test.js tests/i18n.test.js
+
+      - name: Commit translations
+        run: |
+          if [ -n "$(git status --porcelain lang)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add lang
+            git commit -m "i18n: update translations [skip ci]"
+            git pull --rebase origin main
+            git push
+          fi
+
+      - name: Purge jsDelivr cache
+        continue-on-error: true
+        run: |
+          PATHS=""
+          for f in lang/*.json; do
+            PATHS="$PATHS\"/gh/whoisjayd/TizenTube/$f\",\"/gh/whoisjayd/TizenTube@main/$f\","
+          done
+          curl -fsS -X POST https://purge.jsdelivr.net/ -H 'Content-Type: application/json' -d "{\"path\":[${PATHS%,}]}"

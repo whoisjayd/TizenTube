@@ -13,10 +13,12 @@ export const LANGUAGES = [
   ['el', 'Ελληνικά'],
   ['es', 'Español'],
   ['et', 'Eesti'],
+  ['eu', 'Euskara'],
   ['fa', 'فارسی', true],
   ['fi', 'Suomi'],
   ['fr', 'Français'],
   ['ga', 'Gaeilge'],
+  ['gl', 'Galego'],
   ['he', 'עברית', true],
   ['hi', 'हिन्दी'],
   ['hu', 'Magyar'],
@@ -30,6 +32,7 @@ export const LANGUAGES = [
   ['nb', 'Norsk bokmål'],
   ['nl', 'Nederlands'],
   ['pl', 'Polski'],
+  ['pb', 'Português (Brasil)'],
   ['pt', 'Português'],
   ['ro', 'Română'],
   ['ru', 'Русский'],
@@ -37,6 +40,7 @@ export const LANGUAGES = [
   ['sl', 'Slovenščina'],
   ['sq', 'Shqip'],
   ['sv', 'Svenska'],
+  ['sw', 'Kiswahili'],
   ['th', 'ไทย'],
   ['tl', 'Filipino'],
   ['tr', 'Türkçe'],
@@ -63,6 +67,7 @@ export function matchLocale(locale) {
   if (typeof locale !== 'string' || !locale) return 'en';
   const lower = locale.replace('_', '-').toLowerCase();
   if (lower === 'zh-tw' || lower === 'zh-hk' || lower === 'zh-mo' || lower.indexOf('zh-hant') === 0) return 'zt';
+  if (lower === 'pt-br') return 'pb';
   const base = lower.split('-')[0];
   if (base === 'no' || base === 'nn') return 'nb';
   if (base === 'iw') return 'he';
