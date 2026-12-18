@@ -4,7 +4,7 @@
   "languages": [
     {
       "code": "ar",
-      "strings": 348
+      "strings": 352
     },
     {
       "code": "az",
@@ -132,6 +132,10 @@
     },
     {
       "code": "ru",
+      "strings": 352
+    },
+    {
+      "code": "tr",
       "strings": 352
     },
     {
