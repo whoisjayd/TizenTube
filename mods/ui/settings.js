@@ -1,7 +1,7 @@
 import { getComprehensiveLanguageList } from '../utils/languages.js';
 import { configRead } from '../config.js';
 import { showModal, buttonItem, overlayPanelItemListRenderer, scrollPaneRenderer, overlayMessageRenderer, QrCodeRenderer } from './ytUI.js';
-import qrcode from 'qrcode-generator';
+import { qrDataUrl, targetSize } from '../utils/qr.js';
 import { t } from '../translations/t.js';
 import resolveCommand from '../resolveCommand.js';
 import { LANGUAGES, nativeName } from '../translations/languages.js';
@@ -125,13 +125,7 @@ export default function modernUI(update, parameters) {
                 }
             ].map((option) => {
                 if (!qrcodes[option.name]) {
-                    const qr = qrcode(6, 'H');
-                    qr.addData(option.link);
-                    qr.make();
-
-                    const qrDataImgTag = qr.createImgTag(8, 8);
-                    const qrDataUrl = qrDataImgTag.match(/src="([^"]+)"/)[1];
-                    qrcodes[option.name] = qrDataUrl;
+                    qrcodes[option.name] = qrDataUrl(option.link, { level: 'M', size: targetSize(window.innerWidth, window.innerHeight) });
                 }
                 return {
                     name: option.name,
@@ -142,7 +136,7 @@ export default function modernUI(update, parameters) {
                         subtitle: option.link,
                         content: overlayPanelItemListRenderer([
                             overlayMessageRenderer(t('settings.options.socialMedia.qrCodeScanMessage', { name: option.name })),
-                            QrCodeRenderer(qrcodes[option.name])
+                            qrcodes[option.name] ? QrCodeRenderer(qrcodes[option.name]) : overlayMessageRenderer(option.link)
                         ])
                     }
                 }

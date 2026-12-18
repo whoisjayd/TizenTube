@@ -334,7 +334,8 @@ export default {
             "backup": {
                 "title": "Back Up Settings",
                 "subtitle": "Show a code that restores your settings on any TV",
-                "instructions": "Scan the QR code or copy the code below and keep it. To restore, type the code (or ttrestore followed by a link to a text file holding it) into the search box and search."
+                "instructions": "Scan the QR code, or write the code below down. To restore, type it into the search box and search. Spaces are ignored. You can also type ttrestore and a link to a text file that holds it.",
+                "instructionsNoQr": "Your settings are too big for one QR code. Write the code below down. To restore, type it into the search box and search. Spaces are ignored. You can also type ttrestore and a link to a text file that holds it."
             }
         },
         "ttSettings": {
