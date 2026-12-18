@@ -47,7 +47,9 @@ jobs:
 
       - name: Check the language files
         if: matrix.node == 22
-        run: node scripts/lang.mjs --check
+        run: |
+          node scripts/lang.mjs --check
+          node scripts/lang-src.mjs --check
 
       - name: Check the bundle size budget
         run: node scripts/check-size.mjs

@@ -51,7 +51,7 @@
         "website": "Websted",
         "githubSponsors": "Støt på GitHub",
         "issues": "Rapportér et problem",
-        "original": "Originale TizenTube af Reis Can"
+        "original": "Oprindelige TizenTube af Reis Can"
       },
       "language": {
         "title": "Sprog",
@@ -79,7 +79,7 @@
             "interaction": "Spring segmenter med opfordring til interaktion over",
             "selfpromo": "Spring segmenter med selvpromovering over",
             "preview": "Spring forhåndsvisninger og resuméer over",
-            "filler": "Spring sidespring og vittigheder over",
+            "filler": "Spring afstikkere og vittigheder over",
             "music_offtopic": "Spring musiksegmenter uden for emnet over",
             "highlights": "Aktivér højdepunkter"
           },
@@ -173,7 +173,7 @@
           },
           "preferredAudioQuality": {
             "title": "Lydkvalitet",
-            "subtitle": "Højeste afspiller kun lydsporet med den bedste bitrate og skifter aldrig ned",
+            "subtitle": "Med Højeste afspilles kun lydsporet med den bedste bitrate, og der skiftes aldrig ned",
             "auto": "Automatisk",
             "highest": "Højeste"
           },
@@ -293,8 +293,8 @@
             "removeFromSidebar": "Fjern kanal fra sidebjælken"
           },
           "launchToOnStartup": {
-            "title": "Åbn på ved start",
-            "subtitle": "Vælg den side, tube som standard åbner på ved start"
+            "title": "Startside ved opstart",
+            "subtitle": "Vælg den side, som tube åbner på ved start"
           },
           "categories": {
             "search": "Søg",
@@ -420,16 +420,16 @@
     "choose": "Vælg en 4-cifret PIN",
     "repeat": "Gentag PIN",
     "mismatch": "PIN-koderne stemte ikke overens. Intet er ændret.",
-    "saved": "PIN er indstillet. Den bliver spurgt om, hver gang appen starter.",
+    "saved": "PIN er indstillet. Der bliver spurgt efter den, hver gang appen starter.",
     "removed": "PIN er fjernet.",
     "current": "Indtast den nuværende PIN",
     "set": {
       "title": "Indstil PIN",
-      "subtitle": "Bed om en 4-cifret PIN, hver gang appen starter"
+      "subtitle": "Kræv en 4-cifret PIN, hver gang appen starter"
     },
     "remove": {
       "title": "Fjern PIN",
-      "subtitle": "Stop med at bede om PIN"
+      "subtitle": "Stop med at kræve PIN"
     }
   },
   "sidebar": {
@@ -449,7 +449,7 @@
       "interaction": "opfordring til interaktion",
       "selfpromo": "selvpromovering",
       "preview": "resumé eller forhåndsvisning",
-      "filler": "sidespring",
+      "filler": "afstikkere",
       "music_offtopic": "del uden musik",
       "poi_highlight": "højdepunkt"
     },
@@ -465,7 +465,7 @@
     "playbackSpeed": {
       "title": "Afspilningshastighed",
       "button": "Hastighedsstyring",
-      "fixStuttering": "Ret hakken (1,0001x)"
+      "fixStuttering": "Ret hakkende afspilning (1,0001x)"
     },
     "miniPlayer": "Miniafspiller",
     "pictureInPicture": "Billede i billede",
@@ -478,7 +478,7 @@
       "qrCodeScanMessage": "Scan QR-koden nedenfor for at dele denne video."
     },
     "screenOff": "Slå skærmen fra",
-    "endsAt": "Slutter {{time}}",
+    "endsAt": "Slutter kl. {{time}}",
     "likes": "{{likes}} likes, {{dislikes}} dislikes",
     "queue": {
       "title": "Videoer i kø",
@@ -518,7 +518,7 @@
     "channelBlocked": "{{name}} blokeret. Kanalens videoer forsvinder, når siden opdateres.",
     "removedFromHistory": "Fjernet fra historik.",
     "removeFromHistoryFailed": "Kunne ikke fjerne den fra historikken.",
-    "subscribed": "Abonnerer på {{name}}.",
+    "subscribed": "Du abonnerer nu på {{name}}.",
     "unsubscribed": "Abonnement på {{name}} opsagt.",
     "subscriptionFailed": "Kunne ikke ændre abonnementet. Er du logget ind?",
     "speedChanged": "Afspilningshastighed {{speed}}x",

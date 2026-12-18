@@ -79,14 +79,14 @@
             "interaction": "Preskoči odseke opomnikov za interakcijo",
             "selfpromo": "Preskoči odseke samopromocije",
             "preview": "Preskoči odseke predogleda/povzetka",
-            "filler": "Preskoči odseke odmikov/šal",
-            "music_offtopic": "Preskoči glasbene odseke, ki niso v temi",
+            "filler": "Preskoči odseke digresij/šal",
+            "music_offtopic": "Preskoči glasbene odseke, ki niso povezani s temo",
             "highlights": "Omogoči poudarke"
           },
           "showSBToasts": "Prikaži obvestila SponsorBlock",
           "minSegmentLength": {
             "title": "Prezri kratke odseke",
-            "subtitle": "Ne preskoči odsekov, krajših od te vrednosti",
+            "subtitle": "Ne preskakuj odsekov, krajših od te vrednosti",
             "off": "Izklopljeno (preskoči vse)"
           }
         }
@@ -143,9 +143,9 @@
         "subtitle": "Prilagodite funkcije video predvajalnika",
         "options": {
           "patching": {
-            "title": "Popravi vmesnik video predvajalnika",
+            "title": "Prilagodi vmesnik video predvajalnika",
             "options": {
-              "enableVPUIPatching": "Omogoči popravljanje vmesnika video predvajalnika",
+              "enableVPUIPatching": "Omogoči prilagajanje vmesnika video predvajalnika",
               "previousNextBtns": "Omogoči gumba Prejšnji in Naslednji",
               "showSuperThxBtn": "Prikaži gumb Super Thanks",
               "showAIAskBtn": "Prikaži gumb Vprašaj",
@@ -222,8 +222,8 @@
           "hiddenVideos": {
             "title": "Skriti videi",
             "subtitle": "Videi, skriti z »Ni me zanima«, so shranjeni na lokalnem seznamu.",
-            "count_one": "{{count}} video skrit",
-            "count_other": "{{count}} videov skritih",
+            "count_one": "{{count}} skrit video",
+            "count_other": "{{count}} skritih videov",
             "clear": "Ponovno prikaži vse skrite videe"
           },
           "hideWatchedVideos": "Skrij ogledane videe",
@@ -237,7 +237,7 @@
             "off": "Privzeto"
           },
           "pauseWhenHidden": "Začasno ustavi, ko aplikacija preide v ozadje",
-          "hideLiveVideos": "Skrij prenose v živo",
+          "hideLiveVideos": "Skrij oddaje v živo",
           "hideShortVideos": "Skrij videe, krajše od 4 minut",
           "sidebarRefresh": "Gumb za osvežitev v stranski vrstici",
           "autoRemoveWatchLater": "Odstrani dokončane videe iz Ogled pozneje",
@@ -322,10 +322,10 @@
               "isClock12HourFormat": "Uporabi 12-urni zapis za uro",
               "clockShowSeconds": "Prikaži sekunde na uri",
               "clockHideWhenVideoPlaying": "Skrij uro med predvajanjem videa",
-              "clockBurnInShift": "Premikaj uro za zmanjšanje vžiga OLED"
+              "clockBurnInShift": "Premikaj uro za zmanjšanje vžiga zaslona OLED"
             }
           },
-          "disableEnlargingThumbnails": "Ne povečaj sličic ob izbiri",
+          "disableEnlargingThumbnails": "Ne povečuj sličic ob izbiri",
           "enableShrinkingThumbnails": "Pomanjšaj sličice"
         }
       },
@@ -449,13 +449,13 @@
       "interaction": "opomnik za interakcijo",
       "selfpromo": "samopromocija",
       "preview": "povzetek ali predogled",
-      "filler": "odmiki od teme",
+      "filler": "digresije",
       "music_offtopic": "neglasbeni del",
       "poi_highlight": "poudarek"
     },
     "toasts": {
       "skipping": "Preskakovanje: {{segment}}",
-      "notSkipping": "Ne preskakujem: {{segment}} (preskočeno {{count}}-krat)",
+      "notSkipping": "Brez preskoka: {{segment}} (preskočeno {{count}}-krat)",
       "skip": "Preskoči: {{segment}}",
       "skipToHighlight": "Preskoči na poudarek"
     }
@@ -482,7 +482,7 @@
     "likes": "{{likes}} všečkov, {{dislikes}} nevšečkov",
     "queue": {
       "title": "Videi v čakalni vrsti",
-      "clear": "Počisti čakalno vrsto"
+      "clear": "Izprazni čakalno vrsto"
     },
     "subtitles": {
       "otherLanguages": "Drugi jeziki"
@@ -497,7 +497,7 @@
     "hideVideo": "Skrij ta video",
     "removeFromHistory": "Odstrani iz zgodovine",
     "subscribe": "Naroči se na kanal",
-    "unsubscribe": "Odjavi se od kanala",
+    "unsubscribe": "Odjavi naročnino na kanal",
     "play": "Predvajaj",
     "saveToWatchLater": "Shrani v Ogled pozneje",
     "removeFromWatchLater": "Odstrani iz Ogled pozneje",
@@ -507,27 +507,27 @@
     "videoOptions": "Možnosti videa"
   },
   "toasts": {
-    "staleBuild": "tube {{latest}} je izšel, vendar ta televizor še vedno poganja {{current}}. Predpomnilnik modula lahko traja do 12 ur. Znova zaženite TizenBrew ali dodajte modul kot whoisjayd/TizenTube@v{{latest}}, da posodobite zdaj.",
+    "staleBuild": "Izšla je različica tube {{latest}}, vendar ta televizor še vedno poganja {{current}}. Predpomnilnik modula lahko traja do 12 ur. Znova zaženite TizenBrew ali dodajte modul kot whoisjayd/TizenTube@v{{latest}}, da posodobite zdaj.",
     "languageRecached": "Prevodi za {{name}} so posodobljeni ({{count}} nizov).",
     "languageRecacheFailed": "Prenos {{name}} ni uspel. Preverite povezavo. Shranjena kopija je še vedno v uporabi.",
     "languageEnglish": "Angleščina je vgrajena, zato ni ničesar za prenesti.",
     "videoAddedToQueue": "Video je dodan v čakalno vrsto.",
     "videoHidden": "Video je skrit. Izgine po osvežitvi strani.",
     "channelNotRecommended": "Kanal ne bo več priporočen.",
-    "hiddenVideosCleared": "Skriti videi so počiščeni. Znova se prikažejo po osvežitvi strani.",
+    "hiddenVideosCleared": "Skriti videi so izbrisani. Znova se prikažejo po osvežitvi strani.",
     "channelBlocked": "Kanal {{name}} je blokiran. Njegovi videi izginejo po osvežitvi strani.",
     "removedFromHistory": "Odstranjeno iz zgodovine.",
     "removeFromHistoryFailed": "Odstranitev iz zgodovine ni uspela.",
     "subscribed": "Naročeni ste na {{name}}.",
-    "unsubscribed": "Odjavljeni ste od {{name}}.",
+    "unsubscribed": "Naročnina na {{name}} je odjavljena.",
     "subscriptionFailed": "Naročnine ni bilo mogoče spremeniti. Ste prijavljeni?",
     "speedChanged": "Hitrost predvajanja {{speed}}x",
     "playNextAdded": "Ta video se bo predvajal naslednji.",
     "keywordBlocked": "Videi z besedo »{{word}}« v naslovu so skriti po osvežitvi strani.",
     "keywordUnblocked": "»{{word}}« ni več blokirana.",
-    "videoQueueCleared": "Čakalna vrsta videov je počiščena.",
+    "videoQueueCleared": "Čakalna vrsta videov je izpraznjena.",
     "removedFromWatchLater": "Odstranjeno iz Ogled pozneje.",
-    "sleepTimerDone": "Časovnik za izklop je končan. Predvajanje je ustavljeno.",
+    "sleepTimerDone": "Časovnik za izklop je končan. Predvajanje je začasno ustavljeno.",
     "feedbackSent": "Povratne informacije so poslane.",
     "sidebarContentsUpdated": {
       "title": "Vsebina stranske vrstice posodobljena",

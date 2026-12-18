@@ -101,20 +101,20 @@
       "misc": {
         "title": "Egyéb beállítások",
         "options": {
-          "endScreenCards": "Zárókép-kártyák elrejtése",
+          "endScreenCards": "Záróképernyő-kártyák elrejtése",
           "youThereRenderer": "A „Még nézed?” üzenet engedélyezése",
           "paidPromoOverlay": "A „Fizetett promóciót tartalmaz” átfedés engedélyezése",
           "whosWatching": {
-            "title": "Ki nézi menü",
+            "title": "„Ki nézi?” menü",
             "options": {
-              "enableWW": "Ki nézi menü engedélyezése",
-              "permaEnableWW": "Ki nézi menü végleges engedélyezése",
-              "enableWWOnExit": "Ki nézi menü engedélyezése az alkalmazásból való kilépéskor"
+              "enableWW": "„Ki nézi?” menü engedélyezése",
+              "permaEnableWW": "„Ki nézi?” menü végleges engedélyezése",
+              "enableWWOnExit": "„Ki nézi?” menü engedélyezése az alkalmazásból való kilépéskor"
             }
           },
           "fixUI": "Kezelőfelület javítása",
           "hqThumbnails": "Jó minőségű miniatűrök engedélyezése",
-          "longPress": "Hosszú nyomásos műveletek engedélyezése",
+          "longPress": "Hosszú megnyomásos műveletek engedélyezése",
           "shorts": "Shorts engedélyezése",
           "videoPreviews": "Videóelőnézetek engedélyezése",
           "showVideoEndTime": "Annak megjelenítése, hogy mikor ér véget a videó",
@@ -227,7 +227,7 @@
             "clear": "Az összes elrejtett videó újbóli megjelenítése"
           },
           "hideWatchedVideos": "Megnézett videók elrejtése",
-          "longPressExtras": "További hosszú nyomásos lehetőségek",
+          "longPressExtras": "További hosszú megnyomásos lehetőségek",
           "hideShortsOnHome": "Shorts elrejtése csak a kezdőlapon",
           "resumeLocally": "Videók folytatása ott, ahol abbahagytam (ezen a tévén)",
           "speedCycleKey": "A sárga gomb váltja a lejátszási sebességet",
@@ -325,7 +325,7 @@
               "clockBurnInShift": "Óra eltolása az OLED-beégés csökkentéséhez"
             }
           },
-          "disableEnlargingThumbnails": "Miniatűrök ne nagyodjanak fókuszáláskor",
+          "disableEnlargingThumbnails": "Miniatűrök nagyításának tiltása fókuszáláskor",
           "enableShrinkingThumbnails": "Miniatűrök kicsinyítése"
         }
       },
@@ -374,7 +374,7 @@
         },
         "startFailed": {
           "title": "Nem sikerült elindítani a frissítést",
-          "subtitle": "Kérjük, próbáld újra."
+          "subtitle": "Próbáld újra."
         }
       },
       "backup": {
@@ -403,7 +403,7 @@
     }
   },
   "captionRules": {
-    "title": "Felirat-szabályok",
+    "title": "Feliratszabályok",
     "auto": "Feliratok automatikus bekapcsolása",
     "languages": "Feliratnyelvek (elsőbbségi sorrendben)",
     "languagesSubtitle": "Válaszd ki a nyelveket a kívánt sorrendben",
@@ -419,7 +419,7 @@
     "wait": "Túl sok próbálkozás. Várj {{seconds}} másodpercet.",
     "choose": "Válassz egy 4 számjegyű PIN-kódot",
     "repeat": "Ismételd meg a PIN-kódot",
-    "mismatch": "A PIN-kódok nem egyeztek. Semmi sem változott.",
+    "mismatch": "A PIN-kódok nem egyeznek. Semmi sem változott.",
     "saved": "PIN-kód beállítva. Az alkalmazás minden indításakor el fogja kérni.",
     "removed": "PIN-kód eltávolítva.",
     "current": "Add meg a jelenlegi PIN-kódot",
@@ -454,8 +454,8 @@
       "poi_highlight": "kiemelés"
     },
     "toasts": {
-      "skipping": "{{segment}} átugrása",
-      "notSkipping": "{{segment}} nem kerül átugrásra ({{count}} alkalommal már átugrottuk)",
+      "skipping": "Átugrás: {{segment}}",
+      "notSkipping": "Nem kerül átugrásra: {{segment}} ({{count}}× átugorva)",
       "skip": "{{segment}} átugrása",
       "skipToHighlight": "Ugrás a kiemelésre"
     }
@@ -481,7 +481,7 @@
     "endsAt": "Vége: {{time}}",
     "likes": "{{likes}} tetszik, {{dislikes}} nem tetszik",
     "queue": {
-      "title": "Sorban álló videók",
+      "title": "Várólistán lévő videók",
       "clear": "Várólista törlése"
     },
     "subtitles": {

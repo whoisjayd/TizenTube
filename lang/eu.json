@@ -55,11 +55,11 @@
       },
       "language": {
         "title": "Hizkuntza",
-        "subtitle": "tuberen menu eta mezuen hizkuntza. YouTube-k zure YouTube kontuaren hizkuntza jarraitzen du.",
+        "subtitle": "tuberen menu eta mezuen hizkuntza. YouTube zure YouTube kontuaren hizkuntzan dago.",
         "auto": "Automatikoa",
         "current": "Orain: {{name}}",
         "recache": {
-          "title": "Berrezarri itzulpenen cachea",
+          "title": "Deskargatu itzulpenak berriro",
           "subtitle": "Deskargatu hizkuntza hau berriro eta ordeztu gordetako kopia.",
           "lastUpdated": "Gordeta: {{date}}",
           "never": "Oraindik ez dago gordeta gailu honetan"
@@ -102,13 +102,13 @@
         "title": "Hainbat ezarpen",
         "options": {
           "endScreenCards": "Ezkutatu amaierako pantailako txartelak",
-          "youThereRenderer": "Gaitu 'Oraindik ikusten ari zara?' ikuspegia",
-          "paidPromoOverlay": "Gaitu 'Promozio ordainduak ditu' gainjartzea",
+          "youThereRenderer": "Gaitu 'Oraindik ikusten ari zara?' mezua",
+          "paidPromoOverlay": "Gaitu 'Promozio ordainduak ditu' oharra",
           "whosWatching": {
             "title": "Nor ari da ikusten menua",
             "options": {
               "enableWW": "Gaitu Nor ari da ikusten menua",
-              "permaEnableWW": "Gaitu betiko Nor ari da ikusten menua",
+              "permaEnableWW": "Gaitu beti Nor ari da ikusten menua",
               "enableWWOnExit": "Gaitu Nor ari da ikusten menua aplikaziotik irtetean"
             }
           },
@@ -152,7 +152,7 @@
               "showSpeedCtrlBtn": "Erakutsi abiadura-kontrolen botoia",
               "showBlockChannelBtn": "Erakutsi kanala blokeatzeko botoia",
               "addMPBtn": "Erakutsi erreproduzigailu txikiaren botoia",
-              "swapMPWithPIP": "Trukatu erreproduzigailu txikiaren botoia irudi barruko irudiaren botoiarekin"
+              "swapMPWithPIP": "Trukatu erreproduzigailu txikiaren botoia PiP botoiarekin"
             }
           },
           "preferredVideoQuality": {
@@ -293,7 +293,7 @@
             "removeFromSidebar": "Kendu kanala alboko barratik"
           },
           "launchToOnStartup": {
-            "title": "Abiaraztean ireki hau",
+            "title": "Abiaraztean irekitzeko orria",
             "subtitle": "Aukeratu tube abiaraztean irekitzen duen lehenetsitako orria"
           },
           "categories": {
@@ -322,7 +322,7 @@
               "isClock12HourFormat": "Erabili 12 orduko formatua erlojuan",
               "clockShowSeconds": "Erakutsi segundoak erlojuan",
               "clockHideWhenVideoPlaying": "Ezkutatu erlojua bideoa erreproduzitzen ari denean",
-              "clockBurnInShift": "Lekuz aldatu erlojua OLED pantailaren markatzea murrizteko"
+              "clockBurnInShift": "Lekuz aldatu erlojua OLED pantailaren kiskaltzea murrizteko"
             }
           },
           "disableEnlargingThumbnails": "Ez handitu miniaturak fokua hartzean",
@@ -370,7 +370,7 @@
         },
         "downloading": {
           "title": "Eguneraketa prestatzen",
-          "subtitle": "Deskarga eta instalazio kudeatzailea irekitzen."
+          "subtitle": "Deskarga eta instalazio-kudeatzailea irekitzen."
         },
         "startFailed": {
           "title": "Ezin izan da eguneraketa hasi",
@@ -398,7 +398,7 @@
         "3": "2. Partekatu tube besteekin eta eman arazoen berri GitHub-en.",
         "4": "Mantentze-lanei lagundu nahi badiezu, babesle izan zaitezke:",
         "5": "- GitHub Sponsors: https://github.com/sponsors/whoisjayd",
-        "6": "Eskerrik asko. Jatorrizko egilearen lana Honi buruz pantailan aitortzen da."
+        "6": "Eskerrik asko. Jatorrizko egilearen lana tuberi buruzko pantailan aitortzen da."
       }
     }
   },
@@ -408,7 +408,7 @@
     "languages": "Azpitituluen hizkuntzak (lehentasun-hurrenkeran)",
     "languagesSubtitle": "Hautatu hizkuntzak nahiago duzun hurrenkeran",
     "allowAuto": "Erabili automatikoki sortutako azpitituluak",
-    "translate": "Itzuli ezer bat datorren ez denean",
+    "translate": "Itzuli ezerk bat egiten ez duenean",
     "offWhenNative": "Desaktibatu azpitituluak audioa nire hizkuntzan dagoenean",
     "skipMusic": "Saltatu Musika gaiko kanalak",
     "skipShorts": "Saltatu minutu bat baino laburragoak diren bideoak"
@@ -443,7 +443,7 @@
   },
   "sponsorblock": {
     "segments": {
-      "sponsor": "babes-segmentua",
+      "sponsor": "babesle-segmentua",
       "intro": "sarrera",
       "outro": "amaiera",
       "interaction": "elkarrekintza-oroigarria",
@@ -471,7 +471,7 @@
     "pictureInPicture": "Irudi barruko irudia",
     "previous": "Aurrekoa",
     "next": "Hurrengoa",
-    "withTizenTube": "tube-rekin",
+    "withTizenTube": "tuberekin",
     "share": {
       "title": "Partekatu",
       "button": "Partekatu",
@@ -496,7 +496,7 @@
     "shareQr": "Partekatu esteka (QR kodea)",
     "hideVideo": "Ezkutatu bideo hau",
     "removeFromHistory": "Kendu historiatik",
-    "subscribe": "Harpidetu kanalean",
+    "subscribe": "Harpidetu kanalera",
     "unsubscribe": "Kendu harpidetza kanalari",
     "play": "Erreproduzitu",
     "saveToWatchLater": "Gorde Geroago ikusteko zerrendan",

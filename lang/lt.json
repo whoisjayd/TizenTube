@@ -59,7 +59,7 @@
         "auto": "Automatinė",
         "current": "Dabar: {{name}}",
         "recache": {
-          "title": "Iš naujo išsaugoti vertimus",
+          "title": "Atnaujinti vertimų talpyklą",
           "subtitle": "Atsisiųsti šią kalbą dar kartą ir pakeisti išsaugotą kopiją.",
           "lastUpdated": "Išsaugota {{date}}",
           "never": "Šiame įrenginyje dar neišsaugota"
@@ -118,7 +118,7 @@
           "shorts": "Įjungti Shorts",
           "videoPreviews": "Įjungti vaizdo įrašų peržiūras",
           "showVideoEndTime": "Rodyti, kada vaizdo įrašas baigiasi",
-          "showDislikes": "Rodyti patinka ir nepatinka skaičių",
+          "showDislikes": "Rodyti patiktukų ir nepatiktukų skaičių",
           "hideYouTubeLogo": "Slėpti YouTube logotipą",
           "sleepTimer": {
             "title": "Miego laikmatis",
@@ -152,7 +152,7 @@
               "showSpeedCtrlBtn": "Rodyti greičio valdymo mygtuką",
               "showBlockChannelBtn": "Rodyti kanalo blokavimo mygtuką",
               "addMPBtn": "Rodyti mini grotuvo mygtuką",
-              "swapMPWithPIP": "Pakeisti mini grotuvo mygtuką paveikslas paveiksle mygtuku"
+              "swapMPWithPIP": "Mini grotuvo mygtuką pakeisti PiP mygtuku"
             }
           },
           "preferredVideoQuality": {
@@ -173,7 +173,7 @@
           },
           "preferredAudioQuality": {
             "title": "Garso kokybė",
-            "subtitle": "Aukščiausia groja tik geriausio bitų spartos garso takelį ir niekada nesumažina",
+            "subtitle": "Pasirinkus „Aukščiausia“, groja tik didžiausios bitų spartos garso takelis ir niekada nepereina į žemesnį",
             "auto": "Automatinė",
             "highest": "Aukščiausia"
           },
@@ -238,7 +238,7 @@
           },
           "pauseWhenHidden": "Pristabdyti, kai programa pereina į foną",
           "hideLiveVideos": "Slėpti tiesiogines transliacijas",
-          "hideShortVideos": "Slėpti trumpesnius nei 4 minučių vaizdo įrašus",
+          "hideShortVideos": "Slėpti trumpesnius nei 4 min. vaizdo įrašus",
           "sidebarRefresh": "Atnaujinimo mygtukas šoninėje juostoje",
           "autoRemoveWatchLater": "Pašalinti peržiūrėtus vaizdo įrašus iš Žiūrėti vėliau",
           "trueBlackBackground": "Visiškai juodas fonas",
@@ -370,7 +370,7 @@
         },
         "downloading": {
           "title": "Ruošiamas atnaujinimas",
-          "subtitle": "Atidaromas atsisiuntimo ir diegimo tvarkytuvas."
+          "subtitle": "Atidaroma atsisiuntimo ir diegimo tvarkyklė."
         },
         "startFailed": {
           "title": "Nepavyko pradėti atnaujinimo",
@@ -408,10 +408,10 @@
     "languages": "Subtitrų kalbos (pagal pirmenybę)",
     "languagesSubtitle": "Pasirinkite kalbas jums patinkama tvarka",
     "allowAuto": "Naudoti automatiškai sugeneruotus subtitrus",
-    "translate": "Versti, kai nieko nerandama",
+    "translate": "Versti, kai nėra tinkamų subtitrų",
     "offWhenNative": "Išjungti subtitrus, kai garso takelis mano kalba",
     "skipMusic": "Praleisti muzikos temų kanalus",
-    "skipShorts": "Praleisti trumpesnius nei 1 minutės vaizdo įrašus"
+    "skipShorts": "Praleisti trumpesnius nei 1 min. vaizdo įrašus"
   },
   "pin": {
     "enter": "Įveskite PIN",
@@ -510,7 +510,7 @@
     "staleBuild": "Išleista tube {{latest}}, bet šis televizorius vis dar naudoja {{current}}. Modulio talpykla gali galioti iki 12 valandų. Iš naujo paleiskite TizenBrew arba pridėkite modulį kaip whoisjayd/TizenTube@v{{latest}}, kad atnaujintumėte dabar.",
     "languageRecached": "{{name}} vertimai atnaujinti (eilučių: {{count}}).",
     "languageRecacheFailed": "Nepavyko atsisiųsti: {{name}}. Patikrinkite ryšį. Vis dar naudojama išsaugota kopija.",
-    "languageEnglish": "Anglų kalba yra įtaisyta, todėl nėra ko atsisiųsti.",
+    "languageEnglish": "Anglų kalba yra integruota, todėl nėra ko atsisiųsti.",
     "videoAddedToQueue": "Vaizdo įrašas pridėtas į eilę.",
     "videoHidden": "Vaizdo įrašas paslėptas. Jis išnyks atnaujinus puslapį.",
     "channelNotRecommended": "Kanalas daugiau nebus rekomenduojamas.",

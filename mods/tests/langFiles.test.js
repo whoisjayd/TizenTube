@@ -67,3 +67,16 @@ test('every published language file is a known language with known keys and inta
         assert.deepEqual(bad, [], `${name}: damaged strings`);
     }
 });
+
+test('lang/src text files parse, round-trip and match the JSON files', async () => {
+    const { formatSource, nest, parseSource, run: runSrc } = await import('../../scripts/lang-src.mjs');
+    const sample = { 'a.b': 'x|y', 'c': 'z' };
+    assert.deepEqual(parseSource(formatSource({ 'a.b': '', c: '' }, sample)).flat, sample);
+    assert.deepEqual(nest({ 'a.b': '1', 'a.c': '2' }), { a: { b: '1', c: '2' } });
+    const results = await runSrc({ mode: 'check' });
+    assert.ok(results.length >= 47);
+    for (const r of results) {
+        assert.deepEqual(r.errors, [], r.code);
+        assert.ok(r.same, `${r.code}: lang/src/${r.code}.txt and lang/${r.code}.json differ`);
+    }
+});

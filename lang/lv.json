@@ -11,7 +11,7 @@
       },
       "playback": {
         "title": "Atskaņošana un atskaņotājs",
-        "subtitle": "Ātrums, tīšana, atsākšana un atskaņotāja ekrāns"
+        "subtitle": "Ātrums, pārtīšana, atsākšana un atskaņotāja ekrāns"
       },
       "captions": {
         "title": "Subtitri",
@@ -59,7 +59,7 @@
         "auto": "Automātiski",
         "current": "Pašlaik: {{name}}",
         "recache": {
-          "title": "Atkārtoti saglabāt tulkojumus",
+          "title": "Atjaunot tulkojumu kešatmiņu",
           "subtitle": "Lejupielādēt šo valodu vēlreiz un aizstāt saglabāto kopiju.",
           "lastUpdated": "Saglabāts {{date}}",
           "never": "Šajā ierīcē vēl nav saglabāts"
@@ -114,11 +114,11 @@
           },
           "fixUI": "Labot saskarni",
           "hqThumbnails": "Ieslēgt augstas kvalitātes sīktēlus",
-          "longPress": "Ieslēgt ilgas turēšanas darbības",
+          "longPress": "Ieslēgt ilgās nospiešanas darbības",
           "shorts": "Ieslēgt Shorts",
           "videoPreviews": "Ieslēgt video priekšskatījumus",
           "showVideoEndTime": "Rādīt, cikos video beidzas",
-          "showDislikes": "Rādīt patīk un nepatīk skaitu",
+          "showDislikes": "Rādīt atzīmju Patīk un Nepatīk skaitu",
           "hideYouTubeLogo": "Paslēpt YouTube logotipu",
           "sleepTimer": {
             "title": "Miega taimeris",
@@ -152,7 +152,7 @@
               "showSpeedCtrlBtn": "Rādīt ātruma vadības pogu",
               "showBlockChannelBtn": "Rādīt kanāla bloķēšanas pogu",
               "addMPBtn": "Rādīt mini atskaņotāja pogu",
-              "swapMPWithPIP": "Aizstāt mini atskaņotāja pogu ar pogu attēls attēlā"
+              "swapMPWithPIP": "Aizstāt mini atskaņotāja pogu ar PiP pogu"
             }
           },
           "preferredVideoQuality": {
@@ -173,7 +173,7 @@
           },
           "preferredAudioQuality": {
             "title": "Audio kvalitāte",
-            "subtitle": "Augstākā atskaņo tikai labākā bitu pārraides ātruma audio celiņu un nekad nepārslēdzas zemāk",
+            "subtitle": "Opcija „Augstākā” atskaņo tikai audio celiņu ar augstāko bitu pārraides ātrumu un nekad nepārslēdzas zemāk",
             "auto": "Automātiski",
             "highest": "Augstākā"
           },
@@ -227,7 +227,7 @@
             "clear": "Atkal rādīt visus paslēptos video"
           },
           "hideWatchedVideos": "Paslēpt noskatītos video",
-          "longPressExtras": "Vairāk ilgas turēšanas opciju",
+          "longPressExtras": "Vairāk ilgās nospiešanas opciju",
           "hideShortsOnHome": "Paslēpt Shorts tikai sākumlapā",
           "resumeLocally": "Atsākt video no vietas, kur pārtraucu (šajā televizorā)",
           "speedCycleKey": "Dzeltenā poga maina atskaņošanas ātrumu",
@@ -408,7 +408,7 @@
     "languages": "Subtitru valodas (prioritārā secībā)",
     "languagesSubtitle": "Izvēlieties valodas sev vēlamajā secībā",
     "allowAuto": "Izmantot automātiski ģenerētus subtitrus",
-    "translate": "Tulkot, ja nekas neatbilst",
+    "translate": "Tulkot, ja nav piemērotu subtitru",
     "offWhenNative": "Izslēgt subtitrus, ja audio ir manā valodā",
     "skipMusic": "Izlaist mūzikas tematu kanālus",
     "skipShorts": "Izlaist video, kas īsāki par 1 minūti"
@@ -507,8 +507,8 @@
     "videoOptions": "Video opcijas"
   },
   "toasts": {
-    "staleBuild": "Iznācis tube {{latest}}, bet šis televizors joprojām izmanto {{current}}. Moduļa kešatmiņa var turēties līdz 12 stundām. Restartējiet TizenBrew vai pievienojiet moduli kā whoisjayd/TizenTube@v{{latest}}, lai atjauninātu tagad.",
-    "languageRecached": "{{name}} tulkojumi atjaunināti (virknes: {{count}}).",
+    "staleBuild": "Iznācis tube {{latest}}, bet šis televizors joprojām izmanto {{current}}. Moduļa kešatmiņa var turēties līdz 12 stundām. Pārstartējiet TizenBrew vai pievienojiet moduli kā whoisjayd/TizenTube@v{{latest}}, lai atjauninātu tagad.",
+    "languageRecached": "{{name}} tulkojumi atjaunināti (tekstu skaits: {{count}}).",
     "languageRecacheFailed": "Neizdevās lejupielādēt: {{name}}. Pārbaudiet savienojumu. Joprojām tiek izmantota saglabātā kopija.",
     "languageEnglish": "Angļu valoda ir iebūvēta, tāpēc nav ko lejupielādēt.",
     "videoAddedToQueue": "Video pievienots rindai.",
@@ -535,7 +535,7 @@
     },
     "settingsRestored": {
       "title": "Iestatījumi atjaunoti",
-      "subtitle": "Lietoti iestatījumi: {{count}}. Restartējiet, lai tie darbotos visur."
+      "subtitle": "Pielietoti iestatījumi: {{count}}. Pārstartējiet, lai tie darbotos visur."
     },
     "settingsRestoreFailed": {
       "title": "Atjaunošana neizdevās",

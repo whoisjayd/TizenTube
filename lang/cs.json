@@ -322,7 +322,7 @@
               "isClock12HourFormat": "Použít 12hodinový formát hodin",
               "clockShowSeconds": "Zobrazit sekundy na hodinách",
               "clockHideWhenVideoPlaying": "Skrýt hodiny během přehrávání videa",
-              "clockBurnInShift": "Posouvat hodiny kvůli omezení vypálení OLED"
+              "clockBurnInShift": "Posouvat hodiny pro omezení vypalování OLED"
             }
           },
           "disableEnlargingThumbnails": "Nezvětšovat náhledy po zaměření",
@@ -419,7 +419,7 @@
     "wait": "Příliš mnoho pokusů. Počkejte {{seconds}} s.",
     "choose": "Zvolte čtyřmístný PIN",
     "repeat": "Zopakujte PIN",
-    "mismatch": "PINy se neshodovaly. Nic se nezměnilo.",
+    "mismatch": "PINy se neshodují. Nic se nezměnilo.",
     "saved": "PIN je nastaven. Vyžaduje se při každém spuštění aplikace.",
     "removed": "PIN byl odstraněn.",
     "current": "Zadejte aktuální PIN",
@@ -465,7 +465,7 @@
     "playbackSpeed": {
       "title": "Rychlost přehrávání",
       "button": "Ovládání rychlosti",
-      "fixStuttering": "Opravit sekání (1,0001x)"
+      "fixStuttering": "Opravit zasekávání (1,0001x)"
     },
     "miniPlayer": "Minipřehrávač",
     "pictureInPicture": "Obraz v obraze",

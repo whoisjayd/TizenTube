@@ -31,7 +31,7 @@
       },
       "device": {
         "title": "Denne TV-en",
-        "subtitle": "Sovetidtaker, sikkerhetskopi av innstillinger og velkomstmelding"
+        "subtitle": "Søvntimer, sikkerhetskopi av innstillinger og velkomstmelding"
       }
     },
     "options": {
@@ -51,7 +51,7 @@
         "website": "Nettsted",
         "githubSponsors": "Støtt på GitHub",
         "issues": "Rapporter et problem",
-        "original": "Opprinnelige TizenTube av Reis Can"
+        "original": "Original-TizenTube av Reis Can"
       },
       "language": {
         "title": "Språk",
@@ -121,7 +121,7 @@
           "showDislikes": "Vis antall liker og misliker",
           "hideYouTubeLogo": "Skjul YouTube-logoen",
           "sleepTimer": {
-            "title": "Sovetidtaker",
+            "title": "Søvntimer",
             "subtitle": "Sett avspillingen på pause etter en stund. Fungerer på Samsung og Android TV.",
             "off": "Av"
           },
@@ -226,11 +226,11 @@
             "count_other": "{{count}} videoer skjult",
             "clear": "Vis alle skjulte videoer igjen"
           },
-          "hideWatchedVideos": "Skjul sette videoer",
+          "hideWatchedVideos": "Skjul videoer jeg har sett",
           "longPressExtras": "Flere alternativer ved langt trykk",
           "hideShortsOnHome": "Skjul Shorts bare på startsiden",
           "resumeLocally": "Fortsett videoer der jeg slapp (på denne TV-en)",
-          "speedCycleKey": "Gul knapp bytter avspillingshastighet",
+          "speedCycleKey": "Gul knapp veksler avspillingshastighet",
           "seekButtons": {
             "title": "Spol tilbake- og spol fremover-knapper",
             "subtitle": "Hvor langt spol tilbake- og spol fremover-knappene på fjernkontrollen hopper.",
@@ -240,7 +240,7 @@
           "hideLiveVideos": "Skjul direktesendinger",
           "hideShortVideos": "Skjul videoer under 4 minutter",
           "sidebarRefresh": "Oppdateringsknapp i sidefeltet",
-          "autoRemoveWatchLater": "Fjern ferdigsette videoer fra Se senere",
+          "autoRemoveWatchLater": "Fjern videoer du har sett ferdig fra Se senere",
           "trueBlackBackground": "Helt svart bakgrunn",
           "resetSpeedEachVideo": "Tilbakestill hastighet for hver video",
           "rememberSpeedPerChannel": "Husk hastighet per kanal",
@@ -265,7 +265,7 @@
             "options": {
               "enableScreenDimming": "Slå på skjermdimming",
               "dimmingTimeout": {
-                "title": "Tidsavbrudd for dimming",
+                "title": "Ventetid før dimming",
                 "subtitle": "Angi tidsavbruddet for inaktivitet (i sekunder) før skjermen dimmes"
               },
               "dimmingOpacity": {
@@ -293,7 +293,7 @@
             "removeFromSidebar": "Fjern kanal fra sidefeltet"
           },
           "launchToOnStartup": {
-            "title": "Start på ved oppstart",
+            "title": "Åpne ved oppstart",
             "subtitle": "Velg standardsiden tube åpner ved oppstart"
           },
           "categories": {
@@ -408,7 +408,7 @@
     "languages": "Undertekstspråk (i prioritert rekkefølge)",
     "languagesSubtitle": "Velg språk i den rekkefølgen du foretrekker dem",
     "allowAuto": "Bruk automatisk genererte undertekster",
-    "translate": "Oversett når ingenting passer",
+    "translate": "Oversett hvis ingen passende undertekster finnes",
     "offWhenNative": "Slå av undertekster når lyden er på mitt språk",
     "skipMusic": "Hopp over musikktemakanaler",
     "skipShorts": "Hopp over videoer under 1 minutt"
@@ -420,7 +420,7 @@
     "choose": "Velg en PIN på 4 sifre",
     "repeat": "Gjenta PIN-koden",
     "mismatch": "PIN-kodene stemte ikke overens. Ingenting ble endret.",
-    "saved": "PIN er angitt. Den spørres om hver gang appen starter.",
+    "saved": "PIN er angitt. Det spørres etter den hver gang appen starter.",
     "removed": "PIN er fjernet.",
     "current": "Skriv inn gjeldende PIN",
     "set": {
@@ -508,17 +508,17 @@
   },
   "toasts": {
     "staleBuild": "tube {{latest}} er ute, men denne TV-en kjører fortsatt {{current}}. Modulbufferen kan vare i opptil 12 timer. Start TizenBrew på nytt, eller legg til modulen som whoisjayd/TizenTube@v{{latest}} for å oppdatere nå.",
-    "languageRecached": "Oversettelsene for {{name}} er oppdatert ({{count}} strenger).",
+    "languageRecached": "Oversettelsene for {{name}} er oppdatert ({{count}} tekster).",
     "languageRecacheFailed": "Kunne ikke laste ned {{name}}. Sjekk tilkoblingen din. Den lagrede kopien brukes fortsatt.",
     "languageEnglish": "Engelsk er innebygd, så det er ingenting å laste ned.",
-    "videoAddedToQueue": "Video lagt til i køen.",
-    "videoHidden": "Video skjult. Den forsvinner etter at siden er oppdatert.",
+    "videoAddedToQueue": "Videoen er lagt til i køen.",
+    "videoHidden": "Videoen er skjult. Den forsvinner etter at siden er oppdatert.",
     "channelNotRecommended": "Kanalen blir ikke anbefalt lenger.",
-    "hiddenVideosCleared": "Skjulte videoer er tømt. De dukker opp igjen etter at siden er oppdatert.",
+    "hiddenVideosCleared": "Skjulte videoer er nullstilt. De dukker opp igjen etter at siden er oppdatert.",
     "channelBlocked": "{{name}} er blokkert. Videoene forsvinner etter at siden er oppdatert.",
     "removedFromHistory": "Fjernet fra historikken.",
     "removeFromHistoryFailed": "Kunne ikke fjerne den fra historikken.",
-    "subscribed": "Abonnerer på {{name}}.",
+    "subscribed": "Du abonnerer nå på {{name}}.",
     "unsubscribed": "Avsluttet abonnement på {{name}}.",
     "subscriptionFailed": "Kunne ikke endre abonnementet. Er du logget inn?",
     "speedChanged": "Avspillingshastighet {{speed}}x",
@@ -527,7 +527,7 @@
     "keywordUnblocked": "«{{word}}» er ikke blokkert lenger.",
     "videoQueueCleared": "Videokøen er tømt.",
     "removedFromWatchLater": "Fjernet fra Se senere.",
-    "sleepTimerDone": "Sovetidtakeren er ferdig. Avspillingen er satt på pause.",
+    "sleepTimerDone": "Søvntimeren er ferdig. Avspillingen er satt på pause.",
     "feedbackSent": "Tilbakemelding sendt.",
     "sidebarContentsUpdated": {
       "title": "Innhold i sidefeltet oppdatert",

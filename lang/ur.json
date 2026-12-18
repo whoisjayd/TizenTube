@@ -38,18 +38,18 @@
       "about": {
         "title": "tube کے بارے میں",
         "subtitle": "ورژن {{version}}",
-        "fork": "tube، Reis Can (reisxd) کے TizenTube کا ایک برقرار رکھا جانے والا فورک ہے، https://github.com/reisxd/TizenTube۔ اصل کام کے لیے شکریہ۔",
+        "fork": "tube، Reis Can کے TizenTube کا ایک فورک ہے جس کی دیکھ بھال جاری ہے، https://github.com/reisxd/TizenTube۔ اصل کام کے لیے شکریہ۔",
         "license": "GNU General Public License v3.0 کے تحت آزاد سافٹ ویئر۔ اصل کاپی رائٹ نوٹسز برقرار رکھے گئے ہیں، LICENSE اور NOTICE دیکھیں۔",
         "source": "سورس کوڈ اور مسائل: https://github.com/whoisjayd/TizenTube",
-        "sponsor": "دیکھ بھال کی کفالت کریں: https://github.com/sponsors/whoisjayd"
+        "sponsor": "دیکھ بھال کو اسپانسر کریں: https://github.com/sponsors/whoisjayd"
       },
       "socialMedia": {
-        "title": "لنکس اور کفالت",
+        "title": "لنکس اور اسپانسرشپ",
         "qrCodeScanMessage": "آپ نیچے دیا گیا QR کوڈ اسکین کر کے {{name}} کا صفحہ دیکھ سکتے ہیں۔",
         "announcements": "اعلانات",
         "group": "گروپ",
         "website": "ویب سائٹ",
-        "githubSponsors": "GitHub پر کفالت کریں",
+        "githubSponsors": "GitHub پر اسپانسر کریں",
         "issues": "مسئلے کی اطلاع دیں",
         "original": "Reis Can کا اصل TizenTube"
       },
@@ -160,8 +160,8 @@
             "subtitle": "پلے بیک شروع ہونے پر لاگو ہونے والا پسندیدہ یا اگلا بہترین ویڈیو معیار منتخب کریں"
           },
           "speedSettings": {
-            "title": "رفتار کی سیٹنگ کے اضافے",
-            "subtitle": "ویڈیو پلے بیک کی رفتار ایڈجسٹ کرنے کے اضافے مقرر کریں"
+            "title": "رفتار کے اضافی مراحل",
+            "subtitle": "ویڈیو پلے بیک کی رفتار ایڈجسٹ کرنے کے لیے اضافی مراحل مقرر کریں"
           },
           "preferredVideoCodec": {
             "title": "پسندیدہ ویڈیو کوڈیک",
@@ -173,9 +173,9 @@
           },
           "preferredAudioQuality": {
             "title": "آڈیو کا معیار",
-            "subtitle": "سب سے اعلیٰ صرف بہترین بٹ ریٹ والا آڈیو ٹریک چلاتا ہے اور کبھی کم نہیں کرتا",
+            "subtitle": "سب سے زیادہ صرف بہترین بٹ ریٹ والا آڈیو ٹریک چلاتا ہے اور کبھی کم نہیں کرتا",
             "auto": "خودکار",
-            "highest": "سب سے اعلیٰ"
+            "highest": "سب سے زیادہ"
           },
           "maxVideoResolution": {
             "title": "زیادہ سے زیادہ ریزولوشن",
@@ -233,10 +233,10 @@
           "speedCycleKey": "پیلا بٹن پلے بیک کی رفتار بدلتا ہے",
           "seekButtons": {
             "title": "ریوائنڈ اور فاسٹ فارورڈ بٹن",
-            "subtitle": "ریموٹ کے ریوائنڈ اور فاسٹ فارورڈ بٹن کتنا آگے پیچھے جاتے ہیں۔",
+            "subtitle": "ریموٹ کے ریوائنڈ اور فاسٹ فارورڈ بٹن کتنا آگے یا پیچھے جاتے ہیں۔",
             "off": "ڈیفالٹ"
           },
-          "pauseWhenHidden": "ایپ کے بیک گراؤنڈ میں جانے پر روک دیں",
+          "pauseWhenHidden": "ایپ کے بیک گراؤنڈ میں جانے پر پلے بیک روک دیں",
           "hideLiveVideos": "لائیو اسٹریمز چھپائیں",
           "hideShortVideos": "4 منٹ سے کم کی ویڈیوز چھپائیں",
           "sidebarRefresh": "سائیڈبار میں ریفریش بٹن",
@@ -386,17 +386,17 @@
     },
     "ttSettings": {
       "title": "tube کی سیٹنگز",
-      "madeByText": "ورژن {{version}}۔ Reis Can کے TizenTube کا ایک برقرار رکھا جانے والا فورک۔",
+      "madeByText": "ورژن {{version}}۔ Reis Can کے TizenTube کا ایک فورک جس کی دیکھ بھال جاری ہے۔",
       "summary": "tube کی سیٹنگز کھولیں"
     },
     "supportTT": {
       "title": "tube کی مدد کریں",
       "subtitle": "tube مفت اور اوپن سورس ہے",
       "content": {
-        "1": "tube مفت، اوپن سورس ہے اور اس میں اشتہارات نہیں ہیں۔ یہ Reis Can (reisxd) کے TizenTube کا ایک برقرار رکھا جانے والا فورک ہے۔",
+        "1": "tube مفت، اوپن سورس ہے اور اس میں اشتہارات نہیں ہیں۔ یہ Reis Can (reisxd) کے TizenTube کا ایک فورک ہے جس کی دیکھ بھال جاری ہے۔",
         "2": "1. پروجیکٹ کو اسٹار کریں: https://github.com/whoisjayd/TizenTube",
         "3": "2. tube کو دوسروں کے ساتھ شیئر کریں، اور مسائل کی اطلاع GitHub پر دیں۔",
-        "4": "اگر آپ دیکھ بھال میں مدد کرنا چاہیں تو کفالت کر سکتے ہیں:",
+        "4": "اگر آپ دیکھ بھال میں مدد کرنا چاہیں تو اسپانسر کر سکتے ہیں:",
         "5": "- GitHub Sponsors: https://github.com/sponsors/whoisjayd",
         "6": "شکریہ۔ اصل مصنف کے کام کا ذکر \"کے بارے میں\" اسکرین میں ہے۔"
       }
@@ -420,7 +420,7 @@
     "choose": "4 ہندسوں کا PIN منتخب کریں",
     "repeat": "PIN دوبارہ درج کریں",
     "mismatch": "PIN مماثل نہیں تھے۔ کچھ تبدیل نہیں ہوا۔",
-    "saved": "PIN سیٹ ہو گیا۔ ایپ ہر بار شروع ہونے پر یہ پوچھا جائے گا۔",
+    "saved": "PIN سیٹ ہو گیا۔ ایپ ہر بار شروع ہونے پر PIN مانگا جائے گا۔",
     "removed": "PIN ہٹا دیا گیا۔",
     "current": "موجودہ PIN درج کریں",
     "set": {
@@ -465,7 +465,7 @@
     "playbackSpeed": {
       "title": "پلے بیک کی رفتار",
       "button": "رفتار کے کنٹرول",
-      "fixStuttering": "اٹکنا ٹھیک کریں (1.0001x)"
+      "fixStuttering": "ویڈیو کا اٹکنا ٹھیک کریں (1.0001x)"
     },
     "miniPlayer": "منی پلیئر",
     "pictureInPicture": "پکچر ان پکچر",
@@ -492,7 +492,7 @@
     "notInterested": "دلچسپی نہیں",
     "dontRecommendChannel": "چینل تجویز نہ کریں",
     "blockChannel": "چینل بلاک کریں",
-    "playNext": "اگلی چلائیں",
+    "playNext": "اگلی ویڈیو چلائیں",
     "shareQr": "لنک شیئر کریں (QR کوڈ)",
     "hideVideo": "یہ ویڈیو چھپائیں",
     "removeFromHistory": "ہسٹری سے ہٹائیں",
@@ -508,7 +508,7 @@
   },
   "toasts": {
     "staleBuild": "tube {{latest}} آ چکا ہے، لیکن یہ ٹی وی اب بھی {{current}} چلا رہا ہے۔ ماڈیول کیش کو 12 گھنٹے تک لگ سکتے ہیں۔ TizenBrew دوبارہ شروع کریں، یا ابھی اپ ڈیٹ کرنے کے لیے ماڈیول کو whoisjayd/TizenTube@v{{latest}} کے طور پر شامل کریں۔",
-    "languageRecached": "{{name}} کے ترجمے اپ ڈیٹ ہو گئے ({{count}} سٹرنگز)۔",
+    "languageRecached": "{{name}} کے ترجمے اپ ڈیٹ ہو گئے ({{count}} اسٹرنگز)۔",
     "languageRecacheFailed": "{{name}} ڈاؤن لوڈ نہیں ہو سکی۔ اپنا کنکشن چیک کریں۔ محفوظ کاپی اب بھی استعمال میں ہے۔",
     "languageEnglish": "انگریزی پہلے سے شامل ہے، اس لیے ڈاؤن لوڈ کرنے کو کچھ نہیں۔",
     "videoAddedToQueue": "ویڈیو قطار میں شامل ہو گئی۔",

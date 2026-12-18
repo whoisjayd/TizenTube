@@ -59,7 +59,7 @@
         "auto": "Avtomatik",
         "current": "İndi: {{name}}",
         "recache": {
-          "title": "Tərcümələri yenidən keşləyin",
+          "title": "Tərcümələri yenidən keşlə",
           "subtitle": "Bu dili yenidən endirin və saxlanmış nüsxəni əvəz edin.",
           "lastUpdated": "Saxlanıldı: {{date}}",
           "never": "Bu cihazda hələ saxlanmayıb"
@@ -79,7 +79,7 @@
             "interaction": "Qarşılıqlı əlaqə xatırlatması seqmentlərini keç",
             "selfpromo": "Özünütanıtım seqmentlərini keç",
             "preview": "Önizləmə/xülasə seqmentlərini keç",
-            "filler": "Kənara çıxma/zarafat seqmentlərini keç",
+            "filler": "Mövzudan kənar/zarafat seqmentlərini keç",
             "music_offtopic": "Mövzudan kənar musiqi seqmentlərini keç",
             "highlights": "Önəmli anları aktiv et"
           },
@@ -234,7 +234,7 @@
           "seekButtons": {
             "title": "Geri və irəli sarıma düymələri",
             "subtitle": "Pultdakı geri və irəli sarıma düymələrinin nə qədər keçid etdiyi.",
-            "off": "Defolt"
+            "off": "Standart"
           },
           "pauseWhenHidden": "Tətbiq arxa plana keçəndə dayandır",
           "hideLiveVideos": "Canlı yayımları gizlət",
@@ -245,10 +245,10 @@
           "resetSpeedEachVideo": "Hər video üçün sürəti sıfırla",
           "rememberSpeedPerChannel": "Sürəti hər kanal üçün yadda saxla",
           "progressBarColor": {
-            "title": "Proqres zolağının rəngi",
-            "subtitle": "Video proqres zolağının rəngini seçin",
+            "title": "İrəliləmə zolağının rəngi",
+            "subtitle": "Videonun irəliləmə zolağının rəngini seçin",
             "colors": {
-              "default": "Defolt",
+              "default": "Standart",
               "red": "Qırmızı",
               "orange": "Narıncı",
               "yellow": "Sarı",
@@ -269,8 +269,8 @@
                 "subtitle": "Ekran qaralmazdan əvvəl qeyri-aktivlik müddətini (saniyə ilə) təyin edin"
               },
               "dimmingOpacity": {
-                "title": "Qaralma şəffaflığı",
-                "subtitle": "Ekranın qaralması üçün şəffaflıq səviyyəsini təyin edin"
+                "title": "Qaralmanın qeyri-şəffaflığı",
+                "subtitle": "Ekranın qaralması üçün qeyri-şəffaflıq səviyyəsini təyin edin"
               }
             }
           },
@@ -294,7 +294,7 @@
           },
           "launchToOnStartup": {
             "title": "Başlanğıcda açılacaq səhifə",
-            "subtitle": "tube-un başlanğıcda açılacağı defolt səhifəni seçin"
+            "subtitle": "tube-un başlanğıcda açılacağı standart səhifəni seçin"
           },
           "categories": {
             "search": "Axtarış",
@@ -478,7 +478,7 @@
       "qrCodeScanMessage": "Bu videonu paylaşmaq üçün aşağıdakı QR kodu skan edin."
     },
     "screenOff": "Ekranı söndür",
-    "endsAt": "Bitir: {{time}}",
+    "endsAt": "Bitmə vaxtı: {{time}}",
     "likes": "{{likes}} bəyənmə, {{dislikes}} bəyənməmə",
     "queue": {
       "title": "Növbədəki videolar",

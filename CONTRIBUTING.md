@@ -22,7 +22,7 @@ Layout, conventions and release steps are in [docs/DEVELOPMENT.md](./docs/DEVELO
 
 ## Fixing a translation
 
-Edit `lang/<code>.json` (nested like `mods/translations/en.js`), then run `node scripts/lang.mjs` to check and stamp it. See [docs/TRANSLATIONS.md](./docs/TRANSLATIONS.md).
+Edit the line in `lang/src/<code>.txt` (`key|text`), then run `node scripts/lang-src.mjs` to rebuild `lang/<code>.json` and `node scripts/lang.mjs` to check and stamp it. See [docs/TRANSLATIONS.md](./docs/TRANSLATIONS.md).
 
 ## License
 

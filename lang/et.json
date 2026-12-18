@@ -6,7 +6,7 @@
   "settings": {
     "groups": {
       "quality": {
-        "title": "Video kvaliteet",
+        "title": "Videokvaliteet",
         "subtitle": "Eraldusvõime, koodekid ja kaadrisagedus"
       },
       "playback": {
@@ -45,7 +45,7 @@
       },
       "socialMedia": {
         "title": "Lingid ja toetus",
-        "qrCodeScanMessage": "Lehe {{name}} avamiseks skannige allolev QR-kood.",
+        "qrCodeScanMessage": "Lehe {{name}} avamiseks skanni allolev QR-kood.",
         "announcements": "Teadaanded",
         "group": "Grupp",
         "website": "Veebisait",
@@ -55,7 +55,7 @@
       },
       "language": {
         "title": "Keel",
-        "subtitle": "tube'i enda menüüde ja teadete keel. YouTube järgib teie YouTube'i kontot.",
+        "subtitle": "tube'i enda menüüde ja teadete keel. YouTube järgib sinu YouTube'i kontot.",
         "auto": "Automaatne",
         "current": "Praegu: {{name}}",
         "recache": {
@@ -151,8 +151,8 @@
               "showAIAskBtn": "Näita nuppu Küsi",
               "showSpeedCtrlBtn": "Näita kiiruse juhtnuppu",
               "showBlockChannelBtn": "Näita kanali blokeerimise nuppu",
-              "addMPBtn": "Näita miniesitaja nuppu",
-              "swapMPWithPIP": "Asenda miniesitaja nupp pilt pildis nupuga"
+              "addMPBtn": "Näita minimängija nuppu",
+              "swapMPWithPIP": "Asenda minimängija nupp nupuga Pilt pildis"
             }
           },
           "preferredVideoQuality": {
@@ -307,7 +307,7 @@
             "live": "Otse",
             "gaming": "Mängud",
             "subscriptions": "Tellimused",
-            "library": "Kogu",
+            "library": "Teek",
             "more": "Veel",
             "shorts": "Shorts",
             "searchResults": "Otsingutulemused"
@@ -361,7 +361,7 @@
         },
         "upToDate": {
           "title": "tube on ajakohane",
-          "subtitle": "Kasutate tube'i uusimat versiooni ({{version}})."
+          "subtitle": "Kasutad tube'i uusimat versiooni ({{version}})."
         },
         "noCompatibleApk": "Selle seadme jaoks pole ühilduvat uuendus-APK-d.",
         "checkFailed": {
@@ -465,9 +465,9 @@
     "playbackSpeed": {
       "title": "Esituskiirus",
       "button": "Kiiruse juhtnupud",
-      "fixStuttering": "Paranda hakkimine (1,0001x)"
+      "fixStuttering": "Paranda tõrkuv esitus (1,0001x)"
     },
-    "miniPlayer": "Miniesitaja",
+    "miniPlayer": "Minimängija",
     "pictureInPicture": "Pilt pildis",
     "previous": "Eelmine",
     "next": "Järgmine",
@@ -478,7 +478,7 @@
       "qrCodeScanMessage": "Selle video jagamiseks skanni allolev QR-kood."
     },
     "screenOff": "Lülita ekraan välja",
-    "endsAt": "Lõpeb {{time}}",
+    "endsAt": "Lõpeb kell {{time}}",
     "likes": "{{likes}} meeldimist, {{dislikes}} mittemeeldimist",
     "queue": {
       "title": "Järjekorras videod",
@@ -508,7 +508,7 @@
   },
   "toasts": {
     "staleBuild": "tube {{latest}} on välja tulnud, aga see teler kasutab endiselt versiooni {{current}}. Mooduli vahemälu võib kesta kuni 12 tundi. Taaskäivita TizenBrew või lisa moodul kujul whoisjayd/TizenTube@v{{latest}}, et kohe uuendada.",
-    "languageRecached": "Keele {{name}} tõlked uuendati ({{count}} stringi).",
+    "languageRecached": "Keele {{name}} tõlked uuendati ({{count}} teksti).",
     "languageRecacheFailed": "Keele {{name}} allalaadimine ei õnnestunud. Kontrolli ühendust. Salvestatud koopiat kasutatakse endiselt.",
     "languageEnglish": "Inglise keel on sisseehitatud, seega pole midagi alla laadida.",
     "videoAddedToQueue": "Video lisati järjekorda.",
@@ -518,9 +518,9 @@
     "channelBlocked": "{{name}} blokeeriti. Selle videod kaovad pärast lehe värskendamist.",
     "removedFromHistory": "Eemaldati ajaloost.",
     "removeFromHistoryFailed": "Ajaloost eemaldamine ei õnnestunud.",
-    "subscribed": "Telliti {{name}}.",
-    "unsubscribed": "Tellimus {{name}} tühistati.",
-    "subscriptionFailed": "Tellimuse muutmine ei õnnestunud. Kas olete sisse logitud?",
+    "subscribed": "Tellisid kanali {{name}}.",
+    "unsubscribed": "Kanali {{name}} tellimus tühistati.",
+    "subscriptionFailed": "Tellimuse muutmine ei õnnestunud. Kas oled sisse logitud?",
     "speedChanged": "Esituskiirus {{speed}}x",
     "playNextAdded": "See video esitatakse järgmisena.",
     "keywordBlocked": "Videod, mille pealkirjas on „{{word}}“, peidetakse pärast lehe värskendamist.",

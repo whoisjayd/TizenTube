@@ -15,7 +15,7 @@
       },
       "captions": {
         "title": "Manukuu",
-        "subtitle": "Manukuu yapi yaonyeshwe na yanavyoonekana"
+        "subtitle": "Manukuu yapi yaonyeshwe na jinsi yanavyoonekana"
       },
       "feed": {
         "title": "Mwanzo, mipasho na utepe wa pembeni",
@@ -40,7 +40,7 @@
         "subtitle": "Toleo {{version}}",
         "fork": "tube ni nakala (fork) inayotunzwa ya TizenTube na Reis Can (reisxd), https://github.com/reisxd/TizenTube. Asante kwa kazi ya awali.",
         "license": "Programu huru chini ya GNU General Public License v3.0. Notisi asili za hakimiliki zimehifadhiwa, tazama LICENSE na NOTICE.",
-        "source": "Msimbo chanzo na masuala: https://github.com/whoisjayd/TizenTube",
+        "source": "Msimbo chanzo na matatizo: https://github.com/whoisjayd/TizenTube",
         "sponsor": "Fadhili utunzaji: https://github.com/sponsors/whoisjayd"
       },
       "socialMedia": {
@@ -80,7 +80,7 @@
             "selfpromo": "Ruka sehemu za kujitangaza",
             "preview": "Ruka sehemu za onyesho la awali/muhtasari",
             "filler": "Ruka sehemu za mazungumzo ya pembeni/vichekesho",
-            "music_offtopic": "Ruka sehemu za muziki usiohusika",
+            "music_offtopic": "Ruka sehemu za muziki zisizohusiana na mada",
             "highlights": "Washa vivutio"
           },
           "showSBToasts": "Onyesha arifa za SponsorBlock",
@@ -157,7 +157,7 @@
           },
           "preferredVideoQuality": {
             "title": "Ubora unaopendelewa wa video",
-            "subtitle": "Chagua ubora wa video unaopendelewa au unaofuata kwa ubora utakaotumika kucheza kuanza"
+            "subtitle": "Chagua ubora wa video unaopendelewa, au unaofuata kwa ubora, utakaotumika uchezaji unapoanza"
           },
           "speedSettings": {
             "title": "Hatua za mipangilio ya kasi",
@@ -184,7 +184,7 @@
           },
           "formatPriority": {
             "title": "Kodeki au azimio kwanza",
-            "subtitle": "Chagua kipi kishinde kodeki ya video inayopendelewa ikikosekana kwenye azimio la juu zaidi",
+            "subtitle": "Chagua kipaumbele kodeki ya video inayopendelewa ikikosekana kwenye azimio la juu zaidi",
             "codec": "Kodeki kwanza",
             "resolution": "Azimio kwanza"
           },
@@ -253,7 +253,7 @@
               "orange": "Chungwa",
               "yellow": "Njano",
               "green": "Kijani",
-              "cyan": "Samawati iliyokolea",
+              "cyan": "Samawati-kijani",
               "blue": "Samawati",
               "purple": "Zambarau",
               "pink": "Waridi",
@@ -293,7 +293,7 @@
             "removeFromSidebar": "Ondoa kituo kwenye utepe wa pembeni"
           },
           "launchToOnStartup": {
-            "title": "Fungua kwenye ukurasa wakati wa kuanza",
+            "title": "Ukurasa wa kuanzia",
             "subtitle": "Chagua ukurasa chaguomsingi ambao tube hufungua wakati wa kuanza"
           },
           "categories": {
@@ -363,9 +363,9 @@
           "title": "tube imesasishwa",
           "subtitle": "Unatumia toleo jipya zaidi ({{version}}) la tube."
         },
-        "noCompatibleApk": "Hakuna APK ya sasisho inayooana kwa kifaa hiki.",
+        "noCompatibleApk": "Hakuna APK ya sasisho inayooana na kifaa hiki.",
         "checkFailed": {
-          "title": "Kuangalia sasisho la tube kumeshindwa",
+          "title": "Imeshindwa kuangalia sasisho la tube",
           "subtitle": "Haikuweza kuangalia masasisho."
         },
         "downloading": {
@@ -408,7 +408,7 @@
     "languages": "Lugha za manukuu (kwa mpangilio wa kipaumbele)",
     "languagesSubtitle": "Chagua lugha kwa mpangilio unaozipendelea",
     "allowAuto": "Tumia manukuu yanayozalishwa kiotomatiki",
-    "translate": "Tafsiri pasipo mfanano",
+    "translate": "Tafsiri kama hakuna linalolingana",
     "offWhenNative": "Zima manukuu sauti inapokuwa katika lugha yangu",
     "skipMusic": "Ruka vituo vya mada ya muziki",
     "skipShorts": "Ruka video chini ya dakika 1"
@@ -465,7 +465,7 @@
     "playbackSpeed": {
       "title": "Kasi ya kucheza",
       "button": "Vidhibiti vya kasi",
-      "fixStuttering": "Rekebisha kukwama (1.0001x)"
+      "fixStuttering": "Rekebisha kukatakata (1.0001x)"
     },
     "miniPlayer": "Kicheza kidogo",
     "pictureInPicture": "Picha ndani ya picha",
@@ -522,7 +522,7 @@
     "unsubscribed": "Umejiondoa kwenye {{name}}.",
     "subscriptionFailed": "Haikuweza kubadilisha usajili. Je, umeingia?",
     "speedChanged": "Kasi ya kucheza {{speed}}x",
-    "playNextAdded": "Video hii itachezwa inayofuata.",
+    "playNextAdded": "Video hii itachezwa ifuatayo.",
     "keywordBlocked": "Video zenye \"{{word}}\" kwenye kichwa zitafichwa ukurasa utakaposasishwa.",
     "keywordUnblocked": "\"{{word}}\" haijazuiwa tena.",
     "videoQueueCleared": "Foleni ya video imefutwa.",

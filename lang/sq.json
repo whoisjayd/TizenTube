@@ -18,7 +18,7 @@
         "subtitle": "Cilat titra shfaqen dhe si duken"
       },
       "feed": {
-        "title": "Kryefaqja, lajmet dhe shiriti anësor",
+        "title": "Kryefaqja, burimet dhe shiriti anësor",
         "subtitle": "Çfarë shfaqet, çfarë fshihet dhe ku nis aplikacioni"
       },
       "appearance": {
@@ -146,7 +146,7 @@
             "title": "Rregullo ndërfaqen e luajtësit të videos",
             "options": {
               "enableVPUIPatching": "Aktivizo rregullimin e ndërfaqes së luajtësit të videos",
-              "previousNextBtns": "Aktivizo butonat Para dhe Pas",
+              "previousNextBtns": "Aktivizo butonat Mëparshëm dhe Tjetër",
               "showSuperThxBtn": "Shfaq butonin Super Thanks",
               "showAIAskBtn": "Shfaq butonin Pyet",
               "showSpeedCtrlBtn": "Shfaq butonin e kontrollit të shpejtësisë",
@@ -237,7 +237,7 @@
             "off": "Parazgjedhje"
           },
           "pauseWhenHidden": "Pezullo kur aplikacioni kalon në sfond",
-          "hideLiveVideos": "Fshih transmetimet live",
+          "hideLiveVideos": "Fshih transmetimet e drejtpërdrejta",
           "hideShortVideos": "Fshih videot nën 4 minuta",
           "sidebarRefresh": "Butoni i rifreskimit në shiritin anësor",
           "autoRemoveWatchLater": "Hiq videot e përfunduara nga Shiko më vonë",
@@ -261,16 +261,16 @@
             }
           },
           "screenDimming": {
-            "title": "Zbehja e ekranit",
+            "title": "Errësimi i ekranit",
             "options": {
-              "enableScreenDimming": "Aktivizo zbehjen e ekranit",
+              "enableScreenDimming": "Aktivizo errësimin e ekranit",
               "dimmingTimeout": {
-                "title": "Koha e pritjes për zbehje",
-                "subtitle": "Caktoni kohën e pasivitetit (në sekonda) përpara se ekrani të zbehet"
+                "title": "Koha e pritjes për errësim",
+                "subtitle": "Caktoni kohën e pasivitetit (në sekonda) përpara se ekrani të errësohet"
               },
               "dimmingOpacity": {
-                "title": "Errësimi i zbehjes",
-                "subtitle": "Caktoni nivelin e errësimit për zbehjen e ekranit"
+                "title": "Patejdukshmëria e errësimit",
+                "subtitle": "Caktoni nivelin e patejdukshmërisë për errësimin e ekranit"
               }
             }
           },
@@ -469,8 +469,8 @@
     },
     "miniPlayer": "Luajtësi i vogël",
     "pictureInPicture": "Figurë brenda figure",
-    "previous": "Paraprakja",
-    "next": "Tjetra",
+    "previous": "Mëparshmi",
+    "next": "Tjetri",
     "withTizenTube": "me tube",
     "share": {
       "title": "Ndaj",
@@ -492,7 +492,7 @@
     "notInterested": "Nuk më intereson",
     "dontRecommendChannel": "Mos e rekomando kanalin",
     "blockChannel": "Blloko kanalin",
-    "playNext": "Luaj tjetrën",
+    "playNext": "Luaj më pas",
     "shareQr": "Ndaj lidhjen (kod QR)",
     "hideVideo": "Fshih këtë video",
     "removeFromHistory": "Hiq nga historiku",
@@ -501,7 +501,7 @@
     "play": "Luaj",
     "saveToWatchLater": "Ruaj te Shiko më vonë",
     "removeFromWatchLater": "Hiq nga Shiko më vonë",
-    "saveToPlaylist": "Ruaj te lista e luajtjes",
+    "saveToPlaylist": "Ruaj në listën e luajtjes",
     "addToQueue": "Shto në radhë",
     "goToChannel": "Shko te kanali",
     "videoOptions": "Opsionet e videos"
@@ -522,13 +522,13 @@
     "unsubscribed": "U çabonuat nga {{name}}.",
     "subscriptionFailed": "Abonimi nuk u ndryshua dot. A jeni identifikuar?",
     "speedChanged": "Shpejtësia e luajtjes {{speed}}x",
-    "playNextAdded": "Kjo video luhet e para.",
+    "playNextAdded": "Kjo video do të luhet më pas.",
     "keywordBlocked": "Videot me “{{word}}” në titull fshihen pasi faqja të rifreskohet.",
     "keywordUnblocked": "“{{word}}” nuk është më e bllokuar.",
     "videoQueueCleared": "Radha e videove u pastrua.",
     "removedFromWatchLater": "U hoq nga Shiko më vonë.",
     "sleepTimerDone": "Kohëmatësi i fjetjes përfundoi. Luajtja është pezulluar.",
-    "feedbackSent": "Komenti u dërgua.",
+    "feedbackSent": "Përshtypjet u dërguan.",
     "sidebarContentsUpdated": {
       "title": "Përmbajtja e shiritit anësor u përditësua",
       "subtitle": "Përmbajtja e shiritit anësor u përditësua."

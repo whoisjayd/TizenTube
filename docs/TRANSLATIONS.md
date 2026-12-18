@@ -22,7 +22,7 @@ lang/<code>.json (written by hand) ──► jsDelivr / GitHub raw ──► TV 
 
 1. `mods/translations/en.js` holds all English text. `t('dotted.key', { name })` looks a string up in `mods/translations/t.js`: the loaded language first, then English.
 2. `mods/translations/languages.js` lists the languages (code and native name).
-3. Each language is one file, `lang/<code>.json`, nested like `en.js`. People write them; nothing is translated automatically. `node scripts/lang.mjs` checks every file against English and stamps it:
+3. Each language is one file, `lang/<code>.json`, nested like `en.js`. Its easy-to-edit source is `lang/src/<code>.txt`: one `key|translated text` line per string, in the order of `en.js`. Edit the `.txt`, run `node scripts/lang-src.mjs`, then `node scripts/lang.mjs`. (`node scripts/lang-src.mjs --export` goes the other way if you edited a JSON file.) CI fails if the two disagree. People write them; nothing is translated automatically. `node scripts/lang.mjs` checks every file against English and stamps it:
    - `__enHash` in each file, a hash of the English text the file was checked against;
    - `lang/manifest.json`, the app version, the English hash and the languages present.
 4. On the TV, `mods/translations/i18n.js` fetches `lang/<code>.json` from jsDelivr, falling back to raw.githubusercontent.com, with an 8 second timeout per source. It checks that every placeholder survived and ignores keys English does not have.
@@ -47,6 +47,7 @@ Rules:
 Then run:
 
 ```sh
+node scripts/lang-src.mjs      # builds lang/<code>.json from the plain-text lang/src/<code>.txt
 node scripts/lang.mjs           # checks every file, writes __enHash and lang/manifest.json
 node scripts/lang.mjs --check   # only checks; this is what CI runs
 ```

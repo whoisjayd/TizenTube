@@ -59,7 +59,7 @@
         "auto": "Automaattinen",
         "current": "Nyt: {{name}}",
         "recache": {
-          "title": "Päivitä käännökset välimuistiin",
+          "title": "Lataa käännökset uudelleen",
           "subtitle": "Lataa tämä kieli uudelleen ja korvaa tallennettu kopio.",
           "lastUpdated": "Tallennettu {{date}}",
           "never": "Ei vielä tallennettu tälle laitteelle"
@@ -85,7 +85,7 @@
           },
           "showSBToasts": "Näytä SponsorBlock-ilmoitukset",
           "minSegmentLength": {
-            "title": "Ohita lyhyet jaksot",
+            "title": "Jätä lyhyet jaksot huomiotta",
             "subtitle": "Älä ohita tätä lyhyempiä jaksoja",
             "off": "Pois (ohita kaikki)"
           }
@@ -101,7 +101,7 @@
       "misc": {
         "title": "Muut asetukset",
         "options": {
-          "endScreenCards": "Piilota lopputuutuskortit",
+          "endScreenCards": "Piilota loppuruudun kortit",
           "youThereRenderer": "Ota käyttöön \"Katsotko vielä?\" -näkymä",
           "paidPromoOverlay": "Ota käyttöön \"Sisältää maksetun mainonnan\" -kerros",
           "whosWatching": {
@@ -160,7 +160,7 @@
             "subtitle": "Valitse ensisijainen tai seuraavaksi paras videon laatu, jota käytetään toiston alussa"
           },
           "speedSettings": {
-            "title": "Nopeuden porrasaskeleet",
+            "title": "Nopeuden säätöaskel",
             "subtitle": "Aseta videon toistonopeuden säädön askeleet"
           },
           "preferredVideoCodec": {
@@ -253,7 +253,7 @@
               "orange": "Oranssi",
               "yellow": "Keltainen",
               "green": "Vihreä",
-              "cyan": "Syaani",
+              "cyan": "Turkoosi",
               "blue": "Sininen",
               "purple": "Violetti",
               "pink": "Vaaleanpunainen",
@@ -450,7 +450,7 @@
       "selfpromo": "omamainonta",
       "preview": "kertaus tai esikatselu",
       "filler": "sivupolut",
-      "music_offtopic": "ei-musiikkiosa",
+      "music_offtopic": "muu kuin musiikkiosa",
       "poi_highlight": "kohokohta"
     },
     "toasts": {
@@ -508,7 +508,7 @@
   },
   "toasts": {
     "staleBuild": "tube {{latest}} on julkaistu, mutta tämä televisio käyttää yhä versiota {{current}}. Moduulin välimuisti voi kestää jopa 12 tuntia. Käynnistä TizenBrew uudelleen tai lisää moduuli nimellä whoisjayd/TizenTube@v{{latest}} päivittääksesi heti.",
-    "languageRecached": "Kielen {{name}} käännökset päivitetty ({{count}} merkkijonoa).",
+    "languageRecached": "Kielen {{name}} käännökset päivitetty ({{count}} tekstiä).",
     "languageRecacheFailed": "Kielen {{name}} lataus epäonnistui. Tarkista yhteytesi. Tallennettua kopiota käytetään edelleen.",
     "languageEnglish": "Englanti on sisäänrakennettu, joten ladattavaa ei ole.",
     "videoAddedToQueue": "Video lisätty jonoon.",

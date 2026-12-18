@@ -38,7 +38,7 @@
       "about": {
         "title": "Tungkol sa tube",
         "subtitle": "Bersyon {{version}}",
-        "fork": "Ang tube ay isang pinapanatiling fork ng TizenTube ni Reis Can (reisxd), https://github.com/reisxd/TizenTube. Salamat sa orihinal na gawa.",
+        "fork": "Ang tube ay isang fork ng TizenTube ni Reis Can (reisxd) na patuloy na minementena, https://github.com/reisxd/TizenTube. Salamat sa orihinal na gawa.",
         "license": "Libreng software sa ilalim ng GNU General Public License v3.0. Pinapanatili ang mga orihinal na abiso ng copyright, tingnan ang LICENSE at NOTICE.",
         "source": "Source code at mga isyu: https://github.com/whoisjayd/TizenTube",
         "sponsor": "Suportahan ang pagpapanatili: https://github.com/sponsors/whoisjayd"
@@ -79,8 +79,8 @@
             "interaction": "Laktawan ang mga segment ng paalala sa interaksyon",
             "selfpromo": "Laktawan ang mga segment ng pag-promote sa sarili",
             "preview": "Laktawan ang mga segment ng preview/recap",
-            "filler": "Laktawan ang mga segment ng liko-liko/biro",
-            "music_offtopic": "Laktawan ang mga segment ng musikang walang kaugnayan",
+            "filler": "Laktawan ang mga segment ng paglihis sa usapan/biro",
+            "music_offtopic": "Laktawan ang mga segment ng musikang wala sa paksa",
             "highlights": "I-enable ang mga highlight"
           },
           "showSBToasts": "Ipakita ang mga toast ng SponsorBlock",
@@ -156,20 +156,20 @@
             }
           },
           "preferredVideoQuality": {
-            "title": "Piniling kalidad ng video",
-            "subtitle": "Piliin ang piniling kalidad ng video o ang susunod na pinakamahusay na ilalapat sa pagsisimula ng pag-play"
+            "title": "Gustong kalidad ng video",
+            "subtitle": "Piliin ang gustong kalidad ng video o ang susunod na pinakamahusay na ilalapat sa pagsisimula ng pag-play"
           },
           "speedSettings": {
-            "title": "Mga increment ng setting ng bilis",
-            "subtitle": "Itakda ang mga increment para sa pagsasaayos ng bilis ng pag-play ng video"
+            "title": "Hakbang ng pagbabago sa bilis",
+            "subtitle": "Itakda ang hakbang para sa pagsasaayos ng bilis ng pag-play ng video"
           },
           "preferredVideoCodec": {
-            "title": "Piniling video codec",
-            "subtitle": "Piliin ang piniling video codec para sa pag-play"
+            "title": "Gustong video codec",
+            "subtitle": "Piliin ang gustong video codec para sa pag-play"
           },
           "preferredAudioCodec": {
-            "title": "Piniling audio codec",
-            "subtitle": "Piliin ang piniling audio codec. Awtomatikong lilipat kung hindi ito iniaalok ng video"
+            "title": "Gustong audio codec",
+            "subtitle": "Piliin ang gustong audio codec. Awtomatikong lilipat kung hindi ito iniaalok ng video"
           },
           "preferredAudioQuality": {
             "title": "Kalidad ng audio",
@@ -184,11 +184,11 @@
           },
           "formatPriority": {
             "title": "Codec o resolusyon muna",
-            "subtitle": "Piliin kung ano ang mananaig kapag wala ang piniling video codec sa pinakamataas na resolusyon",
+            "subtitle": "Piliin kung ano ang uunahin kapag wala ang gustong video codec sa pinakamataas na resolusyon",
             "codec": "Codec muna",
             "resolution": "Resolusyon muna"
           },
-          "preferHighFrameRate": "Mas piliin ang 60 FPS",
+          "preferHighFrameRate": "Mas gusto ang 60 FPS",
           "afr": "Awtomatikong frame rate",
           "afrPauseDuration": {
             "title": "Tagal ng pag-pause ng awtomatikong frame rate",
@@ -211,12 +211,12 @@
         "options": {
           "blockedChannels": {
             "title": "Mga na-block na channel",
-            "subtitle": "Nakatago ang mga may-check na channel. Alisin ang check sa channel para i-unblock ito.",
+            "subtitle": "Nakatago ang mga naka-check na channel. Alisin ang check sa channel para i-unblock ito.",
             "none": "Walang na-block na channel. Gamitin ang \"I-block ang channel\" sa menu ng video para magdagdag."
           },
           "blockedKeywords": {
             "title": "Mga na-block na salita",
-            "subtitle": "Nakatago ang mga video na may may-check na salita sa pamagat. Alisin ang check sa salita para alisin ito.",
+            "subtitle": "Nakatago ang mga video na may naka-check na salita sa pamagat. Alisin ang check sa salita para alisin ito.",
             "none": "Walang na-block na salita. I-type ang \"ttblock salita!\" sa search box para magdagdag."
           },
           "hiddenVideos": {
@@ -230,7 +230,7 @@
           "longPressExtras": "Higit pang opsyon sa matagal na pagpindot",
           "hideShortsOnHome": "Itago ang Shorts sa Home page lang",
           "resumeLocally": "Ituloy ang mga video kung saan ako huminto (sa TV na ito)",
-          "speedCycleKey": "Pinapalitan ng dilaw na button ang bilis ng pag-play",
+          "speedCycleKey": "Pinapalit-palit ng dilaw na button ang bilis ng pag-play",
           "seekButtons": {
             "title": "Mga button na Rewind at Fast-Forward",
             "subtitle": "Gaano kalayo ang lalaktawan ng mga button na rewind at fast-forward ng remote.",
@@ -307,7 +307,7 @@
             "live": "Live",
             "gaming": "Gaming",
             "subscriptions": "Mga subscription",
-            "library": "Aklatan",
+            "library": "Library",
             "more": "Higit pa",
             "shorts": "Shorts",
             "searchResults": "Mga resulta ng paghahanap"
@@ -365,7 +365,7 @@
         },
         "noCompatibleApk": "Walang compatible na update APK para sa device na ito.",
         "checkFailed": {
-          "title": "Nabigo ang pagtingin ng update ng tube",
+          "title": "Nabigo ang pagsusuri ng update ng tube",
           "subtitle": "Hindi matingnan kung may update."
         },
         "downloading": {
@@ -386,14 +386,14 @@
     },
     "ttSettings": {
       "title": "Mga setting ng tube",
-      "madeByText": "Bersyon {{version}}. Isang pinapanatiling fork ng TizenTube ni Reis Can.",
+      "madeByText": "Bersyon {{version}}. Isang fork ng TizenTube ni Reis Can na patuloy na minementena.",
       "summary": "Buksan ang mga setting ng tube"
     },
     "supportTT": {
       "title": "Suportahan ang tube",
       "subtitle": "Libre at open source ang tube",
       "content": {
-        "1": "Libre, open source at walang ad ang tube. Isa itong pinapanatiling fork ng TizenTube ni Reis Can (reisxd).",
+        "1": "Libre, open source at walang ad ang tube. Isa itong fork ng TizenTube ni Reis Can (reisxd) na patuloy na minementena.",
         "2": "1. I-star ang proyekto: https://github.com/whoisjayd/TizenTube",
         "3": "2. Ibahagi ang tube sa iba, at mag-ulat ng mga problema sa GitHub.",
         "4": "Kung nais mong suportahan ang pagpapanatili, maaari kang mag-sponsor:",
@@ -449,7 +449,7 @@
       "interaction": "paalala sa interaksyon",
       "selfpromo": "pag-promote sa sarili",
       "preview": "recap o preview",
-      "filler": "liko-liko",
+      "filler": "paglihis sa usapan",
       "music_offtopic": "bahaging hindi musika",
       "poi_highlight": "highlight"
     },
@@ -465,7 +465,7 @@
     "playbackSpeed": {
       "title": "Bilis ng pag-play",
       "button": "Mga kontrol sa bilis",
-      "fixStuttering": "Ayusin ang pag-utal (1.0001x)"
+      "fixStuttering": "Ayusin ang pag-lag (1.0001x)"
     },
     "miniPlayer": "Mini player",
     "pictureInPicture": "Picture in Picture",

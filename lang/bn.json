@@ -11,7 +11,7 @@
       },
       "playback": {
         "title": "প্লেব্যাক ও প্লেয়ার",
-        "subtitle": "গতি, সিক, পুনরায় শুরু ও প্লেয়ার স্ক্রিন"
+        "subtitle": "গতি, এগোনো-পিছোনো, পুনরায় শুরু ও প্লেয়ার স্ক্রিন"
       },
       "captions": {
         "title": "ক্যাপশন",
@@ -38,8 +38,8 @@
       "about": {
         "title": "tube সম্পর্কে",
         "subtitle": "সংস্করণ {{version}}",
-        "fork": "tube হলো Reis Can (reisxd)-এর TizenTube-এর একটি রক্ষণাবেক্ষিত ফর্ক, https://github.com/reisxd/TizenTube। মূল কাজের জন্য ধন্যবাদ।",
-        "license": "GNU General Public License v3.0 অধীনে মুক্ত সফটওয়্যার। মূল কপিরাইট নোটিস অক্ষুণ্ণ রাখা হয়েছে, LICENSE ও NOTICE দেখুন।",
+        "fork": "tube হলো Reis Can (reisxd)-এর TizenTube-এর সক্রিয়ভাবে রক্ষণাবেক্ষণ করা একটি ফর্ক, https://github.com/reisxd/TizenTube। মূল কাজের জন্য ধন্যবাদ।",
+        "license": "GNU General Public License v3.0-এর অধীনে মুক্ত সফটওয়্যার। মূল কপিরাইট নোটিস অক্ষুণ্ণ রাখা হয়েছে, LICENSE ও NOTICE দেখুন।",
         "source": "সোর্স কোড ও সমস্যা: https://github.com/whoisjayd/TizenTube",
         "sponsor": "রক্ষণাবেক্ষণে স্পনসর করুন: https://github.com/sponsors/whoisjayd"
       },
@@ -70,7 +70,7 @@
         "title": "SponsorBlock সেটিংস",
         "options": {
           "enableSB": "SponsorBlock চালু করুন",
-          "manualSkip": "SponsorBlock সেগমেন্ট নিজে স্কিপ করুন",
+          "manualSkip": "SponsorBlock সেগমেন্ট ম্যানুয়ালি স্কিপ করুন",
           "segments": "সেগমেন্ট",
           "categories": {
             "sponsor": "স্পনসর সেগমেন্ট স্কিপ করুন",
@@ -360,7 +360,7 @@
           "subtitle": "পরে আপডেট খুঁজুন।"
         },
         "upToDate": {
-          "title": "tube হালনাগাদ আছে",
+          "title": "tube আপ টু ডেট আছে",
           "subtitle": "আপনি tube-এর সর্বশেষ সংস্করণ ({{version}}) ব্যবহার করছেন।"
         },
         "noCompatibleApk": "এই ডিভাইসের জন্য কোনো উপযুক্ত আপডেট APK নেই।",
@@ -386,19 +386,19 @@
     },
     "ttSettings": {
       "title": "tube সেটিংস",
-      "madeByText": "সংস্করণ {{version}}। Reis Can-এর TizenTube-এর একটি রক্ষণাবেক্ষিত ফর্ক।",
+      "madeByText": "সংস্করণ {{version}}। Reis Can-এর TizenTube-এর সক্রিয়ভাবে রক্ষণাবেক্ষণ করা একটি ফর্ক।",
       "summary": "tube সেটিংস খুলুন"
     },
     "supportTT": {
       "title": "tube-কে সমর্থন করুন",
       "subtitle": "tube বিনামূল্যে ও ওপেন সোর্স",
       "content": {
-        "1": "tube বিনামূল্যে, ওপেন সোর্স এবং বিজ্ঞাপনমুক্ত। এটি Reis Can (reisxd)-এর TizenTube-এর একটি রক্ষণাবেক্ষিত ফর্ক।",
+        "1": "tube বিনামূল্যে, ওপেন সোর্স এবং বিজ্ঞাপনমুক্ত। এটি Reis Can (reisxd)-এর TizenTube-এর সক্রিয়ভাবে রক্ষণাবেক্ষণ করা একটি ফর্ক।",
         "2": "১. প্রজেক্টে স্টার দিন: https://github.com/whoisjayd/TizenTube",
         "3": "২. tube অন্যদের সাথে শেয়ার করুন এবং GitHub-এ সমস্যা জানান।",
         "4": "রক্ষণাবেক্ষণে সহায়তা করতে চাইলে আপনি স্পনসর করতে পারেন:",
         "5": "- GitHub Sponsors: https://github.com/sponsors/whoisjayd",
-        "6": "ধন্যবাদ। মূল লেখকের কাজ সম্পর্কে পর্দায় উল্লেখ করা আছে।"
+        "6": "ধন্যবাদ। মূল লেখকের কাজের স্বীকৃতি \"tube সম্পর্কে\" স্ক্রিনে দেওয়া আছে।"
       }
     }
   },
@@ -414,15 +414,15 @@
     "skipShorts": "১ মিনিটের কম ভিডিও বাদ দিন"
   },
   "pin": {
-    "enter": "পিন দিন",
+    "enter": "পিন লিখুন",
     "wrong": "ভুল পিন",
     "wait": "অনেকবার চেষ্টা করা হয়েছে। {{seconds}} সেকেন্ড অপেক্ষা করুন।",
     "choose": "৪ অঙ্কের একটি পিন বেছে নিন",
-    "repeat": "পিনটি আবার দিন",
+    "repeat": "পিনটি আবার লিখুন",
     "mismatch": "পিন মেলেনি। কিছুই বদলায়নি।",
     "saved": "পিন সেট হয়েছে। অ্যাপ প্রতিবার চালুর সময় এটি চাইবে।",
     "removed": "পিন সরানো হয়েছে।",
-    "current": "বর্তমান পিন দিন",
+    "current": "বর্তমান পিন লিখুন",
     "set": {
       "title": "পিন সেট করুন",
       "subtitle": "অ্যাপ প্রতিবার চালুর সময় ৪ অঙ্কের পিন চান"
@@ -492,14 +492,14 @@
     "notInterested": "আগ্রহী নই",
     "dontRecommendChannel": "চ্যানেল সুপারিশ করবেন না",
     "blockChannel": "চ্যানেল ব্লক করুন",
-    "playNext": "পরে চালান",
+    "playNext": "এরপর চালান",
     "shareQr": "লিংক শেয়ার করুন (QR কোড)",
     "hideVideo": "এই ভিডিও লুকান",
     "removeFromHistory": "ইতিহাস থেকে সরান",
     "subscribe": "চ্যানেল সাবস্ক্রাইব করুন",
     "unsubscribe": "চ্যানেল আনসাবস্ক্রাইব করুন",
     "play": "চালান",
-    "saveToWatchLater": "পরে দেখুনে সংরক্ষণ করুন",
+    "saveToWatchLater": "\"পরে দেখুন\"-এ সংরক্ষণ করুন",
     "removeFromWatchLater": "পরে দেখুন থেকে সরান",
     "saveToPlaylist": "প্লেলিস্টে সংরক্ষণ করুন",
     "addToQueue": "সারিতে যোগ করুন",
@@ -508,7 +508,7 @@
   },
   "toasts": {
     "staleBuild": "tube {{latest}} প্রকাশিত হয়েছে, কিন্তু এই টিভি এখনও {{current}} চালাচ্ছে। মডিউল ক্যাশ হতে ১২ ঘণ্টা পর্যন্ত লাগতে পারে। TizenBrew আবার চালু করুন, অথবা এখনই আপডেট করতে মডিউলটি whoisjayd/TizenTube@v{{latest}} হিসেবে যোগ করুন।",
-    "languageRecached": "{{name}} অনুবাদ হালনাগাদ হয়েছে ({{count}}টি স্ট্রিং)।",
+    "languageRecached": "{{name}} অনুবাদ আপডেট হয়েছে ({{count}}টি স্ট্রিং)।",
     "languageRecacheFailed": "{{name}} ডাউনলোড করা যায়নি। আপনার সংযোগ পরীক্ষা করুন। সংরক্ষিত কপিটিই এখনও ব্যবহার হচ্ছে।",
     "languageEnglish": "ইংরেজি আগে থেকেই অন্তর্নির্মিত, তাই ডাউনলোড করার কিছু নেই।",
     "videoAddedToQueue": "ভিডিও সারিতে যোগ হয়েছে।",
@@ -530,8 +530,8 @@
     "sleepTimerDone": "স্লিপ টাইমার শেষ হয়েছে। প্লেব্যাক থামানো হয়েছে।",
     "feedbackSent": "প্রতিক্রিয়া পাঠানো হয়েছে।",
     "sidebarContentsUpdated": {
-      "title": "সাইডবারের বিষয়বস্তু হালনাগাদ হয়েছে",
-      "subtitle": "সাইডবারের বিষয়বস্তু হালনাগাদ করা হয়েছে।"
+      "title": "সাইডবারের বিষয়বস্তু আপডেট হয়েছে",
+      "subtitle": "সাইডবারের বিষয়বস্তু আপডেট করা হয়েছে।"
     },
     "settingsRestored": {
       "title": "সেটিংস ফিরিয়ে আনা হয়েছে",

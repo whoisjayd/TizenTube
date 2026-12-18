@@ -40,7 +40,7 @@
         "subtitle": "Leagan {{version}}",
         "fork": "Is forc a chothaítear de TizenTube le Reis Can (reisxd) é tube, https://github.com/reisxd/TizenTube. Go raibh maith agat as an obair bhunaidh.",
         "license": "Bogearraí saora faoin GNU General Public License v3.0. Coinníodh na fógraí bunaidh cóipchirt, féach LICENSE agus NOTICE.",
-        "source": "Cód foinseach agus fadhbanna a thuairisciú: https://github.com/whoisjayd/TizenTube",
+        "source": "Cód foinseach agus fadhbanna: https://github.com/whoisjayd/TizenTube",
         "sponsor": "Tacaigh leis an gcothabháil: https://github.com/sponsors/whoisjayd"
       },
       "socialMedia": {
@@ -59,7 +59,7 @@
         "auto": "Uathoibríoch",
         "current": "Anois: {{name}}",
         "recache": {
-          "title": "Athchaomhnaigh na haistriúcháin",
+          "title": "Íoslódáil na haistriúcháin arís",
           "subtitle": "Íoslódáil an teanga seo arís agus cuir an chóip shábháilte ina háit.",
           "lastUpdated": "Sábháilte {{date}}",
           "never": "Níl sé sábháilte ar an ngléas seo fós"
@@ -74,12 +74,12 @@
           "segments": "Míreanna",
           "categories": {
             "sponsor": "Scipeáil míreanna urraithe",
-            "intro": "Scipeáil réamhrá",
-            "outro": "Scipeáil críochnú",
+            "intro": "Scipeáil míreanna réamhrá",
+            "outro": "Scipeáil míreanna deiridh",
             "interaction": "Scipeáil meabhrúcháin idirghníomhaíochta",
             "selfpromo": "Scipeáil féinfhógraíocht",
             "preview": "Scipeáil réamhamhairc agus achoimrí",
-            "filler": "Scipeáil siúlóidí ón ábhar agus greann",
+            "filler": "Scipeáil fánaíocht agus greann",
             "music_offtopic": "Scipeáil ceol nach mbaineann leis an ábhar",
             "highlights": "Cumasaigh buaicphointí"
           },
@@ -102,7 +102,7 @@
         "title": "Socruithe éagsúla",
         "options": {
           "endScreenCards": "Folaigh cártaí an scáileáin dheiridh",
-          "youThereRenderer": "Cumasaigh an ceist \"An bhfuil tú fós ag féachaint?\"",
+          "youThereRenderer": "Cumasaigh an cheist \"An bhfuil tú fós ag féachaint?\"",
           "paidPromoOverlay": "Cumasaigh an lipéad \"Cuimsíonn sé fógraíocht íoctha\"",
           "whosWatching": {
             "title": "Roghchlár \"Cé atá ag féachaint?\"",
@@ -118,7 +118,7 @@
           "shorts": "Cumasaigh Shorts",
           "videoPreviews": "Cumasaigh réamhamhairc físe",
           "showVideoEndTime": "Taispeáin cén t-am a chríochnaíonn an físeán",
-          "showDislikes": "Taispeáin líon na dtaitneamh agus na gcuir i gcéill",
+          "showDislikes": "Taispeáin líon na \"Is maith liom\" agus na \"Ní maith liom\"",
           "hideYouTubeLogo": "Folaigh lógó YouTube",
           "sleepTimer": {
             "title": "Uainitheoir codlata",
@@ -135,7 +135,7 @@
         "options": {
           "showLocalSubtitle": "Taispeáin fotheidil áitiúla",
           "showHiddenSubtitles": "Taispeáin fotheidil fholaithe",
-          "persistCaptionStyle": "Cuimhnigh stíl na bhfotheideal"
+          "persistCaptionStyle": "Cuimhnigh ar stíl na bhfotheideal"
         }
       },
       "videoPlayer": {
@@ -178,17 +178,17 @@
             "highest": "Is airde"
           },
           "maxVideoResolution": {
-            "title": "Uasmhéid taifigh",
+            "title": "Uastaifeach",
             "subtitle": "Cuireann sé teorainn leis an taifeach is airde a thairgtear don seinnteoir. Déantar neamhaird de mura bhfuil taifeach is ísle ann",
             "auto": "Gan teorainn"
           },
           "formatPriority": {
             "title": "Códcán nó taifeach ar dtús",
-            "subtitle": "Roghnaigh cad a thagann roimh an gcéad cheann eile nuair nach bhfuil an códcán físe is fearr leat ar fáil ag an taifeach is airde",
+            "subtitle": "Roghnaigh cé acu is tábhachtaí nuair nach bhfuil an códcán físe is fearr leat ar fáil ag an taifeach is airde",
             "codec": "Códcán ar dtús",
             "resolution": "Taifeach ar dtús"
           },
-          "preferHighFrameRate": "Is fearr liom 60 fráma sa soicind",
+          "preferHighFrameRate": "Is fearr 60 FPS",
           "afr": "Ráta fráma uathoibríoch",
           "afrPauseDuration": {
             "title": "Fad an tsosa ráta fráma uathoibríoch",
@@ -232,8 +232,8 @@
           "resumeLocally": "Atosaigh físeáin san áit ar stop mé (ar an teilifís seo)",
           "speedCycleKey": "Athraíonn an cnaipe buí luas an tseinm",
           "seekButtons": {
-            "title": "Cnaipí athchasadh agus ar aghaidh go tapa",
-            "subtitle": "Cé chomh fada a scipeálann cnaipí athchasadh agus ar aghaidh go tapa an chianrialaithe.",
+            "title": "Cnaipí cúlú agus ar aghaidh go tapa",
+            "subtitle": "Cé chomh fada a scipeálann cnaipí cúlú agus ar aghaidh go tapa an chianrialaithe.",
             "off": "Réamhshocrú"
           },
           "pauseWhenHidden": "Cuir ar sos nuair a théann an aip sa chúlra",
@@ -243,7 +243,7 @@
           "autoRemoveWatchLater": "Bain físeáin chríochnaithe de Féach níos déanaí",
           "trueBlackBackground": "Cúlra dubh glan",
           "resetSpeedEachVideo": "Athshocraigh an luas do gach físeán",
-          "rememberSpeedPerChannel": "Cuimhnigh an luas do gach cainéal",
+          "rememberSpeedPerChannel": "Cuimhnigh ar an luas do gach cainéal",
           "progressBarColor": {
             "title": "Dath an bharra dul chun cinn",
             "subtitle": "Roghnaigh dath bharra dul chun cinn an fhíseáin",
@@ -261,16 +261,16 @@
             }
           },
           "screenDimming": {
-            "title": "Dubhú scáileáin",
+            "title": "Dorchú scáileáin",
             "options": {
-              "enableScreenDimming": "Cumasaigh dubhú scáileáin",
+              "enableScreenDimming": "Cumasaigh dorchú scáileáin",
               "dimmingTimeout": {
-                "title": "Am istigh dubhaithe",
+                "title": "Moill dorchaithe",
                 "subtitle": "Socraigh an t-am neamhghníomhach (i soicindí) sula ndubhaítear an scáileán"
               },
               "dimmingOpacity": {
-                "title": "Déine an dubhaithe",
-                "subtitle": "Socraigh leibhéal teimhneachta dhubhú an scáileáin"
+                "title": "Déine an dorchaithe",
+                "subtitle": "Socraigh déine dhorchú an scáileáin"
               }
             }
           },
@@ -322,7 +322,7 @@
               "isClock12HourFormat": "Úsáid formáid 12 uair don chlog",
               "clockShowSeconds": "Taispeáin soicindí ar an gclog",
               "clockHideWhenVideoPlaying": "Folaigh an clog agus físeán á sheinm",
-              "clockBurnInShift": "Bog an clog chun dó isteach OLED a laghdú"
+              "clockBurnInShift": "Bog an clog chun dó isteach scáileáin OLED a laghdú"
             }
           },
           "disableEnlargingThumbnails": "Ná méadaigh mionsamhlacha nuair a dhíríonn tú orthu",
@@ -379,7 +379,7 @@
       },
       "backup": {
         "title": "Cúltacaigh socruithe",
-        "subtitle": "Taispeánann sé cód a athchóiríonn do shocruithe ar aon teilifís",
+        "subtitle": "Taispeáin cód a athchóiríonn do shocruithe ar aon teilifís",
         "instructions": "Scan an cód QR nó scríobh síos an cód thíos. Chun athchóiriú, clóscríobh isteach sa bhosca cuardaigh é agus cuardaigh. Déantar neamhaird de spásanna. Is féidir leat ttrestore agus nasc le comhad téacs ina bhfuil an cód a chlóscríobh freisin.",
         "instructionsNoQr": "Tá do shocruithe ró-mhór d'aon chód QR amháin. Scríobh síos an cód thíos. Chun athchóiriú, clóscríobh isteach sa bhosca cuardaigh é agus cuardaigh. Déantar neamhaird de spásanna. Is féidir leat ttrestore agus nasc le comhad téacs ina bhfuil an cód a chlóscríobh freisin."
       }
@@ -404,11 +404,11 @@
   },
   "captionRules": {
     "title": "Rialacha fotheideal",
-    "auto": "Cuir fotheidil air go huathoibríoch",
+    "auto": "Cuir fotheidil ar siúl go huathoibríoch",
     "languages": "Teangacha fotheideal (in ord tosaíochta)",
     "languagesSubtitle": "Roghnaigh teangacha san ord is fearr leat",
     "allowAuto": "Úsáid fotheidil a ghintear go huathoibríoch",
-    "translate": "Aistrigh nuair nach bhfuil aon rud oiriúnach",
+    "translate": "Aistrigh mura bhfuil aon fhotheideal oiriúnach ann",
     "offWhenNative": "Cuir fotheidil as nuair atá an fhuaim i mo theanga",
     "skipMusic": "Scipeáil cainéil ar théama ceoil",
     "skipShorts": "Scipeáil físeáin atá níos giorra ná 1 nóiméad"
@@ -439,17 +439,17 @@
     "title": "tube",
     "subtitle": "Leagan {{version}}. Oscail socruithe tube chun aon rud a athrú.",
     "tunedTitle": "Oiriúnaithe do do theilifís",
-    "tunedSubtitle": "Tá réamhamhairc físe as chun an teilifís seo a choinneáil réidh. Is féidir leat iad a chur air i socruithe tube."
+    "tunedSubtitle": "Tá réamhamhairc físe as chun an teilifís seo a choinneáil réidh. Is féidir leat iad a chur ar siúl i socruithe tube."
   },
   "sponsorblock": {
     "segments": {
       "sponsor": "mír urraithe",
       "intro": "réamhrá",
-      "outro": "críochnú",
+      "outro": "deireadh",
       "interaction": "meabhrúchán idirghníomhaíochta",
       "selfpromo": "féinfhógraíocht",
       "preview": "achoimre nó réamhamharc",
-      "filler": "siúlóid ón ábhar",
+      "filler": "fánaíocht",
       "music_offtopic": "cuid nach ceol é",
       "poi_highlight": "buaicphointe"
     },
@@ -479,7 +479,7 @@
     },
     "screenOff": "Cuir an scáileán as",
     "endsAt": "Críochnaíonn ag {{time}}",
-    "likes": "{{likes}} taitneamh, {{dislikes}} míthaitneamh",
+    "likes": "{{likes}} Is maith liom, {{dislikes}} Ní maith liom",
     "queue": {
       "title": "Físeáin sa scuaine",
       "clear": "Glan an scuaine"
@@ -492,7 +492,7 @@
     "notInterested": "Níl suim agam",
     "dontRecommendChannel": "Ná molaigh an cainéal",
     "blockChannel": "Bac an cainéal",
-    "playNext": "Seinn ar aghaidh",
+    "playNext": "Seinn ina dhiaidh seo",
     "shareQr": "Comhroinn nasc (cód QR)",
     "hideVideo": "Folaigh an físeán seo",
     "removeFromHistory": "Bain den stair",
@@ -515,14 +515,14 @@
     "videoHidden": "Cuireadh an físeán i bhfolach. Imeoidh sé tar éis an leathanach a athnuachan.",
     "channelNotRecommended": "Ní mholfar an cainéal a thuilleadh.",
     "hiddenVideosCleared": "Glanadh na físeáin fholaithe. Tiocfaidh siad ar ais tar éis an leathanach a athnuachan.",
-    "channelBlocked": "Baineadh {{name}}. Imeoidh a fhíseáin tar éis an leathanach a athnuachan.",
+    "channelBlocked": "Bacadh {{name}}. Imeoidh a fhíseáin tar éis an leathanach a athnuachan.",
     "removedFromHistory": "Baineadh den stair é.",
     "removeFromHistoryFailed": "Níorbh fhéidir é a bhaint den stair.",
     "subscribed": "Liostáilte le {{name}}.",
     "unsubscribed": "Díliostáilte ó {{name}}.",
     "subscriptionFailed": "Níorbh fhéidir an síntiús a athrú. An bhfuil tú logáilte isteach?",
     "speedChanged": "Luas seinm {{speed}}x",
-    "playNextAdded": "Seinnfear an físeán seo ar aghaidh.",
+    "playNextAdded": "Seinnfear an físeán seo ina dhiaidh seo.",
     "keywordBlocked": "Cuirfear físeáin a bhfuil \"{{word}}\" ina dteideal i bhfolach tar éis an leathanach a athnuachan.",
     "keywordUnblocked": "Níl \"{{word}}\" bactha a thuilleadh.",
     "videoQueueCleared": "Glanadh scuaine na bhfíseán.",

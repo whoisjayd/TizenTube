@@ -11,7 +11,7 @@
       },
       "playback": {
         "title": "Main balik dan pemain",
-        "subtitle": "Kelajuan, carian, sambung semula dan skrin pemain"
+        "subtitle": "Kelajuan, lompat, sambung semula dan skrin pemain"
       },
       "captions": {
         "title": "Sari kata",
@@ -59,7 +59,7 @@
         "auto": "Automatik",
         "current": "Sekarang: {{name}}",
         "recache": {
-          "title": "Cache semula terjemahan",
+          "title": "Muat semula cache terjemahan",
           "subtitle": "Muat turun bahasa ini sekali lagi dan gantikan salinan yang disimpan.",
           "lastUpdated": "Disimpan {{date}}",
           "never": "Belum disimpan pada peranti ini"
@@ -102,7 +102,7 @@
         "title": "Tetapan Pelbagai",
         "options": {
           "endScreenCards": "Sembunyikan Kad Skrin Akhir",
-          "youThereRenderer": "Dayakan Pemapar 'Adakah anda masih menonton?'",
+          "youThereRenderer": "Dayakan Skrin 'Adakah anda masih menonton?'",
           "paidPromoOverlay": "Dayakan Tindanan 'Termasuk promosi berbayar'",
           "whosWatching": {
             "title": "Menu Siapa Menonton",
@@ -143,9 +143,9 @@
         "subtitle": "Sesuaikan ciri pemain video",
         "options": {
           "patching": {
-            "title": "Tampal UI Pemain Video",
+            "title": "Ubah Suai UI Pemain Video",
             "options": {
-              "enableVPUIPatching": "Dayakan Penampalan UI Pemain Video",
+              "enableVPUIPatching": "Dayakan Pengubahsuaian UI Pemain Video",
               "previousNextBtns": "Dayakan Butang Sebelumnya dan Seterusnya",
               "showSuperThxBtn": "Papar Butang Super Thanks",
               "showAIAskBtn": "Papar Butang Tanya",
@@ -160,7 +160,7 @@
             "subtitle": "Pilih kualiti video pilihan atau yang terbaik seterusnya yang digunakan apabila main balik bermula"
           },
           "speedSettings": {
-            "title": "Kenaikan Tetapan Kelajuan",
+            "title": "Langkah Pelarasan Kelajuan",
             "subtitle": "Tetapkan kenaikan kelajuan untuk pelarasan kelajuan main balik video"
           },
           "preferredVideoCodec": {
@@ -232,15 +232,15 @@
           "resumeLocally": "Sambung Video Dari Tempat Saya Berhenti (Pada TV Ini)",
           "speedCycleKey": "Butang Kuning Menukar Kelajuan Main Balik",
           "seekButtons": {
-            "title": "Butang Gulung Balik Dan Mara Laju",
-            "subtitle": "Sejauh mana butang gulung balik dan mara laju pada alat kawalan jauh melangkau.",
+            "title": "Butang Undur Dan Mara Laju",
+            "subtitle": "Sejauh mana butang undur dan mara laju pada alat kawalan jauh melangkau.",
             "off": "Lalai"
           },
           "pauseWhenHidden": "Jeda Apabila Apl Beralih Ke Latar Belakang",
           "hideLiveVideos": "Sembunyikan Siaran Langsung",
           "hideShortVideos": "Sembunyikan Video Kurang Daripada 4 Minit",
           "sidebarRefresh": "Butang Muat Semula dalam Bar Sisi",
-          "autoRemoveWatchLater": "Alih Keluar Video yang Selesai daripada Tonton Kemudian",
+          "autoRemoveWatchLater": "Alih Keluar Video yang Telah Habis Ditonton daripada Tonton Kemudian",
           "trueBlackBackground": "Latar Belakang Hitam Sebenar",
           "resetSpeedEachVideo": "Set Semula Kelajuan Untuk Setiap Video",
           "rememberSpeedPerChannel": "Ingat Kelajuan Bagi Setiap Saluran",
@@ -293,7 +293,7 @@
             "removeFromSidebar": "Alih Keluar Saluran daripada Bar Sisi"
           },
           "launchToOnStartup": {
-            "title": "Lancarkan Ke Semasa Permulaan",
+            "title": "Buka Halaman Ini Semasa Permulaan",
             "subtitle": "Pilih halaman lalai yang dibuka tube semasa permulaan"
           },
           "categories": {
@@ -408,7 +408,7 @@
     "languages": "Bahasa Sari Kata (mengikut keutamaan)",
     "languagesSubtitle": "Pilih bahasa mengikut susunan yang anda suka",
     "allowAuto": "Guna Sari Kata Dijana Automatik",
-    "translate": "Terjemah Apabila Tiada yang Sepadan",
+    "translate": "Terjemah Jika Tiada Sari Kata yang Sepadan",
     "offWhenNative": "Matikan Sari Kata Apabila Audio Dalam Bahasa Saya",
     "skipMusic": "Langkau Saluran Topik Muzik",
     "skipShorts": "Langkau Video Kurang Daripada 1 Minit"
@@ -420,7 +420,7 @@
     "choose": "Pilih PIN 4 digit",
     "repeat": "Ulang PIN",
     "mismatch": "PIN tidak sepadan. Tiada apa yang berubah.",
-    "saved": "PIN ditetapkan. Ia diminta setiap kali apl dimulakan.",
+    "saved": "PIN ditetapkan. PIN akan diminta setiap kali apl dimulakan.",
     "removed": "PIN dialih keluar.",
     "current": "Masukkan PIN semasa",
     "set": {
@@ -465,7 +465,7 @@
     "playbackSpeed": {
       "title": "Kelajuan Main Balik",
       "button": "Kawalan Kelajuan",
-      "fixStuttering": "Betulkan tersangkut-sangkut (1.0001x)"
+      "fixStuttering": "Atasi video tersekat-sekat (1.0001x)"
     },
     "miniPlayer": "Pemain Mini",
     "pictureInPicture": "Gambar dalam Gambar",
@@ -508,7 +508,7 @@
   },
   "toasts": {
     "staleBuild": "tube {{latest}} sudah dikeluarkan, tetapi TV ini masih menjalankan {{current}}. Cache modul boleh mengambil masa sehingga 12 jam. Mulakan semula TizenBrew, atau tambah modul sebagai whoisjayd/TizenTube@v{{latest}} untuk mengemas kini sekarang.",
-    "languageRecached": "Terjemahan {{name}} dikemas kini ({{count}} rentetan).",
+    "languageRecached": "Terjemahan {{name}} dikemas kini ({{count}} teks).",
     "languageRecacheFailed": "Tidak dapat memuat turun {{name}}. Semak sambungan anda. Salinan yang disimpan masih digunakan.",
     "languageEnglish": "Bahasa Inggeris sudah terbina dalam, jadi tiada apa yang perlu dimuat turun.",
     "videoAddedToQueue": "Video ditambah ke baris gilir.",
@@ -518,7 +518,7 @@
     "channelBlocked": "{{name}} disekat. Videonya hilang selepas halaman dimuat semula.",
     "removedFromHistory": "Dialih keluar daripada sejarah.",
     "removeFromHistoryFailed": "Tidak dapat mengalih keluarnya daripada sejarah.",
-    "subscribed": "Melanggan {{name}}.",
+    "subscribed": "Berjaya melanggan {{name}}.",
     "unsubscribed": "Berhenti melanggan {{name}}.",
     "subscriptionFailed": "Tidak dapat menukar langganan. Adakah anda sudah log masuk?",
     "speedChanged": "Kelajuan main balik {{speed}}x",

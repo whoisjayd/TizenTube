@@ -51,7 +51,7 @@
         "website": "Webbplats",
         "githubSponsors": "Sponsra på GitHub",
         "issues": "Rapportera ett problem",
-        "original": "Original-TizenTube av Reis Can"
+        "original": "Ursprungliga TizenTube av Reis Can"
       },
       "language": {
         "title": "Språk",
@@ -293,8 +293,8 @@
             "removeFromSidebar": "Ta bort kanal från sidofältet"
           },
           "launchToOnStartup": {
-            "title": "Öppna till vid start",
-            "subtitle": "Välj standardsidan som tube öppnar vid start"
+            "title": "Startsida vid start",
+            "subtitle": "Välj vilken sida tube öppnar vid start"
           },
           "categories": {
             "search": "Sök",
@@ -539,7 +539,7 @@
     },
     "settingsRestoreFailed": {
       "title": "Återställningen misslyckades",
-      "subtitle": "Den säkerhetskopieringskoden eller länken kunde inte läsas."
+      "subtitle": "Säkerhetskopieringskoden eller länken kunde inte läsas."
     }
   }
 }

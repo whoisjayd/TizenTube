@@ -222,8 +222,8 @@
           "hiddenVideos": {
             "title": "Skryté videá",
             "subtitle": "Videá skryté cez „Nezaujíma ma to“ sú uložené v miestnom zozname.",
-            "count_one": "{{count}} video skryté",
-            "count_other": "{{count}} videí skrytých",
+            "count_one": "{{count}} skryté video",
+            "count_other": "{{count}} skrytých videí",
             "clear": "Znova zobraziť všetky skryté videá"
           },
           "hideWatchedVideos": "Skryť pozreté videá",
@@ -411,7 +411,7 @@
     "translate": "Preložiť, keď nič nevyhovuje",
     "offWhenNative": "Vypnúť titulky, keď je zvuk v mojom jazyku",
     "skipMusic": "Preskočiť kanály s hudobnou témou",
-    "skipShorts": "Preskočiť videá kratšie ako 1 minúta"
+    "skipShorts": "Preskočiť videá kratšie ako 1 minútu"
   },
   "pin": {
     "enter": "Zadajte PIN",
@@ -419,7 +419,7 @@
     "wait": "Príliš veľa pokusov. Počkajte {{seconds}} sekúnd.",
     "choose": "Vyberte 4-miestny PIN",
     "repeat": "Zopakujte PIN",
-    "mismatch": "PIN kódy sa nezhodovali. Nič sa nezmenilo.",
+    "mismatch": "PIN kódy sa nezhodujú. Nič sa nezmenilo.",
     "saved": "PIN je nastavený. Vyžaduje sa pri každom spustení aplikácie.",
     "removed": "PIN bol odstránený.",
     "current": "Zadajte aktuálny PIN",
@@ -482,7 +482,7 @@
     "likes": "{{likes}} páči sa mi, {{dislikes}} nepáči sa mi",
     "queue": {
       "title": "Videá vo fronte",
-      "clear": "Vymazať front"
+      "clear": "Vymazať frontu"
     },
     "subtitles": {
       "otherLanguages": "Iné jazyky"
@@ -501,17 +501,17 @@
     "play": "Prehrať",
     "saveToWatchLater": "Uložiť do Pozrieť neskôr",
     "removeFromWatchLater": "Odstrániť zo zoznamu Pozrieť neskôr",
-    "saveToPlaylist": "Uložiť do zoznamu videí",
-    "addToQueue": "Pridať do frontu",
+    "saveToPlaylist": "Uložiť do playlistu",
+    "addToQueue": "Pridať do fronty",
     "goToChannel": "Prejsť na kanál",
     "videoOptions": "Možnosti videa"
   },
   "toasts": {
-    "staleBuild": "tube {{latest}} je vonku, ale tento televízor stále beží na {{current}}. Vyrovnávacia pamäť modulu môže trvať až 12 hodín. Reštartujte TizenBrew alebo pridajte modul ako whoisjayd/TizenTube@v{{latest}} a aktualizujte hneď.",
+    "staleBuild": "Vyšla verzia tube {{latest}}, ale tento televízor stále používa {{current}}. Vyrovnávacia pamäť modulu môže trvať až 12 hodín. Reštartujte TizenBrew alebo pridajte modul ako whoisjayd/TizenTube@v{{latest}} a aktualizujte hneď.",
     "languageRecached": "Preklady {{name}} boli aktualizované ({{count}} reťazcov).",
     "languageRecacheFailed": "Nepodarilo sa stiahnuť {{name}}. Skontrolujte pripojenie. Uložená kópia sa stále používa.",
     "languageEnglish": "Angličtina je vstavaná, takže nie je čo sťahovať.",
-    "videoAddedToQueue": "Video bolo pridané do frontu.",
+    "videoAddedToQueue": "Video bolo pridané do fronty.",
     "videoHidden": "Video je skryté. Zmizne po obnovení stránky.",
     "channelNotRecommended": "Kanál sa už nebude odporúčať.",
     "hiddenVideosCleared": "Skryté videá boli vymazané. Zobrazia sa znova po obnovení stránky.",
@@ -525,7 +525,7 @@
     "playNextAdded": "Toto video sa prehrá ako ďalšie.",
     "keywordBlocked": "Videá so slovom „{{word}}“ v názve sú skryté po obnovení stránky.",
     "keywordUnblocked": "„{{word}}“ už nie je blokované.",
-    "videoQueueCleared": "Front videí bol vymazaný.",
+    "videoQueueCleared": "Fronta videí bola vymazaná.",
     "removedFromWatchLater": "Odstránené zo zoznamu Pozrieť neskôr.",
     "sleepTimerDone": "Časovač vypnutia skončil. Prehrávanie je pozastavené.",
     "feedbackSent": "Spätná väzba bola odoslaná.",
