@@ -5,6 +5,9 @@
 ### Fixed
 - The TizenBrew service and the standalone `.wgt` service hung on the loading screen on a TV, because the 2.4.0 build used Express 5 and a newer `chrome-remote-interface`, which the old Node of a TV cannot run. Both are back on the versions from 2.3.0.
 - The `.wgt` grew by about 2 MB because of oversized app icons. They are compressed and scaled to 512 px and 960x540 px (about 90 KB in total instead of 2.2 MB), and the standalone service bundle is minified and stripped of unused library code (3.8 MB to 1.7 MB).
+- The userscript is 309 KB instead of 426 KB: the JavaScript parser (acorn) that only looked for `this.x = ...` assignments in the player code is replaced by a small scanner. The tests compare it with the parser.
+- The `.wgt` packages no longer include the service's source files, tests, lockfile or `.bak` files.
+- Dependabot runs monthly, groups updates, and no longer proposes Express 5, `uuid` 12 or newer, or `chrome-remote-interface` 0.26 or newer, which do not run on a TV.
 
 ## 2.4.0 - 2026-12-18
 

@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const BUDGETS = { 'dist/userScript.js': { raw: 440 * 1024, gzip: 140 * 1024 } };
+const BUDGETS = { 'dist/userScript.js': { raw: 320 * 1024, gzip: 110 * 1024 } };
 
 let failed = false;
 for (const [file, limit] of Object.entries(BUDGETS)) {
