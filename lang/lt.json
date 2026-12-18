@@ -1,545 +1,545 @@
 {
   "__enHash": "c4c7df14",
-  "captionRules": {
-    "allowAuto": "Naudoti automatiškai sukurtas pareigas",
-    "auto": "Automatiškai įjungti antraštes",
-    "languages": "Pavadinimo kalbos (eilės tvarka)",
-    "languagesSubtitle": "Pasirinkite kalbas tokia tvarka, kuri jums patinka",
-    "offWhenNative": "Išjungti antraštes, kai garso yra mano kalba",
-    "skipMusic": "Praleisti muzikos teminius kanalus",
-    "skipShorts": "Praleisti vaizdo įrašus po 1 minute",
-    "title": "Pavadinimo taisyklės",
-    "translate": "Išversti, kai niekas nesutampa"
-  },
   "common": {
     "back": "Atgal"
   },
-  "pin": {
-    "choose": "Pasirinkite 4 skaitmenų PIN kodą",
-    "current": "Įveskite dabartinį PIN",
-    "enter": "Įveskite PIN kodą",
-    "mismatch": "PINS nesutapo. Niekas nepasikeitė.",
-    "remove": {
-      "subtitle": "Nustok prašyti PIN",
-      "title": "Pašalinti PIN"
-    },
-    "removed": "PIN pašalintas.",
-    "repeat": "Kartoti PIN",
-    "saved": "PIN sistema. Ji prašoma kiekvieną kartą, kai programa prasideda.",
-    "set": {
-      "subtitle": "Klausti 4 skaitmenų PIN kiekvieną kartą, kai paleidžiama programa",
-      "title": "Nustatyti PIN"
-    },
-    "wait": "Per daug bandymų. Palaukite {{seconds}} sekundes.",
-    "wrong": "Neteisingas PIN"
-  },
-  "player": {
-    "blockChannel": "Bloko kanalas",
-    "endsAt": "Galas {{time}}",
-    "likes": "{{likes}} mėgsta, {{dislikes}} nepatinka",
-    "miniPlayer": "Mini grotuvas",
-    "next": "Kitas",
-    "pictureInPicture": "Paveikslėlis paveikslėlyje",
-    "playbackSpeed": {
-      "button": "Greičio kontrolė",
-      "fixStuttering": "Fix pildymas (1.0001x)",
-      "title": "Grojimo greitis"
-    },
-    "previous": "Ankstesnis",
-    "queue": {
-      "clear": "Išvalyti eilę",
-      "title": "Eilėti vaizdo įrašai"
-    },
-    "screenOff": "Išjungti ekraną",
-    "share": {
-      "button": "Dalys",
-      "qrCodeScanMessage": "Norėdami bendrinti šį video, nuskaitykite žemiau esantį QR kodą.",
-      "title": "Dalys"
-    },
-    "subtitles": {
-      "otherLanguages": "Kitos kalbos"
-    },
-    "withTizenTube": "su vamzdeliu"
-  },
   "settings": {
     "groups": {
-      "appearance": {
-        "subtitle": "Spalvos, laikrodis, miniatiūros ir ekrano priežiūra",
-        "title": "Išvaizda"
-      },
-      "captions": {
-        "subtitle": "Kuri antraštės parodyti ir kaip jie atrodo",
-        "title": "Antraštės"
-      },
-      "device": {
-        "subtitle": "Miego laikmatis, nustatymai atsarginė kopija ir sveikinimo pranešimas",
-        "title": "Ši televizija"
-      },
-      "feed": {
-        "subtitle": "Kas rodo, kas yra paslėpta ir kur programa prasideda",
-        "title": "Pagrindinis puslapis, maitinimas ir šoninė juosta"
+      "quality": {
+        "title": "Vaizdo kokybė",
+        "subtitle": "Skiriamoji geba, kodekai ir kadrų dažnis"
       },
       "playback": {
-        "subtitle": "Greitis, paieška, atnaujinimas ir grotuvo ekranas",
-        "title": "Grojimas ir grotuvas"
+        "title": "Atkūrimas ir grotuvas",
+        "subtitle": "Greitis, prasukimas, tęsimas ir grotuvo ekranas"
       },
-      "quality": {
-        "subtitle": "Skiriamoji geba, kodekai ir kadrų dažnis",
-        "title": "Vaizdo kokybė"
+      "captions": {
+        "title": "Subtitrai",
+        "subtitle": "Kokie subtitrai rodomi ir kaip jie atrodo"
+      },
+      "feed": {
+        "title": "Pradžia, srautai ir šoninė juosta",
+        "subtitle": "Kas rodoma, kas paslėpta ir nuo ko programa prasideda"
+      },
+      "appearance": {
+        "title": "Išvaizda",
+        "subtitle": "Spalvos, laikrodis, miniatiūros ir ekrano priežiūra"
       },
       "security": {
-        "subtitle": "PIN užraktas, kas žiūri ir pažymi priminimai",
-        "title": "Privatumas ir prieiga"
+        "title": "Privatumas ir prieiga",
+        "subtitle": "PIN užraktas, kas žiūri ir priminimai prisijungti"
+      },
+      "device": {
+        "title": "Šis televizorius",
+        "subtitle": "Miego laikmatis, nustatymų atsarginė kopija ir sveikinimo pranešimas"
       }
     },
     "options": {
       "about": {
-        "fork": "Vamzdelis yra išlaikomas TizenTube šakutė pagal Reis Can (reisxd), https: / / github.com / reisxd / TizenTube. Ačiū už originalų darbą.",
-        "license": "Nemokama programinė įranga pagal GNU bendrąją viešąją licenciją v3.0. Originalūs pranešimai apie autorių teises saugomi, žr. LIcense ir Pranešimą.",
-        "source": "Šaltinis: https: / / github.com / whoisjayd / TizenTube",
-        "sponsor": "Priežiūros rėmėjas: https: / / github.com / sponsor / whoisjayd",
+        "title": "Apie tube",
         "subtitle": "Versija {{version}}",
-        "title": "Apie vamzdį"
+        "fork": "tube yra prižiūrima TizenTube šaka, sukurta Reis Can (reisxd), https://github.com/reisxd/TizenTube. Dėkojame už originalų darbą.",
+        "license": "Laisva programinė įranga pagal GNU bendrąją viešąją licenciją v3.0. Originalūs autorių teisių pranešimai išsaugoti, žr. LICENSE ir NOTICE.",
+        "source": "Šaltinio kodas ir pranešimai apie klaidas: https://github.com/whoisjayd/TizenTube",
+        "sponsor": "Paremkite priežiūrą: https://github.com/sponsors/whoisjayd"
       },
-      "adBlock": "Ad blokas",
-      "backup": {
-        "instructions": "Skaitykite QR kodą arba parašykite žemiau. Norėdami atkurti, įveskite jį į paieškos ir paieškos langelį. Tarpai ignoruojami. Taip pat galite įvesti ttrestore ir nuorodą į jį laikantį teksto failą.",
-        "instructionsNoQr": "Jūsų nustatymai per dideli vienam QR kodui. Parašykite žemiau kodą. Norėdami atkurti, įveskite jį į paieškos ir paieškos langelį. Tarpai ignoruojami. Taip pat galite įvesti ttrestore ir nuorodą į jį laikantį teksto failą.",
-        "subtitle": "Rodyti kodą, atkuriantį nustatymus bet kokiame televizoriuje",
-        "title": "Atgal nustatymai"
+      "socialMedia": {
+        "title": "Nuorodos ir parama",
+        "qrCodeScanMessage": "Galite aplankyti {{name}} puslapį nuskaitę toliau pateiktą QR kodą.",
+        "announcements": "Skelbimai",
+        "group": "Grupė",
+        "website": "Svetainė",
+        "githubSponsors": "Remti per GitHub",
+        "issues": "Pranešti apie problemą",
+        "original": "Originalus TizenTube, autorius Reis Can"
+      },
+      "language": {
+        "title": "Kalba",
+        "subtitle": "Kalba tube meniu ir pranešimams. YouTube naudoja jūsų YouTube paskyros kalbą.",
+        "auto": "Automatinė",
+        "current": "Dabar: {{name}}",
+        "recache": {
+          "title": "Iš naujo išsaugoti vertimus",
+          "subtitle": "Atsisiųsti šią kalbą dar kartą ir pakeisti išsaugotą kopiją.",
+          "lastUpdated": "Išsaugota {{date}}",
+          "never": "Šiame įrenginyje dar neišsaugota"
+        }
+      },
+      "adBlock": "Reklamų blokavimas",
+      "sponsorblock": {
+        "title": "SponsorBlock nustatymai",
+        "options": {
+          "enableSB": "Įjungti SponsorBlock",
+          "manualSkip": "Rankinis SponsorBlock segmentų praleidimas",
+          "segments": "Segmentai",
+          "categories": {
+            "sponsor": "Praleisti rėmėjų segmentus",
+            "intro": "Praleisti įžangos segmentus",
+            "outro": "Praleisti pabaigos segmentus",
+            "interaction": "Praleisti priminimų apie sąveiką segmentus",
+            "selfpromo": "Praleisti savireklamos segmentus",
+            "preview": "Praleisti apžvalgos ir santraukos segmentus",
+            "filler": "Praleisti nukrypimų ir juokelių segmentus",
+            "music_offtopic": "Praleisti ne tematinės muzikos segmentus",
+            "highlights": "Įjungti akcentus"
+          },
+          "showSBToasts": "Rodyti SponsorBlock pranešimus",
+          "minSegmentLength": {
+            "title": "Ignoruoti trumpus segmentus",
+            "subtitle": "Nepraleisti segmentų, trumpesnių nei ši trukmė",
+            "off": "Išjungta (praleisti visus)"
+          }
+        }
       },
       "dearrow": {
+        "title": "DeArrow nustatymai",
         "options": {
           "enableDA": "Įjungti DeArrow",
           "enableDAThumbnails": "Įjungti DeArrow miniatiūras"
-        },
-        "title": "DeArrow nustatymai"
-      },
-      "language": {
-        "auto": "Automatinis",
-        "current": "Dabar: {{name}}",
-        "recache": {
-          "lastUpdated": "Išsaugota {{date}}",
-          "never": "Dar neišsaugotas šiame įrenginyje",
-          "subtitle": "Atsisiųskite šią kalbą ir pakeiskite išsaugotą kopiją.",
-          "title": "Re- talpyklos vertimai"
-        },
-        "subtitle": "Kalba vamzdžių savo meniu ir pranešimų. YouTube seka jūsų YouTube paskyrą.",
-        "title": "Kalba"
+        }
       },
       "misc": {
+        "title": "Įvairūs nustatymai",
         "options": {
           "endScreenCards": "Slėpti pabaigos ekrano korteles",
-          "fixUI": "Nustatyti UI",
-          "guestSignInReminder": "Rodyti svečių parašą priminime",
-          "hideYouTubeLogo": "Slėpti YouTube logotipą",
+          "youThereRenderer": "Įjungti „Ar vis dar žiūrite?“ langą",
+          "paidPromoOverlay": "Įjungti žymą „Yra mokamas reklamavimas“",
+          "whosWatching": {
+            "title": "Meniu „Kas žiūri?“",
+            "options": {
+              "enableWW": "Įjungti meniu „Kas žiūri?“",
+              "permaEnableWW": "Visada įjungti meniu „Kas žiūri?“",
+              "enableWWOnExit": "Įjungti meniu „Kas žiūri?“ išeinant iš programos"
+            }
+          },
+          "fixUI": "Taisyti sąsają",
           "hqThumbnails": "Įjungti aukštos kokybės miniatiūras",
-          "longPress": "Įjungti ilgus paspaudimus",
-          "paidPromoOverlay": "Įjungti \"Apima mokamą reklamą\" padengimą",
-          "reloadHomeOnStartup": "Įkelti iš naujo",
-          "shorts": "Įjungti sparčiuosius klavišus",
-          "showDislikes": "Rodyti kaip ir diskinkus",
-          "showVideoEndTime": "Rodyti laiką, kurį vaizdo įrašas užgęsta",
+          "longPress": "Įjungti ilgo paspaudimo veiksmus",
+          "shorts": "Įjungti Shorts",
+          "videoPreviews": "Įjungti vaizdo įrašų peržiūras",
+          "showVideoEndTime": "Rodyti, kada vaizdo įrašas baigiasi",
+          "showDislikes": "Rodyti patinka ir nepatinka skaičių",
+          "hideYouTubeLogo": "Slėpti YouTube logotipą",
           "sleepTimer": {
-            "off": "Išjungta",
-            "subtitle": "Pristabdyti grojimą po kurio laiko. Veikia \"Samsung\" ir \"Android TV.",
-            "title": "Miego laikmatis"
+            "title": "Miego laikmatis",
+            "subtitle": "Sustabdyti atkūrimą po tam tikro laiko. Veikia Samsung ir Android TV.",
+            "off": "Išjungta"
           },
           "ttWelcomeMsg": "Rodyti sveikinimo pranešimą",
-          "videoPreviews": "Įjungti vaizdo peržiūras",
-          "whosWatching": {
-            "options": {
-              "enableWW": "Įjungti Kas stebi meniu",
-              "enableWWOnExit": "Įjungti Kas stebi meniu programos išėjime",
-              "permaEnableWW": "Įjungti visam laikui Kas stebi meniu"
-            },
-            "title": "Kas stebi meniu"
-          },
-          "youThereRenderer": "Įjungti \"Ar tu vis dar žiūri?\""
-        },
-        "title": "Įvairūs nustatymai"
-      },
-      "socialMedia": {
-        "announcements": "Pranešimai",
-        "githubSponsors": "Rėmėjas GitHub",
-        "group": "Grupė",
-        "issues": "Pranešti apie problemą",
-        "original": "Originalus TizenTube reis Can",
-        "qrCodeScanMessage": "Jūs galite apsilankyti puslapyje {{name}} nuskaitydami žemiau esantį QR kodą.",
-        "title": "Nuorodos ir rėmėjai",
-        "website": "Interneto svetainė"
-      },
-      "sponsorblock": {
-        "options": {
-          "categories": {
-            "filler": "Praleisti tangents / jokes segmentai",
-            "highlights": "Įjungti paryškinimus",
-            "interaction": "Praleisti sąveikos priminimų segmentus",
-            "intro": "Praleisti Intro segmentus",
-            "music_offtopic": "Praleisti off-Topic muzikos segmentus",
-            "outro": "Praleisti Outro segmentus",
-            "preview": "Praleisti peržiūros / pasikartojimo segmentai",
-            "selfpromo": "Skip Self- Promotion segmentai",
-            "sponsor": "Praleisti rėmėjo segmentus"
-          },
-          "enableSB": "Įjungti SponsorBlock",
-          "manualSkip": "Rankinis SponsorBlock segmentas Skip",
-          "minSegmentLength": {
-            "off": "Išjungtas (praleisti visus)",
-            "subtitle": "Negalima praleisti segmentus trumpesnis nei tai",
-            "title": "Ignoruoti trumpus segmentus"
-          },
-          "segments": "Segmentai",
-          "showSBToasts": "Rodyti SponsorBlock įrankius"
-        },
-        "title": "SponsorBlock nustatymai"
+          "guestSignInReminder": "Rodyti priminimą svečiui prisijungti",
+          "reloadHomeOnStartup": "Paleidžiant iš naujo įkelti pradžią"
+        }
       },
       "subtitles": {
+        "title": "Subtitrų nustatymai",
         "options": {
-          "persistCaptionStyle": "Atsiminti antraštės stilių",
+          "showLocalSubtitle": "Rodyti vietinius subtitrus",
           "showHiddenSubtitles": "Rodyti paslėptus subtitrus",
-          "showLocalSubtitle": "Rodyti vietinį pavadinimą"
-        },
-        "title": "Subtitrų nustatymai"
-      },
-      "time": {
-        "minute": "{{count}} minutė",
-        "minutes": "{{count}} minutės",
-        "second": "{{count}} sekundė",
-        "seconds": "{{count}} sekundės"
-      },
-      "uiSettings": {
-        "options": {
-          "autoRemoveWatchLater": "Pašalinti užbaigtus vaizdo įrašus iš žiūrėjimo vėliau",
-          "blockedChannels": {
-            "none": "Kanalų neužblokuota. Naudokite \"Blokuoti kanalą\" vaizdo meniu pridėti vieną.",
-            "subtitle": "Tikrinami kanalai yra paslėpti. Atžymėti kanalą, kad jį atblokuotumėte.",
-            "title": "Užblokuoti kanalai"
-          },
-          "blockedKeywords": {
-            "none": "Žodžių neužblokuota. Įveskite \"ttblock žodis!\" į paieškos langelį pridėti vieną.",
-            "subtitle": "Vaizdo įrašai su pažymėtu žodžiu pavadinime yra paslėpti. Pašalinkite žodį, kad jį pašalintų.",
-            "title": "Užrakinti žodžiai"
-          },
-          "categories": {
-            "gaming": "Žaidimas",
-            "home": "Namai",
-            "library": "Biblioteka",
-            "live": "Gyvi",
-            "more": "Daugiau",
-            "moviesAndTv": "Filmai ir TV",
-            "music": "Muzika",
-            "news": "Naujienos",
-            "podcasts": "Podcasts",
-            "search": "Ieškoti",
-            "searchResults": "Paieškos rezultatai",
-            "shorts": "Trumpos",
-            "sports": "Sportas",
-            "subscriptions": "Pasirašymai"
-          },
-          "clock": {
-            "options": {
-              "clockBurnInShift": "Shift Laikrodis sumažinti OLED įsilaužimas",
-              "clockHideWhenVideoPlaying": "Slėpti laikrodį kol grojamas vaizdo įrašas",
-              "clockShowSeconds": "Rodyti Sekundes rakte",
-              "enableClock": "Įjungti laikrodį",
-              "isClock12HourFormat": "Naudoti 12-Hour formatas Laikrodis"
-            },
-            "subtitle": "Rodyti laikrodį ekrane",
-            "title": "Laikrodis"
-          },
-          "disableChannelsOnSidebar": "Išjungti kanalus apie sidebar",
-          "disableEnlargingThumbnails": "Nedidinti miniatiūrų susikaupimo",
-          "disableSidebarContents": {
-            "subtitle": "Pasirinkite šoninės juostos turinį, kurį išjungti",
-            "title": "Išjungti šoninę juostą"
-          },
-          "enableShrinkingThumbnails": "Sumažinti miniatiūras",
-          "hiddenVideos": {
-            "clear": "Vėl rodyti visus paslėptus vaizdo įrašus",
-            "count_one": "{{count}} paslėptas vaizdo įrašas",
-            "count_other": "{{count}} vaizdo įrašai paslėpti",
-            "subtitle": "Video paslėptas su \"Nedomina\" yra laikomi vietiniame sąraše.",
-            "title": "Paslėpti vaizdo įrašai"
-          },
-          "hideLiveVideos": "Slėpti Live Streams",
-          "hideShortVideos": "Slėpti vaizdo įrašus po 4 minutes",
-          "hideShortsOnHome": "Slėpti sparčiuosius klavišus tik pagrindiniame puslapyje",
-          "hideWatchedVideos": "Slėpti stebimus vaizdo įrašus",
-          "launchToOnStartup": {
-            "subtitle": "Pasirinkite numatytąjį puslapio vamzdelį, atidarytą paleidžiant",
-            "title": "Paleisti paleidžiant"
-          },
-          "longPressExtras": "Daugiau Long- Press parinktys",
-          "pauseWhenHidden": "Pauzė, kai programa pasiekia foną",
-          "progressBarColor": {
-            "colors": {
-              "blue": "Mėlyna",
-              "cyan": "Cyan",
-              "default": "Numatytas",
-              "green": "Žalia",
-              "orange": "Oranžinė",
-              "pink": "Rožinis",
-              "purple": "Violetinė",
-              "red": "Raudona",
-              "white": "Balta",
-              "yellow": "Geltona"
-            },
-            "subtitle": "Pasirinkite vaizdo progreso juostos spalvą",
-            "title": "Progreso juostos spalva"
-          },
-          "rememberSpeedPerChannel": "Atsiminti greitį per kanalą",
-          "resetSpeedEachVideo": "Atstatyti greitį kiekvienam vaizdo įrašui",
-          "resumeLocally": "Tęsti Video, kur aš paliko (Per šį televizorių)",
-          "screenDimming": {
-            "options": {
-              "dimmingOpacity": {
-                "subtitle": "Nustatyti neskaidrumo lygį ekrano blukinimui",
-                "title": "Nepermatomumas"
-              },
-              "dimmingTimeout": {
-                "subtitle": "@ info: whatsthis",
-                "title": "Laiko apribojimas"
-              },
-              "enableScreenDimming": "Įjungti ekrano užsklandą"
-            },
-            "title": "Ekrano užsklanda"
-          },
-          "seekButtons": {
-            "off": "Numatytas",
-            "subtitle": "Kaip toli nuotolinio pasukti ir greitai į priekį mygtukai praleisti.",
-            "title": "Atsukti ir nukreipti mygtukus"
-          },
-          "sidebarRefresh": "Atnaujinti mygtuką Sidebar",
-          "sortSidebarContents": {
-            "addToSidebar": "Pridėti kanalą į šoninę juostą",
-            "moveDown": {
-              "subtitle": "Perkelkite šį elementą į šoninę juostą",
-              "title": "Žemyn"
-            },
-            "moveUp": {
-              "subtitle": "Perkelkite šį elementą į šoninę juostą",
-              "title": "Aukštyn"
-            },
-            "removeFromSidebar": "Pašalinti kanalą nuo Sidebar",
-            "subtitle": "Keisti šoninės juostos turinį pagal Jūsų pageidavimą",
-            "title": "Rikiuoti sidebar turinį"
-          },
-          "sortSubscriptionsByAlphabet": "Rikiuoti prenumeratos abėcėlės tvarka",
-          "speedCycleKey": "Geltona mygtukų ciklų perklausos greitis",
-          "trueBlackBackground": "Tikras juodas fonas"
-        },
-        "subtitle": "Pritaikyti UI pagal savo skonį",
-        "title": "Naudotojo sąsajos nustatymai"
-      },
-      "updater": {
-        "checkFailed": {
-          "subtitle": "Nepavyko patikrinti atnaujinimo.",
-          "title": "mėgintuvėlio atnaujinimo patikrinimas nepavyko"
-        },
-        "downloading": {
-          "subtitle": "Atverti atsisiuntimo ir diegimo tvarkyklę.",
-          "title": "Ruošiamasi atnaujinimui"
-        },
-        "howTo": {
-          "pin": "Norėdami jį gauti dabar, pašalinkite modulį į TizenBrew ir vėl jį pridėkite kaip whoisjayd / TizenTube @ v {{version}}. Išsaugota kopija baigiasi per 12 valandų.",
-          "restart": "Uždarykite vamzdelį ir vėl atidarykite. Jei šis ekranas grįžta, TV vis dar naudoja išsaugotą senosios versijos kopiją."
-        },
-        "menuSubtitle": "Ieškoti naujų vamzdžių versijų",
-        "noCompatibleApk": "Šiam įrenginiui nėra tinkamo atnaujinimo APK.",
-        "options": {
-          "checkForUpdates": "Ieškoti atnaujinimų",
-          "checkForUpdatesOnStartup": "@ info: whatsthis"
-        },
-        "releaseDate": "Išleidimo data: {{date}}",
-        "remindLater": {
-          "subtitle": "Ieškoti naujinimų vėliau.",
-          "title": "Primink vėliau"
-        },
-        "skipVersion": {
-          "subtitle": "Daugiau apie šią versiją nebeklausk. Dar vienas bus paskelbtas.",
-          "title": "Praleisti versiją {{version}}"
-        },
-        "startFailed": {
-          "subtitle": "Prašau, pabandyk dar kartą.",
-          "title": "Nepavyko paleisti atnaujinimo"
-        },
-        "title": "vamzdžių atnaujintuvas",
-        "upToDate": {
-          "subtitle": "Jūs naudojate naujausią vamzdelio versiją ({{version}}).",
-          "title": "vamzdis yra atnaujintas"
-        },
-        "updateAvailable": {
-          "subtitle": "Galima įsigyti naują vamzdžio versiją: {{latestVersion}}, dabartinę: {{currentVersion}}",
-          "title": "Atnaujinti esamą"
-        },
-        "updateNow": {
-          "subtitle": "Atsisiųskite naują versiją ir įdiekite ją.",
-          "subtitleSize": "Atsisiųskite naują versiją ({{size}}) ir įdiekite ją.",
-          "title": "Atnaujinti dabar"
-        },
-        "versionSubtitle": "Dabartinė versija: {{version}}"
+          "persistCaptionStyle": "Prisiminti subtitrų stilių"
+        }
       },
       "videoPlayer": {
+        "title": "Vaizdo grotuvo nustatymai",
+        "subtitle": "Pritaikykite vaizdo grotuvo funkcijas",
         "options": {
-          "afr": "Automatinis kadrų dažnis",
-          "afrPauseDuration": {
-            "subtitle": "Nustatyti laiką (sekundėmis), per kurį koreguojant kadrų dažnį būtų stabdomas vaizdo atkūrimas",
-            "title": "Automatinio kadrų skaičiaus pauzės trukmė"
-          },
-          "codecAny": "Bet koks",
-          "formatPriority": {
-            "codec": "Pirmiausia kodekas",
-            "resolution": "Pirma rezoliucija",
-            "subtitle": "Pasirinkite, kas laimi, kai nėra pageidaujamo vaizdo kodeko didžiausioje skiriamojoje geboje",
-            "title": "Pirmiausia kodekas arba rezoliucija"
-          },
-          "hideRelatedVideosPlayer": "Slėpti susijusius vaizdo įrašus",
-          "maxVideoResolution": {
-            "auto": "Neribojama",
-            "subtitle": "Apriboti aukščiausią skiriamąją gebą, siūlomą žaidėjui. Ignoruojama, jei nėra mažesnės skiriamosios gebos",
-            "title": "Didžiausia skiriamoji geba"
-          },
           "patching": {
+            "title": "Pakeisti grotuvo sąsają",
             "options": {
-              "addMPBtn": "Rodyti mini grotuvo mygtuką",
-              "enableVPUIPatching": "Įjungti vaizdo grotuvo UI fiksavimą",
-              "previousNextBtns": "Įjungti ankstesnius ir kitus mygtukus",
-              "showAIAskBtn": "Rodyti klausti mygtuką",
-              "showBlockChannelBtn": "Rodyti kanalo bloką",
+              "enableVPUIPatching": "Įjungti grotuvo sąsajos keitimą",
+              "previousNextBtns": "Įjungti ankstesnio ir kito mygtukus",
+              "showSuperThxBtn": "Rodyti Super Thanks mygtuką",
+              "showAIAskBtn": "Rodyti mygtuką Klausti",
               "showSpeedCtrlBtn": "Rodyti greičio valdymo mygtuką",
-              "showSuperThxBtn": "Rodyti Super padėkos mygtuką",
-              "swapMPWithPIP": "Name"
-            },
-            "title": "Name"
-          },
-          "preferHighFrameRate": "Tinkamiausia 60 PS",
-          "preferredAudioCodec": {
-            "subtitle": "Pasirinkite pageidaujamą garso kodeką. Jei vaizdo įrašas jo nesiūlo, automatiškai grįžta atgal",
-            "title": "Pageidautinas garso kodekas"
-          },
-          "preferredAudioQuality": {
-            "auto": "Auto",
-            "highest": "Aukščiausias",
-            "subtitle": "Geriausiai groja tik geriausias bitų dažnis garso takelį ir niekada neišjungia",
-            "title": "Garso kokybė"
-          },
-          "preferredVideoCodec": {
-            "subtitle": "Pasirinkite pageidaujamą vaizdo kodeką grojimui",
-            "title": "Pageidautinas vaizdo kodekas"
+              "showBlockChannelBtn": "Rodyti kanalo blokavimo mygtuką",
+              "addMPBtn": "Rodyti mini grotuvo mygtuką",
+              "swapMPWithPIP": "Pakeisti mini grotuvo mygtuką paveikslas paveiksle mygtuku"
+            }
           },
           "preferredVideoQuality": {
-            "subtitle": "Pradedant groti pasirinkite pageidaujamą arba kitą geriausią vaizdo kokybę",
-            "title": "Pageidaujama vaizdo kokybė"
+            "title": "Pageidaujama vaizdo kokybė",
+            "subtitle": "Pasirinkite pageidaujamą arba artimiausią gerą vaizdo kokybę, taikomą pradėjus atkūrimą"
           },
-          "qualityAuto": "Auto",
           "speedSettings": {
-            "subtitle": "Nustatyti vaizdo atkūrimo greičio pakeitimus",
-            "title": "Greičio nustatymai"
-          }
+            "title": "Greičio keitimo žingsniai",
+            "subtitle": "Nustatykite vaizdo įrašo atkūrimo greičio keitimo žingsnius"
+          },
+          "preferredVideoCodec": {
+            "title": "Pageidaujamas vaizdo kodekas",
+            "subtitle": "Pasirinkite pageidaujamą atkūrimo vaizdo kodeką"
+          },
+          "preferredAudioCodec": {
+            "title": "Pageidaujamas garso kodekas",
+            "subtitle": "Pasirinkite pageidaujamą garso kodeką. Jei vaizdo įrašas jo neturi, automatiškai pasirenkamas kitas"
+          },
+          "preferredAudioQuality": {
+            "title": "Garso kokybė",
+            "subtitle": "Aukščiausia groja tik geriausio bitų spartos garso takelį ir niekada nesumažina",
+            "auto": "Automatinė",
+            "highest": "Aukščiausia"
+          },
+          "maxVideoResolution": {
+            "title": "Didžiausia skiriamoji geba",
+            "subtitle": "Apribokite didžiausią grotuvui siūlomą skiriamąją gebą. Ignoruojama, jei mažesnės nėra",
+            "auto": "Be apribojimo"
+          },
+          "formatPriority": {
+            "title": "Kodekas ar skiriamoji geba pirmiausia",
+            "subtitle": "Pasirinkite, kas laimi, kai pageidaujamo vaizdo kodeko nėra aukščiausios skiriamosios gebos formatu",
+            "codec": "Pirmiausia kodekas",
+            "resolution": "Pirmiausia skiriamoji geba"
+          },
+          "preferHighFrameRate": "Teikti pirmenybę 60 kadrų/s",
+          "afr": "Automatinis kadrų dažnis",
+          "afrPauseDuration": {
+            "title": "Automatinio kadrų dažnio pauzės trukmė",
+            "subtitle": "Nustatykite, kiek sekundžių vaizdo įrašas pristabdomas keičiant kadrų dažnį"
+          },
+          "codecAny": "Bet koks",
+          "qualityAuto": "Automatinė",
+          "hideRelatedVideosPlayer": "Slėpti susijusius vaizdo įrašus"
+        }
+      },
+      "time": {
+        "second": "{{count}} sekundė",
+        "seconds": "{{count}} sek.",
+        "minute": "{{count}} minutė",
+        "minutes": "{{count}} min."
+      },
+      "uiSettings": {
+        "title": "Naudotojo sąsajos nustatymai",
+        "subtitle": "Pritaikykite sąsają pagal save",
+        "options": {
+          "blockedChannels": {
+            "title": "Užblokuoti kanalai",
+            "subtitle": "Pažymėti kanalai paslėpti. Panaikinkite žymėjimą, kad atblokuotumėte kanalą.",
+            "none": "Kanalų neužblokuota. Vaizdo įrašo meniu naudokite „Blokuoti kanalą“, kad pridėtumėte."
+          },
+          "blockedKeywords": {
+            "title": "Užblokuoti žodžiai",
+            "subtitle": "Vaizdo įrašai su pažymėtu žodžiu pavadinime paslėpti. Panaikinkite žymėjimą, kad žodį pašalintumėte.",
+            "none": "Žodžių neužblokuota. Paieškos laukelyje įveskite „ttblock žodis!“, kad pridėtumėte."
+          },
+          "hiddenVideos": {
+            "title": "Paslėpti vaizdo įrašai",
+            "subtitle": "Vaizdo įrašai, paslėpti pasirinkus „Nedomina“, saugomi vietiniame sąraše.",
+            "count_one": "Paslėptas vaizdo įrašas: {{count}}",
+            "count_other": "Paslėpta vaizdo įrašų: {{count}}",
+            "clear": "Vėl rodyti visus paslėptus vaizdo įrašus"
+          },
+          "hideWatchedVideos": "Slėpti peržiūrėtus vaizdo įrašus",
+          "longPressExtras": "Daugiau ilgo paspaudimo parinkčių",
+          "hideShortsOnHome": "Slėpti Shorts tik pradžios puslapyje",
+          "resumeLocally": "Tęsti vaizdo įrašus nuo vietos, kur baigiau (šiame televizoriuje)",
+          "speedCycleKey": "Geltonas mygtukas keičia atkūrimo greitį",
+          "seekButtons": {
+            "title": "Atsukimo ir prasukimo mygtukai",
+            "subtitle": "Kiek toli peršoka nuotolinio valdymo pulto atsukimo ir prasukimo mygtukai.",
+            "off": "Numatytasis"
+          },
+          "pauseWhenHidden": "Pristabdyti, kai programa pereina į foną",
+          "hideLiveVideos": "Slėpti tiesiogines transliacijas",
+          "hideShortVideos": "Slėpti trumpesnius nei 4 minučių vaizdo įrašus",
+          "sidebarRefresh": "Atnaujinimo mygtukas šoninėje juostoje",
+          "autoRemoveWatchLater": "Pašalinti peržiūrėtus vaizdo įrašus iš Žiūrėti vėliau",
+          "trueBlackBackground": "Visiškai juodas fonas",
+          "resetSpeedEachVideo": "Iš naujo nustatyti greitį kiekvienam vaizdo įrašui",
+          "rememberSpeedPerChannel": "Prisiminti greitį kiekvienam kanalui",
+          "progressBarColor": {
+            "title": "Eigos juostos spalva",
+            "subtitle": "Pasirinkite vaizdo įrašo eigos juostos spalvą",
+            "colors": {
+              "default": "Numatytoji",
+              "red": "Raudona",
+              "orange": "Oranžinė",
+              "yellow": "Geltona",
+              "green": "Žalia",
+              "cyan": "Žydra",
+              "blue": "Mėlyna",
+              "purple": "Violetinė",
+              "pink": "Rožinė",
+              "white": "Balta"
+            }
+          },
+          "screenDimming": {
+            "title": "Ekrano pritemdymas",
+            "options": {
+              "enableScreenDimming": "Įjungti ekrano pritemdymą",
+              "dimmingTimeout": {
+                "title": "Pritemdymo laukimo laikas",
+                "subtitle": "Nustatykite neveiklumo laiką (sekundėmis), po kurio ekranas pritemsta"
+              },
+              "dimmingOpacity": {
+                "title": "Pritemdymo skaidrumas",
+                "subtitle": "Nustatykite ekrano pritemdymo skaidrumo lygį"
+              }
+            }
+          },
+          "disableSidebarContents": {
+            "title": "Išjungti šoninės juostos turinį",
+            "subtitle": "Pasirinkite šoninės juostos turinį, kurį išjungti"
+          },
+          "sortSidebarContents": {
+            "title": "Rūšiuoti šoninės juostos turinį",
+            "subtitle": "Pertvarkykite šoninės juostos turinį pagal savo pageidavimus",
+            "moveUp": {
+              "title": "Perkelti aukštyn",
+              "subtitle": "Perkelti šį elementą šoninėje juostoje aukštyn"
+            },
+            "moveDown": {
+              "title": "Perkelti žemyn",
+              "subtitle": "Perkelti šį elementą šoninėje juostoje žemyn"
+            },
+            "addToSidebar": "Pridėti kanalą į šoninę juostą",
+            "removeFromSidebar": "Pašalinti kanalą iš šoninės juostos"
+          },
+          "launchToOnStartup": {
+            "title": "Paleidimo puslapis",
+            "subtitle": "Pasirinkite numatytąjį puslapį, kurį tube atidaro paleidus"
+          },
+          "categories": {
+            "search": "Paieška",
+            "home": "Pradžia",
+            "sports": "Sportas",
+            "news": "Naujienos",
+            "music": "Muzika",
+            "podcasts": "Podcast’ai",
+            "moviesAndTv": "Filmai ir TV",
+            "live": "Tiesiogiai",
+            "gaming": "Žaidimai",
+            "subscriptions": "Prenumeratos",
+            "library": "Biblioteka",
+            "more": "Daugiau",
+            "shorts": "Shorts",
+            "searchResults": "Paieškos rezultatai"
+          },
+          "sortSubscriptionsByAlphabet": "Rūšiuoti prenumeratas abėcėlės tvarka",
+          "disableChannelsOnSidebar": "Išjungti kanalus šoninėje juostoje",
+          "clock": {
+            "title": "Laikrodis",
+            "subtitle": "Rodyti laikrodį ekrane",
+            "options": {
+              "enableClock": "Įjungti laikrodį",
+              "isClock12HourFormat": "Naudoti 12 valandų laikrodžio formatą",
+              "clockShowSeconds": "Rodyti sekundes laikrodyje",
+              "clockHideWhenVideoPlaying": "Slėpti laikrodį, kai groja vaizdo įrašas",
+              "clockBurnInShift": "Stumdyti laikrodį, kad OLED neišdegtų"
+            }
+          },
+          "disableEnlargingThumbnails": "Nedidinti miniatiūrų pasirinkus",
+          "enableShrinkingThumbnails": "Sumažinti miniatiūras"
+        }
+      },
+      "updater": {
+        "title": "tube atnaujinimas",
+        "menuSubtitle": "Tikrinti, ar yra naujų tube versijų",
+        "versionSubtitle": "Dabartinė versija: {{version}}",
+        "options": {
+          "checkForUpdates": "Tikrinti, ar yra atnaujinimų",
+          "checkForUpdatesOnStartup": "Tikrinti atnaujinimus paleidžiant"
         },
-        "subtitle": "Pritaikyti vaizdo grotuvo funkcijas",
-        "title": "Vaizdo grotuvo nustatymai"
+        "updateAvailable": {
+          "title": "Yra atnaujinimas",
+          "subtitle": "Yra nauja tube versija: {{latestVersion}}, dabartinė: {{currentVersion}}"
+        },
+        "releaseDate": "Išleidimo data: {{date}}",
+        "updateNow": {
+          "title": "Atnaujinti dabar",
+          "subtitle": "Atsisiųsti naują versiją ir ją įdiegti.",
+          "subtitleSize": "Atsisiųsti naują versiją ({{size}}) ir ją įdiegti."
+        },
+        "skipVersion": {
+          "title": "Praleisti versiją {{version}}",
+          "subtitle": "Daugiau neklausti apie šią versiją. Apie naujesnę vis tiek bus pranešta."
+        },
+        "howTo": {
+          "restart": "Uždarykite tube ir atidarykite iš naujo. Jei šis ekranas vėl pasirodo, televizorius vis dar naudoja išsaugotą senos versijos kopiją.",
+          "pin": "Norėdami gauti dabar, pašalinkite modulį TizenBrew ir pridėkite jį iš naujo kaip whoisjayd/TizenTube@v{{version}}. Išsaugota kopija pati baigia galioti per 12 valandų."
+        },
+        "remindLater": {
+          "title": "Priminti vėliau",
+          "subtitle": "Patikrinti atnaujinimus vėliau."
+        },
+        "upToDate": {
+          "title": "tube yra naujausios versijos",
+          "subtitle": "Naudojate naujausią tube versiją ({{version}})."
+        },
+        "noCompatibleApk": "Šiam įrenginiui nėra tinkamo atnaujinimo APK.",
+        "checkFailed": {
+          "title": "Nepavyko patikrinti tube atnaujinimo",
+          "subtitle": "Nepavyko patikrinti atnaujinimų."
+        },
+        "downloading": {
+          "title": "Ruošiamas atnaujinimas",
+          "subtitle": "Atidaromas atsisiuntimo ir diegimo tvarkytuvas."
+        },
+        "startFailed": {
+          "title": "Nepavyko pradėti atnaujinimo",
+          "subtitle": "Bandykite dar kartą."
+        }
+      },
+      "backup": {
+        "title": "Nustatymų atsarginė kopija",
+        "subtitle": "Rodyti kodą, kuris atkuria nustatymus bet kuriame televizoriuje",
+        "instructions": "Nuskaitykite QR kodą arba užsirašykite toliau pateiktą kodą. Norėdami atkurti, įveskite jį paieškos laukelyje ir ieškokite. Tarpai ignoruojami. Taip pat galite įvesti ttrestore ir nuorodą į tekstinį failą, kuriame jis yra.",
+        "instructionsNoQr": "Jūsų nustatymai per dideli vienam QR kodui. Užsirašykite toliau pateiktą kodą. Norėdami atkurti, įveskite jį paieškos laukelyje ir ieškokite. Tarpai ignoruojami. Taip pat galite įvesti ttrestore ir nuorodą į tekstinį failą, kuriame jis yra."
       }
     },
-    "supportTT": {
-      "content": {
-        "1": "vamzdis yra nemokama, atviro kodo ir neturi skelbimų. Tai išlaikomas šakutė TizenTube pagal Reis Can (reisxd).",
-        "2": "1. Žvaigždžių projektas: https: / / github.com / whoisjayd / TizenTube",
-        "3": "2. Pasidalinkite vamzdeliu su kitais ir praneškite apie problemas GitHub.",
-        "4": "Jei norite remti priežiūrą, galite remti ją:",
-        "5": "- GitHub Rėmėjai: https: / / github.com / sponsor / whoisjayd",
-        "6": "Ačiū. Originalus autoriaus kūrinys kredituojamas ekrane \"Apie\"."
-      },
-      "subtitle": "vamzdis yra laisvas ir atviro kodo",
-      "title": "Palaikomasis vamzdis"
-    },
     "ttSettings": {
-      "madeByText": "Versija {{version}}. Reis Can išlaikyta TizenTube šaka.",
-      "summary": "Atverti vamzdžių nustatymus",
-      "title": "vamzdžių nustatymai"
+      "title": "tube nustatymai",
+      "madeByText": "Versija {{version}}. Prižiūrima TizenTube šaka, autorius Reis Can.",
+      "summary": "Atidaryti tube nustatymus"
+    },
+    "supportTT": {
+      "title": "Paremkite tube",
+      "subtitle": "tube yra nemokama ir atvirojo kodo",
+      "content": {
+        "1": "tube yra nemokama, atvirojo kodo ir be reklamų. Tai prižiūrima TizenTube šaka, sukurta Reis Can (reisxd).",
+        "2": "1. Pažymėkite projektą žvaigždute: https://github.com/whoisjayd/TizenTube",
+        "3": "2. Pasidalykite tube su kitais ir pranešykite apie problemas GitHub.",
+        "4": "Jei norite paremti priežiūrą, galite tapti rėmėju:",
+        "5": "- GitHub Sponsors: https://github.com/sponsors/whoisjayd",
+        "6": "Ačiū. Originalaus autoriaus darbas nurodytas ekrane Apie."
+      }
+    }
+  },
+  "captionRules": {
+    "title": "Subtitrų taisyklės",
+    "auto": "Automatiškai įjungti subtitrus",
+    "languages": "Subtitrų kalbos (pagal pirmenybę)",
+    "languagesSubtitle": "Pasirinkite kalbas jums patinkama tvarka",
+    "allowAuto": "Naudoti automatiškai sugeneruotus subtitrus",
+    "translate": "Versti, kai nieko nerandama",
+    "offWhenNative": "Išjungti subtitrus, kai garso takelis mano kalba",
+    "skipMusic": "Praleisti muzikos temų kanalus",
+    "skipShorts": "Praleisti trumpesnius nei 1 minutės vaizdo įrašus"
+  },
+  "pin": {
+    "enter": "Įveskite PIN",
+    "wrong": "Neteisingas PIN",
+    "wait": "Per daug bandymų. Palaukite {{seconds}} sek.",
+    "choose": "Pasirinkite 4 skaitmenų PIN",
+    "repeat": "Pakartokite PIN",
+    "mismatch": "PIN kodai nesutapo. Niekas nepasikeitė.",
+    "saved": "PIN nustatytas. Jis bus prašomas kaskart paleidus programą.",
+    "removed": "PIN pašalintas.",
+    "current": "Įveskite dabartinį PIN",
+    "set": {
+      "title": "Nustatyti PIN",
+      "subtitle": "Prašyti 4 skaitmenų PIN kaskart paleidus programą"
+    },
+    "remove": {
+      "title": "Pašalinti PIN",
+      "subtitle": "Nustoti prašyti PIN"
     }
   },
   "sidebar": {
     "refresh": "Atnaujinti"
   },
+  "welcomeMsg": {
+    "title": "tube",
+    "subtitle": "Versija {{version}}. Atidarykite tube nustatymus, kad ką nors pakeistumėte.",
+    "tunedTitle": "Pritaikyta jūsų televizoriui",
+    "tunedSubtitle": "Vaizdo įrašų peržiūros išjungtos, kad šis televizorius veiktų sklandžiai. Galite jas įjungti tube nustatymuose."
+  },
   "sponsorblock": {
     "segments": {
-      "filler": "liestinės",
+      "sponsor": "rėmėjų segmentas",
+      "intro": "įžanga",
+      "outro": "pabaiga",
       "interaction": "priminimas apie sąveiką",
-      "intro": "intro",
+      "selfpromo": "savireklama",
+      "preview": "santrauka ar peržiūra",
+      "filler": "nukrypimai",
       "music_offtopic": "ne muzikos dalis",
-      "outro": "utro",
-      "poi_highlight": "pabrėžti",
-      "preview": "iš naujo rodyti arba peržiūrėti",
-      "selfpromo": "Savarankiškas skatinimas",
-      "sponsor": "Remiamas segmentas"
+      "poi_highlight": "akcentas"
     },
     "toasts": {
-      "notSkipping": "Nepraleidžiama {{segment}} (praleista {{count}} kartus)",
-      "skip": "Praleisti {{segment}}",
-      "skipToHighlight": "Praleisti paryškinimui",
-      "skipping": "Praleidžiama {{segment}}"
+      "skipping": "Praleidžiama: {{segment}}",
+      "notSkipping": "Nepraleidžiama: {{segment}} (praleista {{count}} k.)",
+      "skip": "Praleisti: {{segment}}",
+      "skipToHighlight": "Pereiti prie akcento"
     }
   },
-  "toasts": {
-    "channelBlocked": "{{name}} blokuotas. Jos vaizdo įrašai dingsta po puslapio atsigaivina.",
-    "channelNotRecommended": "Kanalas daugiau nebus rekomenduojamas.",
-    "feedbackSent": "Atsiliepimai išsiųsti.",
-    "hiddenVideosCleared": "Paslėpti vaizdo įrašai išvalyti. Jie iš naujo pasirodo po puslapio atgaivina.",
-    "keywordBlocked": "Vaizdo įrašai, kurių pavadinime yra \"{{word}}\", yra paslepiami po puslapio atnaujinimo.",
-    "keywordUnblocked": "\"{{word}}\" daugiau neužblokuotas.",
-    "languageEnglish": "Anglų kalba yra pastatytas, todėl nėra nieko atsisiųsti.",
-    "languageRecacheFailed": "Nepavyko atsisiųsti {{name}}. Patikrinkite ryšį. Įrašyta kopija vis dar naudojama.",
-    "languageRecached": "Atnaujinti {{name}} vertimai ({{count}} eilutės).",
-    "playNextAdded": "Šis video groja toliau.",
-    "removeFromHistoryFailed": "Nepavyko jo pašalinti iš istorijos.",
-    "removedFromHistory": "Pašalinta iš istorijos.",
-    "removedFromWatchLater": "Pašalinta iš stebėjimo.",
-    "settingsRestoreFailed": {
-      "subtitle": "To atsarginio kodo ar nuorodos nepavyko perskaityti.",
-      "title": "Atstatyti nepavyko"
+  "player": {
+    "blockChannel": "Blokuoti kanalą",
+    "playbackSpeed": {
+      "title": "Atkūrimo greitis",
+      "button": "Greičio valdymas",
+      "fixStuttering": "Ištaisyti trūkčiojimą (1.0001x)"
     },
-    "settingsRestored": {
-      "subtitle": "Taikomi {{count}} nustatymai. Iš naujo juos naudoti visur.",
-      "title": "Nustatymai atkurti"
+    "miniPlayer": "Mini grotuvas",
+    "pictureInPicture": "Paveikslas paveiksle",
+    "previous": "Ankstesnis",
+    "next": "Kitas",
+    "withTizenTube": "su tube",
+    "share": {
+      "title": "Bendrinti",
+      "button": "Bendrinti",
+      "qrCodeScanMessage": "Nuskaitykite toliau pateiktą QR kodą, kad pasidalytumėte šiuo vaizdo įrašu."
     },
-    "sidebarContentsUpdated": {
-      "subtitle": "Šoninės juostos turinys atnaujintas.",
-      "title": "Atnaujintas sidebar turinys"
+    "screenOff": "Išjungti ekraną",
+    "endsAt": "Baigiasi {{time}}",
+    "likes": "Patinka: {{likes}}, nepatinka: {{dislikes}}",
+    "queue": {
+      "title": "Eilėje esantys vaizdo įrašai",
+      "clear": "Išvalyti eilę"
     },
-    "sleepTimerDone": "Miego laikmatis baigtas. Grojimas pristabdytas.",
-    "speedChanged": "Grojimo greitis {{speed}} x",
-    "staleBuild": "vamzdis {{latest}} išjungtas, bet televizorius vis dar veikia {{current}}. Modulio talpyklos gali užtrukti iki 12 valandų. Pakeisti TizenBrew arba pridėti modulį kaip whoisjayd / TizenTube @ v {{latest}}, kad atnaujinti dabar.",
-    "subscribed": "Užsisakyta {{name}}.",
-    "subscriptionFailed": "Nepavyko pakeisti prenumeratos. Tu prisijungęs?",
-    "unsubscribed": "Nepasirašyta {{name}}.",
-    "videoAddedToQueue": "Vaizdo įrašas pridėtas į eilę.",
-    "videoHidden": "Vaizdo įrašas paslėptas. Jis išnyksta po puslapio atsigaivina.",
-    "videoQueueCleared": "Video eilėje."
+    "subtitles": {
+      "otherLanguages": "Kitos kalbos"
+    }
   },
   "videoMenu": {
-    "addToQueue": "Pridėti į eilę",
-    "blockChannel": "Blokavimo kanalas",
-    "dontRecommendChannel": "Nerekomenduoti kanalo",
-    "goToChannel": "Eiti į kanalą",
-    "hideVideo": "Slėpti šį video",
     "notInterested": "Nedomina",
-    "play": "Groti",
+    "dontRecommendChannel": "Nerekomenduoti kanalo",
+    "blockChannel": "Blokuoti kanalą",
     "playNext": "Groti toliau",
+    "shareQr": "Bendrinti nuorodą (QR kodas)",
+    "hideVideo": "Slėpti šį vaizdo įrašą",
     "removeFromHistory": "Pašalinti iš istorijos",
-    "removeFromWatchLater": "Pašalinti iš Žiūrėti vėliau",
-    "saveToPlaylist": "Įrašyti į grojaraštį",
-    "saveToWatchLater": "Įrašyti kaip žiūrėti vėliau",
-    "shareQr": "Akcijų sąsaja (QR kodas)",
     "subscribe": "Prenumeruoti kanalą",
-    "unsubscribe": "Atsisakyti iš kanalo",
-    "videoOptions": "Video parinktys"
+    "unsubscribe": "Atsisakyti kanalo prenumeratos",
+    "play": "Groti",
+    "saveToWatchLater": "Išsaugoti į Žiūrėti vėliau",
+    "removeFromWatchLater": "Pašalinti iš Žiūrėti vėliau",
+    "saveToPlaylist": "Išsaugoti į grojaraštį",
+    "addToQueue": "Pridėti į eilę",
+    "goToChannel": "Eiti į kanalą",
+    "videoOptions": "Vaizdo įrašo parinktys"
   },
-  "welcomeMsg": {
-    "subtitle": "Versija {{version}}. Atidarykite vamzdžių nustatymus, kad pakeistumėte viską.",
-    "title": "vamzdis",
-    "tunedSubtitle": "Vaizdo įrašai išjungti išlaikyti šį televizorių sklandžiai. Jas galite įjungti vamzdžių nustatymuose.",
-    "tunedTitle": "Name"
+  "toasts": {
+    "staleBuild": "Išleista tube {{latest}}, bet šis televizorius vis dar naudoja {{current}}. Modulio talpykla gali galioti iki 12 valandų. Iš naujo paleiskite TizenBrew arba pridėkite modulį kaip whoisjayd/TizenTube@v{{latest}}, kad atnaujintumėte dabar.",
+    "languageRecached": "{{name}} vertimai atnaujinti (eilučių: {{count}}).",
+    "languageRecacheFailed": "Nepavyko atsisiųsti: {{name}}. Patikrinkite ryšį. Vis dar naudojama išsaugota kopija.",
+    "languageEnglish": "Anglų kalba yra įtaisyta, todėl nėra ko atsisiųsti.",
+    "videoAddedToQueue": "Vaizdo įrašas pridėtas į eilę.",
+    "videoHidden": "Vaizdo įrašas paslėptas. Jis išnyks atnaujinus puslapį.",
+    "channelNotRecommended": "Kanalas daugiau nebus rekomenduojamas.",
+    "hiddenVideosCleared": "Paslėpti vaizdo įrašai išvalyti. Jie vėl atsiras atnaujinus puslapį.",
+    "channelBlocked": "{{name}} užblokuotas. Jo vaizdo įrašai išnyks atnaujinus puslapį.",
+    "removedFromHistory": "Pašalinta iš istorijos.",
+    "removeFromHistoryFailed": "Nepavyko pašalinti iš istorijos.",
+    "subscribed": "Prenumeruojate: {{name}}.",
+    "unsubscribed": "Atsisakyta prenumeratos: {{name}}.",
+    "subscriptionFailed": "Nepavyko pakeisti prenumeratos. Ar prisijungėte?",
+    "speedChanged": "Atkūrimo greitis {{speed}}x",
+    "playNextAdded": "Šis vaizdo įrašas bus grojamas toliau.",
+    "keywordBlocked": "Vaizdo įrašai su „{{word}}“ pavadinime bus paslėpti atnaujinus puslapį.",
+    "keywordUnblocked": "„{{word}}“ nebėra blokuojamas.",
+    "videoQueueCleared": "Vaizdo įrašų eilė išvalyta.",
+    "removedFromWatchLater": "Pašalinta iš Žiūrėti vėliau.",
+    "sleepTimerDone": "Miego laikmatis baigėsi. Atkūrimas pristabdytas.",
+    "feedbackSent": "Atsiliepimas išsiųstas.",
+    "sidebarContentsUpdated": {
+      "title": "Šoninės juostos turinys atnaujintas",
+      "subtitle": "Šoninės juostos turinys buvo atnaujintas."
+    },
+    "settingsRestored": {
+      "title": "Nustatymai atkurti",
+      "subtitle": "Pritaikyta nustatymų: {{count}}. Paleiskite iš naujo, kad jie veiktų visur."
+    },
+    "settingsRestoreFailed": {
+      "title": "Atkurti nepavyko",
+      "subtitle": "Nepavyko perskaityti to atsarginės kopijos kodo ar nuorodos."
+    }
   }
 }

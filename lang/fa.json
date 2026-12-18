@@ -1,535 +1,545 @@
 {
   "__enHash": "c4c7df14",
-  "captionRules": {
-    "allowAuto": "استفاده از Auto-Generated Captions",
-    "auto": "تبدیل خودکار به Captions",
-    "languages": "زبان های Caption (به ترتیب اولویت)",
-    "languagesSubtitle": "انتخاب زبان به منظور شما آنها را ترجیح می دهید",
-    "offWhenNative": "خاموش کردن Captions زمانی که Audio در زبان من است",
-    "skipMusic": "کانال های موضوع موسیقی",
-    "skipShorts": "فیلم های پرش زیر 1 دقیقه",
-    "title": "قوانین Caption",
-    "translate": "ترجمه آهنگ When Nothing Matches"
-  },
   "common": {
-    "back": "بازگشت بازگشت"
-  },
-  "pin": {
-    "choose": "یک PIN 4 رقمی را انتخاب کنید",
-    "current": "وارد کردن PIN فعلی",
-    "enter": "وارد کردن PIN",
-    "mismatch": "پین ها مطابقت نداشتند. هیچ چیز تغییر نکرد.",
-    "remove": {
-      "subtitle": "درخواست یک PIN را متوقف کنید",
-      "title": "حذف PIN"
-    },
-    "removed": "PIN حذف شد.",
-    "repeat": "تکرار PIN",
-    "saved": "PIN set برای هر بار که برنامه شروع می شود، درخواست می شود.",
-    "set": {
-      "subtitle": "درخواست یک PIN 4 رقمی هر بار که برنامه شروع می شود",
-      "title": "تنظیم PIN"
-    },
-    "wrong": "PIN اشتباه"
-  },
-  "player": {
-    "blockChannel": "کانال Block Channel",
-    "endsAt": "{{time}}",
-    "likes": "{{likes}} دوست داشتن {{dislikes}}",
-    "miniPlayer": "بازی Mini Player",
-    "next": "بعدی Next Next Next Next Next",
-    "pictureInPicture": "تصویر در تصویر",
-    "playbackSpeed": {
-      "button": "کنترل سرعت",
-      "fixStuttering": "اصلاح لکنت (1.0001x)",
-      "title": "سرعت بازی"
-    },
-    "previous": "Previous Previous Previous post",
-    "queue": {
-      "clear": "شفاف سازی Queue",
-      "title": "فیلم های Queued"
-    },
-    "screenOff": "خاموش کردن صفحه نمایش",
-    "share": {
-      "button": "Share Share",
-      "qrCodeScanMessage": "کد QR زیر را اسکن کنید تا این ویدیو را به اشتراک بگذارید.",
-      "title": "Share Share"
-    },
-    "subtitles": {
-      "otherLanguages": "زبان های دیگر"
-    },
-    "withTizenTube": "با لوله"
+    "back": "بازگشت"
   },
   "settings": {
     "groups": {
-      "appearance": {
-        "subtitle": "رنگ ها، ساعت، تصاویر و مراقبت های صفحه نمایش",
-        "title": "ظاهر ظاهری"
-      },
-      "captions": {
-        "subtitle": "چه چیزی را نشان می دهد و چگونه به نظر می رسد",
-        "title": "Captions"
-      },
-      "device": {
-        "subtitle": "تایمر خواب، پشتیبان گیری تنظیمات و پیام خوش آمدید",
-        "title": "این تلویزیون"
-      },
-      "feed": {
-        "subtitle": "چه چیزی نشان می دهد، چه چیزی پنهان است و چه زمانی برنامه شروع می شود",
-        "title": "خانه، خوراک و نوار جانبی"
+      "quality": {
+        "title": "کیفیت ویدیو",
+        "subtitle": "وضوح، کدک‌ها و نرخ فریم"
       },
       "playback": {
-        "subtitle": "سرعت، جستجو، رزومه و صفحه نمایش بازیکن",
-        "title": "Playback و Player"
+        "title": "پخش و پخش‌کننده",
+        "subtitle": "سرعت، جلو و عقب بردن، ادامه پخش و صفحهٔ پخش‌کننده"
       },
-      "quality": {
-        "subtitle": "قطعنامه، Codecs و Frame Rate",
-        "title": "کیفیت ویدیو"
+      "captions": {
+        "title": "زیرنویس‌ها",
+        "subtitle": "کدام زیرنویس‌ها نمایش داده شوند و چه ظاهری داشته باشند"
+      },
+      "feed": {
+        "title": "خانه، فید‌ها و نوار کناری",
+        "subtitle": "چه چیزی نمایش داده یا پنهان شود و برنامه از کجا شروع شود"
+      },
+      "appearance": {
+        "title": "ظاهر",
+        "subtitle": "رنگ‌ها، ساعت، تصاویر بندانگشتی و مراقبت از صفحه"
       },
       "security": {
-        "subtitle": "قفل PIN، که در حال تماشا و یادآوری است",
-        "title": "حریم خصوصی و دسترسی"
+        "title": "حریم خصوصی و دسترسی",
+        "subtitle": "قفل پین، کسی که تماشا می‌کند و یادآوری ورود به حساب"
+      },
+      "device": {
+        "title": "این تلویزیون",
+        "subtitle": "زمان‌سنج خواب، پشتیبان‌گیری از تنظیمات و پیام خوش‌آمدگویی"
       }
     },
     "options": {
       "about": {
-        "fork": "لوله یک چنگال نگهداری شده از TizenTube توسط Reis Can (reisxd)، https://github.com/reisxd/TizenTube است. ممنون از کار اصلی",
-        "license": "نرم افزار آزاد تحت GNU General Public License v 3.0 اطلاعیه های اصلی کپی رایت نگهداری می شوند، LICENSE و NotICE را ببینید.",
-        "source": "کد منبع و مسائل: https://github.com/ Whoisjayd/TizenTube",
-        "sponsor": "حمایت از تعمیر و نگهداری: https://github.com/sponsors/isjayd",
-        "subtitle": "نسخه {{version}}",
-        "title": "درباره لوله"
-      },
-      "adBlock": "بلوک Ad Block",
-      "backup": {
-        "instructions": "کد QR را اسکن کنید یا کد زیر را بنویسید. برای بازیابی، آن را به جعبه جستجو و جستجو تایپ کنید. فضاها نادیده گرفته می شوند. شما همچنین می توانید نوع ttrestore و پیوند به یک فایل متنی که آن را نگه می دارد.",
-        "instructionsNoQr": "تنظیمات شما برای یک کد QR بسیار بزرگ است. کد زیر را بنویسید. برای بازیابی، آن را به جعبه جستجو و جستجو تایپ کنید. فضاها نادیده گرفته می شوند. شما همچنین می توانید نوع ttrestore و پیوند به یک فایل متنی که آن را نگه می دارد.",
-        "subtitle": "یک کد نشان دهید که تنظیمات شما را در هر تلویزیون بازیابی می کند",
-        "title": "Back Up Settings"
-      },
-      "dearrow": {
-        "options": {
-          "enableDA": "قابلیت DeArrow",
-          "enableDAThumbnails": "DeArrow Thumbnails"
-        },
-        "title": "DeArrow Settings"
-      },
-      "language": {
-        "auto": "خودکار خودکار خودکار اتوماتیک",
-        "current": "{{name}}",
-        "recache": {
-          "lastUpdated": "{{date}}",
-          "never": "هنوز در این دستگاه ذخیره نشده است",
-          "subtitle": "این زبان را دوباره دانلود کنید و جایگزین نسخه ذخیره شده شوید.",
-          "title": "ترجمه های Re-cache"
-        },
-        "title": "زبان زبان زبان"
-      },
-      "misc": {
-        "options": {
-          "endScreenCards": "دانلود بازی Hide End Screen Cards",
-          "fixUI": "رفع UI",
-          "guestSignInReminder": "نشانه مهمان در یادآوری",
-          "hideYouTubeLogo": "دانلود بازی Hide The YouTube Logo",
-          "hqThumbnails": "گزینه High Quality Thumbnails",
-          "longPress": "گزینه Long Press Actions",
-          "paidPromoOverlay": "گزینه “Includes Pay Extension Overlay”",
-          "reloadHomeOnStartup": "Reload Home در Startup",
-          "shorts": "گزینه Shorts",
-          "showDislikes": "نمایش مانند و Dislike Counts",
-          "showVideoEndTime": "نشان دهید چه زمانی ویدیو پایان می یابد",
-          "sleepTimer": {
-            "off": "Off Off Off",
-            "subtitle": "پخش پس از مدتی کار بر روی Samsung و Android TV",
-            "title": "زمان خواب"
-          },
-          "ttWelcomeMsg": "نمایش پیام خوش آمدید",
-          "videoPreviews": "قابلیت Video Previews",
-          "whosWatching": {
-            "options": {
-              "enableWW": "دانلود زیرنویس فارسی فیلم Who’s Watch menu",
-              "enableWWOnExit": "گزینه Who’s Watch menu در App خروج",
-              "permaEnableWW": "دانلود زیرنویس فارسی فیلم Who’s Watch menu"
-            },
-            "title": "چه کسی منو تماشا می کند"
-          },
-          "youThereRenderer": "گزینه “آیا شما هنوز در حال تماشا هستید؟”"
-        },
-        "title": "تنظیمات متنوع"
+        "title": "دربارهٔ tube",
+        "subtitle": "نسخهٔ {{version}}",
+        "fork": "tube یک انشعاب نگهداری‌شده از TizenTube ساختهٔ Reis Can (reisxd) است، https://github.com/reisxd/TizenTube. از کار اصلی سپاسگزاریم.",
+        "license": "نرم‌افزار آزاد تحت پروانهٔ عمومی همگانی گنو نسخهٔ ۳٫۰. اطلاعیه‌های حق نشر اصلی حفظ شده‌اند، به LICENSE و NOTICE نگاه کنید.",
+        "source": "کد منبع و مشکلات: https://github.com/whoisjayd/TizenTube",
+        "sponsor": "حمایت از نگهداری: https://github.com/sponsors/whoisjayd"
       },
       "socialMedia": {
-        "announcements": "اعلام",
-        "githubSponsors": "حمایت از GitHub",
-        "group": "گروه Group",
-        "issues": "گزارش یک موضوع",
-        "qrCodeScanMessage": "شما می توانید صفحه {{name}} را با اسکن کد QR زیر ببینید.",
-        "title": "پیوند و حمایت",
-        "website": "وب سایت وب سایت"
+        "title": "پیوندها و حمایت مالی",
+        "qrCodeScanMessage": "با اسکن کد QR زیر می‌توانید صفحهٔ {{name}} را ببینید.",
+        "announcements": "اطلاعیه‌ها",
+        "group": "گروه",
+        "website": "وب‌سایت",
+        "githubSponsors": "حمایت در GitHub",
+        "issues": "گزارش مشکل",
+        "original": "TizenTube اصلی ساختهٔ Reis Can"
       },
+      "language": {
+        "title": "زبان",
+        "subtitle": "زبان منوها و پیام‌های خود tube. YouTube از حساب YouTube شما پیروی می‌کند.",
+        "auto": "خودکار",
+        "current": "اکنون: {{name}}",
+        "recache": {
+          "title": "بازسازی حافظهٔ نهان ترجمه‌ها",
+          "subtitle": "این زبان را دوباره دانلود کنید و نسخهٔ ذخیره‌شده را جایگزین کنید.",
+          "lastUpdated": "ذخیره‌شده در {{date}}",
+          "never": "هنوز روی این دستگاه ذخیره نشده است"
+        }
+      },
+      "adBlock": "مسدودکنندهٔ تبلیغ",
       "sponsorblock": {
+        "title": "تنظیمات SponsorBlock",
         "options": {
+          "enableSB": "فعال‌سازی SponsorBlock",
+          "manualSkip": "رد شدن دستی از بخش‌های SponsorBlock",
+          "segments": "بخش‌ها",
           "categories": {
-            "filler": "بخش های تانگ / شوخی",
-            "highlights": "گزینه Highlights",
-            "interaction": "بخش های یادآوری پرش",
-            "intro": "بخش های Intro",
-            "music_offtopic": "بخش های موسیقی خارجی",
-            "outro": "بخش های Outro",
-            "preview": "بخش های Preview/Recap",
-            "selfpromo": "بخش های Self-Promotion",
-            "sponsor": "بخش های حمایت کننده پرش"
+            "sponsor": "رد شدن از بخش‌های اسپانسری",
+            "intro": "رد شدن از بخش‌های مقدمه",
+            "outro": "رد شدن از بخش‌های پایان‌بندی",
+            "interaction": "رد شدن از بخش‌های یادآوری تعامل",
+            "selfpromo": "رد شدن از بخش‌های تبلیغ خود",
+            "preview": "رد شدن از بخش‌های پیش‌نمایش/خلاصه",
+            "filler": "رد شدن از بخش‌های حاشیه/شوخی",
+            "music_offtopic": "رد شدن از بخش‌های موسیقی نامرتبط",
+            "highlights": "فعال‌سازی لحظه‌های برجسته"
           },
-          "enableSB": "قابلیت SponsorBlock",
-          "manualSkip": "راهنمای SponsorBlock بخش Skip",
+          "showSBToasts": "نمایش اعلان‌های SponsorBlock",
           "minSegmentLength": {
-            "off": "Off (همه چیز)",
-            "subtitle": "بخش های کوتاه تر از این را حذف نکنید",
-            "title": "بخش های کوتاه را نادیده بگیرید"
+            "title": "نادیده گرفتن بخش‌های کوتاه",
+            "subtitle": "از بخش‌های کوتاه‌تر از این مقدار رد نشو",
+            "off": "خاموش (رد شدن از همه)"
+          }
+        }
+      },
+      "dearrow": {
+        "title": "تنظیمات DeArrow",
+        "options": {
+          "enableDA": "فعال‌سازی DeArrow",
+          "enableDAThumbnails": "فعال‌سازی تصاویر بندانگشتی DeArrow"
+        }
+      },
+      "misc": {
+        "title": "تنظیمات متفرقه",
+        "options": {
+          "endScreenCards": "پنهان کردن کارت‌های صفحهٔ پایانی",
+          "youThereRenderer": "فعال‌سازی نمایش «هنوز تماشا می‌کنید؟»",
+          "paidPromoOverlay": "فعال‌سازی نمایش «شامل تبلیغات پولی»",
+          "whosWatching": {
+            "title": "منوی چه کسی تماشا می‌کند",
+            "options": {
+              "enableWW": "فعال‌سازی منوی چه کسی تماشا می‌کند",
+              "permaEnableWW": "فعال‌سازی دائمی منوی چه کسی تماشا می‌کند",
+              "enableWWOnExit": "فعال‌سازی منوی چه کسی تماشا می‌کند هنگام خروج از برنامه"
+            }
           },
-          "segments": "بخش ها",
-          "showSBToasts": "SponsorBlock Toasts"
-        },
-        "title": "SponsorBlock Settings"
+          "fixUI": "رفع مشکل رابط کاربری",
+          "hqThumbnails": "فعال‌سازی تصاویر بندانگشتی با کیفیت بالا",
+          "longPress": "فعال‌سازی عملکردهای نگه‌داشتن طولانی",
+          "shorts": "فعال‌سازی Shorts",
+          "videoPreviews": "فعال‌سازی پیش‌نمایش ویدیو",
+          "showVideoEndTime": "نمایش زمان پایان ویدیو",
+          "showDislikes": "نمایش تعداد پسندها و نپسندها",
+          "hideYouTubeLogo": "پنهان کردن نشان YouTube",
+          "sleepTimer": {
+            "title": "زمان‌سنج خواب",
+            "subtitle": "پخش را پس از مدتی متوقف می‌کند. روی سامسونگ و Android TV کار می‌کند.",
+            "off": "خاموش"
+          },
+          "ttWelcomeMsg": "نمایش پیام خوش‌آمدگویی",
+          "guestSignInReminder": "نمایش یادآوری ورود برای مهمان",
+          "reloadHomeOnStartup": "بارگذاری مجدد خانه هنگام شروع"
+        }
       },
       "subtitles": {
+        "title": "تنظیمات زیرنویس",
         "options": {
-          "persistCaptionStyle": "به یاد داشته باشید Caption Style",
-          "showHiddenSubtitles": "نشان دادن زیرنویس های پنهان",
-          "showLocalSubtitle": "نشان دادن زیرنویس محلی"
-        },
-        "title": "تنظیمات"
-      },
-      "time": {
-        "minute": "{{count}} دقیقه",
-        "minutes": "{{count}} دقیقه",
-        "second": "{{count}} دوم",
-        "seconds": "{{count}} ثانیه"
-      },
-      "uiSettings": {
-        "options": {
-          "autoRemoveWatchLater": "حذف فیلم های به پایان رسید از Watch Later",
-          "blockedChannels": {
-            "none": "هیچ کانالی مسدود نمی شود. استفاده از “Block channel” در منوی ویدیو برای اضافه کردن یکی.",
-            "subtitle": "کانال های چک شده پنهان هستند. یک کانال را برای مسدود کردن آن چک کنید.",
-            "title": "کانال های مسدود شده"
-          },
-          "blockedKeywords": {
-            "none": "هیچ کلمه ای مسدود نمی شود. نوع “tblock Word” را به جعبه جستجو اضافه کنید.",
-            "subtitle": "فیلم هایی با یک کلمه چک شده در عنوان پنهان هستند. یک کلمه را برای حذف آن چک کنید.",
-            "title": "کلمات مسدود شده"
-          },
-          "categories": {
-            "gaming": "بازی بازی",
-            "home": "خانه Home Home",
-            "library": "کتابخانه کتابخانه کتابخانه",
-            "live": "Live Live Live",
-            "more": "بیشتر بیشتر بیشتر",
-            "moviesAndTv": "فیلم ها و تلویزیون",
-            "music": "موسیقی موسیقی",
-            "news": "اخبار اخبار",
-            "podcasts": "پادکست ها",
-            "search": "جستجو جستجو",
-            "searchResults": "نتایج جستجو",
-            "shorts": "کوتاه",
-            "sports": "ورزش ورزشی",
-            "subscriptions": "اشتراک گذاری"
-          },
-          "clock": {
-            "options": {
-              "clockBurnInShift": "تغییر ساعت به کاهش برنز OLED",
-              "clockHideWhenVideoPlaying": "دانلود بازی Hide Hours",
-              "clockShowSeconds": "نمایش دوم در ساعت",
-              "enableClock": "فعال کردن ساعت",
-              "isClock12HourFormat": "استفاده از 12 Hour Format برای ساعت"
-            },
-            "subtitle": "یک ساعت روی صفحه نمایش",
-            "title": "ساعت ساعت ساعت"
-          },
-          "disableChannelsOnSidebar": "کانال های غیر قابل تفکیک در Sidebar",
-          "disableEnlargingThumbnails": "ناخن های بزرگ روی Focus",
-          "disableSidebarContents": {
-            "subtitle": "گزینه sidebar content برای غیرفعال کردن",
-            "title": "محتوای Disable Sidebar"
-          },
-          "enableShrinkingThumbnails": "دانلود زیرنویس فارسی فیلم Little Thumbnails",
-          "hiddenVideos": {
-            "clear": "نمایش تمام فیلم های مخفی دوباره",
-            "count_one": "{{count}} ویدئو مخفی",
-            "subtitle": "فیلم های پنهان با \"Not Interest\" در یک لیست محلی نگهداری می شوند.",
-            "title": "فیلم های مخفی"
-          },
-          "hideLiveVideos": "بازی Hide Live Streams",
-          "hideShortVideos": "فیلم های مخفی زیر 4 دقیقه",
-          "hideShortsOnHome": "دانلود بازی Hide Shorts On Home",
-          "hideWatchedVideos": "فیلم های Hide Watched",
-          "launchToOnStartup": {
-            "subtitle": "لوله صفحه پیش فرض را بر روی استارتاپ باز کنید",
-            "title": "راه اندازی برای راه اندازی"
-          },
-          "longPressExtras": "گزینه های Long-Press",
-          "pauseWhenHidden": "زمانی که App به پس زمینه می رود",
-          "progressBarColor": {
-            "colors": {
-              "blue": "آبی آبی",
-              "cyan": "Cyan",
-              "default": "شکست شکست",
-              "green": "سبز سبز سبز",
-              "orange": "نارنجی",
-              "pink": "صورتی صورتی",
-              "purple": "بنفش",
-              "red": "قرمز سرخ",
-              "white": "سفید سفید سفید",
-              "yellow": "زرد زرد"
-            },
-            "subtitle": "رنگ نوار پیشرفت ویدیو را انتخاب کنید",
-            "title": "دانلود بازی The Bar Color"
-          },
-          "rememberSpeedPerChannel": "Speed Per Channel",
-          "resetSpeedEachVideo": "تنظیم سرعت برای هر ویدیو",
-          "resumeLocally": "فیلم هایی که در آن خاموش شدم (در این تلویزیون)",
-          "screenDimming": {
-            "options": {
-              "dimmingOpacity": {
-                "subtitle": "تنظیم سطح opacity برای صفحه تاریک",
-                "title": "دانلود آهنگ Dimming Opacity"
-              },
-              "dimmingTimeout": {
-                "subtitle": "زمان بندی غیر فعال (در ثانیه) را قبل از کم شدن صفحه نمایش تنظیم کنید",
-                "title": "Dimming Timeout"
-              },
-              "enableScreenDimming": "فعال کردن Screen Dimming"
-            },
-            "title": "صفحه نمایش Dimming"
-          },
-          "seekButtons": {
-            "off": "شکست شکست",
-            "subtitle": "دکمه های عقب و سریع از راه دور چقدر دور می شوند.",
-            "title": "Rewind و Fast-Forward Buttons"
-          },
-          "sidebarRefresh": "دکمه بازسازی در Sidebar",
-          "sortSidebarContents": {
-            "addToSidebar": "اضافه کردن کانال به Sidebar",
-            "moveDown": {
-              "subtitle": "حرکت این آیتم در نوار کنار",
-              "title": "حرکت Down"
-            },
-            "moveUp": {
-              "subtitle": "این آیتم را در نوار کناری حرکت دهید",
-              "title": "حرکت Up"
-            },
-            "removeFromSidebar": "حذف کانال از Sidebar",
-            "subtitle": "محتوای نوار جانبی را به اولویت خود سفارش دهید",
-            "title": "محتوای Sidebars"
-          },
-          "sortSubscriptionsByAlphabet": "اشتراک گذاری الفبایی",
-          "speedCycleKey": "چرخه های دکمه زرد Playback Speed",
-          "trueBlackBackground": "Black Background"
-        },
-        "subtitle": "سفارشی کردن UI به دلخواه شما",
-        "title": "User Interface Settings"
-      },
-      "updater": {
-        "checkFailed": {
-          "subtitle": "نمی تواند به روز رسانی ها را بررسی کند.",
-          "title": "بررسی روز رسانی لوله شکست خورد"
-        },
-        "downloading": {
-          "subtitle": "باز کردن دانلود و نصب مدیر",
-          "title": "آماده سازی Update"
-        },
-        "howTo": {
-          "pin": "برای دریافت آن، ماژول را در TizenBrew حذف کنید و دوباره آن را به عنوان Whoisjayd/TizenTube@v{{version}} اضافه کنید. یک کپی ذخیره شده در عرض 12 ساعت به خود منقضی می شود.",
-          "restart": "لوله را ببندید و دوباره باز کنید. اگر این صفحه برگردد، تلویزیون هنوز از یک نسخه ذخیره شده از نسخه قدیمی استفاده می کند."
-        },
-        "menuSubtitle": "بررسی نسخه های جدید لوله",
-        "noCompatibleApk": "هیچ بروزرسانی سازگار APK برای این دستگاه در دسترس نیست.",
-        "options": {
-          "checkForUpdates": "بررسی به روز رسانی",
-          "checkForUpdatesOnStartup": "بررسی به روز رسانی در استارت آپ"
-        },
-        "releaseDate": "تاریخ آزاد: {{date}}",
-        "remindLater": {
-          "subtitle": "سپس به روز رسانی را بررسی کنید.",
-          "title": "بعدا به من یادآوری کنید"
-        },
-        "skipVersion": {
-          "subtitle": "دوباره در مورد این نسخه سوال نکنید. یکی دیگر هنوز اعلام خواهد شد.",
-          "title": "پرش {{version}}"
-        },
-        "startFailed": {
-          "subtitle": "لطفا دوباره امتحان کنید.",
-          "title": "نمی تواند شروع به روز رسانی کند"
-        },
-        "title": "Updater",
-        "upToDate": {
-          "subtitle": "شما از آخرین نسخه ({{version}} لوله استفاده می کنید.",
-          "title": "لوله تا به امروز"
-        },
-        "updateAvailable": {
-          "title": "Update"
-        },
-        "updateNow": {
-          "subtitle": "نسخه جدید را دانلود کنید و آن را نصب کنید.",
-          "title": "به روز رسانی Now"
-        },
-        "versionSubtitle": "نسخه فعلی: {{version}}"
+          "showLocalSubtitle": "نمایش زیرنویس محلی",
+          "showHiddenSubtitles": "نمایش زیرنویس‌های پنهان",
+          "persistCaptionStyle": "به خاطر سپردن سبک زیرنویس"
+        }
       },
       "videoPlayer": {
+        "title": "تنظیمات پخش‌کنندهٔ ویدیو",
+        "subtitle": "ویژگی‌های پخش‌کنندهٔ ویدیو را سفارشی کنید",
         "options": {
-          "afr": "Auto Frame Rate",
-          "afrPauseDuration": {
-            "subtitle": "مدت زمان (در ثانیه) را تنظیم کنید تا پخش ویدئو را در هنگام تنظیم سرعت فریم متوقف کنید.",
-            "title": "Auto Frame Rate Pause"
-          },
-          "codecAny": "هر",
-          "formatPriority": {
-            "codec": "کدک اول",
-            "resolution": "اولین قطعنامه",
-            "subtitle": "انتخاب کنید چه برنده زمانی که کدک ویدئویی ترجیحی در بالاترین رزولوشن گم شده است",
-            "title": "Codec یا Resolution First"
-          },
-          "hideRelatedVideosPlayer": "فیلم های محرمانه",
-          "maxVideoResolution": {
-            "auto": "محدودیت",
-            "subtitle": "بالاترین رزولوشن ارائه شده به بازیکن را محدود کنید. نادیده گرفته شده اگر هیچ وضوح پایین تر وجود نداشته باشد",
-            "title": "حداکثر وضوح"
-          },
           "patching": {
+            "title": "وصله‌کردن رابط پخش‌کنندهٔ ویدیو",
             "options": {
-              "addMPBtn": "بازی Mini Player Button",
-              "enableVPUIPatching": "قابلیت Video Player UI Patching",
-              "previousNextBtns": "دکمه های قبلی و بعدی را فعال کنید",
-              "showAIAskBtn": "نشان دادن دکمه",
-              "showBlockChannelBtn": "کانال Block Channel Button",
-              "showSpeedCtrlBtn": "نشان دادن کنترل سرعت دکمه",
-              "showSuperThxBtn": "معرفی Super Sugar Button",
-              "swapMPWithPIP": "دکمه Mini Player با PiP Button"
-            },
-            "title": "کلیپ Video Player UI"
-          },
-          "preferHighFrameRate": "60 FPS",
-          "preferredAudioCodec": {
-            "subtitle": "گزینه ترجیحی Audio codec را انتخاب کنید. به طور خودکار اگر یک ویدیو آن را ارائه نمی دهد",
-            "title": "کدهای صوتی ترجیحی"
-          },
-          "preferredAudioQuality": {
-            "auto": "Auto",
-            "highest": "بلندترین",
-            "subtitle": "بالاترین فقط بهترین آهنگ صوتی را اجرا می کند و هرگز از بین نمی رود",
-            "title": "کیفیت صدا"
-          },
-          "preferredVideoCodec": {
-            "subtitle": "گزینه ترجیحی Video codec را برای پخش انتخاب کنید",
-            "title": "کدهای ویدئویی ترجیحی"
+              "enableVPUIPatching": "فعال‌سازی وصله‌کردن رابط پخش‌کنندهٔ ویدیو",
+              "previousNextBtns": "فعال‌سازی دکمه‌های قبلی و بعدی",
+              "showSuperThxBtn": "نمایش دکمهٔ Super Thanks",
+              "showAIAskBtn": "نمایش دکمهٔ پرسش",
+              "showSpeedCtrlBtn": "نمایش دکمهٔ کنترل سرعت",
+              "showBlockChannelBtn": "نمایش دکمهٔ مسدود کردن کانال",
+              "addMPBtn": "نمایش دکمهٔ پخش‌کنندهٔ کوچک",
+              "swapMPWithPIP": "جایگزینی دکمهٔ پخش‌کنندهٔ کوچک با دکمهٔ تصویر در تصویر"
+            }
           },
           "preferredVideoQuality": {
-            "subtitle": "گزینه ترجیحی یا بهترین کیفیت ویدیو بعدی را انتخاب کنید زمانی که پخش شروع می شود",
-            "title": "کیفیت ویدئو ترجیحی"
+            "title": "کیفیت ترجیحی ویدیو",
+            "subtitle": "کیفیت ترجیحی یا نزدیک‌ترین کیفیت بعدی را که هنگام شروع پخش اعمال می‌شود انتخاب کنید"
           },
-          "qualityAuto": "Auto",
           "speedSettings": {
-            "subtitle": "تنظیم سرعت برای تنظیمات سرعت پخش ویدئو",
-            "title": "سرعت تنظیمات Increment"
-          }
+            "title": "گام‌های تنظیم سرعت",
+            "subtitle": "گام‌های تغییر سرعت پخش ویدیو را تعیین کنید"
+          },
+          "preferredVideoCodec": {
+            "title": "کدک ترجیحی ویدیو",
+            "subtitle": "کدک ترجیحی ویدیو را برای پخش انتخاب کنید"
+          },
+          "preferredAudioCodec": {
+            "title": "کدک ترجیحی صدا",
+            "subtitle": "کدک ترجیحی صدا را انتخاب کنید. اگر ویدیو آن را نداشته باشد خودکار جایگزین می‌شود"
+          },
+          "preferredAudioQuality": {
+            "title": "کیفیت صدا",
+            "subtitle": "گزینهٔ بالاترین فقط بهترین نرخ بیت صدا را پخش می‌کند و هرگز پایین نمی‌آید",
+            "auto": "خودکار",
+            "highest": "بالاترین"
+          },
+          "maxVideoResolution": {
+            "title": "حداکثر وضوح",
+            "subtitle": "بالاترین وضوح ارائه‌شده به پخش‌کننده را محدود کنید. اگر وضوح پایین‌تری وجود نداشته باشد نادیده گرفته می‌شود",
+            "auto": "بدون محدودیت"
+          },
+          "formatPriority": {
+            "title": "اول کدک یا وضوح",
+            "subtitle": "وقتی کدک ترجیحی در بالاترین وضوح موجود نیست، انتخاب کنید کدام اولویت دارد",
+            "codec": "اول کدک",
+            "resolution": "اول وضوح"
+          },
+          "preferHighFrameRate": "ترجیح ۶۰ FPS",
+          "afr": "نرخ فریم خودکار",
+          "afrPauseDuration": {
+            "title": "مدت توقف نرخ فریم خودکار",
+            "subtitle": "مدت توقف پخش ویدیو را هنگام تنظیم نرخ فریم (به ثانیه) تعیین کنید"
+          },
+          "codecAny": "هر کدام",
+          "qualityAuto": "خودکار",
+          "hideRelatedVideosPlayer": "پنهان کردن ویدیوهای مرتبط"
+        }
+      },
+      "time": {
+        "second": "{{count}} ثانیه",
+        "seconds": "{{count}} ثانیه",
+        "minute": "{{count}} دقیقه",
+        "minutes": "{{count}} دقیقه"
+      },
+      "uiSettings": {
+        "title": "تنظیمات رابط کاربری",
+        "subtitle": "رابط کاربری را به دلخواه خود سفارشی کنید",
+        "options": {
+          "blockedChannels": {
+            "title": "کانال‌های مسدودشده",
+            "subtitle": "کانال‌های علامت‌خورده پنهان هستند. برای رفع مسدودی علامت کانال را بردارید.",
+            "none": "هیچ کانالی مسدود نشده است. برای افزودن، از «مسدود کردن کانال» در منوی ویدیو استفاده کنید."
+          },
+          "blockedKeywords": {
+            "title": "واژه‌های مسدودشده",
+            "subtitle": "ویدیوهایی که عنوانشان شامل واژهٔ علامت‌خورده باشد پنهان می‌شوند. برای حذف، علامت واژه را بردارید.",
+            "none": "هیچ واژه‌ای مسدود نشده است. برای افزودن، «ttblock واژه!» را در کادر جستجو تایپ کنید."
+          },
+          "hiddenVideos": {
+            "title": "ویدیوهای پنهان‌شده",
+            "subtitle": "ویدیوهایی که با «علاقه‌ای ندارم» پنهان شده‌اند در یک فهرست محلی نگهداری می‌شوند.",
+            "count_one": "{{count}} ویدیو پنهان شده",
+            "count_other": "{{count}} ویدیو پنهان شده",
+            "clear": "نمایش دوبارهٔ همهٔ ویدیوهای پنهان‌شده"
+          },
+          "hideWatchedVideos": "پنهان کردن ویدیوهای دیده‌شده",
+          "longPressExtras": "گزینه‌های بیشتر نگه‌داشتن طولانی",
+          "hideShortsOnHome": "پنهان کردن Shorts فقط در صفحهٔ خانه",
+          "resumeLocally": "ادامهٔ ویدیوها از جایی که رها کردم (روی این تلویزیون)",
+          "speedCycleKey": "دکمهٔ زرد سرعت پخش را تغییر می‌دهد",
+          "seekButtons": {
+            "title": "دکمه‌های عقب و جلو بردن",
+            "subtitle": "دکمه‌های عقب و جلو بردن کنترل چقدر جابه‌جا شوند.",
+            "off": "پیش‌فرض"
+          },
+          "pauseWhenHidden": "توقف پخش وقتی برنامه به پس‌زمینه می‌رود",
+          "hideLiveVideos": "پنهان کردن پخش‌های زنده",
+          "hideShortVideos": "پنهان کردن ویدیوهای کوتاه‌تر از ۴ دقیقه",
+          "sidebarRefresh": "دکمهٔ تازه‌سازی در نوار کناری",
+          "autoRemoveWatchLater": "حذف ویدیوهای تمام‌شده از تماشا در آینده",
+          "trueBlackBackground": "پس‌زمینهٔ مشکی کامل",
+          "resetSpeedEachVideo": "بازنشانی سرعت برای هر ویدیو",
+          "rememberSpeedPerChannel": "به خاطر سپردن سرعت برای هر کانال",
+          "progressBarColor": {
+            "title": "رنگ نوار پیشرفت",
+            "subtitle": "رنگ نوار پیشرفت ویدیو را انتخاب کنید",
+            "colors": {
+              "default": "پیش‌فرض",
+              "red": "قرمز",
+              "orange": "نارنجی",
+              "yellow": "زرد",
+              "green": "سبز",
+              "cyan": "فیروزه‌ای",
+              "blue": "آبی",
+              "purple": "بنفش",
+              "pink": "صورتی",
+              "white": "سفید"
+            }
+          },
+          "screenDimming": {
+            "title": "کم‌نور کردن صفحه",
+            "options": {
+              "enableScreenDimming": "فعال‌سازی کم‌نور کردن صفحه",
+              "dimmingTimeout": {
+                "title": "مهلت کم‌نور شدن",
+                "subtitle": "مدت بی‌فعالیتی (به ثانیه) پیش از کم‌نور شدن صفحه را تعیین کنید"
+              },
+              "dimmingOpacity": {
+                "title": "شفافیت کم‌نوری",
+                "subtitle": "میزان شفافیت کم‌نور شدن صفحه را تعیین کنید"
+              }
+            }
+          },
+          "disableSidebarContents": {
+            "title": "غیرفعال کردن محتوای نوار کناری",
+            "subtitle": "محتوای نوار کناری را که می‌خواهید غیرفعال شود انتخاب کنید"
+          },
+          "sortSidebarContents": {
+            "title": "مرتب‌سازی محتوای نوار کناری",
+            "subtitle": "محتوای نوار کناری را به دلخواه خود جابه‌جا کنید",
+            "moveUp": {
+              "title": "انتقال به بالا",
+              "subtitle": "این مورد را در نوار کناری بالا ببرید"
+            },
+            "moveDown": {
+              "title": "انتقال به پایین",
+              "subtitle": "این مورد را در نوار کناری پایین ببرید"
+            },
+            "addToSidebar": "افزودن کانال به نوار کناری",
+            "removeFromSidebar": "حذف کانال از نوار کناری"
+          },
+          "launchToOnStartup": {
+            "title": "صفحهٔ شروع هنگام راه‌اندازی",
+            "subtitle": "صفحه‌ای را که tube هنگام راه‌اندازی باز می‌کند انتخاب کنید"
+          },
+          "categories": {
+            "search": "جستجو",
+            "home": "خانه",
+            "sports": "ورزش",
+            "news": "اخبار",
+            "music": "موسیقی",
+            "podcasts": "پادکست‌ها",
+            "moviesAndTv": "فیلم و تلویزیون",
+            "live": "زنده",
+            "gaming": "بازی",
+            "subscriptions": "اشتراک‌ها",
+            "library": "کتابخانه",
+            "more": "بیشتر",
+            "shorts": "Shorts",
+            "searchResults": "نتایج جستجو"
+          },
+          "sortSubscriptionsByAlphabet": "مرتب‌سازی اشتراک‌ها به ترتیب الفبا",
+          "disableChannelsOnSidebar": "غیرفعال کردن کانال‌ها در نوار کناری",
+          "clock": {
+            "title": "ساعت",
+            "subtitle": "نمایش ساعت روی صفحه",
+            "options": {
+              "enableClock": "فعال‌سازی ساعت",
+              "isClock12HourFormat": "استفاده از قالب ۱۲ ساعته برای ساعت",
+              "clockShowSeconds": "نمایش ثانیه روی ساعت",
+              "clockHideWhenVideoPlaying": "پنهان کردن ساعت هنگام پخش ویدیو",
+              "clockBurnInShift": "جابه‌جایی ساعت برای کاهش سوختگی OLED"
+            }
+          },
+          "disableEnlargingThumbnails": "بزرگ نکردن تصاویر بندانگشتی هنگام فوکوس",
+          "enableShrinkingThumbnails": "کوچک کردن تصاویر بندانگشتی"
+        }
+      },
+      "updater": {
+        "title": "به‌روزرسان tube",
+        "menuSubtitle": "بررسی نسخه‌های جدید tube",
+        "versionSubtitle": "نسخهٔ فعلی: {{version}}",
+        "options": {
+          "checkForUpdates": "بررسی به‌روزرسانی",
+          "checkForUpdatesOnStartup": "بررسی به‌روزرسانی هنگام راه‌اندازی"
         },
-        "subtitle": "ویژگی های Customize Video Player",
-        "title": "ویدئو Player Settings"
+        "updateAvailable": {
+          "title": "به‌روزرسانی در دسترس است",
+          "subtitle": "نسخهٔ جدیدی از tube در دسترس است: {{latestVersion}}، نسخهٔ فعلی: {{currentVersion}}"
+        },
+        "releaseDate": "تاریخ انتشار: {{date}}",
+        "updateNow": {
+          "title": "هم‌اکنون به‌روزرسانی کن",
+          "subtitle": "نسخهٔ جدید را دانلود و نصب کنید.",
+          "subtitleSize": "نسخهٔ جدید ({{size}}) را دانلود و نصب کنید."
+        },
+        "skipVersion": {
+          "title": "رد شدن از نسخهٔ {{version}}",
+          "subtitle": "دربارهٔ این نسخه دوباره نپرس. نسخهٔ جدیدتر همچنان اعلام می‌شود."
+        },
+        "howTo": {
+          "restart": "tube را ببندید و دوباره باز کنید. اگر این صفحه برگشت، تلویزیون هنوز از نسخهٔ ذخیره‌شدهٔ قدیمی استفاده می‌کند.",
+          "pin": "برای دریافت فوری، ماژول را در TizenBrew حذف کنید و دوباره به‌صورت whoisjayd/TizenTube@v{{version}} اضافه کنید. نسخهٔ ذخیره‌شده خودبه‌خود ظرف ۱۲ ساعت منقضی می‌شود."
+        },
+        "remindLater": {
+          "title": "بعداً یادآوری کن",
+          "subtitle": "بعداً به‌روزرسانی را بررسی کنید."
+        },
+        "upToDate": {
+          "title": "tube به‌روز است",
+          "subtitle": "شما از آخرین نسخهٔ tube ({{version}}) استفاده می‌کنید."
+        },
+        "noCompatibleApk": "هیچ APK به‌روزرسانی سازگاری برای این دستگاه در دسترس نیست.",
+        "checkFailed": {
+          "title": "بررسی به‌روزرسانی tube ناموفق بود",
+          "subtitle": "بررسی به‌روزرسانی ممکن نبود."
+        },
+        "downloading": {
+          "title": "آماده‌سازی به‌روزرسانی",
+          "subtitle": "در حال باز کردن مدیر دانلود و نصب."
+        },
+        "startFailed": {
+          "title": "شروع به‌روزرسانی ممکن نبود",
+          "subtitle": "لطفاً دوباره تلاش کنید."
+        }
+      },
+      "backup": {
+        "title": "پشتیبان‌گیری از تنظیمات",
+        "subtitle": "کدی نمایش بده که تنظیمات شما را روی هر تلویزیونی بازیابی کند",
+        "instructions": "کد QR را اسکن کنید یا کد زیر را یادداشت کنید. برای بازیابی، آن را در کادر جستجو تایپ و جستجو کنید. فاصله‌ها نادیده گرفته می‌شوند. همچنین می‌توانید ttrestore و پیوند یک فایل متنی حاوی آن را تایپ کنید.",
+        "instructionsNoQr": "تنظیمات شما برای یک کد QR بیش از حد بزرگ است. کد زیر را یادداشت کنید. برای بازیابی، آن را در کادر جستجو تایپ و جستجو کنید. فاصله‌ها نادیده گرفته می‌شوند. همچنین می‌توانید ttrestore و پیوند یک فایل متنی حاوی آن را تایپ کنید."
       }
     },
-    "supportTT": {
-      "content": {
-        "1": "لوله آزاد، منبع باز است و هیچ تبلیغاتی ندارد. این یک چنگال حفظ شده از TizenTube توسط Reis Can (reisxd) است.",
-        "2": "1. ستاره پروژه: https://github.com / Whoisjayd/TizenTube",
-        "3": "2. لوله را با دیگران به اشتراک بگذارید و مشکلات را در مورد GitHub گزارش دهید.",
-        "4": "اگر می خواهید از تعمیر و نگهداری حمایت کنید، می توانید از آن حمایت کنید:",
-        "5": "GitHub حامیان: https://github.com/sponsors/ Whoisjayd",
-        "6": "ممنون کار نویسنده اصلی در مورد صفحه نمایش معتبر است."
-      },
-      "subtitle": "لوله آزاد و منبع باز است",
-      "title": "پشتیبانی لوله"
-    },
     "ttSettings": {
-      "madeByText": "{{version}} یک چنگال از TizenTube توسط Reis Can",
-      "summary": "تنظیمات لوله باز",
-      "title": "تنظیمات لوله"
+      "title": "تنظیمات tube",
+      "madeByText": "نسخهٔ {{version}}. انشعاب نگهداری‌شده از TizenTube ساختهٔ Reis Can.",
+      "summary": "باز کردن تنظیمات tube"
+    },
+    "supportTT": {
+      "title": "حمایت از tube",
+      "subtitle": "tube رایگان و متن‌باز است",
+      "content": {
+        "1": "tube رایگان و متن‌باز است و تبلیغ ندارد. این یک انشعاب نگهداری‌شده از TizenTube ساختهٔ Reis Can (reisxd) است.",
+        "2": "۱. به پروژه ستاره بدهید: https://github.com/whoisjayd/TizenTube",
+        "3": "۲. tube را با دیگران به اشتراک بگذارید و مشکلات را در GitHub گزارش کنید.",
+        "4": "اگر می‌خواهید از نگهداری حمایت کنید، می‌توانید اسپانسر شوید:",
+        "5": "- GitHub Sponsors: https://github.com/sponsors/whoisjayd",
+        "6": "سپاسگزاریم. از کار نویسندهٔ اصلی در صفحهٔ دربارهٔ برنامه قدردانی شده است."
+      }
+    }
+  },
+  "captionRules": {
+    "title": "قواعد زیرنویس",
+    "auto": "روشن کردن خودکار زیرنویس‌ها",
+    "languages": "زبان‌های زیرنویس (به ترتیب اولویت)",
+    "languagesSubtitle": "زبان‌ها را به ترتیبی که ترجیح می‌دهید انتخاب کنید",
+    "allowAuto": "استفاده از زیرنویس‌های تولیدشدهٔ خودکار",
+    "translate": "ترجمه وقتی هیچ‌کدام مطابقت ندارد",
+    "offWhenNative": "خاموش کردن زیرنویس وقتی صدا به زبان من است",
+    "skipMusic": "رد شدن از کانال‌های موضوع موسیقی",
+    "skipShorts": "رد شدن از ویدیوهای کوتاه‌تر از ۱ دقیقه"
+  },
+  "pin": {
+    "enter": "پین را وارد کنید",
+    "wrong": "پین اشتباه است",
+    "wait": "تلاش‌های بیش از حد. {{seconds}} ثانیه صبر کنید.",
+    "choose": "یک پین ۴ رقمی انتخاب کنید",
+    "repeat": "پین را تکرار کنید",
+    "mismatch": "پین‌ها یکسان نبودند. چیزی تغییر نکرد.",
+    "saved": "پین تنظیم شد. هر بار که برنامه شروع شود پرسیده می‌شود.",
+    "removed": "پین حذف شد.",
+    "current": "پین فعلی را وارد کنید",
+    "set": {
+      "title": "تنظیم پین",
+      "subtitle": "هر بار که برنامه شروع می‌شود پین ۴ رقمی پرسیده شود"
+    },
+    "remove": {
+      "title": "حذف پین",
+      "subtitle": "دیگر پین پرسیده نشود"
     }
   },
   "sidebar": {
-    "refresh": "بازسازی"
+    "refresh": "تازه‌سازی"
+  },
+  "welcomeMsg": {
+    "title": "tube",
+    "subtitle": "نسخهٔ {{version}}. برای تغییر هر چیز، تنظیمات tube را باز کنید.",
+    "tunedTitle": "تنظیم‌شده برای تلویزیون شما",
+    "tunedSubtitle": "پیش‌نمایش ویدیو برای روان ماندن این تلویزیون خاموش است. می‌توانید آن را در تنظیمات tube روشن کنید."
   },
   "sponsorblock": {
     "segments": {
-      "filler": "tangents",
-      "interaction": "یادآوری تعاملی",
-      "intro": "Intro",
-      "music_offtopic": "بخش غیر موسیقی",
-      "outro": "Outro",
-      "poi_highlight": "برجسته",
-      "preview": "Recap یا Preview",
-      "selfpromo": "Self-promotion",
-      "sponsor": "بخش حمایت شده"
+      "sponsor": "بخش اسپانسری",
+      "intro": "مقدمه",
+      "outro": "پایان‌بندی",
+      "interaction": "یادآوری تعامل",
+      "selfpromo": "تبلیغ خود",
+      "preview": "خلاصه یا پیش‌نمایش",
+      "filler": "حاشیه",
+      "music_offtopic": "بخش غیرموسیقی",
+      "poi_highlight": "لحظهٔ برجسته"
     },
     "toasts": {
-      "skip": "پرش {{segment}}",
-      "skipToHighlight": "پرش برای برجسته کردن",
-      "skipping": "پرش {{segment}}"
+      "skipping": "در حال رد شدن از {{segment}}",
+      "notSkipping": "از {{segment}} رد نمی‌شود ({{count}} بار رد شده بود)",
+      "skip": "رد شدن از {{segment}}",
+      "skipToHighlight": "رفتن به لحظهٔ برجسته"
     }
   },
-  "toasts": {
-    "channelBlocked": "{{name}} مسدود شد. فیلم های آن پس از تجدید صفحه ناپدید می شوند.",
-    "channelNotRecommended": "کانال دیگر توصیه نخواهد شد.",
-    "feedbackSent": "بازخورد ارسال شده",
-    "hiddenVideosCleared": "فیلم های مخفی پاک شده بعد از تازه شدن صفحه دوباره ظاهر می شوند.",
-    "keywordBlocked": "فیلم با \"{{word}} در عنوان پس از تجدید صفحه پنهان شده است.",
-    "keywordUnblocked": "{{word}} دیگر مسدود نمی شود.",
-    "languageEnglish": "انگلیسی ساخته شده است، بنابراین هیچ چیز برای دانلود وجود ندارد.",
-    "playNextAdded": "این ویدیو بعداً بازی می کند.",
-    "removeFromHistoryFailed": "نمی تواند آن را از تاریخ حذف کند.",
-    "removedFromHistory": "حذف شده از تاریخ",
-    "removedFromWatchLater": "حذف شده از Watch Later",
-    "settingsRestoreFailed": {
-      "subtitle": "این کد پشتیبان یا لینک را نمی توان خواند.",
-      "title": "بازگشت شکست"
+  "player": {
+    "blockChannel": "مسدود کردن کانال",
+    "playbackSpeed": {
+      "title": "سرعت پخش",
+      "button": "کنترل سرعت",
+      "fixStuttering": "رفع لگ (۱٫۰۰۰۱x)"
     },
-    "settingsRestored": {
-      "subtitle": "{{count}} تنظیمات اعمال شده شروع به استفاده از آنها در همه جا.",
-      "title": "تنظیمات بازیابی شده"
+    "miniPlayer": "پخش‌کنندهٔ کوچک",
+    "pictureInPicture": "تصویر در تصویر",
+    "previous": "قبلی",
+    "next": "بعدی",
+    "withTizenTube": "با tube",
+    "share": {
+      "title": "اشتراک‌گذاری",
+      "button": "اشتراک‌گذاری",
+      "qrCodeScanMessage": "برای اشتراک‌گذاری این ویدیو، کد QR زیر را اسکن کنید."
     },
-    "sidebarContentsUpdated": {
-      "subtitle": "محتوای جانبی به روز شده است.",
-      "title": "محتوای جانبی به روز رسانی"
+    "screenOff": "خاموش کردن صفحه",
+    "endsAt": "پایان: {{time}}",
+    "likes": "{{likes}} پسند، {{dislikes}} نپسند",
+    "queue": {
+      "title": "ویدیوهای صف",
+      "clear": "پاک کردن صف"
     },
-    "sleepTimerDone": "زمان خواب تمام شد. Playback متوقف شده است.",
-    "speedChanged": "سرعت بازی {{speed}}",
-    "subscribed": "{{name}}",
-    "subscriptionFailed": "نمی تواند اشتراک را تغییر دهد. آیا امضا کرده اید؟",
-    "unsubscribed": "نوشته شده از {{name}}",
-    "videoAddedToQueue": "ویدئو اضافه شده به صف",
-    "videoHidden": "ویدئو پنهان بعد از تازه شدن صفحه ناپدید می شود.",
-    "videoQueueCleared": "صف ویدئو پاک شد."
+    "subtitles": {
+      "otherLanguages": "زبان‌های دیگر"
+    }
   },
   "videoMenu": {
-    "addToQueue": "اضافه کردن Queue",
-    "blockChannel": "کانال Block Channel",
-    "dontRecommendChannel": "کانال را توصیه نکنید",
+    "notInterested": "علاقه‌ای ندارم",
+    "dontRecommendChannel": "کانال را پیشنهاد نکن",
+    "blockChannel": "مسدود کردن کانال",
+    "playNext": "پخش بعدی",
+    "shareQr": "اشتراک‌گذاری پیوند (کد QR)",
+    "hideVideo": "پنهان کردن این ویدیو",
+    "removeFromHistory": "حذف از تاریخچه",
+    "subscribe": "اشتراک در کانال",
+    "unsubscribe": "لغو اشتراک کانال",
+    "play": "پخش",
+    "saveToWatchLater": "ذخیره در تماشا در آینده",
+    "removeFromWatchLater": "حذف از تماشا در آینده",
+    "saveToPlaylist": "ذخیره در فهرست پخش",
+    "addToQueue": "افزودن به صف",
     "goToChannel": "رفتن به کانال",
-    "hideVideo": "این ویدئو را پنهان کنید",
-    "notInterested": "علاقه ای ندارد",
-    "play": "بازی Play",
-    "playNext": "بازی بعدی",
-    "removeFromHistory": "حذف تاریخ",
-    "removeFromWatchLater": "حذف از Watch Later",
-    "saveToPlaylist": "Save to Playlist",
-    "saveToWatchLater": "صرفه جویی در ساعت بعد",
-    "shareQr": "Share link (کد QR)",
-    "subscribe": "عضویت در کانال",
-    "unsubscribe": "Unsubscribe از کانال",
-    "videoOptions": "گزینه های ویدئویی"
+    "videoOptions": "گزینه‌های ویدیو"
   },
-  "welcomeMsg": {
-    "subtitle": "{{version}} تنظیمات لوله باز برای تغییر هر چیزی",
-    "title": "لوله لوله",
-    "tunedSubtitle": "پیش نمایش های ویدئویی برای صاف نگه داشتن این تلویزیون خاموش هستند. شما می توانید آنها را در تنظیمات لوله قرار دهید.",
-    "tunedTitle": "برای تلویزیون شما"
+  "toasts": {
+    "staleBuild": "tube {{latest}} منتشر شده، اما این تلویزیون هنوز {{current}} را اجرا می‌کند. حافظهٔ نهان ماژول تا ۱۲ ساعت می‌تواند طول بکشد. TizenBrew را دوباره راه‌اندازی کنید یا ماژول را به‌صورت whoisjayd/TizenTube@v{{latest}} اضافه کنید تا هم‌اکنون به‌روز شود.",
+    "languageRecached": "ترجمه‌های {{name}} به‌روز شد ({{count}} رشته).",
+    "languageRecacheFailed": "دانلود {{name}} ممکن نبود. اتصال خود را بررسی کنید. نسخهٔ ذخیره‌شده همچنان استفاده می‌شود.",
+    "languageEnglish": "انگلیسی به‌صورت داخلی موجود است، پس چیزی برای دانلود نیست.",
+    "videoAddedToQueue": "ویدیو به صف افزوده شد.",
+    "videoHidden": "ویدیو پنهان شد. پس از تازه‌سازی صفحه ناپدید می‌شود.",
+    "channelNotRecommended": "کانال دیگر پیشنهاد نخواهد شد.",
+    "hiddenVideosCleared": "ویدیوهای پنهان‌شده پاک شدند. پس از تازه‌سازی صفحه دوباره ظاهر می‌شوند.",
+    "channelBlocked": "{{name}} مسدود شد. ویدیوهایش پس از تازه‌سازی صفحه ناپدید می‌شوند.",
+    "removedFromHistory": "از تاریخچه حذف شد.",
+    "removeFromHistoryFailed": "حذف از تاریخچه ممکن نبود.",
+    "subscribed": "در {{name}} مشترک شدید.",
+    "unsubscribed": "اشتراک {{name}} لغو شد.",
+    "subscriptionFailed": "تغییر اشتراک ممکن نبود. آیا وارد حساب شده‌اید؟",
+    "speedChanged": "سرعت پخش {{speed}}x",
+    "playNextAdded": "این ویدیو بعدی پخش می‌شود.",
+    "keywordBlocked": "ویدیوهایی که «{{word}}» در عنوانشان دارند پس از تازه‌سازی صفحه پنهان می‌شوند.",
+    "keywordUnblocked": "«{{word}}» دیگر مسدود نیست.",
+    "videoQueueCleared": "صف ویدیو پاک شد.",
+    "removedFromWatchLater": "از تماشا در آینده حذف شد.",
+    "sleepTimerDone": "زمان‌سنج خواب تمام شد. پخش متوقف شده است.",
+    "feedbackSent": "بازخورد ارسال شد.",
+    "sidebarContentsUpdated": {
+      "title": "محتوای نوار کناری به‌روز شد",
+      "subtitle": "محتوای نوار کناری به‌روز شده است."
+    },
+    "settingsRestored": {
+      "title": "تنظیمات بازیابی شد",
+      "subtitle": "{{count}} تنظیم اعمال شد. برای استفاده در همه‌جا دوباره راه‌اندازی کنید."
+    },
+    "settingsRestoreFailed": {
+      "title": "بازیابی ناموفق بود",
+      "subtitle": "آن کد یا پیوند پشتیبان خوانده نشد."
+    }
   }
 }

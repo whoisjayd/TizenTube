@@ -1,544 +1,545 @@
 {
   "__enHash": "c4c7df14",
-  "captionRules": {
-    "allowAuto": "Bain úsáid as fotheidil Auto-Generated",
-    "auto": "Cas ar Fotheidil Uathoibríoch",
-    "languages": "Teideal Teangacha (in ord tosaíochta)",
-    "languagesSubtitle": "Roghnaigh teangacha san ord is fearr leat iad",
-    "offWhenNative": "Cas Tairiscint Fotheidil Nuair Fuaime An bhfuil I mo Theanga",
-    "skipMusic": "Scipeáil chuig ábhar",
-    "skipShorts": "Scipeáil chuig ábhar",
-    "title": "Rialacha Ceaptha",
-    "translate": "Nuair a dhéanann aon ní Matches"
-  },
   "common": {
-    "back": "Ar ais chuig clár"
-  },
-  "pin": {
-    "choose": "Roghnaigh PIN 4-digit",
-    "current": "Cuir isteach an PIN reatha",
-    "enter": "Cuir isteach PIN",
-    "mismatch": "Níor mheaitseáil na PINanna. Ní dhéanfaidh aon ní athrú.",
-    "remove": {
-      "subtitle": "Stop ag iarraidh PIN",
-      "title": "Bain PIN"
-    },
-    "removed": "PIN a bhaint.",
-    "repeat": "Déan an PIN",
-    "saved": "PIN leagtha. Iarrtar air gach uair a thosaíonn an app.",
-    "set": {
-      "subtitle": "Iarr ar PIN 4-digit gach uair a thosaíonn an app",
-      "title": "Socraigh PIN"
-    },
-    "wait": "Go leor iarracht. Fan {{seconds}} soicind.",
-    "wrong": "Seirbhís do Chustaiméirí"
-  },
-  "player": {
-    "blockChannel": "Bloc Channel",
-    "endsAt": "Deireadh {{time}}",
-    "likes": "{{likes}} maith, {{dislikes}} dislikes",
-    "miniPlayer": "Mic Léinn Idirnáisiúnta",
-    "next": "Ar Aghaidh",
-    "pictureInPicture": "Pictiúr i Pictiúr",
-    "playbackSpeed": {
-      "button": "Seirbhís do Chustaiméirí",
-      "fixStuttering": "cliceáil grianghraf a mhéadú",
-      "title": "Aiseolas Luas"
-    },
-    "previous": "roimhe Seo",
-    "queue": {
-      "clear": "Cuardaigh le haghaidh:",
-      "title": "Físeáin oiriúnaithe"
-    },
-    "screenOff": "Cas ar an scáileán",
-    "share": {
-      "button": "Comhroinn an leathanach",
-      "qrCodeScanMessage": "Scan an cód QR thíos a roinnt ar an físeán seo.",
-      "title": "Comhroinn an leathanach"
-    },
-    "subtitles": {
-      "otherLanguages": "Teangacha eile"
-    },
-    "withTizenTube": "le feadán"
+    "back": "Siar"
   },
   "settings": {
     "groups": {
-      "appearance": {
-        "subtitle": "Dathanna, clog, thumbnails agus cúram scáileán",
-        "title": "Dealramh"
-      },
-      "captions": {
-        "subtitle": "Cén fotheidil a thaispeáint agus conas a fhéachann siad",
-        "title": "Ceiliúradh"
-      },
-      "device": {
-        "subtitle": "Timer Codladh, suímh cúltaca agus an teachtaireacht fáilte",
-        "title": "Níl an Tweet seo ar fáil"
-      },
-      "feed": {
-        "subtitle": "Cad a léiríonn suas, cad atá i bhfolach agus nuair a thosaíonn an app",
-        "title": "Baile, feeds agus sidebar"
+      "quality": {
+        "title": "Cáilíocht físe",
+        "subtitle": "Taifeach, códcanna agus ráta fráma"
       },
       "playback": {
-        "subtitle": "Luas, lorg, atosú agus an scáileán imreoir",
-        "title": "Playback agus imreoir"
+        "title": "Seinm agus seinnteoir",
+        "subtitle": "Luas, cuardach, atosú agus scáileán an tseinnteora"
       },
-      "quality": {
-        "subtitle": "Rún, códc agus ráta fráma",
-        "title": "Físeán i caighdeán maith"
+      "captions": {
+        "title": "Fotheidil",
+        "subtitle": "Cé na fotheidil a thaispeántar agus cén chuma atá orthu"
+      },
+      "feed": {
+        "title": "Baile, fothaí agus barra taoibh",
+        "subtitle": "Cad a thaispeántar, cad atá i bhfolach agus cá dtosaíonn an aip"
+      },
+      "appearance": {
+        "title": "Cuma",
+        "subtitle": "Dathanna, clog, mionsamhlacha agus cosaint scáileáin"
       },
       "security": {
-        "subtitle": "PIN glas, atá ag faire agus comhartha-i gcuimhne",
-        "title": "Príobháideacht agus rochtain"
+        "title": "Príobháideacht agus rochtain",
+        "subtitle": "Glas PIN, cé atá ag féachaint agus meabhrúcháin logála isteach"
+      },
+      "device": {
+        "title": "An teilifís seo",
+        "subtitle": "Uainitheoir codlata, cúltaca socruithe agus teachtaireacht fáilte"
       }
     },
     "options": {
       "about": {
-        "fork": "Is feadán a chothabháil forc de TizenTube ag Reis Can (reisxd), https://github.com/reisxd/TizenTube. Go raibh maith agat as an obair bhunaidh.",
-        "license": "Bogearraí saor in aisce faoin GNU Ginearálta Ceadúnas Poiblí v3.0. Coinnítear na fógraí cóipchirt bunaidh, féach LICENSE agus NOTICE.",
-        "source": "cód foinse agus saincheisteanna: https://github.com/whoisjayd/TizenTube",
-        "sponsor": "Urraitheoir na cothabhála: https://github.com / urraitheoirí/whoisjayd",
+        "title": "Maidir le tube",
         "subtitle": "Leagan {{version}}",
-        "title": "Maidir le feadán"
-      },
-      "adBlock": "Ad Bloc",
-      "backup": {
-        "instructions": "Scan an cód QR, nó scríobh an cód thíos síos. Chun é a chur ar ais, é a chlóscríobh isteach sa bhosca cuardaigh agus cuardaigh. Spásanna neamhaird. Is féidir leat cineál freisin ttrestore agus nasc chuig comhad téacs go bhfuil sé.",
-        "instructionsNoQr": "Tá do suímh ró-mhór le haghaidh cód QR amháin. Scríobh an cód thíos. Chun é a chur ar ais, é a chlóscríobh isteach sa bhosca cuardaigh agus cuardaigh. Spásanna neamhaird. Is féidir leat cineál freisin ttrestore agus nasc chuig comhad téacs go bhfuil sé.",
-        "subtitle": "Taispeáin cód a restores do chuid socruithe ar aon teilifís",
-        "title": "Déan Teagmháil Linn"
-      },
-      "dearrow": {
-        "options": {
-          "enableDA": "Cumasaigh DeArrow",
-          "enableDAThumbnails": "Cumasaigh DeArrow Thumbnails"
-        },
-        "title": "DeArrow Socruithe"
-      },
-      "language": {
-        "auto": "Uathoibríoch",
-        "current": "Anois, {{name}}",
-        "recache": {
-          "lastUpdated": "Sábháil {{date}}",
-          "never": "Ní shábháil ar an ngléas seo go fóill",
-          "subtitle": "Íoslódáil an teanga seo arís agus cuir an chóip shábháilte in ionad.",
-          "title": "Re-cache aistriúcháin"
-        },
-        "subtitle": "Teanga le haghaidh biachláir agus teachtaireachtaí feadáin féin. YouTube leanas do chuntas YouTube.",
-        "title": "Teanga na Gaeilge"
-      },
-      "misc": {
-        "options": {
-          "endScreenCards": "Folaigh Cártaí Scáileán Deireadh",
-          "fixUI": "Fix Chomhéadain",
-          "guestSignInReminder": "Taispeáin Comharthaí Guest I Meabhrúchán",
-          "hideYouTubeLogo": "Folaigh an YouTube Logo",
-          "hqThumbnails": "Cumasaigh Thumbnails Ardchaighdeáin",
-          "longPress": "Cumasaigh Gníomhaíochtaí Preasa Fada",
-          "paidPromoOverlay": "Cumasaigh 'Cuir ardú céime íoctha san áireamh'",
-          "reloadHomeOnStartup": "Athlódáil Baile ar Startup",
-          "shorts": "Amharc ar gach eolas",
-          "showDislikes": "Taispeáin Cosúil agus Míchumas Contae",
-          "showVideoEndTime": "Taispeáin Cad Am Deireadh an Video",
-          "sleepTimer": {
-            "off": "Tairiscint",
-            "subtitle": "athsheinm úsáid tar éis tamaill. Oibríonn sé ar Samsung agus Android TV.",
-            "title": "taiseachas aeir: fliuch"
-          },
-          "ttWelcomeMsg": "Taispeáin Teachtaireacht",
-          "videoPreviews": "Cumasaigh Réamhamhairc Video",
-          "whosWatching": {
-            "options": {
-              "enableWW": "Enable Cé atá ag faire Roghchlár",
-              "enableWWOnExit": "Enable Cé atá ag Watching Roghchlár ar App",
-              "permaEnableWW": "Buan Cumasaigh Cé atá ag faire Roghchlár"
-            },
-            "title": "Cé atá ag faire Roghchlár"
-          },
-          "youThereRenderer": "Cumasaigh 'An bhfuil tú ag breathnú fós?' Renderer"
-        },
-        "title": "Socruithe Ilghnéitheacha"
+        "fork": "Is forc a chothaítear de TizenTube le Reis Can (reisxd) é tube, https://github.com/reisxd/TizenTube. Go raibh maith agat as an obair bhunaidh.",
+        "license": "Bogearraí saora faoin GNU General Public License v3.0. Coinníodh na fógraí bunaidh cóipchirt, féach LICENSE agus NOTICE.",
+        "source": "Cód foinseach agus fadhbanna a thuairisciú: https://github.com/whoisjayd/TizenTube",
+        "sponsor": "Tacaigh leis an gcothabháil: https://github.com/sponsors/whoisjayd"
       },
       "socialMedia": {
+        "title": "Naisc agus tacaíocht",
+        "qrCodeScanMessage": "Is féidir leat leathanach {{name}} a bhaint amach tríd an gcód QR thíos a scanadh.",
         "announcements": "Fógraí",
-        "githubSponsors": "Urraitheoir ar GitHub",
-        "group": "Grúpa an Ghrúpa",
-        "issues": "Tabhair tuairisc ar cheist",
-        "original": "Bunaidh TizenTube ag Reis féidir",
-        "qrCodeScanMessage": "Is féidir leat cuairt a thabhairt ar an {{name}} leathanach ag scanadh an cód QR thíos.",
-        "title": "Naisc agus urraitheoir",
-        "website": "Láithreán Gréasáin"
+        "group": "Grúpa",
+        "website": "Suíomh gréasáin",
+        "githubSponsors": "Tacaigh ar GitHub",
+        "issues": "Tuairiscigh fadhb",
+        "original": "TizenTube bunaidh le Reis Can"
       },
+      "language": {
+        "title": "Teanga",
+        "subtitle": "Teanga do roghchláir agus teachtaireachtaí tube. Leanann YouTube do chuntas YouTube.",
+        "auto": "Uathoibríoch",
+        "current": "Anois: {{name}}",
+        "recache": {
+          "title": "Athchaomhnaigh na haistriúcháin",
+          "subtitle": "Íoslódáil an teanga seo arís agus cuir an chóip shábháilte ina háit.",
+          "lastUpdated": "Sábháilte {{date}}",
+          "never": "Níl sé sábháilte ar an ngléas seo fós"
+        }
+      },
+      "adBlock": "Bloc fógraí",
       "sponsorblock": {
+        "title": "Socruithe SponsorBlock",
         "options": {
-          "categories": {
-            "filler": "Skip Tangents/Jokes Segments",
-            "highlights": "soilse loingseoireachta E",
-            "interaction": "Scipeáil Imoibriú Éileamh Segments",
-            "intro": "Scipeáil chuig ábhar",
-            "music_offtopic": "Tuilleadh eolais",
-            "outro": "Scipeáil chuig ábhar",
-            "preview": "Léim Réamhamharc / Recap Segments",
-            "selfpromo": "Segments Féin-Promotion",
-            "sponsor": "Scipeáil chuig ábhar"
-          },
           "enableSB": "Cumasaigh SponsorBlock",
-          "manualSkip": "Lámhleabhar SponsorBlock Segment Skip",
-          "minSegmentLength": {
-            "off": "Off (skip gach)",
-            "subtitle": "Ná skip codanna níos giorra ná seo",
-            "title": "Smachtbhannaí Gearr"
+          "manualSkip": "Scipeáil míreanna SponsorBlock de láimh",
+          "segments": "Míreanna",
+          "categories": {
+            "sponsor": "Scipeáil míreanna urraithe",
+            "intro": "Scipeáil réamhrá",
+            "outro": "Scipeáil críochnú",
+            "interaction": "Scipeáil meabhrúcháin idirghníomhaíochta",
+            "selfpromo": "Scipeáil féinfhógraíocht",
+            "preview": "Scipeáil réamhamhairc agus achoimrí",
+            "filler": "Scipeáil siúlóidí ón ábhar agus greann",
+            "music_offtopic": "Scipeáil ceol nach mbaineann leis an ábhar",
+            "highlights": "Cumasaigh buaicphointí"
           },
-          "segments": "irl - Library Service",
-          "showSBToasts": "Taispeáin SponsorBlock Toasts"
-        },
-        "title": "SponsorBlock Socruithe"
+          "showSBToasts": "Taispeáin fógraí SponsorBlock",
+          "minSegmentLength": {
+            "title": "Déan neamhaird de mhíreanna gearra",
+            "subtitle": "Ná scipeáil míreanna atá níos giorra ná seo",
+            "off": "As (scipeáil gach rud)"
+          }
+        }
+      },
+      "dearrow": {
+        "title": "Socruithe DeArrow",
+        "options": {
+          "enableDA": "Cumasaigh DeArrow",
+          "enableDAThumbnails": "Cumasaigh mionsamhlacha DeArrow"
+        }
+      },
+      "misc": {
+        "title": "Socruithe éagsúla",
+        "options": {
+          "endScreenCards": "Folaigh cártaí an scáileáin dheiridh",
+          "youThereRenderer": "Cumasaigh an ceist \"An bhfuil tú fós ag féachaint?\"",
+          "paidPromoOverlay": "Cumasaigh an lipéad \"Cuimsíonn sé fógraíocht íoctha\"",
+          "whosWatching": {
+            "title": "Roghchlár \"Cé atá ag féachaint?\"",
+            "options": {
+              "enableWW": "Cumasaigh an roghchlár \"Cé atá ag féachaint?\"",
+              "permaEnableWW": "Cumasaigh an roghchlár \"Cé atá ag féachaint?\" go buan",
+              "enableWWOnExit": "Cumasaigh an roghchlár \"Cé atá ag féachaint?\" nuair a fhágann tú an aip"
+            }
+          },
+          "fixUI": "Deisigh an comhéadan",
+          "hqThumbnails": "Cumasaigh mionsamhlacha ardchaighdeáin",
+          "longPress": "Cumasaigh gníomhartha brú fada",
+          "shorts": "Cumasaigh Shorts",
+          "videoPreviews": "Cumasaigh réamhamhairc físe",
+          "showVideoEndTime": "Taispeáin cén t-am a chríochnaíonn an físeán",
+          "showDislikes": "Taispeáin líon na dtaitneamh agus na gcuir i gcéill",
+          "hideYouTubeLogo": "Folaigh lógó YouTube",
+          "sleepTimer": {
+            "title": "Uainitheoir codlata",
+            "subtitle": "Cuireann sé an seinm ar sos tar éis tamaill. Oibríonn sé ar Samsung agus Android TV.",
+            "off": "As"
+          },
+          "ttWelcomeMsg": "Taispeáin teachtaireacht fáilte",
+          "guestSignInReminder": "Taispeáin meabhrúchán logála isteach do aíonna",
+          "reloadHomeOnStartup": "Athluchtaigh an baile ag am tosaithe"
+        }
       },
       "subtitles": {
+        "title": "Socruithe fotheideal",
         "options": {
-          "persistCaptionStyle": "Cuimhnigh Stíl Caption",
-          "showHiddenSubtitles": "Taispeáin Fotheidil Hidden",
-          "showLocalSubtitle": "Féach ar Fhotheidil"
-        },
-        "title": "Seirbhísí ar líne"
-      },
-      "time": {
-        "minute": "{{count}} nóiméad",
-        "minutes": "{{count}} nóiméad",
-        "second": "{{count}} dara",
-        "seconds": "{{count}} soicind"
-      },
-      "uiSettings": {
-        "options": {
-          "autoRemoveWatchLater": "Bain Físeáin Críochnaithe ó Watch Níos déanaí",
-          "blockedChannels": {
-            "none": "Níl aon chainéil bac. Bain úsáid as \"Block cainéal\" i roghchlár físeán a chur ar cheann.",
-            "subtitle": "Tá bealaí Checked i bhfolach. Díthiceáil cainéal chun é a dhíbhlocáil.",
-            "title": "Cainéil Blocáilte"
-          },
-          "blockedKeywords": {
-            "none": "Níl focail bac. Cineál \"focal ttblock!\" isteach sa bhosca cuardaigh a chur ar cheann.",
-            "subtitle": "Físeáin le focal a sheiceáil sa teideal atá i bhfolach. Díthiceáil focal a bhaint.",
-            "title": "Focail Blocáilte"
-          },
-          "categories": {
-            "gaming": "cluichíochta",
-            "home": "Baile Átha Cliath",
-            "library": "irl - Library Service",
-            "live": "Beo agus Beo",
-            "more": "Tuilleadh eolais",
-            "moviesAndTv": "Scannáin agus teilifís",
-            "music": "Ceolchoirm",
-            "news": "Nuacht agus Imeachtaí",
-            "podcasts": "Amharc ar gach eolas",
-            "search": "Cuardaigh Cuardaigh Cuardaigh",
-            "searchResults": "Cuardaigh le haghaidh:",
-            "shorts": "Amharc ar gach eolas",
-            "sports": "Spórt an Domhnaigh",
-            "subscriptions": "irl - Library Service"
-          },
-          "clock": {
-            "options": {
-              "clockBurnInShift": "Shift Clog a Laghdú OLED Burn-in",
-              "clockHideWhenVideoPlaying": "8ú Téarma Parlaiminteach",
-              "clockShowSeconds": "Taispeáin Soicind ar Clog",
-              "enableClock": "Cábla nasc",
-              "isClock12HourFormat": "Úsáid 12-Ur Formáid le haghaidh Clog"
-            },
-            "subtitle": "Taispeáin clog ar an scáileán",
-            "title": "cineál gas: in airde"
-          },
-          "disableChannelsOnSidebar": "Cainéil Diosca ar Sidebar",
-          "disableEnlargingThumbnails": "Ná Thumbnails Méadú ar Focus",
-          "disableSidebarContents": {
-            "subtitle": "Roghnaigh ábhar sidebar a dhíchumasú",
-            "title": "Ábhar Taobhbharra Diosca"
-          },
-          "enableShrinkingThumbnails": "cliceáil grianghraf a mhéadú",
-          "hiddenVideos": {
-            "clear": "Taispeáin gach físeáin i bhfolach arís",
-            "count_one": "{{count}} físeán i bhfolach",
-            "count_other": "{{count}} físeáin i bhfolach",
-            "subtitle": "Coinnítear físeáin i bhfolach le \"Níl suim acu\" i liosta áitiúil.",
-            "title": "Físeáin i caighdeán maith"
-          },
-          "hideLiveVideos": "Sruthanna Beo",
-          "hideShortVideos": "8ú Téarma Parlaiminteach",
-          "hideShortsOnHome": "Folaigh Shorts Ar Leathanach Baile Amháin",
-          "hideWatchedVideos": "8ú Téarma Parlaiminteach",
-          "launchToOnStartup": {
-            "subtitle": "Roghnaigh an fheadáin leathanach réamhshocraithe a oscailt chun tús",
-            "title": "Seoladh Chun Tosaigh"
-          },
-          "longPressExtras": "Tuilleadh roghanna Fadtéarmacha",
-          "pauseWhenHidden": "Péinteáil Nuair a théann App go Cúlra",
-          "progressBarColor": {
-            "colors": {
-              "blue": "gorm éadrom",
-              "cyan": "cliceáil grianghraf a mhéadú",
-              "default": "Réamhshocrú",
-              "green": "Naisc ábhartha eile",
-              "orange": "cliceáil grianghraf a mhéadú",
-              "pink": "cineál gas: in airde",
-              "purple": "cliceáil grianghraf a mhéadú",
-              "red": "cineál gas: in airde",
-              "white": "cineál gas: in airde",
-              "yellow": "cineál gas: in airde"
-            },
-            "subtitle": "Roghnaigh an dath an barra dul chun cinn físeán",
-            "title": "dul chun cinn Bar Dath"
-          },
-          "rememberSpeedPerChannel": "Cuimhnigh Luas in aghaidh an Mhuir nIocht",
-          "resetSpeedEachVideo": "Athshocraigh Luas Do gach Video",
-          "resumeLocally": "Ithe Físeáin Nuair a Chlé mé Off (Ar an teilifís)",
-          "screenDimming": {
-            "options": {
-              "dimmingOpacity": {
-                "subtitle": "Socraigh an leibhéal opacity do dhimming scáileán",
-                "title": "Opacity Dimming"
-              },
-              "dimmingTimeout": {
-                "subtitle": "Socraigh an timeout neamhghníomhaíochta (i soicind) roimh an scáileán dims",
-                "title": "Amúchadh Dlúth"
-              },
-              "enableScreenDimming": "Cumasaigh Dimming Scáileán"
-            },
-            "title": "Uisce agus Séarachas"
-          },
-          "seekButtons": {
-            "off": "Réamhshocrú",
-            "subtitle": "Cé chomh fada an iargúlta agus go tapa-forward cnaipí skip.",
-            "title": "Rewind agus Buttons Fast-Forward"
-          },
-          "sidebarRefresh": "Athraigh Button i Sidebar",
-          "sortSidebarContents": {
-            "addToSidebar": "Cuir Channel le Sidebar",
-            "moveDown": {
-              "subtitle": "Bog an mhír seo síos sa sidebar",
-              "title": "Uisce agus Séarachas"
-            },
-            "moveUp": {
-              "subtitle": "Bog an mhír seo suas sa sidebar",
-              "title": "Uisce agus Séarachas"
-            },
-            "removeFromSidebar": "Bain Channel ó Sidebar",
-            "subtitle": "Athordú ábhar sidebar le do rogha",
-            "title": "Sórtáil Ábhar Sidebar"
-          },
-          "sortSubscriptionsByAlphabet": "Sórtáil Subscripts Alfabetically",
-          "speedCycleKey": "Sraitheanna Button Buí Athsheinm Luas",
-          "trueBlackBackground": "Cúlra fíor Dubh"
-        },
-        "subtitle": "Saincheap an Chomhéadain le do liking",
-        "title": "Socruithe Comhéadan Úsáideora"
-      },
-      "updater": {
-        "checkFailed": {
-          "subtitle": "Níorbh fhéidir a sheiceáil le haghaidh nuashonruithe.",
-          "title": "seiceáil cothrom le dáta feadán theip"
-        },
-        "downloading": {
-          "subtitle": "Oscailt an bainisteoir íoslódáil agus a shuiteáil.",
-          "title": "Nuashonrú a ullmhú"
-        },
-        "howTo": {
-          "pin": "Chun é a fháil anois, bain an modúl i TizenBrew agus é a chur arís mar whoisjayd / TizenTube@v{{version}}. Téann cóip shábháilte leis féin laistigh de 12 uair an chloig.",
-          "restart": "Dún feadán agus é a oscailt arís. Má thagann an scáileán ar ais, tá an teilifís fós ag baint úsáide as cóip shábháil ar an seanleagan."
-        },
-        "menuSubtitle": "Seiceáil le haghaidh leaganacha nua de fheadán",
-        "noCompatibleApk": "Níl aon nuashonrú comhoiriúnach APK ar fáil don ghléas seo.",
-        "options": {
-          "checkForUpdates": "Seiceáil le haghaidh nuashonruithe",
-          "checkForUpdatesOnStartup": "Seiceáil le haghaidh nuashonruithe ar tosaithe"
-        },
-        "releaseDate": "Dáta an Scaoileadh: {{date}}",
-        "remindLater": {
-          "subtitle": "Seiceáil le haghaidh nuashonruithe ina dhiaidh sin.",
-          "title": "Me Scriosadh Níos déanaí"
-        },
-        "skipVersion": {
-          "subtitle": "Ná iarraidh arís mar gheall ar an leagan seo. Fógrófar ceann níos nuaí fós.",
-          "title": "Léim Leagan {{version}}"
-        },
-        "startFailed": {
-          "subtitle": "Déan iarracht arís.",
-          "title": "Níorbh fhéidir tús a nuashonrú"
-        },
-        "title": "Uirlisí ilchuspóireacha",
-        "upToDate": {
-          "subtitle": "Tá tú ag baint úsáide as an leagan is déanaí ({{version}}) de fheadáin.",
-          "title": "Tá feadán suas go dtí seo"
-        },
-        "updateAvailable": {
-          "subtitle": "Tá leagan nua feadán ar fáil: {{latestVersion}}, reatha: {{currentVersion}}",
-          "title": "Déan Teagmháil Linn"
-        },
-        "updateNow": {
-          "subtitle": "Íoslódáil an leagan nua agus é a shuiteáil.",
-          "subtitleSize": "Íoslódáil an leagan nua ({{size}}) agus é a shuiteáil.",
-          "title": "Déan teagmháil anois"
-        },
-        "versionSubtitle": "Leagan reatha: {{version}}"
+          "showLocalSubtitle": "Taispeáin fotheidil áitiúla",
+          "showHiddenSubtitles": "Taispeáin fotheidil fholaithe",
+          "persistCaptionStyle": "Cuimhnigh stíl na bhfotheideal"
+        }
       },
       "videoPlayer": {
+        "title": "Socruithe an tseinnteora físe",
+        "subtitle": "Saincheap gnéithe an tseinnteora físe",
         "options": {
-          "afr": "Ráta Fráma Auto",
-          "afrPauseDuration": {
-            "subtitle": "Socraigh an ré (i soicind) chun sos athsheinm físe nuair a choigeartú ráta fráma",
-            "title": "Auto Fráma Ráta Pause Fad"
-          },
-          "codecAny": "Aon duine",
-          "formatPriority": {
-            "codec": "Codec chéad",
-            "resolution": "Rún an chéad uair",
-            "subtitle": "Roghnaigh cad Bhuaigh nuair a bhíonn an cód físeán is fearr ar iarraidh ag an réiteach is airde",
-            "title": "An Chéad Chód nó Rún"
-          },
-          "hideRelatedVideosPlayer": "Físeáin gaolmhara",
-          "maxVideoResolution": {
-            "auto": "Gan teorainn",
-            "subtitle": "Teorainn an réiteach is airde ar fáil don imreoir. Neamhaird mura bhfuil aon réiteach níos ísle ann",
-            "title": "Rúin uasta"
-          },
           "patching": {
+            "title": "Athraigh comhéadan an tseinnteora",
             "options": {
-              "addMPBtn": "Taispeáin Mini Player Button",
-              "enableVPUIPatching": "Cumasaigh Video Player Chomhéadain Patching",
-              "previousNextBtns": "Cumasaigh roimhe seo agus cnaipí Ar Aghaidh",
-              "showAIAskBtn": "Taispeáin Iarr Button",
-              "showBlockChannelBtn": "Taispeáin Bloc Button Channel",
-              "showSpeedCtrlBtn": "Taispeáin Rialuithe Luais Button",
-              "showSuperThxBtn": "Taispeáin Super Go raibh maith agat Button",
-              "swapMPWithPIP": "Swap Mini Player Button le PiP Button"
-            },
-            "title": "Paiste Video Player Chomhéadain"
-          },
-          "preferHighFrameRate": "Faoi stiúir 60 FPS",
-          "preferredAudioCodec": {
-            "subtitle": "Roghnaigh an codec fuaime is fearr. Titeann ar ais go huathoibríoch más rud é nach físeán a thairiscint dó",
-            "title": "Rogha Audio Coded"
-          },
-          "preferredAudioQuality": {
-            "auto": "Auto Auto Auto Auto Auto",
-            "highest": "An chuid is mó",
-            "subtitle": "Is airde ach drámaí an rian fuaime is fearr bitrate agus ní lasca síos",
-            "title": "irl - Library Service"
-          },
-          "preferredVideoCodec": {
-            "subtitle": "Roghnaigh an cód físeán is fearr le haghaidh athsheinm",
-            "title": "Rogha Video Coder"
+              "enableVPUIPatching": "Cumasaigh athrú comhéadan an tseinnteora",
+              "previousNextBtns": "Cumasaigh na cnaipí Roimhe seo agus Ar aghaidh",
+              "showSuperThxBtn": "Taispeáin cnaipe Super Thanks",
+              "showAIAskBtn": "Taispeáin cnaipe Fiafraigh",
+              "showSpeedCtrlBtn": "Taispeáin cnaipe rialaithe luais",
+              "showBlockChannelBtn": "Taispeáin cnaipe Bac an cainéal",
+              "addMPBtn": "Taispeáin cnaipe an mhionseinnteora",
+              "swapMPWithPIP": "Cuir cnaipe Pictiúr i bPictiúr in ionad chnaipe an mhionseinnteora"
+            }
           },
           "preferredVideoQuality": {
-            "subtitle": "Roghnaigh an rogha nó an chéad chaighdeán físeán is fearr i bhfeidhm nuair a thosaíonn athsheinm",
-            "title": "Caighdeán Video Rogha"
+            "title": "Cáilíocht físe is fearr leat",
+            "subtitle": "Roghnaigh an cháilíocht físe is fearr leat nó an chéad cheann eile is fearr, a chuirtear i bhfeidhm nuair a thosaíonn an seinm"
           },
-          "qualityAuto": "Auto Auto Auto Auto Auto",
           "speedSettings": {
-            "subtitle": "Socraigh an incrimintí luas le haghaidh coigeartuithe luas athsheinm físe",
-            "title": "Socruithe Luas Incrimintí"
-          }
+            "title": "Céimeanna luais",
+            "subtitle": "Socraigh na céimeanna le haghaidh luas an tseinm a athrú"
+          },
+          "preferredVideoCodec": {
+            "title": "Códcán físe is fearr leat",
+            "subtitle": "Roghnaigh an códcán físe is fearr leat don seinm"
+          },
+          "preferredAudioCodec": {
+            "title": "Códcán fuaime is fearr leat",
+            "subtitle": "Roghnaigh an códcán fuaime is fearr leat. Úsáidtear ceann eile go huathoibríoch mura dtugann an físeán é"
+          },
+          "preferredAudioQuality": {
+            "title": "Cáilíocht fuaime",
+            "subtitle": "Seineann \"Is airde\" an rian fuaime leis an mbitráta is fearr i gcónaí agus ní théann sé síos riamh",
+            "auto": "Uathoibríoch",
+            "highest": "Is airde"
+          },
+          "maxVideoResolution": {
+            "title": "Uasmhéid taifigh",
+            "subtitle": "Cuireann sé teorainn leis an taifeach is airde a thairgtear don seinnteoir. Déantar neamhaird de mura bhfuil taifeach is ísle ann",
+            "auto": "Gan teorainn"
+          },
+          "formatPriority": {
+            "title": "Códcán nó taifeach ar dtús",
+            "subtitle": "Roghnaigh cad a thagann roimh an gcéad cheann eile nuair nach bhfuil an códcán físe is fearr leat ar fáil ag an taifeach is airde",
+            "codec": "Códcán ar dtús",
+            "resolution": "Taifeach ar dtús"
+          },
+          "preferHighFrameRate": "Is fearr liom 60 fráma sa soicind",
+          "afr": "Ráta fráma uathoibríoch",
+          "afrPauseDuration": {
+            "title": "Fad an tsosa ráta fráma uathoibríoch",
+            "subtitle": "Socraigh fad (i soicindí) an tsosa seinm nuair a athraítear an ráta fráma"
+          },
+          "codecAny": "Aon cheann",
+          "qualityAuto": "Uathoibríoch",
+          "hideRelatedVideosPlayer": "Folaigh físeáin ghaolmhara"
+        }
+      },
+      "time": {
+        "second": "{{count}} soicind",
+        "seconds": "{{count}} soicind",
+        "minute": "{{count}} nóiméad",
+        "minutes": "{{count}} nóiméad"
+      },
+      "uiSettings": {
+        "title": "Socruithe an chomhéadain úsáideora",
+        "subtitle": "Saincheap an comhéadan de réir do thola",
+        "options": {
+          "blockedChannels": {
+            "title": "Cainéil bhactha",
+            "subtitle": "Tá na cainéil atá marcáilte i bhfolach. Díthiceáil cainéal chun é a dhíbhacadh.",
+            "none": "Níl aon chainéal bactha. Úsáid \"Bac an cainéal\" i roghchlár físeáin chun ceann a chur leis."
+          },
+          "blockedKeywords": {
+            "title": "Focail bhactha",
+            "subtitle": "Tá físeáin a bhfuil focal marcáilte ina dteideal i bhfolach. Díthiceáil focal chun é a bhaint.",
+            "none": "Níl aon fhocal bactha. Clóscríobh \"ttblock focal!\" sa bhosca cuardaigh chun ceann a chur leis."
+          },
+          "hiddenVideos": {
+            "title": "Físeáin fholaithe",
+            "subtitle": "Coinnítear na físeáin a cuireadh i bhfolach le \"Níl suim agam\" ar liosta áitiúil.",
+            "count_one": "{{count}} físeán i bhfolach",
+            "count_other": "{{count}} físeán i bhfolach",
+            "clear": "Taispeáin na físeáin fholaithe go léir arís"
+          },
+          "hideWatchedVideos": "Folaigh físeáin a bhfuil féachta orthu",
+          "longPressExtras": "Tuilleadh roghanna brú fada",
+          "hideShortsOnHome": "Folaigh Shorts ar an leathanach baile amháin",
+          "resumeLocally": "Atosaigh físeáin san áit ar stop mé (ar an teilifís seo)",
+          "speedCycleKey": "Athraíonn an cnaipe buí luas an tseinm",
+          "seekButtons": {
+            "title": "Cnaipí athchasadh agus ar aghaidh go tapa",
+            "subtitle": "Cé chomh fada a scipeálann cnaipí athchasadh agus ar aghaidh go tapa an chianrialaithe.",
+            "off": "Réamhshocrú"
+          },
+          "pauseWhenHidden": "Cuir ar sos nuair a théann an aip sa chúlra",
+          "hideLiveVideos": "Folaigh sruthanna beo",
+          "hideShortVideos": "Folaigh físeáin atá níos giorra ná 4 nóiméad",
+          "sidebarRefresh": "Cnaipe athnuachana sa bharra taoibh",
+          "autoRemoveWatchLater": "Bain físeáin chríochnaithe de Féach níos déanaí",
+          "trueBlackBackground": "Cúlra dubh glan",
+          "resetSpeedEachVideo": "Athshocraigh an luas do gach físeán",
+          "rememberSpeedPerChannel": "Cuimhnigh an luas do gach cainéal",
+          "progressBarColor": {
+            "title": "Dath an bharra dul chun cinn",
+            "subtitle": "Roghnaigh dath bharra dul chun cinn an fhíseáin",
+            "colors": {
+              "default": "Réamhshocrú",
+              "red": "Dearg",
+              "orange": "Oráiste",
+              "yellow": "Buí",
+              "green": "Glas",
+              "cyan": "Mothallghorm",
+              "blue": "Gorm",
+              "purple": "Corcra",
+              "pink": "Bándearg",
+              "white": "Bán"
+            }
+          },
+          "screenDimming": {
+            "title": "Dubhú scáileáin",
+            "options": {
+              "enableScreenDimming": "Cumasaigh dubhú scáileáin",
+              "dimmingTimeout": {
+                "title": "Am istigh dubhaithe",
+                "subtitle": "Socraigh an t-am neamhghníomhach (i soicindí) sula ndubhaítear an scáileán"
+              },
+              "dimmingOpacity": {
+                "title": "Déine an dubhaithe",
+                "subtitle": "Socraigh leibhéal teimhneachta dhubhú an scáileáin"
+              }
+            }
+          },
+          "disableSidebarContents": {
+            "title": "Díchumasaigh ábhar an bharra taoibh",
+            "subtitle": "Roghnaigh ábhar an bharra taoibh atá le díchumasú"
+          },
+          "sortSidebarContents": {
+            "title": "Sórtáil ábhar an bharra taoibh",
+            "subtitle": "Athordaigh ábhar an bharra taoibh de réir do thola",
+            "moveUp": {
+              "title": "Bog suas",
+              "subtitle": "Bog an mhír seo suas sa bharra taoibh"
+            },
+            "moveDown": {
+              "title": "Bog síos",
+              "subtitle": "Bog an mhír seo síos sa bharra taoibh"
+            },
+            "addToSidebar": "Cuir cainéal leis an mbarra taoibh",
+            "removeFromSidebar": "Bain cainéal den bharra taoibh"
+          },
+          "launchToOnStartup": {
+            "title": "Leathanach ag am tosaithe",
+            "subtitle": "Roghnaigh an leathanach a osclaíonn tube de réir réamhshocraithe ag am tosaithe"
+          },
+          "categories": {
+            "search": "Cuardaigh",
+            "home": "Baile",
+            "sports": "Spórt",
+            "news": "Nuacht",
+            "music": "Ceol",
+            "podcasts": "Podchraoltaí",
+            "moviesAndTv": "Scannáin agus teilifís",
+            "live": "Beo",
+            "gaming": "Cluichí",
+            "subscriptions": "Síntiúis",
+            "library": "Leabharlann",
+            "more": "Tuilleadh",
+            "shorts": "Shorts",
+            "searchResults": "Torthaí cuardaigh"
+          },
+          "sortSubscriptionsByAlphabet": "Sórtáil síntiúis in ord aibítre",
+          "disableChannelsOnSidebar": "Díchumasaigh cainéil sa bharra taoibh",
+          "clock": {
+            "title": "Clog",
+            "subtitle": "Taispeáin clog ar an scáileán",
+            "options": {
+              "enableClock": "Cumasaigh an clog",
+              "isClock12HourFormat": "Úsáid formáid 12 uair don chlog",
+              "clockShowSeconds": "Taispeáin soicindí ar an gclog",
+              "clockHideWhenVideoPlaying": "Folaigh an clog agus físeán á sheinm",
+              "clockBurnInShift": "Bog an clog chun dó isteach OLED a laghdú"
+            }
+          },
+          "disableEnlargingThumbnails": "Ná méadaigh mionsamhlacha nuair a dhíríonn tú orthu",
+          "enableShrinkingThumbnails": "Laghdaigh mionsamhlacha"
+        }
+      },
+      "updater": {
+        "title": "Nuashonraitheoir tube",
+        "menuSubtitle": "Seiceáil le haghaidh leaganacha nua de tube",
+        "versionSubtitle": "An leagan reatha: {{version}}",
+        "options": {
+          "checkForUpdates": "Seiceáil le haghaidh nuashonruithe",
+          "checkForUpdatesOnStartup": "Seiceáil le haghaidh nuashonruithe ag am tosaithe"
         },
-        "subtitle": "Gnéithe imreoir físeán Saincheap",
-        "title": "Video Player Socruithe"
+        "updateAvailable": {
+          "title": "Nuashonrú ar fáil",
+          "subtitle": "Tá leagan nua de tube ar fáil: {{latestVersion}}, an ceann reatha: {{currentVersion}}"
+        },
+        "releaseDate": "Dáta eisithe: {{date}}",
+        "updateNow": {
+          "title": "Nuashonraigh anois",
+          "subtitle": "Íoslódáil an leagan nua agus suiteáil é.",
+          "subtitleSize": "Íoslódáil an leagan nua ({{size}}) agus suiteáil é."
+        },
+        "skipVersion": {
+          "title": "Scipeáil leagan {{version}}",
+          "subtitle": "Ná fiafraigh arís faoin leagan seo. Fógrófar leagan níos nuaí fós."
+        },
+        "howTo": {
+          "restart": "Dún tube agus oscail arís é. Má fhilleann an scáileán seo, tá an teilifís fós ag úsáid cóip shábháilte den seanleagan.",
+          "pin": "Chun é a fháil anois, bain an modúl in TizenBrew agus cuir arís é mar whoisjayd/TizenTube@v{{version}}. Rachaidh cóip shábháilte as feidhm léi féin laistigh de 12 uair an chloig."
+        },
+        "remindLater": {
+          "title": "Cuir i gcuimhne dom níos déanaí",
+          "subtitle": "Seiceáil le haghaidh nuashonruithe níos déanaí."
+        },
+        "upToDate": {
+          "title": "Tá tube cothrom le dáta",
+          "subtitle": "Tá an leagan is déanaí ({{version}}) de tube á úsáid agat."
+        },
+        "noCompatibleApk": "Níl APK nuashonraithe comhoiriúnach ar fáil don ghléas seo.",
+        "checkFailed": {
+          "title": "Theip ar sheiceáil nuashonruithe tube",
+          "subtitle": "Níorbh fhéidir nuashonruithe a sheiceáil."
+        },
+        "downloading": {
+          "title": "Nuashonrú á ullmhú",
+          "subtitle": "Bainisteoir íoslódála agus suiteála á oscailt."
+        },
+        "startFailed": {
+          "title": "Níorbh fhéidir an nuashonrú a thosú",
+          "subtitle": "Bain triail eile as."
+        }
+      },
+      "backup": {
+        "title": "Cúltacaigh socruithe",
+        "subtitle": "Taispeánann sé cód a athchóiríonn do shocruithe ar aon teilifís",
+        "instructions": "Scan an cód QR nó scríobh síos an cód thíos. Chun athchóiriú, clóscríobh isteach sa bhosca cuardaigh é agus cuardaigh. Déantar neamhaird de spásanna. Is féidir leat ttrestore agus nasc le comhad téacs ina bhfuil an cód a chlóscríobh freisin.",
+        "instructionsNoQr": "Tá do shocruithe ró-mhór d'aon chód QR amháin. Scríobh síos an cód thíos. Chun athchóiriú, clóscríobh isteach sa bhosca cuardaigh é agus cuardaigh. Déantar neamhaird de spásanna. Is féidir leat ttrestore agus nasc le comhad téacs ina bhfuil an cód a chlóscríobh freisin."
       }
     },
-    "supportTT": {
-      "content": {
-        "1": "Tá feadán saor in aisce, foinse oscailte agus níl aon fógraí ann. Tá sé forc chothabháil de TizenTube ag Reis Can (reisxd).",
-        "2": "1. Star the project: https://github.com/whoisjayd/TizenTube",
-        "3": "2. 2. 2. Share feadán le daoine eile, agus fadhbanna a thuairisciú ar GitHub.",
-        "4": "Más mian leat tacú leis an chothabháil, is féidir leat urraíocht a dhéanamh air:",
-        "5": "- GitHub Urraitheoirí: https://github.com/urraíochtaí/whoisjayd",
-        "6": "Go raibh maith agat. Tá obair an údar bunaidh creidiúnaithe sa scáileán Maidir."
-      },
-      "subtitle": "Tá feadán saor in aisce agus foinse oscailte",
-      "title": "feadán tacaíochta"
-    },
     "ttSettings": {
-      "madeByText": "Leagan {{version}}. A forc chothabháil de TizenTube ag Reis Can.",
-      "summary": "Seirbhís do Chustaiméirí",
-      "title": "soilse loingseoireachta E"
+      "title": "Socruithe tube",
+      "madeByText": "Leagan {{version}}. Forc a chothaítear de TizenTube le Reis Can.",
+      "summary": "Oscail socruithe tube"
+    },
+    "supportTT": {
+      "title": "Tacaigh le tube",
+      "subtitle": "Tá tube saor in aisce agus foinse oscailte",
+      "content": {
+        "1": "Tá tube saor in aisce, foinse oscailte agus gan fógraí. Is forc a chothaítear de TizenTube le Reis Can (reisxd) é.",
+        "2": "1. Tabhair réalta don tionscadal: https://github.com/whoisjayd/TizenTube",
+        "3": "2. Inis do dhaoine eile faoi tube agus tuairiscigh fadhbanna ar GitHub.",
+        "4": "Más mian leat tacú leis an gcothabháil, is féidir leat í a urrú:",
+        "5": "- GitHub Sponsors: https://github.com/sponsors/whoisjayd",
+        "6": "Go raibh maith agat. Tugtar aitheantas d'obair an údair bhunaidh sa scáileán Maidir le tube."
+      }
+    }
+  },
+  "captionRules": {
+    "title": "Rialacha fotheideal",
+    "auto": "Cuir fotheidil air go huathoibríoch",
+    "languages": "Teangacha fotheideal (in ord tosaíochta)",
+    "languagesSubtitle": "Roghnaigh teangacha san ord is fearr leat",
+    "allowAuto": "Úsáid fotheidil a ghintear go huathoibríoch",
+    "translate": "Aistrigh nuair nach bhfuil aon rud oiriúnach",
+    "offWhenNative": "Cuir fotheidil as nuair atá an fhuaim i mo theanga",
+    "skipMusic": "Scipeáil cainéil ar théama ceoil",
+    "skipShorts": "Scipeáil físeáin atá níos giorra ná 1 nóiméad"
+  },
+  "pin": {
+    "enter": "Cuir isteach PIN",
+    "wrong": "PIN mícheart",
+    "wait": "An iomarca iarrachtaí. Fan {{seconds}} soicind.",
+    "choose": "Roghnaigh PIN 4 dhigit",
+    "repeat": "Athdhéan an PIN",
+    "mismatch": "Níor mheaitseáil na PINanna. Níor athraíodh aon rud.",
+    "saved": "PIN socraithe. Iarrtar é gach uair a thosaíonn an aip.",
+    "removed": "PIN bainte.",
+    "current": "Cuir isteach an PIN reatha",
+    "set": {
+      "title": "Socraigh PIN",
+      "subtitle": "Iarr PIN 4 dhigit gach uair a thosaíonn an aip"
+    },
+    "remove": {
+      "title": "Bain PIN",
+      "subtitle": "Stop ag iarraidh PIN"
     }
   },
   "sidebar": {
-    "refresh": "Athraigh"
+    "refresh": "Athnuaigh"
+  },
+  "welcomeMsg": {
+    "title": "tube",
+    "subtitle": "Leagan {{version}}. Oscail socruithe tube chun aon rud a athrú.",
+    "tunedTitle": "Oiriúnaithe do do theilifís",
+    "tunedSubtitle": "Tá réamhamhairc físe as chun an teilifís seo a choinneáil réidh. Is féidir leat iad a chur air i socruithe tube."
   },
   "sponsorblock": {
     "segments": {
-      "filler": "riachtanais uisce: measartha",
-      "interaction": "idirghníomhaíocht i gcuimhne",
-      "intro": "cineál gas: in airde",
-      "music_offtopic": "cuid neamh-ceol",
-      "outro": "an Ríocht Aontaithe",
-      "poi_highlight": "aird a tharraingt ar aird",
-      "preview": "recap nó réamhamharc",
-      "selfpromo": "féin-chur chun cinn",
-      "sponsor": "deighleog urraithe"
+      "sponsor": "mír urraithe",
+      "intro": "réamhrá",
+      "outro": "críochnú",
+      "interaction": "meabhrúchán idirghníomhaíochta",
+      "selfpromo": "féinfhógraíocht",
+      "preview": "achoimre nó réamhamharc",
+      "filler": "siúlóid ón ábhar",
+      "music_offtopic": "cuid nach ceol é",
+      "poi_highlight": "buaicphointe"
     },
     "toasts": {
-      "notSkipping": "Nach bhfuil skipping {{segment}} (cuairt {{count}} amanna)",
-      "skipToHighlight": "Scipeáil chuig ábhar",
-      "skipping": "Scipeáil {{segment}}"
+      "skipping": "Á scipeáil: {{segment}}",
+      "notSkipping": "Gan {{segment}} a scipeáil (scipeáladh {{count}} uair é)",
+      "skip": "Scipeáil: {{segment}}",
+      "skipToHighlight": "Téigh go dtí an buaicphointe"
     }
   },
-  "toasts": {
-    "channelBlocked": "{{name}} bac. A físeáin imíonn siad tar éis athnuachan an leathanaigh.",
-    "channelNotRecommended": "Ní bheidh Channel a mholadh níos mó.",
-    "feedbackSent": "Aiseolas sheoladh.",
-    "hiddenVideosCleared": "Físeáin i bhfolach glanadh. Reappear siad tar éis an refreshes leathanach.",
-    "keywordBlocked": "Físeáin le \"{{word}}\" sa teideal atá i bhfolach tar éis an leathanach refreshes.",
-    "keywordUnblocked": "\" {{word}}\" a thuilleadh bac.",
-    "languageEnglish": "Tá Béarla tógtha i, mar sin níl aon rud a íoslódáil.",
-    "languageRecacheFailed": "Níorbh fhéidir a íoslódáil {{name}}. Seiceáil do nasc. Tá an chóip shábháilte fós in úsáid.",
-    "languageRecached": "{{name}} aistriúcháin suas chun dáta ({{count}} teaghráin).",
-    "playNextAdded": "Imríonn an físeán seo chugainn.",
-    "removeFromHistoryFailed": "Níorbh fhéidir é a bhaint ó stair.",
-    "removedFromHistory": "Bainte ó stair.",
-    "removedFromWatchLater": "Bainte ó Watch Later.",
-    "settingsRestoreFailed": {
-      "subtitle": "Níorbh fhéidir an cód cúltaca nó nasc a léamh.",
-      "title": "Athchóirigh Failed"
+  "player": {
+    "blockChannel": "Bac an cainéal",
+    "playbackSpeed": {
+      "title": "Luas seinm",
+      "button": "Rialú luais",
+      "fixStuttering": "Deisigh stad-tosú (1.0001x)"
     },
-    "settingsRestored": {
-      "subtitle": "{{count}} socruithe i bhfeidhm. Atosaigh iad a úsáid i ngach áit.",
-      "title": "Socruithe Athchóirithe"
+    "miniPlayer": "Mionseinnteoir",
+    "pictureInPicture": "Pictiúr i bPictiúr",
+    "previous": "Roimhe seo",
+    "next": "Ar aghaidh",
+    "withTizenTube": "le tube",
+    "share": {
+      "title": "Comhroinn",
+      "button": "Comhroinn",
+      "qrCodeScanMessage": "Scan an cód QR thíos chun an físeán seo a chomhroinnt."
     },
-    "sidebarContentsUpdated": {
-      "subtitle": "Tá an t-ábhar sidebar tugtha cothrom le dáta.",
-      "title": "Sidebar Ábhar Nuashonraithe"
+    "screenOff": "Cuir an scáileán as",
+    "endsAt": "Críochnaíonn ag {{time}}",
+    "likes": "{{likes}} taitneamh, {{dislikes}} míthaitneamh",
+    "queue": {
+      "title": "Físeáin sa scuaine",
+      "clear": "Glan an scuaine"
     },
-    "sleepTimerDone": "Amóir codlata críochnaithe. Playback Tá shos.",
-    "speedChanged": "luas athsheinm {{speed}}x",
-    "staleBuild": "Is feadán {{latest}} amach, ach tá an teilifís ag rith go fóill {{current}}. Is féidir leis an taisce modúl a chur suas go dtí 12 uair an chloig. Atosaigh TizenBrew, nó cuir an modúl mar whoisjayd / TizenTube @v{{latest}} a thabhairt cothrom le dáta anois.",
-    "subscribed": "Liostáil le {{name}}.",
-    "subscriptionFailed": "Níorbh fhéidir athrú ar an síntiús. An bhfuil tú sínithe i?",
-    "unsubscribed": "Gan cur isteach ó {{name}}.",
-    "videoAddedToQueue": "Chuir Video leis an scuaine.",
-    "videoHidden": "Físeán i bhfolach. Imíonn sé tar éis an athnuachan leathanach.",
-    "videoQueueCleared": "scuaine físeán soiléir."
+    "subtitles": {
+      "otherLanguages": "Teangacha eile"
+    }
   },
   "videoMenu": {
-    "addToQueue": "Cuir le Queue",
-    "blockChannel": "cainéal bloc",
-    "dontRecommendChannel": "Ná moladh cainéal",
-    "goToChannel": "Téigh go dtí an Mhuir nIocht",
+    "notInterested": "Níl suim agam",
+    "dontRecommendChannel": "Ná molaigh an cainéal",
+    "blockChannel": "Bac an cainéal",
+    "playNext": "Seinn ar aghaidh",
+    "shareQr": "Comhroinn nasc (cód QR)",
     "hideVideo": "Folaigh an físeán seo",
-    "notInterested": "Níl an Tweet seo ar fáil",
-    "play": "Seinn ar líne",
-    "playNext": "Seinn seo chugainn",
-    "removeFromHistory": "Bain ó stair",
-    "removeFromWatchLater": "Bain ó Watch Later",
-    "saveToPlaylist": "Sábháil don Liosta Súgartha",
-    "saveToWatchLater": "Sábháil chun Watch Níos déanaí",
-    "shareQr": "Comhroinn nasc (QR cód)",
-    "subscribe": "Liostáil le cainéal",
-    "unsubscribe": "Gan cur isteach ar chainéal",
-    "videoOptions": "Roghanna Video"
+    "removeFromHistory": "Bain den stair",
+    "subscribe": "Liostáil leis an gcainéal",
+    "unsubscribe": "Díliostáil ón gcainéal",
+    "play": "Seinn",
+    "saveToWatchLater": "Sábháil in Féach níos déanaí",
+    "removeFromWatchLater": "Bain de Féach níos déanaí",
+    "saveToPlaylist": "Sábháil i seinnliosta",
+    "addToQueue": "Cuir leis an scuaine",
+    "goToChannel": "Téigh go dtí an cainéal",
+    "videoOptions": "Roghanna físe"
   },
-  "welcomeMsg": {
-    "subtitle": "Leagan {{version}}. Socruithe feadán oscailte rud ar bith a athrú.",
-    "title": "feadán feadán feadán",
-    "tunedSubtitle": "Tá réamhamharcanna físeán amach a choinneáil ar an teilifís go réidh. Is féidir leat dul orthu i suímh feadán.",
-    "tunedTitle": "Tuned do do teilifíse"
+  "toasts": {
+    "staleBuild": "Tá tube {{latest}} eisithe, ach tá an teilifís seo fós ag rith {{current}}. Is féidir le taisce an mhodúil maireachtáil suas le 12 uair an chloig. Atosaigh TizenBrew nó cuir an modúl leis mar whoisjayd/TizenTube@v{{latest}} chun nuashonrú anois.",
+    "languageRecached": "Nuashonraíodh aistriúcháin {{name}} ({{count}} téacs).",
+    "languageRecacheFailed": "Níorbh fhéidir {{name}} a íoslódáil. Seiceáil do cheangal. Tá an chóip shábháilte fós in úsáid.",
+    "languageEnglish": "Tá an Béarla ionsuite, mar sin níl aon rud le híoslódáil.",
+    "videoAddedToQueue": "Cuireadh an físeán leis an scuaine.",
+    "videoHidden": "Cuireadh an físeán i bhfolach. Imeoidh sé tar éis an leathanach a athnuachan.",
+    "channelNotRecommended": "Ní mholfar an cainéal a thuilleadh.",
+    "hiddenVideosCleared": "Glanadh na físeáin fholaithe. Tiocfaidh siad ar ais tar éis an leathanach a athnuachan.",
+    "channelBlocked": "Baineadh {{name}}. Imeoidh a fhíseáin tar éis an leathanach a athnuachan.",
+    "removedFromHistory": "Baineadh den stair é.",
+    "removeFromHistoryFailed": "Níorbh fhéidir é a bhaint den stair.",
+    "subscribed": "Liostáilte le {{name}}.",
+    "unsubscribed": "Díliostáilte ó {{name}}.",
+    "subscriptionFailed": "Níorbh fhéidir an síntiús a athrú. An bhfuil tú logáilte isteach?",
+    "speedChanged": "Luas seinm {{speed}}x",
+    "playNextAdded": "Seinnfear an físeán seo ar aghaidh.",
+    "keywordBlocked": "Cuirfear físeáin a bhfuil \"{{word}}\" ina dteideal i bhfolach tar éis an leathanach a athnuachan.",
+    "keywordUnblocked": "Níl \"{{word}}\" bactha a thuilleadh.",
+    "videoQueueCleared": "Glanadh scuaine na bhfíseán.",
+    "removedFromWatchLater": "Baineadh de Féach níos déanaí é.",
+    "sleepTimerDone": "Tá an t-uainitheoir codlata críochnaithe. Tá an seinm ar sos.",
+    "feedbackSent": "Seoladh an t-aiseolas.",
+    "sidebarContentsUpdated": {
+      "title": "Nuashonraíodh an barra taoibh",
+      "subtitle": "Nuashonraíodh ábhar an bharra taoibh."
+    },
+    "settingsRestored": {
+      "title": "Athchóiríodh na socruithe",
+      "subtitle": "Cuireadh {{count}} socrú i bhfeidhm. Atosaigh chun iad a úsáid gach áit."
+    },
+    "settingsRestoreFailed": {
+      "title": "Theip ar an athchóiriú",
+      "subtitle": "Níorbh fhéidir an cód cúltaca nó an nasc sin a léamh."
+    }
   }
 }

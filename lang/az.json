@@ -1,543 +1,545 @@
 {
   "__enHash": "c4c7df14",
-  "captionRules": {
-    "allowAuto": "Auto-Generated Captions istifadə edin",
-    "auto": "Avtomatik",
-    "languages": "Dövlət Dilləri (əvvəllik sifarişi)",
-    "languagesSubtitle": "Siz onları tercih etmək üçün dillər seçin",
-    "offWhenNative": "Audio My Dilimdə olduğu zaman Off Captions",
-    "skipMusic": "Musiqi Kanalları",
-    "skipShorts": "1 Minute altında Videolar",
-    "title": "Qalereya",
-    "translate": "Heç bir şey Matches zaman"
-  },
   "common": {
-    "back": "Oxunub"
-  },
-  "pin": {
-    "choose": "4-digit PIN seçin",
-    "current": "cari PIN daxil edin",
-    "enter": "Qeydiyyat",
-    "mismatch": "PINs uyğun olmadı. Heç bir şey dəyişdi.",
-    "remove": {
-      "subtitle": "Bir PIN üçün sorğu aç",
-      "title": "Yadda saxla"
-    },
-    "removed": "Yadda saxla",
-    "repeat": "PIN",
-    "saved": "PIN set. Proqram haqqında sorulur.",
-    "set": {
-      "subtitle": "4-digit PIN haqqında app başlayır",
-      "title": "Qeydiyyat"
-    },
-    "wait": "Bir çox çalışır. {{seconds}} sans.",
-    "wrong": "Qeydiyyat"
-  },
-  "player": {
-    "blockChannel": "Qalereya",
-    "endsAt": "{{time}}",
-    "likes": "{{likes}} sevir, {{dislikes}} sevir",
-    "miniPlayer": "Mini Player",
-    "next": "Next",
-    "pictureInPicture": "Oxunub",
-    "playbackSpeed": {
-      "button": "Speed Controls",
-      "fixStuttering": "Fix utter (1.0001x)",
-      "title": "Playback Speed"
-    },
-    "previous": "Previous",
-    "queue": {
-      "clear": "Qeydiyyat",
-      "title": "Qalereya"
-    },
-    "screenOff": "Açıq ekran",
-    "share": {
-      "button": "Share",
-      "qrCodeScanMessage": "Bu video paylaşmaq üçün aşağıda QR kodunu açın.",
-      "title": "Share"
-    },
-    "subtitles": {
-      "otherLanguages": "Digər dillər"
-    },
-    "withTizenTube": "boru ilə"
+    "back": "Geri"
   },
   "settings": {
     "groups": {
-      "appearance": {
-        "subtitle": "Colors, saat, başqaları və ekran xidməti",
-        "title": "Bakı"
-      },
-      "captions": {
-        "subtitle": "Oxunub:",
-        "title": "Qeydiyyat"
-      },
-      "device": {
-        "subtitle": "Sleep vaxt, ayarları backup və xoş mesaj",
-        "title": "Bu TV"
-      },
-      "feed": {
-        "subtitle": "Ne göstərir, gizli və app başladığı yer",
-        "title": "Home, feeds and sidebar"
+      "quality": {
+        "title": "Video keyfiyyəti",
+        "subtitle": "Ayırdetmə, kodeklər və kadr tezliyi"
       },
       "playback": {
-        "subtitle": "Speed, araşdırma və oyunçu ekran",
-        "title": "Playback və oyunçu"
+        "title": "Oxutma və pleyer",
+        "subtitle": "Sürət, irəli-geri keçid, davam etmə və pleyer ekranı"
       },
-      "quality": {
-        "subtitle": "Qeyd, kodek və qanunlanma",
-        "title": "Video keyfiyyətli"
+      "captions": {
+        "title": "Altyazılar",
+        "subtitle": "Hansı altyazıların göstəriləcəyi və necə görünəcəyi"
+      },
+      "feed": {
+        "title": "Ana səhifə, lentlər və yan panel",
+        "subtitle": "Nələrin göründüyü, nələrin gizlədildiyi və tətbiqin harada açıldığı"
+      },
+      "appearance": {
+        "title": "Görünüş",
+        "subtitle": "Rənglər, saat, miniatürlər və ekranın qorunması"
       },
       "security": {
-        "subtitle": "Yadda saxla",
-        "title": "Gizlilik və giriş"
+        "title": "Məxfilik və giriş",
+        "subtitle": "PIN kilidi, kimin izlədiyi və daxil olma xatırlatmaları"
+      },
+      "device": {
+        "title": "Bu televizor",
+        "subtitle": "Yuxu taymeri, ayarların ehtiyat nüsxəsi və salamlama mesajı"
       }
     },
     "options": {
       "about": {
-        "fork": "TizenTube by Reis Can (reisxd), https://github.com/reisxd/TizenTube. Orijinal iş üçün təqdim edirik.",
-        "license": "GNU General Public License v3.0 altında pulsuz proqram. Orijinal məlumatların qeyd edilməsi, LICENSE və notICE görməkdir.",
-        "sponsor": "Yadda saxla",
-        "subtitle": "{{version}}",
-        "title": "Boru haqqında"
+        "title": "tube haqqında",
+        "subtitle": "Versiya {{version}}",
+        "fork": "tube, Reis Can (reisxd) tərəfindən hazırlanmış TizenTube-un davam etdirilən fork-udur, https://github.com/reisxd/TizenTube. Orijinal iş üçün təşəkkür edirik.",
+        "license": "GNU General Public License v3.0 əsasında pulsuz proqram. Orijinal müəllif hüququ bildirişləri saxlanılıb, LICENSE və NOTICE fayllarına baxın.",
+        "source": "Mənbə kodu və problemlər: https://github.com/whoisjayd/TizenTube",
+        "sponsor": "Dəstəyə sponsor olun: https://github.com/sponsors/whoisjayd"
       },
-      "adBlock": "Axtarış",
-      "backup": {
-        "instructions": "QR kodunu açın və ya aşağıda kodu yazın. Yadda saxla Spaces gözlənir. Siz ttrestore və onu tutan bir məhsul faylına bir link.",
-        "instructionsNoQr": "Sizin ayarları bir QR kodu üçün çox böyükdür. Aşağıda kodu yazın. Yadda saxla Spaces gözlənir. Siz ttrestore və onu tutan bir məhsul faylına bir link.",
-        "subtitle": "Heç bir televiziyada parametrlərinizi yeniləyən bir kodu göstərin",
-        "title": "Back Up Ayarlar"
-      },
-      "dearrow": {
-        "options": {
-          "enableDA": "DeArrow",
-          "enableDAThumbnails": "Enable DeArrow keçid"
-        },
-        "title": "DeArrow Ayarlar"
+      "socialMedia": {
+        "title": "Keçidlər və sponsorluq",
+        "qrCodeScanMessage": "{{name}} səhifəsinə aşağıdakı QR kodu skan edərək daxil ola bilərsiniz.",
+        "announcements": "Elanlar",
+        "group": "Qrup",
+        "website": "Vebsayt",
+        "githubSponsors": "GitHub-da sponsor olun",
+        "issues": "Problem barədə bildirin",
+        "original": "Reis Can tərəfindən orijinal TizenTube"
       },
       "language": {
+        "title": "Dil",
+        "subtitle": "tube-un öz menyuları və mesajları üçün dil. YouTube sizin YouTube hesabınıza uyğun olur.",
         "auto": "Avtomatik",
         "current": "İndi: {{name}}",
         "recache": {
-          "lastUpdated": "{{date}}",
-          "never": "Bu cihazda saxlamaq",
-          "subtitle": "Bu dili bir daha yükləyin və qeyd olunan nümunə dəyişdirin.",
-          "title": "Re"
-        },
-        "subtitle": "Borunun öz menyuları və mesajları üçün dil. YouTube YouTube hesabınıza baxın.",
-        "title": "Qadın"
+          "title": "Tərcümələri yenidən keşləyin",
+          "subtitle": "Bu dili yenidən endirin və saxlanmış nüsxəni əvəz edin.",
+          "lastUpdated": "Saxlanıldı: {{date}}",
+          "never": "Bu cihazda hələ saxlanmayıb"
+        }
+      },
+      "adBlock": "Reklam bloku",
+      "sponsorblock": {
+        "title": "SponsorBlock ayarları",
+        "options": {
+          "enableSB": "SponsorBlock-u aktiv et",
+          "manualSkip": "SponsorBlock seqmentlərini əl ilə keç",
+          "segments": "Seqmentlər",
+          "categories": {
+            "sponsor": "Sponsor seqmentlərini keç",
+            "intro": "Giriş seqmentlərini keç",
+            "outro": "Bitiş seqmentlərini keç",
+            "interaction": "Qarşılıqlı əlaqə xatırlatması seqmentlərini keç",
+            "selfpromo": "Özünütanıtım seqmentlərini keç",
+            "preview": "Önizləmə/xülasə seqmentlərini keç",
+            "filler": "Kənara çıxma/zarafat seqmentlərini keç",
+            "music_offtopic": "Mövzudan kənar musiqi seqmentlərini keç",
+            "highlights": "Önəmli anları aktiv et"
+          },
+          "showSBToasts": "SponsorBlock bildirişlərini göstər",
+          "minSegmentLength": {
+            "title": "Qısa seqmentlərə məhəl qoyma",
+            "subtitle": "Bundan qısa seqmentləri keçmə",
+            "off": "Söndürülüb (hamısını keç)"
+          }
+        }
+      },
+      "dearrow": {
+        "title": "DeArrow ayarları",
+        "options": {
+          "enableDA": "DeArrow-u aktiv et",
+          "enableDAThumbnails": "DeArrow miniatürlərini aktiv et"
+        }
       },
       "misc": {
+        "title": "Digər ayarlar",
         "options": {
-          "endScreenCards": "Son Ekran Kartları",
-          "fixUI": "Qeydiyyat",
-          "guestSignInReminder": "Daxil ol",
-          "hideYouTubeLogo": "YouTube Logo",
-          "hqThumbnails": "Enable Yüksək keyfiyyətli keçid",
-          "longPress": "Enable Uzun Press Actions",
-          "paidPromoOverlay": "\"Includes ödənişli promosyon\" Overlay",
-          "reloadHomeOnStartup": "Startup Home in Startup",
-          "shorts": "Qeydiyyat",
-          "showDislikes": "Və kimi göstərir və Dislike Counts",
-          "showVideoEndTime": "Video sonları ne zaman göstərir",
-          "sleepTimer": {
-            "off": "Qeydiyyat",
-            "subtitle": "Bir vaxt sonra Pause playback. Samsung və Android TV işləyir.",
-            "title": "Qeydiyyat"
-          },
-          "ttWelcomeMsg": "Xoşulmaq",
-          "videoPreviews": "Video Previews",
+          "endScreenCards": "Son ekran kartlarını gizlət",
+          "youThereRenderer": "\"Hələ də izləyirsiniz?\" pəncərəsini aktiv et",
+          "paidPromoOverlay": "\"Ödənişli təbliğat daxildir\" örtüyünü aktiv et",
           "whosWatching": {
+            "title": "Kim izləyir menyusu",
             "options": {
-              "enableWW": "Yadda saxla",
-              "enableWWOnExit": "Ən yaxşı",
-              "permaEnableWW": "Daimi Enable Kim Watching Menu"
-            },
-            "title": "Kim Watching Menu"
+              "enableWW": "Kim izləyir menyusunu aktiv et",
+              "permaEnableWW": "Kim izləyir menyusunu həmişəlik aktiv et",
+              "enableWWOnExit": "Tətbiqdən çıxarkən Kim izləyir menyusunu aktiv et"
+            }
           },
-          "youThereRenderer": "Yadda saxla"
-        },
-        "title": "Daxili Ayarlar"
-      },
-      "socialMedia": {
-        "announcements": "Elanlar",
-        "githubSponsors": "GitHub",
-        "group": "Qrup",
-        "issues": "Hesabat",
-        "original": "TizenTube by Reis Can",
-        "qrCodeScanMessage": "Aşağıda QR kodunu tarayan {{name}} səhifəsini ziyarət edə bilərsiniz.",
-        "title": "Yadda saxla",
-        "website": "Website"
-      },
-      "sponsorblock": {
-        "options": {
-          "categories": {
-            "filler": "Tangents/Jokes bölgələri",
-            "highlights": "Ətraflı Highlights",
-            "interaction": "Müəlliflik kateqoriyaları",
-            "intro": "Intro Segments",
-            "music_offtopic": "Off-Topic Musiqi hissələri",
-            "outro": "Daxili kateqoriyalar",
-            "preview": "Preview/Recap hissələri",
-            "selfpromo": "Self-Promotion Segments",
-            "sponsor": "Domen adı qeydiyyatı"
+          "fixUI": "İnterfeysi düzəlt",
+          "hqThumbnails": "Yüksək keyfiyyətli miniatürləri aktiv et",
+          "longPress": "Uzun basma əməliyyatlarını aktiv et",
+          "shorts": "Shorts-u aktiv et",
+          "videoPreviews": "Video önizləmələrini aktiv et",
+          "showVideoEndTime": "Videonun nə vaxt bitdiyini göstər",
+          "showDislikes": "Bəyənmə və bəyənməmə saylarını göstər",
+          "hideYouTubeLogo": "YouTube loqosunu gizlət",
+          "sleepTimer": {
+            "title": "Yuxu taymeri",
+            "subtitle": "Müəyyən müddətdən sonra oxutmanı dayandırın. Samsung və Android TV-də işləyir.",
+            "off": "Söndürülüb"
           },
-          "enableSB": "SponsorBlock",
-          "manualSkip": "Manual SponsorBlock Bölüm Adı",
-          "minSegmentLength": {
-            "off": "Oxunub:",
-            "subtitle": "Bu səhifə dəyişdirməyin",
-            "title": "Ignore Short Segments"
-          },
-          "segments": "Segment",
-          "showSBToasts": "SponsorBlock Toasts"
-        },
-        "title": "SponsorBlock Ayarlar"
+          "ttWelcomeMsg": "Salamlama mesajını göstər",
+          "guestSignInReminder": "Qonaq giriş xatırlatmasını göstər",
+          "reloadHomeOnStartup": "Başlanğıcda ana səhifəni yenilə"
+        }
       },
       "subtitles": {
+        "title": "Altyazı ayarları",
         "options": {
-          "persistCaptionStyle": "Yadda saxla",
-          "showHiddenSubtitles": "Qeydiyyat",
-          "showLocalSubtitle": "Yerli Subtitle"
-        },
-        "title": "Subtitle Ayarlar"
-      },
-      "time": {
-        "minute": "{{count}}",
-        "minutes": "{{count}} minutes",
-        "second": "{{count}} ikinci",
-        "seconds": "{{count}} saniyə"
-      },
-      "uiSettings": {
-        "options": {
-          "autoRemoveWatchLater": "Watch sonra Bitmiş Videolar",
-          "blockedChannels": {
-            "none": "Kanallar bloklanır. Bir video menyunda \"Block kanal\" istifadə edin.",
-            "subtitle": "Qeyd kanalları gizlidir. Bir kanalı bloksuz itin.",
-            "title": "Kanallı Kanallar"
-          },
-          "blockedKeywords": {
-            "none": "Heç bir sözlər bloklanır. Tip \"ttblock söz!\" bir əlavə etmək üçün axtar qutusuna.",
-            "subtitle": "the  in  in  in Bunu aradan qaldırmaq üçün bir söz gözləyin.",
-            "title": "Qeydiyyat"
-          },
-          "categories": {
-            "gaming": "Oyuncaq",
-            "home": "Home",
-            "library": "Kitabxana",
-            "live": "Canlı",
-            "more": "Daha çox",
-            "moviesAndTv": "Film və TV",
-            "music": "Musiqi",
-            "news": "News",
-            "podcasts": "Proqramlar",
-            "search": "Axtarış",
-            "searchResults": "Axtarış",
-            "shorts": "Tarix",
-            "sports": "İdman",
-            "subscriptions": "Qeydiyyat"
-          },
-          "clock": {
-            "options": {
-              "clockBurnInShift": "OLED Burn-in azaldılması üçün Saat",
-              "clockHideWhenVideoPlaying": "Video oynayır",
-              "clockShowSeconds": "Saatlar haqqında ikincis göstər",
-              "enableClock": "Qeydiyyat",
-              "isClock12HourFormat": "Saat üçün 12 Saat Format istifadə edin"
-            },
-            "subtitle": "Ekranda bir saat göstərin",
-            "title": "Saatlar"
-          },
-          "disableChannelsOnSidebar": "Sidebarda Disable Kanallar",
-          "disableEnlargingThumbnails": "Focus üçün Enlarge Thumbnails deyil",
-          "disableSidebarContents": {
-            "subtitle": "Avtomatlaşdırmaq üçün yanbar məlumatları seçin",
-            "title": "Tarixi Sidebar"
-          },
-          "enableShrinkingThumbnails": "Bakı",
-          "hiddenVideos": {
-            "clear": "Bütün gizli videoları yeniləyin",
-            "count_one": "{{count}} video gizli",
-            "count_other": "{{count}} video gizli",
-            "subtitle": "Video \"Xüsusi deyil\" yerli siyahıda saxlanılır.",
-            "title": "Gizli Videolar"
-          },
-          "hideLiveVideos": "Yadda saxla",
-          "hideShortVideos": "Hide 4 Minutes",
-          "hideShortsOnHome": "Hide  Hide  Home  Only  Only",
-          "hideWatchedVideos": "Qalereya",
-          "launchToOnStartup": {
-            "subtitle": "default səhifə boru seçin başlamaq",
-            "title": "Startup üçün başlayır"
-          },
-          "longPressExtras": "Daha uzun-Press Options",
-          "pauseWhenHidden": "Planlaşdırma zamanı",
-          "progressBarColor": {
-            "colors": {
-              "blue": "Blue",
-              "cyan": "C",
-              "default": "Qeydiyyat",
-              "green": "Qızıl",
-              "orange": "Kateqoriya",
-              "pink": "Qalereya",
-              "purple": "Oxunub",
-              "red": "Qeydiyyat",
-              "white": "Axtar",
-              "yellow": "Qızıl"
-            },
-            "subtitle": "Video inkişaf barının rəng seçin",
-            "title": "Proqram Bar Color"
-          },
-          "rememberSpeedPerChannel": "Kanalın sürəti",
-          "resetSpeedEachVideo": "Haqqımızda",
-          "resumeLocally": "Sol Off (Bu TV)",
-          "screenDimming": {
-            "options": {
-              "dimmingOpacity": {
-                "subtitle": "Ekran dlap üçün opacity səviyyəsi",
-                "title": "Daxil ol"
-              },
-              "dimmingTimeout": {
-                "subtitle": "Ekran dims əvvəl inaktiv vaxtını (n saniye) seçin",
-                "title": "Daxil olmaq"
-              },
-              "enableScreenDimming": "Ətraflı Ekran Dmakiya"
-            },
-            "title": "Qeydiyyat"
-          },
-          "seekButtons": {
-            "off": "Qeydiyyat",
-            "subtitle": "uzaq rəng və sürətli düyüşlər necə atılır.",
-            "title": "Rewind və Fast-Forward Buttons"
-          },
-          "sidebarRefresh": "Sidebarda saxla",
-          "sortSidebarContents": {
-            "addToSidebar": "Kanal kateqoriya",
-            "moveDown": {
-              "subtitle": "Bu maddə aşağı yanbarda saxlayın",
-              "title": "Aşağı axtarış"
-            },
-            "moveUp": {
-              "subtitle": "Bu maddələri yanbarda saxlayın",
-              "title": "Daxil ol"
-            },
-            "removeFromSidebar": "Yanbardan Kanal",
-            "subtitle": "Sizin tercihiniz üçün reorder sidebar content",
-            "title": "Qeydiyyat"
-          },
-          "sortSubscriptionsByAlphabet": "Xüsusiyyətlərin siyahısı",
-          "speedCycleKey": "Yellow Button Cycles Playback Speed",
-          "trueBlackBackground": "True Black Planlaşdırma"
-        },
-        "subtitle": "Sevdiyiniz üçün UI özelleştirin",
-        "title": "User Interface Ayarlar"
-      },
-      "updater": {
-        "checkFailed": {
-          "subtitle": "Yeniləməyə baxa bilər.",
-          "title": "boru yeniləndirilməsi başarısız oldu"
-        },
-        "downloading": {
-          "subtitle": "download və quraşdırma meneceri açmaq.",
-          "title": "Yeniyetmə"
-        },
-        "howTo": {
-          "pin": "İndi almaq üçün TizenBrew modulunu qarşılayın və kimisjayd/TizenTube@v{{version}}. Qeyd olunan nümunə 12 saat ərzində özünü bitirir.",
-          "restart": "Ən yaxşı boru və yeni açıq. Bu ekran geri gəlirsə, TV həmçi versiyasının qeyd edilməsi istifadə olunur."
-        },
-        "menuSubtitle": "Boru yeni versiyaları üçün baxın",
-        "noCompatibleApk": "Bu cihaz üçün uyğun yenilik APK mövcuddur.",
-        "options": {
-          "checkForUpdates": "Yeniləmə",
-          "checkForUpdatesOnStartup": "Başlamaq üçün yeniliklər üçün baxın"
-        },
-        "releaseDate": "Tarix: {{date}}",
-        "remindLater": {
-          "subtitle": "Daha sonra yeniliklər üçün baxın.",
-          "title": "Daha sonra"
-        },
-        "skipVersion": {
-          "subtitle": "Bu versiya haqqında bir daha sormayın. Yeni biri həyata keçirilir.",
-          "title": "Download {{version}}"
-        },
-        "startFailed": {
-          "subtitle": "Yeniləyin.",
-          "title": "Yeniləməyə başlamaq"
-        },
-        "title": "boru Updater",
-        "upToDate": {
-          "subtitle": "Boru son versiyası ({{version}}) istifadə olunur.",
-          "title": "boru tarixinə qaldırılır"
-        },
-        "updateAvailable": {
-          "subtitle": "Borunun yeni versiyası mövcuddur: {{latestVersion}}, cari: {{currentVersion}}",
-          "title": "Proqramlar"
-        },
-        "updateNow": {
-          "subtitle": "Yeni versiyanı yükləyin və quraşdırın.",
-          "subtitleSize": "Yeni versiyanı yükləyin ({{size}})",
-          "title": "Yeniyetmə"
-        },
-        "versionSubtitle": "Son versiya: {{version}}"
+          "showLocalSubtitle": "Yerli altyazını göstər",
+          "showHiddenSubtitles": "Gizli altyazıları göstər",
+          "persistCaptionStyle": "Altyazı üslubunu yadda saxla"
+        }
       },
       "videoPlayer": {
+        "title": "Video pleyer ayarları",
+        "subtitle": "Video pleyer xüsusiyyətlərini fərdiləşdirin",
         "options": {
-          "afr": "Avtomobil Frame Rate",
-          "afrPauseDuration": {
-            "subtitle": "Açıqlamaq zaman video playback aradan qaldırmaq üçün vaxt (in saniye)",
-            "title": "Auto Frame Rate Pause Müddət"
-          },
-          "codecAny": "Axtar",
-          "formatPriority": {
-            "codec": "Kodc ilk",
-            "resolution": "Qeydiyyat",
-            "subtitle": "Seçilmiş video kodc ən yüksək qarşısında qarşılaşdırılması",
-            "title": "Yadda saxla"
-          },
-          "hideRelatedVideosPlayer": "Yadda saxla",
-          "maxVideoResolution": {
-            "auto": "Qeydiyyat",
-            "subtitle": "Oyunçuya təklif olunan ən yüksək qəbul. Heç bir aşağı qarşılaşdırma varsa",
-            "title": "Maksimum qayda"
-          },
           "patching": {
+            "title": "Video pleyer interfeysini yamaqla",
             "options": {
-              "addMPBtn": "Mini Player Button",
-              "enableVPUIPatching": "Video Player UI Patching",
-              "previousNextBtns": "Enable Previous və Next Buttons",
-              "showAIAskBtn": "Qeydiyyatdan keç",
-              "showBlockChannelBtn": "Show Block Channel Button",
-              "showSpeedCtrlBtn": "Qeydiyyatdan keçir",
-              "showSuperThxBtn": "Saytın Super Thanks Button",
-              "swapMPWithPIP": "PiP Button ilə Swap Mini Player Button"
-            },
-            "title": "Video Player UI"
-          },
-          "preferHighFrameRate": "60 FPS",
-          "preferredAudioCodec": {
-            "subtitle": "Seçilmiş audio kodc seçin. Falls geri avtomatik olaraq video təklif etmir",
-            "title": "Qeydiyyat"
-          },
-          "preferredAudioQuality": {
-            "auto": "Avtomobil",
-            "highest": "High",
-            "subtitle": "Yüksək yalnız ən yaxşı bitrate audio track oynayır və heç bir zaman aşağı itir",
-            "title": "Qeydiyyat"
-          },
-          "preferredVideoCodec": {
-            "subtitle": "Playback üçün seçilmiş video kodu seçin",
-            "title": "Video Kodu"
+              "enableVPUIPatching": "Video pleyer interfeysinin yamaqlanmasını aktiv et",
+              "previousNextBtns": "Əvvəlki və Növbəti düymələrini aktiv et",
+              "showSuperThxBtn": "Super Thanks düyməsini göstər",
+              "showAIAskBtn": "Soruş düyməsini göstər",
+              "showSpeedCtrlBtn": "Sürət idarəetmə düyməsini göstər",
+              "showBlockChannelBtn": "Kanalı blokla düyməsini göstər",
+              "addMPBtn": "Mini pleyer düyməsini göstər",
+              "swapMPWithPIP": "Mini pleyer düyməsini PiP düyməsi ilə əvəz et"
+            }
           },
           "preferredVideoQuality": {
-            "subtitle": "Playback başlayır zaman seçilmiş və ya birbaşa ən yaxşı video keyfiyyət seçin",
-            "title": "Preferred Video Quality"
+            "title": "Üstünlük verilən video keyfiyyəti",
+            "subtitle": "Oxutma başlayanda tətbiq olunacaq üstünlük verilən və ya ona ən yaxın video keyfiyyətini seçin"
           },
-          "qualityAuto": "Avtomobil",
           "speedSettings": {
-            "subtitle": "Video playback sürətləri üçün sürət artdırılması",
-            "title": "Speed Settings Increments"
-          }
+            "title": "Sürət ayarı addımları",
+            "subtitle": "Video oxutma sürətini tənzimləmək üçün sürət addımlarını təyin edin"
+          },
+          "preferredVideoCodec": {
+            "title": "Üstünlük verilən video kodeki",
+            "subtitle": "Oxutma üçün üstünlük verilən video kodekini seçin"
+          },
+          "preferredAudioCodec": {
+            "title": "Üstünlük verilən audio kodeki",
+            "subtitle": "Üstünlük verilən audio kodekini seçin. Video onu təklif etmirsə, avtomatik olaraq digərinə keçir"
+          },
+          "preferredAudioQuality": {
+            "title": "Səs keyfiyyəti",
+            "subtitle": "Ən yüksək seçimi yalnız ən yaxşı bitreytli səs yolunu oxudur və heç vaxt aşağı salmır",
+            "auto": "Avtomatik",
+            "highest": "Ən yüksək"
+          },
+          "maxVideoResolution": {
+            "title": "Maksimum ayırdetmə",
+            "subtitle": "Pleyerə təklif olunan ən yüksək ayırdetməni məhdudlaşdırın. Daha aşağı ayırdetmə yoxdursa, nəzərə alınmır",
+            "auto": "Məhdudiyyət yoxdur"
+          },
+          "formatPriority": {
+            "title": "Əvvəl kodek, yoxsa ayırdetmə",
+            "subtitle": "Ən yüksək ayırdetmədə üstünlük verilən video kodeki olmadıqda nəyin üstün tutulacağını seçin",
+            "codec": "Əvvəl kodek",
+            "resolution": "Əvvəl ayırdetmə"
+          },
+          "preferHighFrameRate": "60 FPS-ə üstünlük ver",
+          "afr": "Avtomatik kadr tezliyi",
+          "afrPauseDuration": {
+            "title": "Avtomatik kadr tezliyi fasiləsinin müddəti",
+            "subtitle": "Kadr tezliyi dəyişərkən video oxutmasının dayandırılacağı müddəti (saniyə ilə) təyin edin"
+          },
+          "codecAny": "İstənilən",
+          "qualityAuto": "Avtomatik",
+          "hideRelatedVideosPlayer": "Əlaqəli videoları gizlət"
+        }
+      },
+      "time": {
+        "second": "{{count}} saniyə",
+        "seconds": "{{count}} saniyə",
+        "minute": "{{count}} dəqiqə",
+        "minutes": "{{count}} dəqiqə"
+      },
+      "uiSettings": {
+        "title": "İstifadəçi interfeysi ayarları",
+        "subtitle": "İnterfeysi öz zövqünüzə uyğunlaşdırın",
+        "options": {
+          "blockedChannels": {
+            "title": "Bloklanmış kanallar",
+            "subtitle": "İşarələnmiş kanallar gizlədilir. Blokdan çıxarmaq üçün kanalın işarəsini götürün.",
+            "none": "Heç bir kanal bloklanmayıb. Əlavə etmək üçün videonun menyusunda \"Kanalı blokla\" seçin."
+          },
+          "blockedKeywords": {
+            "title": "Bloklanmış sözlər",
+            "subtitle": "Başlığında işarələnmiş söz olan videolar gizlədilir. Silmək üçün sözün işarəsini götürün.",
+            "none": "Heç bir söz bloklanmayıb. Əlavə etmək üçün axtarış xanasına \"ttblock söz!\" yazın."
+          },
+          "hiddenVideos": {
+            "title": "Gizlədilmiş videolar",
+            "subtitle": "\"Maraqlı deyil\" ilə gizlədilmiş videolar yerli siyahıda saxlanılır.",
+            "count_one": "{{count}} video gizlədilib",
+            "count_other": "{{count}} video gizlədilib",
+            "clear": "Gizlədilmiş bütün videoları yenidən göstər"
+          },
+          "hideWatchedVideos": "İzlənmiş videoları gizlət",
+          "longPressExtras": "Daha çox uzun basma seçimi",
+          "hideShortsOnHome": "Shorts-u yalnız ana səhifədə gizlət",
+          "resumeLocally": "Videoları qaldığım yerdən davam etdir (bu televizorda)",
+          "speedCycleKey": "Sarı düymə oxutma sürətini növbə ilə dəyişir",
+          "seekButtons": {
+            "title": "Geri və irəli sarıma düymələri",
+            "subtitle": "Pultdakı geri və irəli sarıma düymələrinin nə qədər keçid etdiyi.",
+            "off": "Defolt"
+          },
+          "pauseWhenHidden": "Tətbiq arxa plana keçəndə dayandır",
+          "hideLiveVideos": "Canlı yayımları gizlət",
+          "hideShortVideos": "4 dəqiqədən qısa videoları gizlət",
+          "sidebarRefresh": "Yan paneldə yeniləmə düyməsi",
+          "autoRemoveWatchLater": "Bitmiş videoları Sonra bax siyahısından sil",
+          "trueBlackBackground": "Tam qara fon",
+          "resetSpeedEachVideo": "Hər video üçün sürəti sıfırla",
+          "rememberSpeedPerChannel": "Sürəti hər kanal üçün yadda saxla",
+          "progressBarColor": {
+            "title": "Proqres zolağının rəngi",
+            "subtitle": "Video proqres zolağının rəngini seçin",
+            "colors": {
+              "default": "Defolt",
+              "red": "Qırmızı",
+              "orange": "Narıncı",
+              "yellow": "Sarı",
+              "green": "Yaşıl",
+              "cyan": "Firuzəyi",
+              "blue": "Mavi",
+              "purple": "Bənövşəyi",
+              "pink": "Çəhrayı",
+              "white": "Ağ"
+            }
+          },
+          "screenDimming": {
+            "title": "Ekranın qaralması",
+            "options": {
+              "enableScreenDimming": "Ekranın qaralmasını aktiv et",
+              "dimmingTimeout": {
+                "title": "Qaralma gecikməsi",
+                "subtitle": "Ekran qaralmazdan əvvəl qeyri-aktivlik müddətini (saniyə ilə) təyin edin"
+              },
+              "dimmingOpacity": {
+                "title": "Qaralma şəffaflığı",
+                "subtitle": "Ekranın qaralması üçün şəffaflıq səviyyəsini təyin edin"
+              }
+            }
+          },
+          "disableSidebarContents": {
+            "title": "Yan panel məzmununu deaktiv et",
+            "subtitle": "Deaktiv ediləcək yan panel məzmununu seçin"
+          },
+          "sortSidebarContents": {
+            "title": "Yan panel məzmununu sırala",
+            "subtitle": "Yan panel məzmununu öz istəyinizə görə yenidən düzün",
+            "moveUp": {
+              "title": "Yuxarı apar",
+              "subtitle": "Bu elementi yan paneldə yuxarı apar"
+            },
+            "moveDown": {
+              "title": "Aşağı apar",
+              "subtitle": "Bu elementi yan paneldə aşağı apar"
+            },
+            "addToSidebar": "Kanalı yan panelə əlavə et",
+            "removeFromSidebar": "Kanalı yan paneldən sil"
+          },
+          "launchToOnStartup": {
+            "title": "Başlanğıcda açılacaq səhifə",
+            "subtitle": "tube-un başlanğıcda açılacağı defolt səhifəni seçin"
+          },
+          "categories": {
+            "search": "Axtarış",
+            "home": "Ana səhifə",
+            "sports": "İdman",
+            "news": "Xəbərlər",
+            "music": "Musiqi",
+            "podcasts": "Podkastlar",
+            "moviesAndTv": "Filmlər və TV",
+            "live": "Canlı",
+            "gaming": "Oyunlar",
+            "subscriptions": "Abunəliklər",
+            "library": "Kitabxana",
+            "more": "Daha çox",
+            "shorts": "Shorts",
+            "searchResults": "Axtarış nəticələri"
+          },
+          "sortSubscriptionsByAlphabet": "Abunəlikləri əlifba sırası ilə sırala",
+          "disableChannelsOnSidebar": "Yan paneldə kanalları deaktiv et",
+          "clock": {
+            "title": "Saat",
+            "subtitle": "Ekranda saat göstər",
+            "options": {
+              "enableClock": "Saatı aktiv et",
+              "isClock12HourFormat": "Saat üçün 12 saatlıq formatdan istifadə et",
+              "clockShowSeconds": "Saatda saniyələri göstər",
+              "clockHideWhenVideoPlaying": "Video oxunarkən saatı gizlət",
+              "clockBurnInShift": "OLED yanmasını azaltmaq üçün saatı sürüşdür"
+            }
+          },
+          "disableEnlargingThumbnails": "Fokuslananda miniatürləri böyütmə",
+          "enableShrinkingThumbnails": "Miniatürləri kiçilt"
+        }
+      },
+      "updater": {
+        "title": "tube yeniləyicisi",
+        "menuSubtitle": "tube-un yeni versiyalarını yoxlayın",
+        "versionSubtitle": "Cari versiya: {{version}}",
+        "options": {
+          "checkForUpdates": "Yeniləmələri yoxla",
+          "checkForUpdatesOnStartup": "Başlanğıcda yeniləmələri yoxla"
         },
-        "subtitle": "Video player xüsusiyyətləri",
-        "title": "Video Player Ayarlar"
+        "updateAvailable": {
+          "title": "Yeniləmə mövcuddur",
+          "subtitle": "tube-un yeni versiyası mövcuddur: {{latestVersion}}, cari: {{currentVersion}}"
+        },
+        "releaseDate": "Buraxılış tarixi: {{date}}",
+        "updateNow": {
+          "title": "İndi yenilə",
+          "subtitle": "Yeni versiyanı endirin və quraşdırın.",
+          "subtitleSize": "Yeni versiyanı ({{size}}) endirin və quraşdırın."
+        },
+        "skipVersion": {
+          "title": "{{version}} versiyasını keç",
+          "subtitle": "Bu versiya barədə bir daha soruşma. Daha yeni versiya yenə də elan olunacaq."
+        },
+        "howTo": {
+          "restart": "tube-u bağlayıb yenidən açın. Bu ekran qayıdırsa, televizor hələ də köhnə versiyanın saxlanmış nüsxəsindən istifadə edir.",
+          "pin": "Dərhal əldə etmək üçün modulu TizenBrew-da silib whoisjayd/TizenTube@v{{version}} kimi yenidən əlavə edin. Saxlanmış nüsxənin müddəti 12 saat ərzində özü bitir."
+        },
+        "remindLater": {
+          "title": "Sonra xatırlat",
+          "subtitle": "Yeniləmələri sonra yoxla."
+        },
+        "upToDate": {
+          "title": "tube yenidir",
+          "subtitle": "tube-un ən son versiyasından ({{version}}) istifadə edirsiniz."
+        },
+        "noCompatibleApk": "Bu cihaz üçün uyğun yeniləmə APK-sı yoxdur.",
+        "checkFailed": {
+          "title": "tube yeniləmə yoxlaması alınmadı",
+          "subtitle": "Yeniləmələri yoxlamaq mümkün olmadı."
+        },
+        "downloading": {
+          "title": "Yeniləmə hazırlanır",
+          "subtitle": "Endirmə və quraşdırma meneceri açılır."
+        },
+        "startFailed": {
+          "title": "Yeniləməni başlatmaq mümkün olmadı",
+          "subtitle": "Zəhmət olmasa, yenidən cəhd edin."
+        }
+      },
+      "backup": {
+        "title": "Ayarların ehtiyat nüsxəsi",
+        "subtitle": "Ayarlarınızı istənilən televizorda bərpa edən kodu göstər",
+        "instructions": "QR kodu skan edin və ya aşağıdakı kodu yazın. Bərpa etmək üçün onu axtarış xanasına yazıb axtarın. Boşluqlar nəzərə alınmır. Həmçinin ttrestore və kodu saxlayan mətn faylının linkini yaza bilərsiniz.",
+        "instructionsNoQr": "Ayarlarınız bir QR kod üçün çox böyükdür. Aşağıdakı kodu yazın. Bərpa etmək üçün onu axtarış xanasına yazıb axtarın. Boşluqlar nəzərə alınmır. Həmçinin ttrestore və kodu saxlayan mətn faylının linkini yaza bilərsiniz."
       }
     },
-    "supportTT": {
-      "content": {
-        "1": "boru pulsuz, açıq məhsul və heç bir reklam var. TizenTube by Reis Can (reisxd) tərəfindən saxlanılır.",
-        "2": "1.  Star: https://github.com/ Whoisjayd/TizenTube",
-        "3": "2. GitHub. GitHub. , { { { { { { { GitHub. }. { { { { { { { { { { { { { { { { { { { { { { GitHub. { { { { { { { { { { { { { { { { { { { GitHub. { { { { { { { { { { { { { { { { { { { { { { { { { , { { { { { { , , , { { { { { { { { { { { { { { { { { { { { { { { { { { { { {",
-        "4": "Daxil olmaq istəyirsinizsə, sponsor ola bilərsiniz:",
-        "5": "- GitHub Sponsorlar: https://github.com/sponsors/ whoisjayd",
-        "6": "Sizə baxın. Orijinal yazıçının işi ekran haqqında qeydiyyatdan keçirilir."
-      },
-      "subtitle": "boru pulsuz və açıq məhsul",
-      "title": "Kompüter boru"
-    },
     "ttSettings": {
-      "madeByText": "Version {{version}}. TizenTube by Reis Can.",
-      "summary": "Açıq boru ayarları",
-      "title": "boru ayarları"
+      "title": "tube ayarları",
+      "madeByText": "Versiya {{version}}. Reis Can tərəfindən hazırlanmış TizenTube-un davam etdirilən fork-u.",
+      "summary": "tube ayarlarını aç"
+    },
+    "supportTT": {
+      "title": "tube-u dəstəkləyin",
+      "subtitle": "tube pulsuz və açıq mənbəlidir",
+      "content": {
+        "1": "tube pulsuzdur, açıq mənbəlidir və reklamsızdır. O, Reis Can (reisxd) tərəfindən hazırlanmış TizenTube-un davam etdirilən fork-udur.",
+        "2": "1. Layihəni ulduzlayın: https://github.com/whoisjayd/TizenTube",
+        "3": "2. tube-u başqaları ilə paylaşın və problemlər barədə GitHub-da bildirin.",
+        "4": "Dəstək vermək istəyirsinizsə, sponsor ola bilərsiniz:",
+        "5": "- GitHub Sponsors: https://github.com/sponsors/whoisjayd",
+        "6": "Təşəkkür edirik. Orijinal müəllifin işi \"Haqqında\" ekranında qeyd olunub."
+      }
+    }
+  },
+  "captionRules": {
+    "title": "Altyazı qaydaları",
+    "auto": "Altyazıları avtomatik aç",
+    "languages": "Altyazı dilləri (üstünlük sırası ilə)",
+    "languagesSubtitle": "Dilləri üstünlük verdiyiniz sıra ilə seçin",
+    "allowAuto": "Avtomatik yaradılmış altyazılardan istifadə et",
+    "translate": "Heç nə uyğun gəlmədikdə tərcümə et",
+    "offWhenNative": "Səs mənim dilimdə olduqda altyazıları söndür",
+    "skipMusic": "Musiqi mövzulu kanalları keç",
+    "skipShorts": "1 dəqiqədən qısa videoları keç"
+  },
+  "pin": {
+    "enter": "PIN daxil edin",
+    "wrong": "Yanlış PIN",
+    "wait": "Çox cəhd edildi. {{seconds}} saniyə gözləyin.",
+    "choose": "4 rəqəmli PIN seçin",
+    "repeat": "PIN-i təkrarlayın",
+    "mismatch": "PIN-lər uyğun gəlmədi. Heç nə dəyişmədi.",
+    "saved": "PIN təyin edildi. Tətbiq hər dəfə başlayanda soruşulacaq.",
+    "removed": "PIN silindi.",
+    "current": "Cari PIN-i daxil edin",
+    "set": {
+      "title": "PIN təyin et",
+      "subtitle": "Tətbiq hər dəfə başlayanda 4 rəqəmli PIN soruş"
+    },
+    "remove": {
+      "title": "PIN-i sil",
+      "subtitle": "PIN soruşmağı dayandır"
     }
   },
   "sidebar": {
-    "refresh": "Axtarış"
+    "refresh": "Yenilə"
+  },
+  "welcomeMsg": {
+    "title": "tube",
+    "subtitle": "Versiya {{version}}. Nəyisə dəyişmək üçün tube ayarlarını açın.",
+    "tunedTitle": "Televizorunuz üçün optimallaşdırılıb",
+    "tunedSubtitle": "Bu televizorun rahat işləməsi üçün video önizləmələri söndürülüb. Onları tube ayarlarında aça bilərsiniz."
   },
   "sponsorblock": {
     "segments": {
-      "filler": "tan",
-      "interaction": "sinifikasiya",
-      "intro": "Qeydiyyat",
-      "music_offtopic": "qeyri-müzik hissəsi",
-      "outro": "out",
-      "poi_highlight": "highlight",
-      "preview": "recap və ya önizleme",
-      "selfpromo": "öz-promotion",
-      "sponsor": "Domen adı qeydiyyatı"
+      "sponsor": "sponsorlu seqment",
+      "intro": "giriş",
+      "outro": "bitiş",
+      "interaction": "qarşılıqlı əlaqə xatırlatması",
+      "selfpromo": "özünütanıtım",
+      "preview": "xülasə və ya önizləmə",
+      "filler": "kənara çıxmalar",
+      "music_offtopic": "musiqi olmayan hissə",
+      "poi_highlight": "önəmli an"
     },
     "toasts": {
-      "skip": "{{segment}}",
-      "skipToHighlight": "highlight",
-      "skipping": "{{segment}}"
+      "skipping": "{{segment}} keçilir",
+      "notSkipping": "{{segment}} keçilmir ({{count}} dəfə keçilmişdi)",
+      "skip": "{{segment}} keç",
+      "skipToHighlight": "Önəmli ana keç"
     }
   },
-  "toasts": {
-    "channelBlocked": "{{name}} bloke. Onun videoları səhifələrin yeniləndirilməsi sonra ortadan qaldırılır.",
-    "channelNotRecommended": "Kanal artıq tələb olunub.",
-    "feedbackSent": "Yadda saxla",
-    "hiddenVideosCleared": "Gizli videolar təsdiq edildi. Onlar səhifə yeniləndirilməsindən sonra yaxşılaşdırırlar.",
-    "keywordBlocked": "\"{{word}}\" ünvanında video səhifə yenilənir sonra gizlidir.",
-    "keywordUnblocked": "\"{{word}}\" artık bloke deyil.",
-    "languageEnglish": "İngilis dili inşa edilmişdir, buna görə pulsuzdur.",
-    "languageRecacheFailed": "{{name}}. E-poçt ünvanı qeyd olunan nümun istifadədir.",
-    "languageRecached": "{{name}} çevirilər yenilənir ({{count}} strings).",
-    "playNextAdded": "Bu video sonra oynayır.",
-    "removeFromHistoryFailed": "Bunu tarixdən qaldırmaq mümkün deyil.",
-    "removedFromHistory": "tarixindən keçin.",
-    "removedFromWatchLater": "Daha sonra Watch istifadə edin.",
-    "settingsRestoreFailed": {
-      "subtitle": "Bu backup kodu və ya link ola bilər.",
-      "title": "Qablaşdırma"
+  "player": {
+    "blockChannel": "Kanalı blokla",
+    "playbackSpeed": {
+      "title": "Oxutma sürəti",
+      "button": "Sürət idarəetməsi",
+      "fixStuttering": "Donmanı düzəlt (1.0001x)"
     },
-    "settingsRestored": {
-      "subtitle": "{{count}} ayarları uyğundur. Onları hər yerdə istifadə etmək üçün başlayır.",
-      "title": "Açıqlama"
+    "miniPlayer": "Mini pleyer",
+    "pictureInPicture": "Pəncərədə pəncərə",
+    "previous": "Əvvəlki",
+    "next": "Növbəti",
+    "withTizenTube": "tube ilə",
+    "share": {
+      "title": "Paylaş",
+      "button": "Paylaş",
+      "qrCodeScanMessage": "Bu videonu paylaşmaq üçün aşağıdakı QR kodu skan edin."
     },
-    "sidebarContentsUpdated": {
-      "subtitle": "yanbar özü yenilənmişdir.",
-      "title": "Sidebar Contents Yenilənir"
+    "screenOff": "Ekranı söndür",
+    "endsAt": "Bitir: {{time}}",
+    "likes": "{{likes}} bəyənmə, {{dislikes}} bəyənməmə",
+    "queue": {
+      "title": "Növbədəki videolar",
+      "clear": "Növbəni təmizlə"
     },
-    "sleepTimerDone": "Yataq vaxtı bitirdi. Playback qoşulmaq.",
-    "speedChanged": "Playback sürəti {{speed}}x",
-    "staleBuild": "boru {{latest}} daxildir, lakin bu TV {{current}}. Modul önbellek 12 saat qaldıra bilər. Restart TizenBrew, və ya kimisjayd/TizenTube@v{{latest}} kimi modul əlavə edin.",
-    "subscribed": "{{name}}",
-    "subscriptionFailed": "Qeydiyyatdan dəyişməyə bilər. Siz imzalanmışsınız?",
-    "unsubscribed": "{{name}}.",
-    "videoAddedToQueue": "Video sıra əlavə.",
-    "videoHidden": "Video gizli. Bu, səhifələrin yeniləndirilməsindən sonra qaldırılır.",
-    "videoQueueCleared": "Video qaldırılmışdır."
+    "subtitles": {
+      "otherLanguages": "Digər dillər"
+    }
   },
   "videoMenu": {
-    "addToQueue": "Axtarış",
-    "blockChannel": "Blok kanalı",
-    "dontRecommendChannel": "Kanallaşdırmaq",
-    "goToChannel": "Kanallaşdırmaq",
-    "hideVideo": "Bu videoya baxın",
-    "notInterested": "Not",
-    "play": "Oyuncaq",
-    "playNext": "Qeydiyyat",
-    "removeFromHistory": "Qeydiyyatdan keç",
-    "removeFromWatchLater": "Watch Next",
-    "saveToPlaylist": "Oyun siyahısı",
-    "saveToWatchLater": "Daha sonra baxın",
-    "shareQr": "Yadda saxla",
-    "subscribe": "Kanallaşdırma",
-    "unsubscribe": "Kanaldan qeydiyyat",
-    "videoOptions": "Video variantları"
+    "notInterested": "Maraqlı deyil",
+    "dontRecommendChannel": "Kanalı tövsiyə etmə",
+    "blockChannel": "Kanalı blokla",
+    "playNext": "Növbəti oxut",
+    "shareQr": "Linki paylaş (QR kod)",
+    "hideVideo": "Bu videonu gizlət",
+    "removeFromHistory": "Tarixçədən sil",
+    "subscribe": "Kanala abunə ol",
+    "unsubscribe": "Kanaldan abunəliyi ləğv et",
+    "play": "Oxut",
+    "saveToWatchLater": "Sonra bax siyahısına yadda saxla",
+    "removeFromWatchLater": "Sonra bax siyahısından sil",
+    "saveToPlaylist": "Pleylistə yadda saxla",
+    "addToQueue": "Növbəyə əlavə et",
+    "goToChannel": "Kanala keç",
+    "videoOptions": "Video seçimləri"
   },
-  "welcomeMsg": {
-    "subtitle": "Version {{version}}. Bir şey dəyişdirmək üçün açıq boru ayarları.",
-    "title": "boru",
-    "tunedSubtitle": "Bu TV düzgün saxlamaq üçün video səhifələr off. Siz boru ayarları onları çevirə bilərsiniz.",
-    "tunedTitle": "Televiziya"
+  "toasts": {
+    "staleBuild": "tube {{latest}} buraxılıb, lakin bu televizor hələ də {{current}} işlədir. Modul keşi 12 saata qədər çəkə bilər. TizenBrew-u yenidən başladın və ya indi yeniləmək üçün modulu whoisjayd/TizenTube@v{{latest}} kimi əlavə edin.",
+    "languageRecached": "{{name}} tərcümələri yeniləndi ({{count}} sətir).",
+    "languageRecacheFailed": "{{name}} endirilə bilmədi. Bağlantınızı yoxlayın. Saxlanmış nüsxə hələ də istifadə olunur.",
+    "languageEnglish": "İngilis dili daxilidir, ona görə endiriləcək heç nə yoxdur.",
+    "videoAddedToQueue": "Video növbəyə əlavə olundu.",
+    "videoHidden": "Video gizlədildi. Səhifə yenilənəndən sonra yox olacaq.",
+    "channelNotRecommended": "Kanal artıq tövsiyə olunmayacaq.",
+    "hiddenVideosCleared": "Gizlədilmiş videolar təmizləndi. Səhifə yenilənəndən sonra yenidən görünəcək.",
+    "channelBlocked": "{{name}} bloklandı. Videoları səhifə yenilənəndən sonra yox olacaq.",
+    "removedFromHistory": "Tarixçədən silindi.",
+    "removeFromHistoryFailed": "Tarixçədən silmək mümkün olmadı.",
+    "subscribed": "{{name}} kanalına abunə olundu.",
+    "unsubscribed": "{{name}} kanalından abunəlik ləğv edildi.",
+    "subscriptionFailed": "Abunəliyi dəyişmək mümkün olmadı. Hesabınıza daxil olmusunuz?",
+    "speedChanged": "Oxutma sürəti {{speed}}x",
+    "playNextAdded": "Bu video növbəti oxunacaq.",
+    "keywordBlocked": "Başlığında \"{{word}}\" olan videolar səhifə yenilənəndən sonra gizlədiləcək.",
+    "keywordUnblocked": "\"{{word}}\" artıq bloklanmayıb.",
+    "videoQueueCleared": "Video növbəsi təmizləndi.",
+    "removedFromWatchLater": "Sonra bax siyahısından silindi.",
+    "sleepTimerDone": "Yuxu taymeri bitdi. Oxutma dayandırıldı.",
+    "feedbackSent": "Rəy göndərildi.",
+    "sidebarContentsUpdated": {
+      "title": "Yan panel məzmunu yeniləndi",
+      "subtitle": "Yan panel məzmunu yeniləndi."
+    },
+    "settingsRestored": {
+      "title": "Ayarlar bərpa olundu",
+      "subtitle": "{{count}} ayar tətbiq olundu. Hər yerdə istifadə etmək üçün yenidən başladın."
+    },
+    "settingsRestoreFailed": {
+      "title": "Bərpa alınmadı",
+      "subtitle": "Bu ehtiyat kodu və ya linki oxumaq mümkün olmadı."
+    }
   }
 }

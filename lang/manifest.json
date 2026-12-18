@@ -8,23 +8,23 @@
     },
     {
       "code": "az",
-      "strings": 350
+      "strings": 352
     },
     {
       "code": "bg",
-      "strings": 348
+      "strings": 352
     },
     {
       "code": "bn",
-      "strings": 336
+      "strings": 352
     },
     {
       "code": "ca",
-      "strings": 349
+      "strings": 352
     },
     {
       "code": "cs",
-      "strings": 350
+      "strings": 352
     },
     {
       "code": "da",
@@ -48,11 +48,11 @@
     },
     {
       "code": "eu",
-      "strings": 348
+      "strings": 352
     },
     {
       "code": "fa",
-      "strings": 342
+      "strings": 352
     },
     {
       "code": "fi",
@@ -64,23 +64,23 @@
     },
     {
       "code": "ga",
-      "strings": 351
+      "strings": 352
     },
     {
       "code": "gl",
-      "strings": 332
+      "strings": 352
     },
     {
       "code": "he",
-      "strings": 311
+      "strings": 352
     },
     {
       "code": "hi",
-      "strings": 350
+      "strings": 352
     },
     {
       "code": "hu",
-      "strings": 351
+      "strings": 352
     },
     {
       "code": "id",
@@ -108,7 +108,7 @@
     },
     {
       "code": "ms",
-      "strings": 351
+      "strings": 352
     },
     {
       "code": "nb",
@@ -131,11 +131,39 @@
       "strings": 352
     },
     {
+      "code": "ro",
+      "strings": 352
+    },
+    {
       "code": "ru",
       "strings": 352
     },
     {
+      "code": "sk",
+      "strings": 352
+    },
+    {
+      "code": "sl",
+      "strings": 352
+    },
+    {
+      "code": "sq",
+      "strings": 352
+    },
+    {
+      "code": "sv",
+      "strings": 352
+    },
+    {
+      "code": "sw",
+      "strings": 352
+    },
+    {
       "code": "th",
+      "strings": 352
+    },
+    {
+      "code": "tl",
       "strings": 352
     },
     {
@@ -144,6 +172,10 @@
     },
     {
       "code": "uk",
+      "strings": 352
+    },
+    {
+      "code": "ur",
       "strings": 352
     },
     {
