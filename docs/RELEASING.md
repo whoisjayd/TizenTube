@@ -28,7 +28,7 @@ The signer tool and the source APKs are cached between runs. A release still pub
 | `build-release.yaml` | version tags | Builds and attaches the release files above. |
 | `codeql.yaml` | push, pull requests, weekly | Code scanning. |
 | `upstream-sync.yaml` | Mondays | Opens a pull request when the original TizenTube moves. |
-| `dependabot.yml` | weekly | Updates for Actions and the three npm projects, majors included. Every version is pinned exactly. |
+| `dependabot.yml` | monthly | Grouped minor and patch updates for Actions and the three npm projects. Every version is pinned exactly. Express, uuid and chrome-remote-interface are held back because newer lines do not run on the Node of a TV; move them by hand and test on a TV. |
 
 ## Why TizenBrew can show old features
 

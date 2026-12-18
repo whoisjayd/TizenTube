@@ -90,7 +90,7 @@ app.get('/tizentube/debugger', (req, res) => {
     }, 50);
 });
 
-app.all('/{*splat}', (req, res) => {
+app.all('*', (req, res) => {
     const isCorsBypass = req.path.indexOf('/cors-bypass/') === 0;
 
     let targetUrl;

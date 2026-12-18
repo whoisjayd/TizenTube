@@ -92,19 +92,21 @@ jobs:
           npm ci
           npm install -g @vercel/ncc@0.45.1 https://github.com/reisxd/tizen.js/tarball/45b00106149d0c8eff74ead4a979c909dd80efd6
           npm run build
+          # The packages only need the built service. Drop its sources, tests and lockfile (node_modules is ignored below).
+          find . -mindepth 1 -maxdepth 1 ! -name dist ! -name node_modules ! -name build-service.js -exec rm -rf {} +
           cd ..
           mkdir -p release
           tizenjs build . -t wgt -o release/TizenTubeCobalt.wgt \
             --author "$AUTHOR_P12" --authorPwd "$AUTHOR_PW" \
-            -p public --ignore node_modules,/.*\.wgt$/,/userwidget/,/release/
+            -p public --ignore node_modules,/.*\.wgt$/,/.*\.bak$/,/build-service\.js$/,/userwidget/,/release/
           node service/build-service.js set-cobalt-proxy
           tizenjs build . -t wgt -o release/TizenTubeCobaltTizenTubeProxyAddress.wgt \
             --author "$AUTHOR_P12" --authorPwd "$AUTHOR_PW" \
-            -p public --ignore node_modules,/.*\.wgt$/,/userwidget/,/release/
+            -p public --ignore node_modules,/.*\.wgt$/,/.*\.bak$/,/build-service\.js$/,/userwidget/,/release/
           node service/build-service.js remove-cobalt-flags
           tizenjs build . -t wgt -o release/TizenTubeOld.wgt \
             --author "$AUTHOR_P12" --authorPwd "$AUTHOR_PW" \
-            -p public --ignore node_modules,/.*\.wgt$/,/userwidget/,/release/
+            -p public --ignore node_modules,/.*\.wgt$/,/.*\.bak$/,/build-service\.js$/,/userwidget/,/release/
           cp release/*.wgt "$GITHUB_WORKSPACE/release/"
 
       - name: Publish

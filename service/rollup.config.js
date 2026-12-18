@@ -3,6 +3,7 @@ import commonjs from '@rollup/plugin-commonjs';
 import { transformAsync } from '@babel/core';
 import replace from '@rollup/plugin-replace';
 import json from '@rollup/plugin-json';
+import terser from '@rollup/plugin-terser';
 import fs from 'fs';
 
 // The service runs on the old Node of a TV, so the finished bundle is lowered to ES5.
@@ -58,6 +59,7 @@ export default {
         resolve(),
         json(),
         commonjs(),
-        lowerToEs5()
+        lowerToEs5(),
+        terser({ ecma: 5, mangle: true, compress: { passes: 2 }, format: { comments: false } })
     ]
 };

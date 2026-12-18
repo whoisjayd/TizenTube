@@ -1,25 +1,61 @@
 version: 2
+
+# The TV runs the services on an old Node. These packages broke it when they moved up, so only patch updates are proposed:
+#   express            5.x needs a newer Node than the TV has (4.x is the last line that runs)
+#   uuid               12.x and later are ESM only
+#   chrome-remote-interface   0.x minors change the bundled protocol and syntax; 0.25.x is the line that works
+# Move one of them on purpose, together with a check on a real TV, not through an automatic pull request.
+
 updates:
   - package-ecosystem: github-actions
     directory: /
-    schedule: { interval: weekly }
+    schedule: { interval: monthly }
+    open-pull-requests-limit: 3
+    commit-message: { prefix: 'build(deps)' }
     groups:
       actions: { patterns: ['*'] }
+
   - package-ecosystem: npm
     directory: /mods
-    schedule: { interval: weekly }
+    schedule: { interval: monthly }
+    open-pull-requests-limit: 3
+    commit-message: { prefix: 'build(deps)' }
+    # The userscript targets Chrome 47; build tools can move, but a major core-js or Babel change needs a size and syntax check.
+    ignore:
+      - dependency-name: core-js
+        update-types: ['version-update:semver-major']
     groups:
-      mods-minor-and-patch:
+      mods:
         update-types: [minor, patch]
+
   - package-ecosystem: npm
     directory: /service
-    schedule: { interval: weekly }
+    schedule: { interval: monthly }
+    open-pull-requests-limit: 3
+    commit-message: { prefix: 'build(deps)' }
+    ignore:
+      - dependency-name: express
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
+      - dependency-name: uuid
+        update-types: ['version-update:semver-major']
+      - dependency-name: chrome-remote-interface
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
     groups:
-      service-minor-and-patch:
+      service:
         update-types: [minor, patch]
+
   - package-ecosystem: npm
     directory: /standalone/service
-    schedule: { interval: weekly }
+    schedule: { interval: monthly }
+    open-pull-requests-limit: 3
+    commit-message: { prefix: 'build(deps)' }
+    ignore:
+      - dependency-name: express
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
+      - dependency-name: uuid
+        update-types: ['version-update:semver-major']
+      - dependency-name: chrome-remote-interface
+        update-types: ['version-update:semver-major', 'version-update:semver-minor']
     groups:
-      standalone-minor-and-patch:
+      standalone-service:
         update-types: [minor, patch]

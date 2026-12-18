@@ -6,7 +6,7 @@ const ogHttps = require('https');
 const https = require('./https.js');
 const net = require('net');
 const tls = require('tls');
-const forge = require('node-forge');
+const forge = require('./forge');
 const url = require('url');
 const userScriptSource = require('./userScriptSource.js');
 
