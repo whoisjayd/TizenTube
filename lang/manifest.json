@@ -88,7 +88,7 @@
     },
     {
       "code": "it",
-      "strings": 350
+      "strings": 352
     },
     {
       "code": "ja",
@@ -116,6 +116,22 @@
     },
     {
       "code": "nl",
+      "strings": 352
+    },
+    {
+      "code": "pl",
+      "strings": 352
+    },
+    {
+      "code": "pb",
+      "strings": 352
+    },
+    {
+      "code": "pt",
+      "strings": 352
+    },
+    {
+      "code": "ru",
       "strings": 352
     }
   ]
