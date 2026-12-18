@@ -9,7 +9,7 @@
 - The welcome toast and the settings header show the version.
 - New logo and app icons.
 - GitHub Sponsors (`whoisjayd`), `NOTICE` and `GRATITUDE.md`.
-- CI: Node 20 and 22 builds, a bundle size budget, CodeQL, Dependabot, cached release tooling, and a jsDelivr cache purge after `dist/` is published.
+- CI: Node 22.23.5 builds, a bundle size budget, CodeQL, Dependabot, cached release tooling, and a jsDelivr cache purge after `dist/` is published.
 
 ### Changed
 - The settings menu is regrouped by topic (Video quality, Playback and player, Captions, Home feeds and sidebar, Appearance, Privacy and access, This TV) in place of three catch-all menus.
