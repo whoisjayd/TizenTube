@@ -7,6 +7,7 @@ import resolveCommand from '../resolveCommand.js';
 import { LANGUAGES, nativeName } from '../translations/languages.js';
 import { resolveLanguage, deviceLocale, cacheInfo, APP_VERSION } from '../translations/i18n.js';
 import { orderSettings } from './settingsOrder.js';
+import { MENUS, buildMenus, tag } from './settingsLayout.js';
 
 const qrcodes = {};
 
@@ -34,6 +35,7 @@ function blockedList(configKey, menuId, label) {
     const subtitle = text('subtitle');
     if (!items.length) {
         return {
+            id: menuId,
             name: title,
             icon: 'BLOCK',
             value: null,
@@ -394,20 +396,29 @@ export default function modernUI(update, parameters) {
                     name: t('settings.options.misc.options.longPress'),
                     value: 'enableLongPress'
                 },
-                buttonItem(
-                    { title: t('settings.options.backup.title'), subtitle: t('settings.options.backup.subtitle') },
-                    { icon: 'SETTINGS' },
-                    [{ customAction: { action: 'SHOW_SETTINGS_BACKUP' } }]
+                tag(
+                    'backup',
+                    buttonItem(
+                        { title: t('settings.options.backup.title'), subtitle: t('settings.options.backup.subtitle') },
+                        { icon: 'SETTINGS' },
+                        [{ customAction: { action: 'SHOW_SETTINGS_BACKUP' } }]
+                    )
                 ),
-                buttonItem(
-                    { title: t('pin.set.title'), subtitle: t('pin.set.subtitle') },
-                    { icon: 'LOCK' },
-                    [{ customAction: { action: 'SET_PIN' } }]
+                tag(
+                    'pinSet',
+                    buttonItem(
+                        { title: t('pin.set.title'), subtitle: t('pin.set.subtitle') },
+                        { icon: 'LOCK' },
+                        [{ customAction: { action: 'SET_PIN' } }]
+                    )
                 ),
-                buttonItem(
-                    { title: t('pin.remove.title'), subtitle: t('pin.remove.subtitle') },
-                    { icon: 'LOCK_OPEN' },
-                    [{ customAction: { action: 'REMOVE_PIN' } }]
+                tag(
+                    'pinRemove',
+                    buttonItem(
+                        { title: t('pin.remove.title'), subtitle: t('pin.remove.subtitle') },
+                        { icon: 'LOCK_OPEN' },
+                        [{ customAction: { action: 'REMOVE_PIN' } }]
+                    )
                 ),
                 {
                     name: t('settings.options.misc.options.shorts'),
@@ -912,6 +923,7 @@ export default function modernUI(update, parameters) {
                     value: 'rememberSpeedPerChannel'
                 },
                 {
+                    id: 'sidebarItems',
                     name: t('settings.options.uiSettings.options.disableSidebarContents.title'),
                     icon: 'MENU',
                     value: null,
@@ -923,6 +935,7 @@ export default function modernUI(update, parameters) {
                     }
                 },
                 {
+                    id: 'sidebarOrder',
                     name: t('settings.options.uiSettings.options.sortSidebarContents.title'),
                     icon: 'MENU',
                     value: null,
@@ -1039,10 +1052,20 @@ export default function modernUI(update, parameters) {
             } : null
     ];
 
+    // 'misc', 'interface', 'video' and 'subtitles' only hold their settings here. The menus the user sees are made from them
+    // by topic in settingsLayout.js.
+    const pooled = ['misc', 'interface', 'video', 'subtitles'];
+    const pool = settings.filter((item) => item && pooled.includes(item.id)).flatMap((item) => item.options);
+    const grouped = buildMenus(pool, (id) => ({
+        name: t(`settings.groups.${id}.title`),
+        subtitle: t(`settings.groups.${id}.subtitle`),
+    }));
+    const menus = settings.filter((item) => !(item && pooled.includes(item.id))).concat(grouped.menus);
+
     const buttons = [];
 
     let index = 0;
-    for (const setting of orderSettings(settings)) {
+    for (const setting of orderSettings(menus)) {
         if (!setting) continue;
         const currentVal = setting.value ? configRead(setting.value) : null;
         buttons.push(

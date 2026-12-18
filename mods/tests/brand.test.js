@@ -9,50 +9,20 @@ import en from '../translations/en.js';
 const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const read = (p) => readFileSync(join(root, p), 'utf8');
 
-test('settings are grouped: watching, filtering, looks, TV, language, then the project; missing entries are skipped', () => {
-    const shuffled = [
-        'support',
-        'about',
-        'updates',
-        'misc',
-        'interface',
-        'dearrow',
-        'unknown',
-        null,
-        'video',
-        'links',
-        'language',
-        'recache',
-        'sponsorblock',
-        'subtitles',
-        'adblock',
-    ].map((id) => (id ? { id } : null));
-    const ids = orderSettings(shuffled).map((s) => s.id);
-    assert.deepEqual(ids, [
-        'video',
-        'subtitles',
-        'adblock',
-        'sponsorblock',
-        'dearrow',
-        'interface',
-        'misc',
-        'language',
-        'recache',
-        'updates',
-        'links',
-        'support',
-        'about',
-        'unknown',
-    ]);
+test('the top-level menu runs from playing, to blocking, to the app, to the project; unknown entries go last and gaps are skipped', () => {
+    const ids = ['support', 'about', 'updates', 'device', 'appearance', 'dearrow', 'unknown', null, 'quality', 'links', 'language', 'recache', 'sponsorblock', 'captions', 'adblock', 'playback', 'feed', 'security'];
+    const ordered = orderSettings(ids.map((id) => (id ? { id } : null))).map((s) => s.id);
+    assert.deepEqual(ordered, [...SETTINGS_ORDER, 'unknown']);
     assert.equal(new Set(SETTINGS_ORDER).size, SETTINGS_ORDER.length);
 });
 
-test('every settings entry has an id the order knows', () => {
+test('every top-level settings entry built in settings.js has an id the order knows', () => {
     const src = read('mods/ui/settings.js');
-    const ids = [...src.matchAll(/^\s{12,16}id: '([a-z]+)',/gm)].map((m) => m[1]);
+    const own = src.slice(src.indexOf('const settings = ['), src.indexOf("id: 'misc'"));
+    const ids = [...own.matchAll(/^ {12}id: '([a-z]+)',/gm)].map((m) => m[1]);
+    assert.ok(ids.length >= 7, 'found the entries');
     assert.equal(new Set(ids).size, ids.length, 'ids are unique');
     for (const id of ids) assert.ok(SETTINGS_ORDER.includes(id), `${id} is in SETTINGS_ORDER`);
-    assert.ok(ids.length >= 12);
 });
 
 test('support goes to the maintainer, the original author stays credited, and no old sponsor or chat links remain in the UI', () => {

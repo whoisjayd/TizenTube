@@ -7,6 +7,15 @@ export default {
         "back": "Back"
     },
     "settings": {
+        "groups": {
+            "quality": { "title": "Video quality", "subtitle": "Resolution, codecs and frame rate" },
+            "playback": { "title": "Playback and player", "subtitle": "Speed, seeking, resume and the player screen" },
+            "captions": { "title": "Captions", "subtitle": "Which captions to show and how they look" },
+            "feed": { "title": "Home, feeds and sidebar", "subtitle": "What shows up, what is hidden and where the app starts" },
+            "appearance": { "title": "Appearance", "subtitle": "Colors, clock, thumbnails and screen care" },
+            "security": { "title": "Privacy and access", "subtitle": "PIN lock, who is watching and sign-in reminders" },
+            "device": { "title": "This TV", "subtitle": "Sleep timer, settings backup and the welcome message" }
+        },
         "options": {
             "about": {
                 "title": "About tube",

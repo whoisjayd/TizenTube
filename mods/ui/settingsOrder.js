@@ -1,19 +1,12 @@
-// The settings menu is shown in this order: what you watch with first, then filtering, looks, the TV itself, and last the
-// project (updates, links, support, about). Entries are tagged with an `id` in settings.js; an unknown id keeps its place at the end.
+// Order of the top-level settings menu: how it plays, what is blocked, what the app looks like and shows, the TV and the app
+// itself, and last the project (updates, about, links, support). Entries are tagged with an `id`; an unknown id keeps its place at the end.
 export const SETTINGS_ORDER = [
-    'video',
-    'subtitles',
-    'adblock',
-    'sponsorblock',
-    'dearrow',
-    'interface',
-    'misc',
-    'language',
-    'recache',
-    'updates',
-    'links',
-    'support',
-    'about',
+    'quality', 'playback', 'captions',
+    'adblock', 'sponsorblock', 'dearrow',
+    'feed', 'appearance',
+    'security', 'device',
+    'language', 'recache',
+    'updates', 'about', 'links', 'support'
 ];
 
 export function orderSettings(settings) {
