@@ -11,10 +11,9 @@
 </p>
 
 <p align="center">
-    <a href="https://github.com/whoisjayd/TizenTube/releases"><img alt="Release" src="https://img.shields.io/github/v/release/whoisjayd/TizenTube?color=3B82F6&label=release"></a>
-    <a href="https://github.com/whoisjayd/TizenTube/actions/workflows/ci.yaml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/whoisjayd/TizenTube/ci.yaml?branch=main&label=CI"></a>
-    <a href="./LICENSE"><img alt="License: GPL-3.0" src="https://img.shields.io/badge/license-GPL--3.0-2DD4BF"></a>
-    <a href="https://github.com/sponsors/whoisjayd"><img alt="Sponsor" src="https://img.shields.io/badge/sponsor-whoisjayd-EC4899?logo=githubsponsors&logoColor=white"></a>
+    <a href="https://github.com/whoisjayd/TizenTube/releases">Releases</a> ·
+    <a href="./LICENSE">GPL-3.0</a> ·
+    <a href="https://github.com/sponsors/whoisjayd">Sponsor</a>
 </p>
 
 <p align="center">
