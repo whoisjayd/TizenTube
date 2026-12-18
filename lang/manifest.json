@@ -1,0 +1,18 @@
+{
+  "version": "2.3.0",
+  "enHash": "27ada1ee",
+  "languages": [
+    {
+      "code": "de",
+      "strings": 325
+    },
+    {
+      "code": "fr",
+      "strings": 325
+    },
+    {
+      "code": "xx",
+      "strings": 325
+    }
+  ]
+}
