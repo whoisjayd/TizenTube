@@ -1,6 +1,6 @@
 name: Translate
 
-# Builds lang/<code>.json from mods/translations/en.js through the maintainer's Cloudflare Worker (a free Google Translate proxy).
+# Builds lang/<code>.json from mods/translations/en.js with Argos Translate (free, open source, runs on this runner: no key, no rate limit).
 # Only strings that are new or changed since the last run are translated; lang/overrides/<code>.json always wins.
 
 on:
@@ -10,7 +10,8 @@ on:
       - mods/translations/en.js
       - mods/translations/languages.js
       - scripts/translate.mjs
-      - scripts/lib/translateWorker.mjs
+      - scripts/argos_translate.py
+      - scripts/requirements.txt
       - scripts/lib/translationPlan.mjs
       - lang/overrides/**
   workflow_dispatch:
@@ -42,13 +43,26 @@ jobs:
         with:
           node-version: 20
 
+      # pip downloads (Argos pulls in PyTorch, close to 1 GB) are cached by the pinned requirements file.
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+
+      # Each language model is about 100 MB and comes from argos-net.com, so keep the unpacked models between runs.
+      # The key changes with the language list and the Argos version; an older cache is still used as a starting point.
+      - name: Cache Argos models
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/argos-translate
+          key: argos-models-v2-${{ hashFiles('mods/translations/languages.js', 'scripts/requirements.txt') }}
+          restore-keys: argos-models-v2-
+
+      - name: Install Argos Translate
+        run: pip install -r scripts/requirements.txt
+
       - name: Translate
-        env:
-          # Optional: only needed if the worker is locked with GT_SECRET. TRANSLATE_WORKER_URL can point at another worker.
-          GT_SECRET: ${{ secrets.GT_SECRET }}
-          TRANSLATE_WORKER_URL: ${{ vars.TRANSLATE_WORKER_URL }}
-          # Strings per request. Default 10 works with any worker.
-          TRANSLATE_BATCH: ${{ vars.TRANSLATE_BATCH }}
         run: |
           ARGS=""
           [ "${{ inputs.force }}" = "true" ] && ARGS="$ARGS --force"

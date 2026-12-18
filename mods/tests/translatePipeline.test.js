@@ -192,140 +192,28 @@ test('every published language file matches English: known keys only, same place
     }
 });
 
-test('language codes map to Google spellings', async () => {
-    const { googleCode } = await import('../../scripts/lib/translateWorker.mjs');
-    assert.equal(googleCode('zt'), 'zh-TW');
-    assert.equal(googleCode('pb'), 'pt');
-    assert.equal(googleCode('fr'), 'fr');
-});
-
-test('the worker backend sends batches of 50, reads several reply shapes, and falls back to one-by-one when it cannot', async () => {
-    const { extractBatch, extractTexts, workerBackend, MAX_BATCH, USER_AGENT } = await import('../../scripts/lib/translateWorker.mjs');
-    assert.equal(MAX_BATCH, 10);
-    assert.deepEqual(extractTexts({ ok: true, output: { translated: 'Hallo' } }, 1), ['Hallo']);
-    assert.deepEqual(extractTexts({ ok: true, results: [{ output: { translated: 'a' } }, { translated: 'b' }] }, 2), ['a', 'b']);
-    assert.deepEqual(extractTexts({ output: ['a', 'b'] }, 2), ['a', 'b']);
-    assert.equal(extractTexts({ output: ['a', ''] }, 2), null, 'an empty item makes the batch unusable');
-    assert.equal(extractTexts({ output: ['a'] }, 2), null, 'a wrong count is rejected');
-    assert.equal(extractTexts(null, 1), null);
-    assert.deepEqual(
-        extractBatch({ results: [{ ok: true, output: { translated: 'a' } }, { ok: false }, { ok: true, output: { translated: ' ' } }] }, 3),
-        ['a', undefined, undefined]
-    );
-    assert.equal(extractBatch({ results: [] }, 2), null);
-
-    // Batch reply understood: 120 strings with batchSize 50 -> 3 requests (50, 50, 20), in order, with the key and agent sent.
-    const posts = [];
-    const batchFetch = async (url, init) => {
-        const sent = JSON.parse(init.body);
-        posts.push({ url, size: sent.q.length, tl: sent.tl, key: init.headers['X-GT-Key'], agent: init.headers['User-Agent'] });
-        return {
-            ok: true,
-            status: 200,
-            json: async () => ({ ok: true, results: sent.q.map((x) => ({ output: { translated: `de:${x}` } })) }),
-        };
-    };
-    const texts = Array.from({ length: 120 }, (_, i) => `t${i}`);
-    const out = await workerBackend({
-        fetchFn: batchFetch,
-        sleep: async () => {},
-        spacingMs: 0,
-        key: 'secret',
-        url: 'https://w.example/',
-        batchSize: 50,
-    })('zt', texts);
-    assert.deepEqual(
-        posts.map((p) => p.size),
-        [50, 50, 20]
-    );
-    posts.length = 0;
-    await workerBackend({ fetchFn: batchFetch, sleep: async () => {}, spacingMs: 0, key: '', url: 'https://w.example' })(
-        'fr',
-        texts.slice(0, 25)
-    );
-    assert.deepEqual(
-        posts.map((p) => p.size),
-        [10, 10, 5],
-        'the default batch is small enough for any worker'
-    );
-    posts.length = 0;
-    await workerBackend({
-        fetchFn: batchFetch,
-        sleep: async () => {},
-        spacingMs: 0,
-        key: 'secret',
-        url: 'https://w.example/',
-        batchSize: 50,
-    })('zt', texts);
-    assert.ok(
-        posts.every((p) => p.url === 'https://w.example/translate' && p.tl === 'zh-TW' && p.key === 'secret' && p.agent === USER_AGENT)
-    );
-    assert.deepEqual(
-        out,
-        texts.map((x) => `de:${x}`)
-    );
-
-    // Batch reply not understood: it logs once and goes one string at a time from then on.
-    const seen = [];
-    const messages = [];
-    const oddFetch = async (url, init) => {
-        seen.push(init.method || 'GET');
-        if (init.method === 'POST') return { ok: true, status: 200, json: async () => ({ ok: true, mystery: true }) };
-        const q = decodeURIComponent(url.split('&q=')[1]);
-        return { ok: true, status: 200, json: async () => ({ ok: true, output: { translated: `fr:${q}` } }) };
-    };
-    const odd = workerBackend({ fetchFn: oddFetch, sleep: async () => {}, spacingMs: 0, log: (m) => messages.push(m), key: '' });
-    assert.deepEqual(await odd('fr', ['x', 'y']), ['fr:x', 'fr:y']);
-    assert.deepEqual(
-        await odd('de', ['z']),
-        ['fr:z'].map(() => 'fr:z')
-    );
-    assert.equal(messages.length, 1);
-    assert.equal(seen.filter((m) => m === 'POST').length, 1, 'batch is not retried after it failed to parse');
-
-    // HTTP errors are retried, then surface so the language keeps its old file.
-    let tries = 0;
-    const down = workerBackend({
-        fetchFn: async () => {
-            tries++;
-            return { ok: false, status: 503 };
-        },
-        sleep: async () => {},
-        spacingMs: 0,
-        retries: 2,
-        key: '',
-    });
-    await assert.rejects(down('fr', ['x']), /HTTP 503/);
-    assert.equal(tries, 3);
-    const refused = workerBackend({
-        fetchFn: async () => ({ ok: true, json: async () => ({ ok: false, error: 'bad key' }) }),
-        sleep: async () => {},
-        spacingMs: 0,
-        key: '',
-    });
-    await assert.rejects(refused('fr', ['x']), /bad key/);
-});
-
-test('a string the worker fails inside a batch is retried on its own and the rest are kept', async () => {
-    const { workerBackend } = await import('../../scripts/lib/translateWorker.mjs');
-    const calls = [];
-    const fetchFn = async (url, init) => {
-        calls.push(init.method === 'POST' ? 'batch' : decodeURIComponent(url.split('&q=')[1]));
-        if (init.method === 'POST') {
-            const q = JSON.parse(init.body).q;
-            return {
-                ok: true,
-                json: async () => ({
-                    ok: true,
-                    results: q.map((x, index) =>
-                        x === 'bad' ? { index, ok: false } : { index, ok: true, output: { translated: `de:${x}` } }
-                    ),
-                }),
-            };
-        }
-        return { ok: true, json: async () => ({ ok: true, output: { translated: 'de:bad (retried)' } }) };
-    };
-    const out = await workerBackend({ fetchFn, sleep: async () => {}, spacingMs: 0, key: '' })('de', ['a', 'bad', 'c']);
-    assert.deepEqual(out, ['de:a', 'de:bad (retried)', 'de:c']);
-    assert.deepEqual(calls, ['batch', 'bad']);
+test('the Argos backend pipes texts through the script, and reports a missing model or a crash', async () => {
+    const { argosBackend } = await import('../../scripts/translate.mjs');
+    const { mkdtempSync, writeFileSync } = await import('node:fs');
+    const { tmpdir } = await import('node:os');
+    const { join } = await import('node:path');
+    const dir = mkdtempSync(join(tmpdir(), 'argos-'));
+    // A stand-in for argos_translate.py: Node instead of Python, same contract (code as argument, JSON list in and out, exit 3 = no model).
+    const script = join(dir, 'fake.js');
+    writeFileSync(script, `
+        let input = '';
+        process.stdin.on('data', (c) => { input += c; });
+        process.stdin.on('end', () => {
+            const code = process.argv[2];
+            if (code === 'xx') process.exit(3);
+            if (code === 'boom') process.exit(1);
+            if (code === 'junk') { process.stdout.write('not json'); return; }
+            process.stdout.write(JSON.stringify(JSON.parse(input).map((t) => code + ':' + t)));
+        });
+    `);
+    const options = { python: process.execPath, script };
+    assert.deepEqual(await argosBackend('fr', ['a {0}', 'b'], options), ['fr:a {0}', 'fr:b']);
+    await assert.rejects(argosBackend('xx', ['a'], options), /no English to xx model/);
+    await assert.rejects(argosBackend('boom', ['a'], options), /argos exited 1/);
+    await assert.rejects(argosBackend('junk', ['a'], options));
 });

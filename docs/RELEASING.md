@@ -24,7 +24,7 @@ The signer tool and the source APKs are cached between runs. A release still pub
 
 | Workflow | Runs on | Does |
 | --- | --- | --- |
-| `ci.yaml` | push to `main`, pull requests | Builds and tests on Node 20 and 22, checks that `dist` carries the package version, enforces the size budget, builds the DIAL service, validates the workflow files. On `main` it also commits a rebuilt `dist/` and purges the jsDelivr cache. |
+| `ci.yaml` | push to `main`, pull requests | Builds and tests on Node 20 and 22, checks that `dist` carries the package version, enforces the size budget, builds the DIAL service, validates the workflow files, and runs a translation smoke test (de and fr, built in parallel with Argos, then checked for placeholders). On `main` it also commits a rebuilt `dist/` and purges the jsDelivr cache. |
 | `translate.yaml` | changes to English text or the language list, or by hand | Builds `lang/*.json` and commits them. See [TRANSLATIONS.md](./TRANSLATIONS.md). |
 | `build-release.yaml` | version tags | Builds and attaches the release files above. |
 | `codeql.yaml` | push, pull requests, weekly | Code scanning. |

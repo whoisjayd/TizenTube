@@ -33,21 +33,21 @@ mods/translations/en.js ──► scripts/translate.mjs ──► lang/<code>.js
 ## Building the files
 
 ```sh
+pip install -r scripts/requirements.txt     # Argos Translate, once
 node scripts/translate.mjs                  # every language, changed strings only
 node scripts/translate.mjs --langs de,fr    # some languages
 node scripts/translate.mjs --force          # every string again
+node scripts/translate.mjs --jobs 4         # languages in parallel (default: one per CPU core, at most 6)
 node scripts/translate.mjs --echo           # no translation, to try the pipeline
 ```
 
-The translator is a Cloudflare Worker that proxies Google Translate. It must answer `GET /translate?sl=en&tl=<code>&q=<text>` and `POST /translate` with `{ sl, tl, q: [..] }`, returning `results[].output.translated`. Settings, as environment variables (in CI: repository variables and secrets):
+The only translator is [Argos Translate](https://github.com/argosopentech/argos-translate), open source and offline. It runs on the build machine, so there is no key, no account and no rate limit, and nothing leaves the machine except the one-time download of each language model (about 100 MB, from argos-net.com). The workflow caches the models between runs. If `python3` is not the Python that has Argos installed, set `PYTHON=/path/to/python`.
 
-| Variable | Default | Meaning |
-| --- | --- | --- |
-| `TRANSLATE_WORKER_URL` | `https://gt.wru.workers.dev` | Worker address |
-| `GT_SECRET` | none | Sent as `X-GT-Key` if the worker is locked |
-| `TRANSLATE_BATCH` | 10 | Strings per request, at most 50. Ten stays inside Cloudflare's 50 subrequests per call even when the worker retries |
+Languages are translated in parallel, one Argos process each. A language is written only when it finished, so a failure keeps the previous file for that language and is reported; the run then exits non-zero.
 
-Placeholders (`{{name}}`) and product names (TizenTube, TizenBrew, SponsorBlock, DeArrow, YouTube, GitHub, Cobalt) are masked before translation and checked after. A string whose placeholders do not come back intact is retried with a different masking, and if it still fails it stays in English. A language that fails entirely keeps its previous file and is reported, and the run exits non-zero.
+Placeholders (`{{name}}`) and product names (TizenTube, TizenBrew, SponsorBlock, DeArrow, YouTube, GitHub, Cobalt) are masked before translation and checked after. A string whose placeholders do not come back intact is retried with a different masking, and if it still fails it stays in English.
+
+Machine translation of short interface text is not perfect. Fix a bad string with an override, below, rather than by editing the generated file.
 
 ## Fixing a translation by hand
 
@@ -65,4 +65,4 @@ Add the English string to `en.js` and use `t()` in the code. A test fails if cod
 
 ## Tests
 
-`mods/tests/i18n.test.js` covers the loader, cache and staleness rules; `translatePipeline.test.js` covers masking, planning, overrides and the worker client, and checks the published files; `i18nPerf.test.js` keeps startup from waiting on the network.
+`mods/tests/i18n.test.js` covers the loader, cache and staleness rules; `translatePipeline.test.js` covers masking, planning, overrides and the Argos client, and checks the published files; `i18nPerf.test.js` keeps startup from waiting on the network.

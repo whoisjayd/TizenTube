@@ -75,6 +75,55 @@ jobs:
           path: dist/
           retention-days: 14
 
+  # Proves the translation pipeline works on a clean runner: installs Argos, translates two real languages in parallel into a
+  # scratch checkout, and runs the tests against what it produced. Models are cached, so after the first run it is quick.
+  translation:
+    name: Translation pipeline
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mods/package-lock.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+
+      - name: Cache Argos models
+        uses: actions/cache@v4
+        with:
+          path: ~/.local/share/argos-translate
+          key: argos-models-v2-${{ hashFiles('mods/translations/languages.js', 'scripts/requirements.txt') }}
+          restore-keys: argos-models-v2-
+
+      - name: Install Argos Translate
+        run: pip install -r scripts/requirements.txt
+
+      - name: Translate two languages in parallel
+        run: |
+          node scripts/translate.mjs --langs de,fr --force --jobs 2 | tee translate.log
+          grep -q "^de: " translate.log && grep -q "^fr: " translate.log
+          ! grep -q "FAILED" translate.log
+          # The translated French must differ from English and keep its placeholders.
+          node -e "
+            const fr = require('./lang/fr.json');
+            if (fr.common.back === 'Back' || !/\{\{name\}\}/.test(fr.toasts.channelBlocked)) { console.error('fr looks untranslated'); process.exit(1); }
+            console.log('fr:', fr.common.back, '|', fr.toasts.channelBlocked);
+          "
+
+      - name: Test the generated files
+        working-directory: mods
+        run: |
+          npm ci
+          node --test tests/translatePipeline.test.js tests/i18n.test.js
+
   publish-dist:
     name: Publish dist and purge CDN
     needs: test
