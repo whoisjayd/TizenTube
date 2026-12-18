@@ -1,6 +1,6 @@
-// Languages the translation pipeline publishes (lang/<code>.json), by native name so a person can find theirs in any language.
+// Languages tube publishes (lang/<code>.json), by native name so a person can find theirs in any language.
 // `rtl` is informational: YouTube's own renderers decide text direction, tube only supplies the strings.
-// scripts/translate.mjs reads this list, so adding a language here is all it takes; the next translate run builds its file.
+// Add a language here and create lang/<code>.json; scripts/lang.mjs checks the files against this list.
 export const LANGUAGES = [
     ['ar', 'العربية', true],
     ['az', 'Azərbaycanca'],

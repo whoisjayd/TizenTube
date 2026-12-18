@@ -12,8 +12,8 @@
 | `mods/tests/` | The test suite. |
 | `service/` | Builds `dist/service.js`, the DIAL launcher. It starts the GitHub module `whoisjayd/TizenTube`. |
 | `standalone/` | The Samsung widget. Its proxy and debugger inject the userscript from this repository. |
-| `scripts/` | Packaging for Android (`patch-cobalt-apk.js`, `merge-abis.js`, `lib/zip.js`), `sync-version.js`, `check-size.mjs`, and the translation build (`translate.mjs`, `lib/`). |
-| `lang/` | Generated translations. See [TRANSLATIONS.md](./TRANSLATIONS.md). |
+| `scripts/` | Packaging for Android (`patch-cobalt-apk.js`, `merge-abis.js`, `lib/zip.js`), `sync-version.js`, `check-size.mjs`, and `lang.mjs`, the language file checker (`lib/langFiles.mjs`). |
+| `lang/` | Hand-written translations. See [TRANSLATIONS.md](./TRANSLATIONS.md). |
 | `dist/` | Committed build output. TizenBrew loads it from the repository and releases attach the same files. |
 | `signing/` | This fork's signing keys for the APKs and `.wgt` files. |
 

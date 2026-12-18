@@ -2,7 +2,7 @@ import strings from './en.js';
 import { setDictionary, getLanguage } from './t.js';
 import { isSupported, matchLocale } from './languages.js';
 
-// Translated dictionaries are published as lang/<code>.json (see scripts/translate.mjs), downloaded once per language and
+// Translated dictionaries are published as lang/<code>.json (written by hand, checked by scripts/lang.mjs), downloaded once per language and
 // kept in localStorage. A cached entry is only trusted while BOTH the app version and the hash of the English text match
 // the ones it was saved with. A new release, or any change to en.js, makes it stale, and it is fetched again.
 // Nothing here blocks startup: a cache hit is one synchronous JSON.parse, a miss shows English until the download lands.
