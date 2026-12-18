@@ -5,7 +5,7 @@ import modernUI, { optionShow } from './ui/settings.js';
 import { speedSettings } from './ui/speedUI.js';
 import { insertAfterCurrent } from './utils/queueInsert.js';
 import { showToast, buttonItem, showModal, QrCodeRenderer, overlayPanelItemListRenderer, overlayMessageRenderer } from './ui/ytUI.js';
-import checkForUpdates from './features/updater.js';
+import checkForUpdates from './features/updates.js';
 import { startUpdate } from './features/updateDownload.js';
 import { t } from './translations/t.js';
 import { recache, resolveLanguage, deviceLocale } from './translations/i18n.js';
@@ -269,6 +269,9 @@ function customAction(action, parameters) {
             break;
         case 'UPDATE_REMIND_LATER':
             configWrite('dontCheckUpdateUntil', parameters);
+            break;
+        case 'UPDATE_SKIP_VERSION':
+            configWrite('skipUpdateVersion', String(parameters));
             break;
         case 'UPDATE_DOWNLOAD':
             startUpdate(parameters);

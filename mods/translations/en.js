@@ -132,7 +132,7 @@ export default {
                             "showSuperThxBtn": "Show Super Thanks Button",
                             "showAIAskBtn": "Show Ask Button",
                             "showSpeedCtrlBtn": "Show Speed Controls Button",
-                        "showBlockChannelBtn": "Show Block Channel Button",
+                            "showBlockChannelBtn": "Show Block Channel Button",
                             "addMPBtn": "Show Mini Player Button",
                             "swapMPWithPIP": "Swap Mini Player Button with PiP Button"
                         }
@@ -313,7 +313,7 @@ export default {
             },
             "updater": {
                 "title": "tube Updater",
-                "menuSubtitle": "Manage tube updates",
+                "menuSubtitle": "Check for new versions of tube",
                 "versionSubtitle": "Current version: {{version}}",
                 "options": {
                     "checkForUpdates": "Check for updates",
@@ -326,7 +326,16 @@ export default {
                 "releaseDate": "Release Date: {{date}}",
                 "updateNow": {
                     "title": "Update Now",
-                    "subtitle": "Click to download the latest version."
+                    "subtitle": "Download the new version and install it.",
+                    "subtitleSize": "Download the new version ({{size}}) and install it."
+                },
+                "skipVersion": {
+                    "title": "Skip Version {{version}}",
+                    "subtitle": "Do not ask again about this version. A newer one will still be announced."
+                },
+                "howTo": {
+                    "restart": "Close tube and open it again. If this screen comes back, the TV is still using a saved copy of the old version.",
+                    "pin": "To get it now, remove the module in TizenBrew and add it again as whoisjayd/TizenTube@v{{version}}. A saved copy expires by itself within 12 hours."
                 },
                 "remindLater": {
                     "title": "Remind Me Later",

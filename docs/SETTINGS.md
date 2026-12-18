@@ -15,7 +15,7 @@ Open tube's settings from the sidebar entry or the settings button. The top leve
 | [Privacy and access](#privacy-and-access) | PIN lock, Who's Watching, sign-in reminder |
 | [This TV](#this-tv) | Sleep timer, settings backup, welcome message |
 | [Language](#language) | Language of tube's own menus, and re-cache |
-| Updates | Update checks (Android and other Cobalt builds only) |
+| [Updates](#updates) | Check for a new version, and whether to check at startup |
 | About, Links and sponsor, Support tube | Version, license, credit to the original project, sponsor links |
 
 A fresh install starts with defaults that suit the TV; for example previews stay off on a TV with little memory. Settings are kept on the TV and can be backed up (see [INSTALL.md](./INSTALL.md#back-up-and-restore-settings)).
@@ -44,7 +44,7 @@ A fresh install starts with defaults that suit the TV; for example previews stay
 | Resume Videos Where I Left Off (On This TV) | Saves the position every 15 seconds in the TV's own storage (the last 100 videos). Does nothing when the app already resumed the video. Not shared between devices. |
 | Pause When App Goes To Background | Pauses when the TV changes input or sends the app to the background. Needs the TV to report that to the page. |
 | Enable Video Previews | Plays a short preview when a video is focused. |
-| Patch Video Player UI | Opens the list of extra player buttons: previous and next, Super Thanks, AI ask, speed controls, block channel, media-player button and swapping it with picture-in-picture. |
+| Patch Video Player UI | Opens the list of extra player buttons: previous and next, Super Thanks, Ask, speed controls, block channel and the mini player button (which can be swapped with the picture-in-picture button). |
 | Hide Related Videos | Removes the related videos from the player screen. |
 | Show What Time the Video Ends | Shows the clock time at which the video will end. |
 | Show Like and Dislike Counts | Shows dislike counts on the player. |
@@ -107,7 +107,7 @@ Replaces clickbait titles and thumbnails with community versions from [dearrow.a
 | Setting | What it does |
 | --- | --- |
 | Set PIN, Remove PIN | Asks for a 4-digit PIN each time the app starts and keeps the video paused until it is entered. Five wrong tries cost a 30 second wait. Changing or removing the PIN asks for the current one. It keeps casual users out; it does not protect against someone who can read the TV's storage. The PIN is never part of a settings backup. |
-| Who's Watching Menu | Keep, always show, or show on exit the profile picker. |
+| Who's Watching Menu | Turn YouTube's "Who's Watching" profile picker on, keep it on permanently, or show it when you exit the app. |
 | Show Guest Sign In Reminder | Reminds you to sign in when you are using the app as a guest. |
 
 ## This TV
@@ -117,6 +117,15 @@ Replaces clickbait titles and thumbnails with community versions from [dearrow.a
 | Sleep Timer | Pauses playback after the chosen time. Works on Samsung and Android TV. |
 | Back Up Settings | Shows a QR code and a text code for your settings. See [INSTALL.md](./INSTALL.md#back-up-and-restore-settings). |
 | Show Welcome Message | The notice when tube starts. |
+
+## Updates
+
+| Setting | What it does |
+| --- | --- |
+| Check for updates | Checks now and always answers: a newer version, "up to date", or that the check failed. It ignores the 12 hour limit and any skipped version. |
+| Check for updates on startup | Checks in the background after the app starts, at most once every 12 hours, and says nothing when offline. |
+
+How an update is delivered depends on the build; see [Updating](./INSTALL.md#updating).
 
 ## Language
 

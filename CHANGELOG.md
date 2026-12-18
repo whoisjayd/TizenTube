@@ -5,7 +5,9 @@
 ### Added
 - Interface languages: 47 languages besides English, downloaded once and cached on the TV, with a **Language** menu and a **Re-cache translations** button. A copy is refreshed after an update or when the English text changes.
 - **About tube** screen with the version, license and credit to the original project.
-- A notice at startup when a newer version has been published than the one running.
+- Update checks on every build: Android/Cobalt shows the new version, APK size and release notes with Update now, Remind me later and Skip this version; Samsung and other builds compare with the repository and explain how to get the new version. **Updates → Check for updates** is available everywhere, and the startup check can be switched off.
+- The welcome toast and the settings header show the version.
+- New logo and app icons.
 - GitHub Sponsors (`whoisjayd`), `NOTICE` and `GRATITUDE.md`.
 - CI: Node 20 and 22 builds, a bundle size budget, CodeQL, Dependabot, cached release tooling, and a jsDelivr cache purge after `dist/` is published.
 
@@ -20,5 +22,6 @@
 - The original author's sponsor, Discord, Telegram and website links from the app. The original project is still linked and credited.
 
 ### Fixed
+- The update check ran on every launch and showed an error toast when the TV was offline. It now runs at most every 12 hours and only reports failures you asked for.
 - Toast thumbnails passed to YouTube in the wrong shape.
 - A restore code with spaces or line breaks (as shown on the backup screen) is accepted.

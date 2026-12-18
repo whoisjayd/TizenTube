@@ -8,6 +8,8 @@ export const defaultConfig = {
   language: 'auto',
   enableVersionCheck: true,
   lastVersionCheck: 0,
+  lastUpdateCheck: 0,
+  skipUpdateVersion: '',
   enableAdBlock: true,
   enableSponsorBlock: true,
   enableSponsorBlockToasts: true,

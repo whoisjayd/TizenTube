@@ -27,20 +27,23 @@ async function loadUpdater({ current = '2.0.2', latest = 'v2.0.3', architecture 
         this.setExport('scrollPaneRenderer', value => value);
         this.setExport('overlayMessageRenderer', value => value);
     }, { context });
-    const config = new vm.SyntheticModule(['configRead'], function () {
+    const config = new vm.SyntheticModule(['configRead', 'configWrite'], function () {
         this.setExport('configRead', () => false);
+        this.setExport('configWrite', () => {});
     }, { context });
     const i18n = new vm.SyntheticModule(['t'], function () {
         this.setExport('t', key => key);
     }, { context });
     const helpers = new vm.SourceTextModule(await readFile(new URL('../utils/updateRelease.js', import.meta.url), 'utf8'), { context });
+    const policy = new vm.SourceTextModule(await readFile(new URL('../utils/updatePolicy.js', import.meta.url), 'utf8'), { context });
     const updater = new vm.SourceTextModule(await readFile(new URL('../features/updater.js', import.meta.url), 'utf8'), { context });
     await updater.link(specifier => {
         const module = {
             '../ui/ytUI.js': ui,
             '../config.js': config,
             '../translations/t.js': i18n,
-            '../utils/updateRelease.js': helpers
+            '../utils/updateRelease.js': helpers,
+            '../utils/updatePolicy.js': policy
         }[specifier];
         if (!module) throw new Error(`Unexpected import: ${specifier}`);
         return module;

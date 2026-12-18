@@ -70,6 +70,17 @@ The in-app updater reads this repository's latest release and installs the `coba
 
 `TizenTube-module.zip` in the same release is the TizenBrew package (`package.json`, `dist/userScript.js`, `dist/service.js`) if you install from a file instead of GitHub.
 
+## Updating
+
+tube checks for a new version in the background about 3 to 9 seconds after it starts, at most once every 12 hours. **Updates → Check for updates** in the settings checks right away.
+
+- **Android TV, Google TV, Fire TV and other Cobalt builds** read this repository's latest GitHub release. A pop-up shows the new version, the download size and the release notes, with three choices: **Update now** (downloads the APK that matches the TV and opens the installer), **Remind me later** (asks again in 24 hours) and **Skip this version** (stays quiet about that version; a newer one is still announced). A manual check ignores a skipped version. The APK is signed with the same key as every release, so it installs over the old one and keeps your settings.
+- **Samsung through TizenBrew, the standalone app, and other browsers** cannot install anything themselves. tube compares its version with the one in the repository and, when the repository is ahead, shows a notice. The TV is usually behind because TizenBrew's CDN keeps a saved copy for up to 12 hours: close tube and open it again, or add the module as `whoisjayd/TizenTube@v<version>` to get the new one immediately.
+
+tube does not download and run newer script code by itself. Changing what runs on your TV is left to an install you chose, not to a background download.
+
+The startup check can be switched off under **Updates**. Nothing is sent except the request for the public release information on GitHub.
+
 ## Back up and restore settings
 
 Settings live in the TV's local storage, so a factory reset, reinstall or new TV starts from the defaults.

@@ -72,6 +72,8 @@ function recacheSubtitle() {
 
 
 export default function modernUI(update, parameters) {
+    const hasInstaller = Boolean(window.h5vcc && window.h5vcc.tizentube);
+    const runningVersion = hasInstaller ? window.h5vcc.tizentube.GetVersion() : APP_VERSION;
     const settings = [
         {
             id: 'support',
@@ -1020,36 +1022,30 @@ export default function modernUI(update, parameters) {
                 }
             ]
         },
-        window.h5vcc && window.h5vcc.tizentube ?
-            {
-                id: 'updates',
-                name: t('settings.options.updater.title'),
-                icon: 'SYSTEM_UPDATE',
-                value: null,
-                menuHeader: {
-                    title: t('settings.options.updater.title'),
-                    subtitle: t('settings.options.updater.menuSubtitle')
-                },
-                subtitle:  t('settings.options.updater.versionSubtitle', { version: window.h5vcc.tizentube.GetVersion() }),
-                options: [
-                    buttonItem(
-                        { title: t('settings.options.updater.options.checkForUpdates') },
-                        { icon: 'SYSTEM_UPDATE' },
-                        [
-                            {
-                                customAction: {
-                                    action: 'CHECK_FOR_UPDATES',
-                                }
-                            }
-                        ]
-                    ),
-                    {
-                        name: t('settings.options.updater.options.checkForUpdatesOnStartup'),
-                        icon: 'SYSTEM_UPDATE',
-                        value: 'enableUpdater'
-                    }
-                ]
-            } : null
+        {
+            id: 'updates',
+            name: t('settings.options.updater.title'),
+            icon: 'SYSTEM_UPDATE',
+            value: null,
+            menuHeader: {
+                title: t('settings.options.updater.title'),
+                subtitle: t('settings.options.updater.menuSubtitle')
+            },
+            subtitle: t('settings.options.updater.versionSubtitle', { version: runningVersion }),
+            options: [
+                buttonItem(
+                    { title: t('settings.options.updater.options.checkForUpdates') },
+                    { icon: 'SYSTEM_UPDATE' },
+                    [{ customAction: { action: 'CHECK_FOR_UPDATES' } }]
+                ),
+                // The release installer exists on Android/Cobalt only; other builds check the repository's version instead.
+                {
+                    name: t('settings.options.updater.options.checkForUpdatesOnStartup'),
+                    icon: 'SYSTEM_UPDATE',
+                    value: hasInstaller ? 'enableUpdater' : 'enableVersionCheck'
+                }
+            ]
+        }
     ];
 
     // 'misc', 'interface', 'video' and 'subtitles' only hold their settings here. The menus the user sees are made from them
