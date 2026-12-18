@@ -7,14 +7,45 @@ export default {
         "back": "Back"
     },
     "settings": {
+        "groups": {
+            "quality": { "title": "Video quality", "subtitle": "Resolution, codecs and frame rate" },
+            "playback": { "title": "Playback and player", "subtitle": "Speed, seeking, resume and the player screen" },
+            "captions": { "title": "Captions", "subtitle": "Which captions to show and how they look" },
+            "feed": { "title": "Home, feeds and sidebar", "subtitle": "What shows up, what is hidden and where the app starts" },
+            "appearance": { "title": "Appearance", "subtitle": "Colors, clock, thumbnails and screen care" },
+            "security": { "title": "Privacy and access", "subtitle": "PIN lock, who is watching and sign-in reminders" },
+            "device": { "title": "This TV", "subtitle": "Sleep timer, settings backup and the welcome message" }
+        },
         "options": {
+            "about": {
+                "title": "About tube",
+                "subtitle": "Version {{version}}",
+                "fork": "tube is a maintained fork of TizenTube by Reis Can (reisxd), https://github.com/reisxd/TizenTube. Thank you for the original work.",
+                "license": "Free software under the GNU General Public License v3.0. The original copyright notices are kept, see LICENSE and NOTICE.",
+                "source": "Source code and issues: https://github.com/whoisjayd/TizenTube",
+                "sponsor": "Sponsor the maintenance: https://github.com/sponsors/whoisjayd"
+            },
             "socialMedia": {
-                "title": "Social Media Links",
+                "title": "Links and sponsor",
                 "qrCodeScanMessage": "You can visit the {{name}} page by scanning the QR code below.",
                 "announcements": "Announcements",
                 "group": "Group",
                 "website": "Website",
-                "githubSponsors": "GitHub Sponsors"
+                "githubSponsors": "Sponsor on GitHub",
+                "issues": "Report an issue",
+                "original": "Original TizenTube by Reis Can"
+            },
+            "language": {
+                "title": "Language",
+                "subtitle": "Language for tube's own menus and messages. YouTube follows your YouTube account.",
+                "auto": "Automatic",
+                "current": "Now: {{name}}",
+                "recache": {
+                    "title": "Re-cache translations",
+                    "subtitle": "Download this language again and replace the saved copy.",
+                    "lastUpdated": "Saved {{date}}",
+                    "never": "Not saved on this device yet"
+                }
             },
             "adBlock": "Ad Block",
             "sponsorblock": {
@@ -76,7 +107,7 @@ export default {
                         "subtitle": "Pause playback after a while. Works on Samsung and Android TV.",
                         "off": "Off"
                     },
-                    "ttWelcomeMsg": "Show TT Welcome Message",
+                    "ttWelcomeMsg": "Show Welcome Message",
                     "guestSignInReminder": "Show Guest Sign In Reminder",
                     "reloadHomeOnStartup": "Reload Home on Startup"
                 }
@@ -101,7 +132,7 @@ export default {
                             "showSuperThxBtn": "Show Super Thanks Button",
                             "showAIAskBtn": "Show Ask Button",
                             "showSpeedCtrlBtn": "Show Speed Controls Button",
-                        "showBlockChannelBtn": "Show Block Channel Button",
+                            "showBlockChannelBtn": "Show Block Channel Button",
                             "addMPBtn": "Show Mini Player Button",
                             "swapMPWithPIP": "Swap Mini Player Button with PiP Button"
                         }
@@ -276,13 +307,13 @@ export default {
                             "clockBurnInShift": "Shift Clock to Reduce OLED Burn-in"
                         }
                     },
-                    "disableEnlargingThumbnails": "Disable Enlarged Thumbnails",
-                    "enableShrinkingThumbnails": "Enable Shrinked Thumbnails"
+                    "disableEnlargingThumbnails": "Do Not Enlarge Thumbnails on Focus",
+                    "enableShrinkingThumbnails": "Shrink Thumbnails"
                 }
             },
             "updater": {
-                "title": "TizenTube Cobalt Updater",
-                "menuSubtitle": "Manage TizenTube Cobalt updates",
+                "title": "tube Updater",
+                "menuSubtitle": "Check for new versions of tube",
                 "versionSubtitle": "Current version: {{version}}",
                 "options": {
                     "checkForUpdates": "Check for updates",
@@ -290,24 +321,33 @@ export default {
                 },
                 "updateAvailable": {
                     "title": "Update Available",
-                    "subtitle": "A new version of TizenTube Cobalt is available: {{latestVersion}}, current: {{currentVersion}}"
+                    "subtitle": "A new version of tube is available: {{latestVersion}}, current: {{currentVersion}}"
                 },
                 "releaseDate": "Release Date: {{date}}",
                 "updateNow": {
                     "title": "Update Now",
-                    "subtitle": "Click to download the latest version."
+                    "subtitle": "Download the new version and install it.",
+                    "subtitleSize": "Download the new version ({{size}}) and install it."
+                },
+                "skipVersion": {
+                    "title": "Skip Version {{version}}",
+                    "subtitle": "Do not ask again about this version. A newer one will still be announced."
+                },
+                "howTo": {
+                    "restart": "Close tube and open it again. If this screen comes back, the TV is still using a saved copy of the old version.",
+                    "pin": "To get it now, remove the module in TizenBrew and add it again as whoisjayd/TizenTube@v{{version}}. A saved copy expires by itself within 12 hours."
                 },
                 "remindLater": {
                     "title": "Remind Me Later",
                     "subtitle": "Check for updates later."
                 },
                 "upToDate": {
-                    "title": "TizenTube is up to date",
-                    "subtitle": "You are using the latest version ({{version}}) of TizenTube Cobalt."
+                    "title": "tube is up to date",
+                    "subtitle": "You are using the latest version ({{version}}) of tube."
                 },
                 "noCompatibleApk": "No compatible update APK is available for this device.",
                 "checkFailed": {
-                    "title": "TizenTube update check failed",
+                    "title": "tube update check failed",
                     "subtitle": "Could not check for updates."
                 },
                 "downloading": {
@@ -322,24 +362,25 @@ export default {
             "backup": {
                 "title": "Back Up Settings",
                 "subtitle": "Show a code that restores your settings on any TV",
-                "instructions": "Scan the QR code or copy the code below and keep it. To restore, type the code (or ttrestore followed by a link to a text file holding it) into the search box and search."
+                "instructions": "Scan the QR code, or write the code below down. To restore, type it into the search box and search. Spaces are ignored. You can also type ttrestore and a link to a text file that holds it.",
+                "instructionsNoQr": "Your settings are too big for one QR code. Write the code below down. To restore, type it into the search box and search. Spaces are ignored. You can also type ttrestore and a link to a text file that holds it."
             }
         },
         "ttSettings": {
             "title": "tube settings",
-            "madeByText": "Maintained version of the original TizenTube. Original by Reis Can (reisxd).",
+            "madeByText": "Version {{version}}. A maintained fork of TizenTube by Reis Can.",
             "summary": "Open tube settings"
         },
         "supportTT": {
             "title": "Support tube",
-            "subtitle": "This is a maintained version of the original TizenTube",
+            "subtitle": "tube is free and open source",
             "content": {
-                "1": "tube is a maintained version of the original TizenTube by Reis Can (reisxd).",
-                "2": "1. Star this repository: https://github.com/whoisjayd/TizenTube",
-                "3": "2. Share tube with others.",
-                "4": "If you would like to contribute financially, consider donating:",
-                "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (preferably)",
-                "6": "- GitHub Sponsors: https://github.com/sponsors/reisxd"
+                "1": "tube is free, open source and has no ads. It is a maintained fork of TizenTube by Reis Can (reisxd).",
+                "2": "1. Star the project: https://github.com/whoisjayd/TizenTube",
+                "3": "2. Share tube with others, and report problems on GitHub.",
+                "4": "If you would like to support the maintenance, you can sponsor it:",
+                "5": "- GitHub Sponsors: https://github.com/sponsors/whoisjayd",
+                "6": "Thank you. The original author's work is credited in the About screen."
             }
         }
     },
@@ -378,7 +419,7 @@ export default {
     },
     "welcomeMsg": {
         "title": "tube",
-        "subtitle": "Maintained version of the original TizenTube. Open tube settings to change anything.",
+        "subtitle": "Version {{version}}. Open tube settings to change anything.",
         "tunedTitle": "Tuned for your TV",
         "tunedSubtitle": "Video previews are off to keep this TV smooth. You can turn them on in tube settings."
     },
@@ -448,6 +489,10 @@ export default {
         "videoOptions": "Video options"
     },
     "toasts": {
+        "staleBuild": "tube {{latest}} is out, but this TV is still running {{current}}. The module cache can take up to 12 hours. Restart TizenBrew, or add the module as whoisjayd/TizenTube@v{{latest}} to update now.",
+        "languageRecached": "{{name}} translations updated ({{count}} strings).",
+        "languageRecacheFailed": "Could not download {{name}}. Check your connection. The saved copy is still in use.",
+        "languageEnglish": "English is built in, so there is nothing to download.",
         "videoAddedToQueue": "Video added to queue.",
         "videoHidden": "Video hidden. It disappears after the page refreshes.",
         "channelNotRecommended": "Channel won't be recommended anymore.",

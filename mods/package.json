@@ -9,7 +9,7 @@
     "test": "npm run build && node --experimental-vm-modules --test tests/*.test.js tests/*.test.mjs"
   },
   "keywords": [],
-  "author": "Reis Can, YouTube WebOs contributors",
+  "author": "whoisjayd; original TizenTube by Reis Can, YouTube WebOs contributors",
   "license": "GPL-3.0-only",
   "dependencies": {
     "@babel/core": "^7.29.20",

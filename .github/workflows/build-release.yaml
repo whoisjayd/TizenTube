@@ -11,6 +11,7 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
 
@@ -27,6 +28,13 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      # A tag like v2.4.0 (or v2.4.0-rc1) must match package.json, or the release would ship the wrong version.
+      - name: Check the tag matches package.json
+        run: |
+          TAG="${GITHUB_REF_NAME#v}"
+          WANT=$(node -p "require('./package.json').version")
+          [ "${TAG%%-*}" = "$WANT" ] || { echo "Tag $GITHUB_REF_NAME does not match package.json version $WANT"; exit 1; }
+
       - name: Use the shared version
         run: node scripts/sync-version.js
 
@@ -38,16 +46,24 @@ jobs:
         working-directory: service
         run: npm ci && npx rollup -c rollup.config.js
 
+      # The signer and the two source APKs never change between releases, so keep them instead of downloading ~200 MB each time.
+      - name: Cache signer and source APKs
+        id: tools
+        uses: actions/cache@v4
+        with:
+          path: .tmp/tools
+          key: apk-tools-signer-1.3.0-cobalt-2.0.3
+
       - name: Build Android APKs
         run: |
-          mkdir -p .tmp release
-          curl -fsSL -o .tmp/uber-apk-signer.jar https://github.com/patrickfav/uber-apk-signer/releases/download/v1.3.0/uber-apk-signer-1.3.0.jar
-          curl -fsSL -o .tmp/src-arm.apk https://github.com/reisxd/TizenTubeCobalt/releases/download/v2.0.3/cobalt-arm.apk
-          curl -fsSL -o .tmp/src-arm64.apk https://github.com/reisxd/TizenTubeCobalt/releases/download/v2.0.3/cobalt-arm64.apk
-          node scripts/patch-cobalt-apk.js .tmp/src-arm.apk .tmp/cobalt-arm.apk
-          node scripts/patch-cobalt-apk.js .tmp/src-arm64.apk .tmp/cobalt-arm64.apk
+          mkdir -p .tmp/tools release
+          [ -s .tmp/tools/uber-apk-signer.jar ] || curl -fsSL --retry 3 -o .tmp/tools/uber-apk-signer.jar https://github.com/patrickfav/uber-apk-signer/releases/download/v1.3.0/uber-apk-signer-1.3.0.jar
+          [ -s .tmp/tools/src-arm.apk ] || curl -fsSL --retry 3 -o .tmp/tools/src-arm.apk https://github.com/reisxd/TizenTubeCobalt/releases/download/v2.0.3/cobalt-arm.apk
+          [ -s .tmp/tools/src-arm64.apk ] || curl -fsSL --retry 3 -o .tmp/tools/src-arm64.apk https://github.com/reisxd/TizenTubeCobalt/releases/download/v2.0.3/cobalt-arm64.apk
+          node scripts/patch-cobalt-apk.js .tmp/tools/src-arm.apk .tmp/cobalt-arm.apk
+          node scripts/patch-cobalt-apk.js .tmp/tools/src-arm64.apk .tmp/cobalt-arm64.apk
           node scripts/merge-abis.js .tmp/cobalt-arm64.apk .tmp/cobalt-arm.apk .tmp/cobalt-universal.apk
-          java -jar .tmp/uber-apk-signer.jar -a .tmp/cobalt-arm.apk .tmp/cobalt-arm64.apk .tmp/cobalt-universal.apk --allowResign \
+          java -jar .tmp/tools/uber-apk-signer.jar -a .tmp/cobalt-arm.apk .tmp/cobalt-arm64.apk .tmp/cobalt-universal.apk --allowResign \
             --ks signing/tube.keystore --ksAlias tube --ksPass tubeapk --ksKeyPass tubeapk -o .tmp/signed
           cp .tmp/signed/cobalt-arm-aligned-signed.apk release/cobalt-arm.apk
           cp .tmp/signed/cobalt-arm64-aligned-signed.apk release/cobalt-arm64.apk

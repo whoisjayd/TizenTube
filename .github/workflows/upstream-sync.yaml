@@ -36,6 +36,6 @@ jobs:
               --title "Sync with upstream reisxd/TizenTube" \
               --body "Automated weekly merge of upstream main. CI must pass before merging." || true
           else
-            echo "Merge conflicts: resolve locally with docs/MAINTAINING.md."
+            echo "Merge conflicts: resolve locally with docs/RELEASING.md."
             exit 1
           fi
