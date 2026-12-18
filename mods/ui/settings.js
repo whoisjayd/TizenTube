@@ -4,6 +4,8 @@ import { showModal, buttonItem, overlayPanelItemListRenderer, scrollPaneRenderer
 import qrcode from 'qrcode-generator';
 import { t } from '../translations/t.js';
 import resolveCommand from '../resolveCommand.js';
+import { LANGUAGES, nativeName } from '../translations/languages.js';
+import { resolveLanguage, deviceLocale, cacheInfo } from '../translations/i18n.js';
 
 const qrcodes = {};
 
@@ -46,6 +48,23 @@ function blockedList(configKey, menuId, label) {
         menuHeader: { title, subtitle },
         options: items.map((key) => ({ name: label(key), icon: 'BLOCK', value: key }))
     };
+}
+
+// The language the setting resolves to right now ("Automatic" follows the TV/YouTube locale).
+function activeLanguage() {
+    return resolveLanguage(configRead('language'), deviceLocale());
+}
+
+function languageLabel() {
+    const code = activeLanguage();
+    return code === 'en' ? 'English' : nativeName(code);
+}
+
+function recacheSubtitle() {
+    const code = activeLanguage();
+    const info = code === 'en' ? null : cacheInfo(code);
+    if (!info || !info.at) return t('settings.options.language.recache.never');
+    return t('settings.options.language.recache.lastUpdated', { date: new Date(info.at).toLocaleDateString() });
 }
 
 export default function modernUI(update, parameters) {
@@ -128,6 +147,37 @@ export default function modernUI(update, parameters) {
                     }
                 }
             })
+        },
+        {
+            name: t('settings.options.language.title'),
+            icon: 'TRANSLATE',
+            value: null,
+            subtitle: t('settings.options.language.current', { name: languageLabel() }),
+            menuId: 'tt-language',
+            menuHeader: {
+                title: t('settings.options.language.title'),
+                subtitle: t('settings.options.language.subtitle')
+            },
+            options: [['auto', t('settings.options.language.auto')], ['en', 'English']]
+                .concat(LANGUAGES.map(([code, name]) => [code, name]))
+                .map(([code, name]) => ({ name, key: 'language', value: code }))
+        },
+        {
+            name: t('settings.options.language.recache.title'),
+            icon: 'REFRESH',
+            value: null,
+            subtitle: recacheSubtitle(),
+            menuHeader: {
+                title: t('settings.options.language.recache.title'),
+                subtitle: t('settings.options.language.recache.subtitle')
+            },
+            options: [
+                buttonItem(
+                    { title: t('settings.options.language.recache.title') },
+                    { icon: 'REFRESH' },
+                    [{ customAction: { action: 'RECACHE_LANGUAGE' } }]
+                )
+            ]
         },
         {
             name: t('settings.options.adBlock'),

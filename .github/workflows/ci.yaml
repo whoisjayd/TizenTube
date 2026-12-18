@@ -40,6 +40,12 @@ jobs:
           npx rollup -c rollup.config.js
           grep -q "whoisjayd/TizenTube" ../dist/service.js
 
+      # A stale dist is what makes a TV show the new version number with old features, so fail loudly.
+      - name: Check dist carries the package version
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          grep -q "\"$VERSION\"" dist/userScript.js || { echo "dist/userScript.js was not built for $VERSION"; exit 1; }
+
       # TizenBrew loads dist/ straight from the repository, so keep it in sync with the sources.
       - name: Commit rebuilt dist
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -51,3 +57,28 @@ jobs:
             git commit -m "build: update dist [skip ci]"
             git push
           fi
+
+      # TizenBrew loads package.json and dist/ through jsDelivr, which keeps branch files for up to 12 hours.
+      # Purging after the dist commit makes a TV pick up the new build right away instead of the next day.
+      # (The dist commit above is pushed with GITHUB_TOKEN, which starts no other workflow, so this runs here.)
+      - name: Purge jsDelivr cache
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        continue-on-error: true
+        run: |
+          FILES="package.json dist/userScript.js dist/service.js"
+          for f in lang/manifest.json; do [ -f "$f" ] && FILES="$FILES $f"; done
+          for f in lang/*.json; do [ -f "$f" ] && FILES="$FILES $f"; done
+          PATHS=""
+          for f in $FILES; do
+            PATHS="$PATHS\"/gh/whoisjayd/TizenTube/$f\",\"/gh/whoisjayd/TizenTube@main/$f\","
+          done
+          BODY="{\"path\":[${PATHS%,}]}"
+          # Twice, a minute apart: a single purge can race the CDN refetching the old file.
+          for attempt in 1 2; do
+            curl -fsS -X POST https://purge.jsdelivr.net/ -H 'Content-Type: application/json' -d "$BODY" || echo "purge attempt $attempt failed"
+            [ "$attempt" = 1 ] && sleep 60
+          done
+          sleep 15
+          LIVE=$(curl -fsS "https://cdn.jsdelivr.net/gh/whoisjayd/TizenTube@main/package.json" | node -pe "JSON.parse(require('fs').readFileSync(0,'utf8')).version")
+          WANT=$(node -p "require('./package.json').version")
+          echo "jsDelivr serves $LIVE, repository has $WANT"

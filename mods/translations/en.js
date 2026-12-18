@@ -16,6 +16,18 @@ export default {
                 "website": "Website",
                 "githubSponsors": "GitHub Sponsors"
             },
+            "language": {
+                "title": "Language",
+                "subtitle": "Language for tube's own menus and messages. YouTube follows your YouTube account.",
+                "auto": "Automatic",
+                "current": "Now: {{name}}",
+                "recache": {
+                    "title": "Re-cache translations",
+                    "subtitle": "Download this language again and replace the saved copy.",
+                    "lastUpdated": "Saved {{date}}",
+                    "never": "Not saved on this device yet"
+                }
+            },
             "adBlock": "Ad Block",
             "sponsorblock": {
                 "title": "SponsorBlock Settings",
@@ -448,6 +460,10 @@ export default {
         "videoOptions": "Video options"
     },
     "toasts": {
+        "staleBuild": "tube {{latest}} is out, but this TV is still running {{current}}. The module cache can take up to 12 hours. Restart TizenBrew, or add the module as whoisjayd/TizenTube@v{{latest}} to update now.",
+        "languageRecached": "{{name}} translations updated ({{count}} strings).",
+        "languageRecacheFailed": "Could not download {{name}}. Check your connection. The saved copy is still in use.",
+        "languageEnglish": "English is built in, so there is nothing to download.",
         "videoAddedToQueue": "Video added to queue.",
         "videoHidden": "Video hidden. It disappears after the page refreshes.",
         "channelNotRecommended": "Channel won't be recommended anymore.",

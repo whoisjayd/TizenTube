@@ -8,6 +8,8 @@ import { showToast, buttonItem, showModal, QrCodeRenderer, overlayPanelItemListR
 import checkForUpdates from './features/updater.js';
 import { startUpdate } from './features/updateDownload.js';
 import { t } from './translations/t.js';
+import { recache, resolveLanguage, deviceLocale } from './translations/i18n.js';
+import { nativeName } from './translations/languages.js';
 import { rememberSpeedForCurrentChannel } from './utils/channelSpeed.js';
 import { requestNextAndNavigateChannel, getFeedbackPanelTokens, sendFeedbackToken, setSubscription } from './utils/innerTubeCalls.js';
 import qrcode from 'qrcode-generator';
@@ -346,6 +348,20 @@ function customAction(action, parameters) {
                 showToast('TizenTube', t('toasts.channelBlocked', { name: parameters.channel.name || parameters.channel.id }));
             }
             break;
+        case 'RECACHE_LANGUAGE': {
+            const code = resolveLanguage(configRead('language'), deviceLocale());
+            if (code === 'en') {
+                showToast('TizenTube', t('toasts.languageEnglish'));
+                break;
+            }
+            const name = nativeName(code);
+            recache(configRead('language')).then((result) => {
+                showToast('TizenTube', result.ok && result.source === 'network'
+                    ? t('toasts.languageRecached', { name, count: result.count })
+                    : t('toasts.languageRecacheFailed', { name }));
+            }, () => showToast('TizenTube', t('toasts.languageRecacheFailed', { name })));
+            break;
+        }
         case 'CLEAR_HIDDEN_VIDEOS':
             configWrite('hiddenVideos', []);
             showToast('TizenTube', t('toasts.hiddenVideosCleared'));

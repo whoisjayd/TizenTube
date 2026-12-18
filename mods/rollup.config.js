@@ -5,6 +5,9 @@ import { nodeResolve } from '@rollup/plugin-node-resolve';
 import commonjs from '@rollup/plugin-commonjs';
 import replace from '@rollup/plugin-replace';
 import json from '@rollup/plugin-json';
+import { readFileSync } from 'node:fs';
+
+const version = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
 
 export default {
     input: "userScript.js",
@@ -57,6 +60,8 @@ export default {
             format: { comments: false },
         }),
         replace({
+            preventAssignment: true,
+            '__TUBE_VERSION__': JSON.stringify(version),
             '\uFFFF': '\u0000',
         })
     ]

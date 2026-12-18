@@ -5,6 +5,9 @@ import { getDeviceBudget } from './utils/deviceBudget.js';
 const nativeJSONParse = JSON.parse;
 const CONFIG_KEY = 'ytaf-configuration';
 export const defaultConfig = {
+  language: 'auto',
+  enableVersionCheck: true,
+  lastVersionCheck: 0,
   enableAdBlock: true,
   enableSponsorBlock: true,
   enableSponsorBlockToasts: true,
