@@ -33,7 +33,7 @@ The older single-purpose APKs (`cobalt-arm64.apk`, `cobalt-arm.apk`) and both Sa
 
 ## Language
 
-tube's own screens, menus and messages are in English only. The other 31 interface languages from the original were removed, along with the i18next library that loaded them. This keeps the script about half the size and makes it start faster and use less memory on TVs with little RAM. YouTube itself, including its menus, titles and subtitles, still follows the language set in your YouTube account. Only the text tube adds (settings, toasts and the like) is English. The subtitle language names offered by the extra-subtitles feature are unchanged.
+tube's own screens, menus and messages come in many languages again. Open **Settings > Language** to pick one, or leave it on **Automatic** to follow the TV. English is built in. Another language is one small file (about 8 KB) downloaded once and kept on the TV, so start-up stays fast, and tube falls back to English if the download fails. **Re-cache translations** fetches it again. It is also refreshed by itself when tube is updated or the English text changes. YouTube itself, including its menus, titles and subtitles, still follows the language set in your YouTube account.
 
 ## Next version
 

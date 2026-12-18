@@ -8,13 +8,23 @@ export default {
     },
     "settings": {
         "options": {
+            "about": {
+                "title": "About tube",
+                "subtitle": "Version {{version}}",
+                "fork": "tube is a maintained fork of TizenTube by Reis Can (reisxd), https://github.com/reisxd/TizenTube. Thank you for the original work.",
+                "license": "Free software under the GNU General Public License v3.0. The original copyright notices are kept, see LICENSE and NOTICE.",
+                "source": "Source code and issues: https://github.com/whoisjayd/TizenTube",
+                "sponsor": "Sponsor the maintenance: https://github.com/sponsors/whoisjayd"
+            },
             "socialMedia": {
-                "title": "Social Media Links",
+                "title": "Links and sponsor",
                 "qrCodeScanMessage": "You can visit the {{name}} page by scanning the QR code below.",
                 "announcements": "Announcements",
                 "group": "Group",
                 "website": "Website",
-                "githubSponsors": "GitHub Sponsors"
+                "githubSponsors": "Sponsor on GitHub",
+                "issues": "Report an issue",
+                "original": "Original TizenTube by Reis Can"
             },
             "language": {
                 "title": "Language",
@@ -340,19 +350,19 @@ export default {
         },
         "ttSettings": {
             "title": "tube settings",
-            "madeByText": "Maintained version of the original TizenTube. Original by Reis Can (reisxd).",
+            "madeByText": "A maintained fork of TizenTube by Reis Can",
             "summary": "Open tube settings"
         },
         "supportTT": {
             "title": "Support tube",
-            "subtitle": "This is a maintained version of the original TizenTube",
+            "subtitle": "tube is free and open source",
             "content": {
-                "1": "tube is a maintained version of the original TizenTube by Reis Can (reisxd).",
-                "2": "1. Star this repository: https://github.com/whoisjayd/TizenTube",
-                "3": "2. Share tube with others.",
-                "4": "If you would like to contribute financially, consider donating:",
-                "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (preferably)",
-                "6": "- GitHub Sponsors: https://github.com/sponsors/reisxd"
+                "1": "tube is free, open source and has no ads. It is a maintained fork of TizenTube by Reis Can (reisxd).",
+                "2": "1. Star the project: https://github.com/whoisjayd/TizenTube",
+                "3": "2. Share tube with others, and report problems on GitHub.",
+                "4": "If you would like to support the maintenance, you can sponsor it:",
+                "5": "- GitHub Sponsors: https://github.com/sponsors/whoisjayd",
+                "6": "Thank you. The original author's work is credited in the About screen."
             }
         }
     },

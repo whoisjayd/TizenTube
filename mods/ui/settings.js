@@ -5,7 +5,8 @@ import { qrDataUrl, targetSize } from '../utils/qr.js';
 import { t } from '../translations/t.js';
 import resolveCommand from '../resolveCommand.js';
 import { LANGUAGES, nativeName } from '../translations/languages.js';
-import { resolveLanguage, deviceLocale, cacheInfo } from '../translations/i18n.js';
+import { resolveLanguage, deviceLocale, cacheInfo, APP_VERSION } from '../translations/i18n.js';
+import { orderSettings } from './settingsOrder.js';
 
 const qrcodes = {};
 
@@ -67,9 +68,11 @@ function recacheSubtitle() {
     return t('settings.options.language.recache.lastUpdated', { date: new Date(info.at).toLocaleDateString() });
 }
 
+
 export default function modernUI(update, parameters) {
     const settings = [
         {
+            id: 'support',
             name: t('settings.supportTT.title'),
             icon: 'MONEY_HEART',
             value: null,
@@ -87,6 +90,24 @@ export default function modernUI(update, parameters) {
             }
         },
         {
+            id: 'about',
+            name: t('settings.options.about.title'),
+            icon: 'INFO',
+            value: null,
+            subtitle: t('settings.options.about.subtitle', { version: APP_VERSION }),
+            options: {
+                title: t('settings.options.about.title'),
+                subtitle: t('settings.options.about.subtitle', { version: APP_VERSION }),
+                content: scrollPaneRenderer([
+                    overlayMessageRenderer(t('settings.options.about.fork')),
+                    overlayMessageRenderer(t('settings.options.about.license')),
+                    overlayMessageRenderer(t('settings.options.about.source')),
+                    overlayMessageRenderer(t('settings.options.about.sponsor'))
+                ])
+            }
+        },
+        {
+            id: 'links',
             name: t('settings.options.socialMedia.title'),
             icon: 'PRIVACY_UNLISTED',
             value: null,
@@ -96,32 +117,16 @@ export default function modernUI(update, parameters) {
                     link: 'https://github.com/whoisjayd/TizenTube',
                 },
                 {
-                    name: 'YouTube',
-                    link: 'https://www.youtube.com/@tizenbrew',
-                },
-                {
-                    name: 'Discord',
-                    link: 'https://discord.gg/m2P7v8Y2qR',
-                },
-                {
-                    name: `Telegram (${t('settings.options.socialMedia.announcements')})`,
-                    link: 'https://t.me/tizentubecobaltofficial',
-                },
-                {
-                    name: `Telegram (${t('settings.options.socialMedia.group')})`,
-                    link: 'https://t.me/tizentubeofficial',
-                },
-                {
-                    name: t('settings.options.socialMedia.website'),
-                    link: 'https://tizentube.6513006.xyz',
-                },
-                {
-                    name: 'Buy Me A Coffee',
-                    link: 'https://www.buymeacoffee.com/reisxd',
+                    name: t('settings.options.socialMedia.issues'),
+                    link: 'https://github.com/whoisjayd/TizenTube/issues',
                 },
                 {
                     name: t('settings.options.socialMedia.githubSponsors'),
-                    link: 'https://github.com/sponsors/reisxd',
+                    link: 'https://github.com/sponsors/whoisjayd',
+                },
+                {
+                    name: t('settings.options.socialMedia.original'),
+                    link: 'https://github.com/reisxd/TizenTube',
                 }
             ].map((option) => {
                 if (!qrcodes[option.name]) {
@@ -143,6 +148,7 @@ export default function modernUI(update, parameters) {
             })
         },
         {
+            id: 'language',
             name: t('settings.options.language.title'),
             icon: 'TRANSLATE',
             value: null,
@@ -157,6 +163,7 @@ export default function modernUI(update, parameters) {
                 .map(([code, name]) => ({ name, key: 'language', value: code }))
         },
         {
+            id: 'recache',
             name: t('settings.options.language.recache.title'),
             icon: 'REFRESH',
             value: null,
@@ -174,11 +181,13 @@ export default function modernUI(update, parameters) {
             ]
         },
         {
+            id: 'adblock',
             name: t('settings.options.adBlock'),
             icon: 'DOLLAR_SIGN',
             value: 'enableAdBlock'
         },
         {
+            id: 'sponsorblock',
             name: t('settings.options.sponsorblock.title'),
             icon: 'MONEY_HAND',
             value: null,
@@ -307,6 +316,7 @@ export default function modernUI(update, parameters) {
             ]
         },
         {
+            id: 'dearrow',
             name: t('settings.options.dearrow.title'),
             icon: 'VISIBILITY_OFF',
             value: null,
@@ -329,6 +339,7 @@ export default function modernUI(update, parameters) {
             ]
         },
         {
+            id: 'misc',
             name: t('settings.options.misc.title'),
             icon: 'SETTINGS',
             value: null,
@@ -454,6 +465,7 @@ export default function modernUI(update, parameters) {
             ]
         },
         {
+            id: 'subtitles',
             name: t('settings.options.subtitles.title'),
             icon: 'TRANSLATE',
             value: null,
@@ -473,6 +485,7 @@ export default function modernUI(update, parameters) {
             ]
         },
         {
+            id: 'video',
             name: t('settings.options.videoPlayer.title'),
             icon: 'VIDEO_YOUTUBE',
             value: null,
@@ -685,6 +698,7 @@ export default function modernUI(update, parameters) {
             ]
         },
         {
+            id: 'interface',
             name: t('settings.options.uiSettings.title'),
             icon: 'SETTINGS',
             value: null,
@@ -995,6 +1009,7 @@ export default function modernUI(update, parameters) {
         },
         window.h5vcc && window.h5vcc.tizentube ?
             {
+                id: 'updates',
                 name: t('settings.options.updater.title'),
                 icon: 'SYSTEM_UPDATE',
                 value: null,
@@ -1027,7 +1042,7 @@ export default function modernUI(update, parameters) {
     const buttons = [];
 
     let index = 0;
-    for (const setting of settings) {
+    for (const setting of orderSettings(settings)) {
         if (!setting) continue;
         const currentVal = setting.value ? configRead(setting.value) : null;
         buttons.push(

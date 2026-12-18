@@ -4,7 +4,7 @@
     <img width="420" src=".github/assets/logo.svg" alt="tube">
 </p>
 
-**tube** is a maintained version of the original [TizenTube](https://github.com/reisxd/TizenTube) by Reis Can. One userscript for Samsung Tizen and for Android TV, Google TV, Fire TV and other smart TVs.
+**tube** is a maintained fork of [TizenTube](https://github.com/reisxd/TizenTube) by Reis Can (reisxd). The original copyright notices and the GPL-3.0 license are kept, see [NOTICE](./NOTICE) and [GRATITUDE.md](./GRATITUDE.md). One userscript for Samsung Tizen and for Android TV, Google TV, Fire TV and other smart TVs.
 
 The GitHub module name stays `whoisjayd/TizenTube`. That is the install id. The app on the TV is **tube**. Samsung and Android are both version 2.3.0. Moving from an older install is covered in [MIGRATION.md](./MIGRATION.md).
 
@@ -72,6 +72,10 @@ cd ../service && npm ci && npx rollup -c rollup.config.js
 
 `npm test` in `mods/` rebuilds `dist/userScript.js` and runs the tests. CI does that on every push to `main`, then rebuilds `dist/service.js` and commits `dist/` if it changed. A tag `v*.*.*` publishes the userscript and, when the Tizen certificate is configured, the Samsung packages.
 
+## Support
+
+tube is free and has no ads. If you want to support the maintenance, [sponsor it on GitHub](https://github.com/sponsors/whoisjayd). Starring the repository and reporting problems helps too.
+
 ## Community
 
-[r/TizenTube](https://www.reddit.com/r/TizenTube/) · [Discord](https://discord.gg/m2P7v8Y2qR) · [Telegram](https://t.me/tizentubeofficial) · [Matrix](https://matrix.to/#/!BLE5ubNYktI30e8K0j:matrix.6513006.xyz) · [Issues](https://github.com/whoisjayd/TizenTube/issues)
+[Issues](https://github.com/whoisjayd/TizenTube/issues) · [Original TizenTube](https://github.com/reisxd/TizenTube) · [r/TizenTube](https://www.reddit.com/r/TizenTube/)

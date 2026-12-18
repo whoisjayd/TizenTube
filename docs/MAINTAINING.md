@@ -56,7 +56,13 @@ Dependencies are at their latest releases that work together. Babel 8 and Rollup
 
 ## Interface text
 
-All text that tube shows lives in `mods/translations/en.js`, and `mods/translations/t.js` looks it up with `t('dotted.key', { name: value })`. There is only one language, so a new string is one entry in `en.js`. A key ending in `_one` and `_other` is chosen by `count`. A missing key shows the key itself, and a test fails if source code uses a key that `en.js` does not have.
+All text that tube shows lives in `mods/translations/en.js`, and `mods/translations/t.js` looks it up with `t('dotted.key', { name: value })`. A key ending in `_one` and `_other` is chosen by `count`. A missing key shows the English text, and a test fails if source code uses a key that `en.js` does not have.
+
+Other languages are `lang/<code>.json`, built from `en.js` by `.github/workflows/translate.yaml` (run `node scripts/translate.mjs`). The only translator is a Cloudflare Worker that proxies Google Translate: set the repository variable `TRANSLATE_WORKER_URL` (default `https://gt.wru.workers.dev`) and, if the worker is locked, the secret `GT_SECRET`. Only new or changed strings are translated, and a hand fix in `lang/overrides/<code>.json` always wins. On the TV, `mods/translations/i18n.js` downloads one file, keeps it in `localStorage` keyed by the app version and a hash of `en.js`, and drops it when either changes. The list of languages is `mods/translations/languages.js`.
+
+## Sponsors and credit
+
+`.github/FUNDING.yml` points GitHub Sponsors at `whoisjayd`. `NOTICE` and the About screen keep the credit to TizenTube by Reis Can, and `LICENSE` stays GPL-3.0. Do not remove either when rebranding.
 
 ## Testing
 
