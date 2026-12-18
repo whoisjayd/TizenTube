@@ -4,19 +4,36 @@ import strings from '../translations/en.js';
 import { t, getLanguage, setDictionary } from '../translations/t.js';
 import { LANGUAGES, isSupported, matchLocale, nativeName } from '../translations/languages.js';
 import {
-    CACHE_PREFIX, cacheInfo, clearCache, englishHash, fetchDictionary, hashStrings, loadLanguage, placeholders,
-    readCache, recache, resolveLanguage, sanitize, writeCache,
+    CACHE_PREFIX,
+    cacheInfo,
+    clearCache,
+    englishHash,
+    fetchDictionary,
+    hashStrings,
+    loadLanguage,
+    placeholders,
+    readCache,
+    recache,
+    resolveLanguage,
+    sanitize,
+    writeCache,
 } from '../translations/i18n.js';
 
 function memoryStorage(initial) {
     const data = Object.assign({}, initial);
     return {
         data,
-        get length() { return Object.keys(data).length; },
+        get length() {
+            return Object.keys(data).length;
+        },
         key: (i) => Object.keys(data)[i] ?? null,
         getItem: (k) => (k in data ? data[k] : null),
-        setItem(k, v) { data[k] = String(v); },
-        removeItem(k) { delete data[k]; },
+        setItem(k, v) {
+            data[k] = String(v);
+        },
+        removeItem(k) {
+            delete data[k];
+        },
     };
 }
 
@@ -32,7 +49,9 @@ function okFetch(body, log) {
         return { ok: true, status: 200, json: async () => body };
     };
 }
-const failFetch = async () => { throw new Error('offline'); };
+const failFetch = async () => {
+    throw new Error('offline');
+};
 
 test.afterEach(() => setDictionary(null));
 
@@ -50,7 +69,14 @@ test('t() uses the loaded dictionary and falls back to English for anything it l
 
 test('plural forms come from the dictionary first, then English', () => {
     const key = 'settings.options.uiSettings.options.hiddenVideos.count';
-    setDictionary({ settings: { options: { uiSettings: { options: { hiddenVideos: { count_one: '{{count}} vidéo', count_other: '{{count}} vidéos' } } } } } }, 'fr');
+    setDictionary(
+        {
+            settings: {
+                options: { uiSettings: { options: { hiddenVideos: { count_one: '{{count}} vidéo', count_other: '{{count}} vidéos' } } } },
+            },
+        },
+        'fr'
+    );
     assert.equal(t(key, { count: 1 }), '1 vidéo');
     assert.equal(t(key, { count: 4 }), '4 vidéos');
 });
@@ -145,7 +171,12 @@ test('recache() ignores a fresh copy and downloads again', async () => {
     const storage = memoryStorage();
     writeCache('fr', { v: '2.3.0', h: englishHash(), at: 1, n: 2, d: FR }, storage);
     const log = [];
-    const result = await recache('fr', { storage, fetchFn: okFetch({ common: { back: 'Retour 2' } }, log), version: '2.3.0', locale: 'en' });
+    const result = await recache('fr', {
+        storage,
+        fetchFn: okFetch({ common: { back: 'Retour 2' } }, log),
+        version: '2.3.0',
+        locale: 'en',
+    });
     assert.equal(result.source, 'network');
     assert.equal(log.length, 1);
     assert.equal(t('common.back'), 'Retour 2');
@@ -190,7 +221,11 @@ test('a download that never answers times out instead of hanging startup', async
 });
 
 test('corrupt or foreign cache entries are ignored', async () => {
-    const storage = memoryStorage({ [CACHE_PREFIX + 'fr']: '{not json', [CACHE_PREFIX + 'de']: '"string"', [CACHE_PREFIX + 'es']: '{"d":5}' });
+    const storage = memoryStorage({
+        [CACHE_PREFIX + 'fr']: '{not json',
+        [CACHE_PREFIX + 'de']: '"string"',
+        [CACHE_PREFIX + 'es']: '{"d":5}',
+    });
     assert.equal(readCache('fr', storage), null);
     assert.equal(readCache('de', storage), null);
     assert.equal(readCache('es', storage), null);
@@ -200,7 +235,10 @@ test('corrupt or foreign cache entries are ignored', async () => {
 
 test('English and unknown codes need no download', async () => {
     let called = false;
-    const fetchFn = async () => { called = true; return { ok: true, json: async () => FR }; };
+    const fetchFn = async () => {
+        called = true;
+        return { ok: true, json: async () => FR };
+    };
     assert.equal((await loadLanguage('en', { fetchFn })).source, 'builtin');
     assert.equal((await loadLanguage('xx', { fetchFn })).source, 'builtin');
     assert.equal(called, false);
@@ -217,7 +255,10 @@ test('only a few languages are kept, oldest first out, and a full storage still 
     writeCache('fr', { v: '1', h: 'h', at: 1, n: 1, d: { x: 1 } }, full);
     let failures = 1;
     const origSet = full.setItem.bind(full);
-    full.setItem = (k, v) => { if (failures-- > 0) throw new Error('QuotaExceededError'); origSet(k, v); };
+    full.setItem = (k, v) => {
+        if (failures-- > 0) throw new Error('QuotaExceededError');
+        origSet(k, v);
+    };
     assert.equal(writeCache('de', { v: '1', h: 'h', at: 2, n: 1, d: { x: 1 } }, full), true);
     assert.ok(CACHE_PREFIX + 'de' in full.data);
     assert.ok(!(CACHE_PREFIX + 'fr' in full.data), 'other languages are dropped to make room');

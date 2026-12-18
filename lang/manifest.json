@@ -1,14 +1,14 @@
 {
   "version": "2.3.0",
-  "enHash": "27ada1ee",
+  "enHash": "8b0c9737",
   "languages": [
     {
       "code": "de",
-      "strings": 325
+      "strings": 333
     },
     {
       "code": "fr",
-      "strings": 325
+      "strings": 333
     },
     {
       "code": "xx",

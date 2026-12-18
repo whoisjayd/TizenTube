@@ -9,36 +9,36 @@ let dictionary = null;
 let language = 'en';
 
 function lookup(tree, key) {
-  let node = tree;
-  for (const part of key.split('.')) {
-    if (node === null || typeof node !== 'object' || !Object.prototype.hasOwnProperty.call(node, part)) return undefined;
-    node = node[part];
-  }
-  return typeof node === 'string' ? node : undefined;
+    let node = tree;
+    for (const part of key.split('.')) {
+        if (node === null || typeof node !== 'object' || !Object.prototype.hasOwnProperty.call(node, part)) return undefined;
+        node = node[part];
+    }
+    return typeof node === 'string' ? node : undefined;
 }
 
 function find(key) {
-  if (dictionary) {
-    const own = lookup(dictionary, key);
-    if (own !== undefined) return own;
-  }
-  return lookup(strings, key);
+    if (dictionary) {
+        const own = lookup(dictionary, key);
+        if (own !== undefined) return own;
+    }
+    return lookup(strings, key);
 }
 
 export function setDictionary(dict, code) {
-  dictionary = dict && typeof dict === 'object' ? dict : null;
-  language = dictionary && code ? code : 'en';
+    dictionary = dict && typeof dict === 'object' ? dict : null;
+    language = dictionary && code ? code : 'en';
 }
 
 export function getLanguage() {
-  return language;
+    return language;
 }
 
 export function t(key, vars) {
-  let text;
-  if (vars && typeof vars.count === 'number') text = find(key + (vars.count === 1 ? '_one' : '_other'));
-  if (text === undefined) text = find(key);
-  if (text === undefined) return key;
-  if (!vars) return text;
-  return text.replace(/\{\{\s*(\w+)\s*\}\}/g, (match, name) => (vars[name] === undefined ? match : String(vars[name])));
+    let text;
+    if (vars && typeof vars.count === 'number') text = find(key + (vars.count === 1 ? '_one' : '_other'));
+    if (text === undefined) text = find(key);
+    if (text === undefined) return key;
+    if (!vars) return text;
+    return text.replace(/\{\{\s*(\w+)\s*\}\}/g, (match, name) => (vars[name] === undefined ? match : String(vars[name])));
 }

@@ -1,5 +1,5 @@
 {
-  "__enHash": "27ada1ee",
+  "__enHash": "8b0c9737",
   "captionRules": {
     "allowAuto": "Utiliser les captions générées automatiquement",
     "auto": "Activer automatiquement les légendes",
@@ -63,6 +63,14 @@
   },
   "settings": {
     "options": {
+      "about": {
+        "fork": "tube est un fork maintenu de TizenTube par Reis Can (reisxd), https://github.com/reisxd/TizenTube. Merci pour le travail original.",
+        "license": "Logiciel libre sous licence GNU General Public License v3.0. Les mentions de copyright originales sont conservées, voir LICENCE et AVIS.",
+        "source": "Code source et problèmes : https://github.com/whoisjayd/TizenTube",
+        "sponsor": "Sponsoriser la maintenance : https://github.com/sponsors/whoisjayd",
+        "subtitle": "Version {{version}}",
+        "title": "À propos du tube"
+      },
       "adBlock": "Bloc publicitaire",
       "backup": {
         "instructions": "Scannez le code QR ou écrivez le code ci-dessous. Pour restaurer, tapez-le dans la boîte de recherche et recherchez. Les espaces sont ignorés. Vous pouvez également taper ttrestore et un lien vers un fichier texte qui le détient.",
@@ -123,10 +131,12 @@
       },
       "socialMedia": {
         "announcements": "Avis",
-        "githubSponsors": "GitHub Commanditaires",
+        "githubSponsors": "Parrainer sur GitHub",
         "group": "Groupe",
+        "issues": "Signaler un problème",
+        "original": "Original TizenTube par Reis Can",
         "qrCodeScanMessage": "Vous pouvez visiter la page {{name}} en scannant le code QR ci-dessous.",
-        "title": "Réseaux sociaux Liens",
+        "title": "Liens et sponsor",
         "website": "Site Web"
       },
       "sponsorblock": {
@@ -395,18 +405,18 @@
     },
     "supportTT": {
       "content": {
-        "1": "tube est une version maintenue de l'original TizenTube par Reis Can (reisxd).",
-        "2": "1. Star ce dépôt: https://github.com/whisjayd/TizenTube",
-        "3": "2. Partagez le tube avec les autres.",
-        "4": "Si vous désirez contribuer financièrement, envisagez de faire un don :",
-        "5": "- Achetez-moi un café: https://www.buymeacoffee.com/reisxd (de préférence)",
-        "6": "- GitHub Commanditaires : https://github.com/parrains/reisxd"
+        "1": "Le tube est gratuit, open source et ne contient aucune publicité. Il s'agit d'un fork maintenu de TizenTube par Reis Can (reisxd).",
+        "2": "1. Start le projet : https://github.com/whoisjayd/TizenTube",
+        "3": "2. Partagez le tube avec d'autres et signalez les problèmes sur GitHub.",
+        "4": "Si vous souhaitez soutenir la maintenance, vous pouvez la sponsoriser :",
+        "5": "- GitHub Commanditaires : https://github.com/sponsors/whoisjayd",
+        "6": "Merci. Le travail de l'auteur original est crédité dans l'écran À propos."
       },
-      "subtitle": "Il s'agit d'une version maintenue de l'original TizenTube",
+      "subtitle": "le tube est gratuit et open source",
       "title": "Tube de soutien"
     },
     "ttSettings": {
-      "madeByText": "Version maintenue de l'original TizenTube. Original par Reis Can (reisxd).",
+      "madeByText": "Un fork maintenu de TizenTube par Reis Can",
       "summary": "Paramètres d'ouverture du tube",
       "title": "Paramètres du tube"
     }

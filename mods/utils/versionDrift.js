@@ -7,15 +7,15 @@ export const CHECK_EVERY_MS = 12 * 60 * 60 * 1000;
 
 // Returns the newer version string when the repository is ahead of this build, otherwise null.
 export function newerVersion(running, remote) {
-  if (typeof running !== 'string' || typeof remote !== 'string') return null;
-  if (!/^\d+\.\d+\.\d+/.test(running) || !/^\d+\.\d+\.\d+/.test(remote)) return null;
-  try {
-    return compareVersions(remote, running) > 0 ? remote : null;
-  } catch (err) {
-    return null;
-  }
+    if (typeof running !== 'string' || typeof remote !== 'string') return null;
+    if (!/^\d+\.\d+\.\d+/.test(running) || !/^\d+\.\d+\.\d+/.test(remote)) return null;
+    try {
+        return compareVersions(remote, running) > 0 ? remote : null;
+    } catch (err) {
+        return null;
+    }
 }
 
 export function isDue(lastCheck, now) {
-  return !(typeof lastCheck === 'number' && lastCheck > 0 && now - lastCheck < CHECK_EVERY_MS && now >= lastCheck);
+    return !(typeof lastCheck === 'number' && lastCheck > 0 && now - lastCheck < CHECK_EVERY_MS && now >= lastCheck);
 }

@@ -1,5 +1,5 @@
 {
-  "__enHash": "27ada1ee",
+  "__enHash": "8b0c9737",
   "captionRules": {
     "allowAuto": "Verwenden Sie Auto-Generated Captions",
     "auto": "Untertitel automatisch einschalten",
@@ -63,6 +63,14 @@
   },
   "settings": {
     "options": {
+      "about": {
+        "fork": "tube ist ein gepflegter Fork von TizenTube von Reis Can (reisxd), https://github.com/reisxd/TizenTube. Vielen Dank für die Originalarbeit.",
+        "license": "Kostenlose Software unter der GNU General Public License v3.0. Die ursprünglichen Urheberrechtshinweise bleiben erhalten, siehe LIZENZ und HINWEIS.",
+        "source": "Quellcode und Probleme: https://github.com/whoisjayd/TizenTube",
+        "sponsor": "Sponsern Sie die Wartung: https://github.com/sponsors/whoisjayd",
+        "subtitle": "Version {{version}}",
+        "title": "Über Röhre"
+      },
       "adBlock": "Ad Block",
       "backup": {
         "instructions": "Scannen Sie den QR-Code oder schreiben Sie den Code unten nach unten. Um es wiederherzustellen, geben Sie es in das Suchfeld ein und suchen Sie. Räume werden ignoriert. Sie können auch ttrestore und einen Link zu einer Textdatei eingeben, die sie enthält.",
@@ -123,10 +131,12 @@
       },
       "socialMedia": {
         "announcements": "Ankündigungen",
-        "githubSponsors": "GitHub Sponsoren",
+        "githubSponsors": "Sponsor auf GitHub",
         "group": "Gruppe",
+        "issues": "Melden Sie ein Problem",
+        "original": "Original TizenTube von Reis Can",
         "qrCodeScanMessage": "Sie können die {{name}}-Seite besuchen, indem Sie den QR-Code unten scannen.",
-        "title": "Social Media Links",
+        "title": "Links und Sponsor",
         "website": "Website"
       },
       "sponsorblock": {
@@ -395,18 +405,18 @@
     },
     "supportTT": {
       "content": {
-        "1": "tube ist eine gepflegte Version des Originals TizenTube von Reis Can (reisxd).",
-        "2": "1. Stern dieses Repository: https://github.com/whoisjayd/TizenTube",
-        "3": "2. Tube mit anderen teilen.",
-        "4": "Wenn Sie finanziell beitragen möchten, sollten Sie spenden:",
-        "5": "- Buy Me A Coffee: https://www.buymeacoffee.com/reisxd (vorzugsweise)",
-        "6": "- GitHub Sponsoren: https://github.com/sponsors/reisxd"
+        "1": "Tube ist kostenlos, Open Source und enthält keine Werbung. Es ist ein gepflegter Fork von TizenTube von Reis Can (reisxd).",
+        "2": "1. Starten Sie das Projekt: https://github.com/whoisjayd/TizenTube",
+        "3": "2. Teilen Sie Tube mit anderen und melden Sie Probleme auf GitHub.",
+        "4": "Wenn Sie die Wartung unterstützen möchten, können Sie diese sponsern:",
+        "5": "- GitHub Sponsoren: https://github.com/sponsors/whoisjayd",
+        "6": "Danke schön. Die Arbeit des ursprünglichen Autors wird im Info-Bildschirm erwähnt."
       },
-      "subtitle": "Dies ist eine gepflegte Version des Originals TizenTube",
+      "subtitle": "Tube ist kostenlos und Open Source",
       "title": "Stützrohr"
     },
     "ttSettings": {
-      "madeByText": "Behaltene Version des Originals TizenTube. Original von Reis Can (reisxd).",
+      "madeByText": "Eine gepflegte Abzweigung von TizenTube von Reis Can",
       "summary": "Offenrohreinstellungen",
       "title": "Rohreinstellungen"
     }

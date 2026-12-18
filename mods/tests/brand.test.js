@@ -10,10 +10,40 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const read = (p) => readFileSync(join(root, p), 'utf8');
 
 test('settings are grouped: watching, filtering, looks, TV, language, then the project; missing entries are skipped', () => {
-    const shuffled = ['support', 'about', 'updates', 'misc', 'interface', 'dearrow', 'unknown', null, 'video', 'links', 'language', 'recache', 'sponsorblock', 'subtitles', 'adblock']
-        .map((id) => (id ? { id } : null));
+    const shuffled = [
+        'support',
+        'about',
+        'updates',
+        'misc',
+        'interface',
+        'dearrow',
+        'unknown',
+        null,
+        'video',
+        'links',
+        'language',
+        'recache',
+        'sponsorblock',
+        'subtitles',
+        'adblock',
+    ].map((id) => (id ? { id } : null));
     const ids = orderSettings(shuffled).map((s) => s.id);
-    assert.deepEqual(ids, ['video', 'subtitles', 'adblock', 'sponsorblock', 'dearrow', 'interface', 'misc', 'language', 'recache', 'updates', 'links', 'support', 'about', 'unknown']);
+    assert.deepEqual(ids, [
+        'video',
+        'subtitles',
+        'adblock',
+        'sponsorblock',
+        'dearrow',
+        'interface',
+        'misc',
+        'language',
+        'recache',
+        'updates',
+        'links',
+        'support',
+        'about',
+        'unknown',
+    ]);
     assert.equal(new Set(SETTINGS_ORDER).size, SETTINGS_ORDER.length);
 });
 

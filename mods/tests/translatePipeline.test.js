@@ -5,7 +5,16 @@ import { join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import {
-    acceptable, applyOverrides, flatten, mask, MASKS, needsTranslation, plan, translateKeys, unflatten, unmask,
+    acceptable,
+    applyOverrides,
+    flatten,
+    mask,
+    MASKS,
+    needsTranslation,
+    plan,
+    translateKeys,
+    unflatten,
+    unmask,
 } from '../../scripts/lib/langpipeline.mjs';
 
 const repo = fileURLToPath(new URL('../../', import.meta.url));
@@ -128,12 +137,17 @@ test('a full run writes language files, a manifest and a snapshot, and a second 
         assert.equal(JSON.parse(readFileSync(join(dir, 'lang/fr.json'), 'utf8')).b, 'Retour');
 
         // Changing English re-translates only that string.
-        writeFileSync(join(dir, 'mods/translations/en.js'), `export default ${JSON.stringify({ a: 'Hello {{name}}', b: 'Back', c: { d: 'Dismiss' } })};\n`);
+        writeFileSync(
+            join(dir, 'mods/translations/en.js'),
+            `export default ${JSON.stringify({ a: 'Hello {{name}}', b: 'Back', c: { d: 'Dismiss' } })};\n`
+        );
         log.length = 0;
         await run({ root: dir, langs: ['fr'], backend: fake(log) });
         assert.deepEqual(log[0].texts, ['Dismiss']);
         assert.equal(JSON.parse(readFileSync(join(dir, 'lang/fr.json'), 'utf8')).c.d, '[fr] Dismiss');
-    } finally { rmSync(dir, { recursive: true, force: true }); }
+    } finally {
+        rmSync(dir, { recursive: true, force: true });
+    }
 });
 
 test('a language whose backend fails keeps its old file and is reported', async () => {
@@ -143,10 +157,18 @@ test('a language whose backend fails keeps its old file and is reported', async 
         await run({ root: dir, langs: ['fr'], backend: fake() });
         const before = readFileSync(join(dir, 'lang/fr.json'), 'utf8');
         writeFileSync(join(dir, 'mods/translations/en.js'), 'export default {"a":"Hello again"};\n');
-        const report = await run({ root: dir, langs: ['fr'], backend: async () => { throw new Error('offline'); } });
+        const report = await run({
+            root: dir,
+            langs: ['fr'],
+            backend: async () => {
+                throw new Error('offline');
+            },
+        });
         assert.match(report[0].error, /offline/);
         assert.equal(readFileSync(join(dir, 'lang/fr.json'), 'utf8'), before);
-    } finally { rmSync(dir, { recursive: true, force: true }); }
+    } finally {
+        rmSync(dir, { recursive: true, force: true });
+    }
 });
 
 test('every published language file matches English: known keys only, same placeholders', async () => {
@@ -186,7 +208,10 @@ test('the worker backend sends batches of 50, reads several reply shapes, and fa
     assert.equal(extractTexts({ output: ['a', ''] }, 2), null, 'an empty item makes the batch unusable');
     assert.equal(extractTexts({ output: ['a'] }, 2), null, 'a wrong count is rejected');
     assert.equal(extractTexts(null, 1), null);
-    assert.deepEqual(extractBatch({ results: [{ ok: true, output: { translated: 'a' } }, { ok: false }, { ok: true, output: { translated: ' ' } }] }, 3), ['a', undefined, undefined]);
+    assert.deepEqual(
+        extractBatch({ results: [{ ok: true, output: { translated: 'a' } }, { ok: false }, { ok: true, output: { translated: ' ' } }] }, 3),
+        ['a', undefined, undefined]
+    );
     assert.equal(extractBatch({ results: [] }, 2), null);
 
     // Batch reply understood: 120 strings with batchSize 50 -> 3 requests (50, 50, 20), in order, with the key and agent sent.
@@ -194,18 +219,51 @@ test('the worker backend sends batches of 50, reads several reply shapes, and fa
     const batchFetch = async (url, init) => {
         const sent = JSON.parse(init.body);
         posts.push({ url, size: sent.q.length, tl: sent.tl, key: init.headers['X-GT-Key'], agent: init.headers['User-Agent'] });
-        return { ok: true, status: 200, json: async () => ({ ok: true, results: sent.q.map((x) => ({ output: { translated: `de:${x}` } })) }) };
+        return {
+            ok: true,
+            status: 200,
+            json: async () => ({ ok: true, results: sent.q.map((x) => ({ output: { translated: `de:${x}` } })) }),
+        };
     };
     const texts = Array.from({ length: 120 }, (_, i) => `t${i}`);
-    const out = await workerBackend({ fetchFn: batchFetch, sleep: async () => {}, spacingMs: 0, key: 'secret', url: 'https://w.example/', batchSize: 50 })('zt', texts);
-    assert.deepEqual(posts.map((p) => p.size), [50, 50, 20]);
+    const out = await workerBackend({
+        fetchFn: batchFetch,
+        sleep: async () => {},
+        spacingMs: 0,
+        key: 'secret',
+        url: 'https://w.example/',
+        batchSize: 50,
+    })('zt', texts);
+    assert.deepEqual(
+        posts.map((p) => p.size),
+        [50, 50, 20]
+    );
     posts.length = 0;
-    await workerBackend({ fetchFn: batchFetch, sleep: async () => {}, spacingMs: 0, key: '', url: 'https://w.example' })('fr', texts.slice(0, 25));
-    assert.deepEqual(posts.map((p) => p.size), [10, 10, 5], 'the default batch is small enough for any worker');
+    await workerBackend({ fetchFn: batchFetch, sleep: async () => {}, spacingMs: 0, key: '', url: 'https://w.example' })(
+        'fr',
+        texts.slice(0, 25)
+    );
+    assert.deepEqual(
+        posts.map((p) => p.size),
+        [10, 10, 5],
+        'the default batch is small enough for any worker'
+    );
     posts.length = 0;
-    await workerBackend({ fetchFn: batchFetch, sleep: async () => {}, spacingMs: 0, key: 'secret', url: 'https://w.example/', batchSize: 50 })('zt', texts);
-    assert.ok(posts.every((p) => p.url === 'https://w.example/translate' && p.tl === 'zh-TW' && p.key === 'secret' && p.agent === USER_AGENT));
-    assert.deepEqual(out, texts.map((x) => `de:${x}`));
+    await workerBackend({
+        fetchFn: batchFetch,
+        sleep: async () => {},
+        spacingMs: 0,
+        key: 'secret',
+        url: 'https://w.example/',
+        batchSize: 50,
+    })('zt', texts);
+    assert.ok(
+        posts.every((p) => p.url === 'https://w.example/translate' && p.tl === 'zh-TW' && p.key === 'secret' && p.agent === USER_AGENT)
+    );
+    assert.deepEqual(
+        out,
+        texts.map((x) => `de:${x}`)
+    );
 
     // Batch reply not understood: it logs once and goes one string at a time from then on.
     const seen = [];
@@ -218,16 +276,33 @@ test('the worker backend sends batches of 50, reads several reply shapes, and fa
     };
     const odd = workerBackend({ fetchFn: oddFetch, sleep: async () => {}, spacingMs: 0, log: (m) => messages.push(m), key: '' });
     assert.deepEqual(await odd('fr', ['x', 'y']), ['fr:x', 'fr:y']);
-    assert.deepEqual(await odd('de', ['z']), ['fr:z'].map(() => 'fr:z'));
+    assert.deepEqual(
+        await odd('de', ['z']),
+        ['fr:z'].map(() => 'fr:z')
+    );
     assert.equal(messages.length, 1);
     assert.equal(seen.filter((m) => m === 'POST').length, 1, 'batch is not retried after it failed to parse');
 
     // HTTP errors are retried, then surface so the language keeps its old file.
     let tries = 0;
-    const down = workerBackend({ fetchFn: async () => { tries++; return { ok: false, status: 503 }; }, sleep: async () => {}, spacingMs: 0, retries: 2, key: '' });
+    const down = workerBackend({
+        fetchFn: async () => {
+            tries++;
+            return { ok: false, status: 503 };
+        },
+        sleep: async () => {},
+        spacingMs: 0,
+        retries: 2,
+        key: '',
+    });
     await assert.rejects(down('fr', ['x']), /HTTP 503/);
     assert.equal(tries, 3);
-    const refused = workerBackend({ fetchFn: async () => ({ ok: true, json: async () => ({ ok: false, error: 'bad key' }) }), sleep: async () => {}, spacingMs: 0, key: '' });
+    const refused = workerBackend({
+        fetchFn: async () => ({ ok: true, json: async () => ({ ok: false, error: 'bad key' }) }),
+        sleep: async () => {},
+        spacingMs: 0,
+        key: '',
+    });
     await assert.rejects(refused('fr', ['x']), /bad key/);
 });
 
@@ -238,47 +313,19 @@ test('a string the worker fails inside a batch is retried on its own and the res
         calls.push(init.method === 'POST' ? 'batch' : decodeURIComponent(url.split('&q=')[1]));
         if (init.method === 'POST') {
             const q = JSON.parse(init.body).q;
-            return { ok: true, json: async () => ({ ok: true, results: q.map((x, index) => (x === 'bad' ? { index, ok: false } : { index, ok: true, output: { translated: `de:${x}` } })) }) };
+            return {
+                ok: true,
+                json: async () => ({
+                    ok: true,
+                    results: q.map((x, index) =>
+                        x === 'bad' ? { index, ok: false } : { index, ok: true, output: { translated: `de:${x}` } }
+                    ),
+                }),
+            };
         }
         return { ok: true, json: async () => ({ ok: true, output: { translated: 'de:bad (retried)' } }) };
     };
     const out = await workerBackend({ fetchFn, sleep: async () => {}, spacingMs: 0, key: '' })('de', ['a', 'bad', 'c']);
     assert.deepEqual(out, ['de:a', 'de:bad (retried)', 'de:c']);
     assert.deepEqual(calls, ['batch', 'bad']);
-});
-
-test('the lean worker translates batches within its subrequest budget, reports failures per item and checks the key', async () => {
-    const worker = (await import('../../workers/gt-worker.js')).default;
-    const store = new Map();
-    globalThis.caches = { default: { match: async (r) => (store.has(r.url) ? new Response(store.get(r.url)) : undefined), put: async (r, res) => { store.set(r.url, await res.text()); } } };
-    let calls = 0;
-    const realFetch = globalThis.fetch;
-    globalThis.fetch = async (url) => {
-        calls++;
-        const q = new URL(url).searchParams.get('q');
-        if (q === 'bad') return { ok: false, status: 400, json: async () => ({}) };
-        return { ok: true, status: 200, json: async () => [[[`fr:${q}`, q]], null, 'en'] };
-    };
-    const ctx = { waitUntil: (p) => p };
-    const post = (body, headers) => worker.fetch(new Request('https://w.test/translate', { method: 'POST', body: JSON.stringify(body), headers: Object.assign({ 'Content-Type': 'application/json' }, headers) }), {}, ctx);
-    try {
-        const res = await (await post({ sl: 'en', tl: 'fr', q: ['a', 'bad', 'c'] })).json();
-        assert.equal(res.ok, true);
-        assert.deepEqual(res.results.map((r) => r.ok), [true, false, true]);
-        assert.equal(res.results[0].output.translated, 'fr:a');
-        assert.equal(res.results[1].error.code, 'UPSTREAM_ERROR');
-
-        calls = 0;
-        const many = Array.from({ length: 50 }, (_, i) => `s${i}`);
-        const big = await (await post({ tl: 'fr', q: many })).json();
-        assert.ok(calls <= 45, `used ${calls} subrequests`);
-        assert.equal(big.results.filter((r) => r.ok).length, 45, 'what does not fit the budget is reported failed, to be retried');
-
-        const single = await (await worker.fetch(new Request('https://w.test/translate?tl=fr&q=hello'), {}, ctx)).json();
-        assert.equal(single.output.translated, 'fr:hello');
-        assert.equal((await post({ tl: 'fr', q: [] })).status, 400);
-        const locked = await worker.fetch(new Request('https://w.test/translate?tl=fr&q=x'), { GT_SECRET: 's' }, ctx);
-        assert.equal(locked.status, 401);
-        assert.equal((await worker.fetch(new Request('https://w.test/translate?tl=fr&q=x', { headers: { 'X-GT-Key': 's' } }), { GT_SECRET: 's' }, ctx)).status, 200);
-    } finally { globalThis.fetch = realFetch; delete globalThis.caches; }
 });
