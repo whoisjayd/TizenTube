@@ -1,18 +1,122 @@
 {
   "version": "2.3.0",
-  "enHash": "c24c18c5",
+  "enHash": "c4c7df14",
   "languages": [
     {
+      "code": "ar",
+      "strings": 348
+    },
+    {
+      "code": "az",
+      "strings": 350
+    },
+    {
+      "code": "bg",
+      "strings": 348
+    },
+    {
+      "code": "bn",
+      "strings": 336
+    },
+    {
+      "code": "ca",
+      "strings": 349
+    },
+    {
+      "code": "cs",
+      "strings": 350
+    },
+    {
+      "code": "da",
+      "strings": 352
+    },
+    {
       "code": "de",
-      "strings": 347
+      "strings": 352
+    },
+    {
+      "code": "el",
+      "strings": 352
+    },
+    {
+      "code": "es",
+      "strings": 352
+    },
+    {
+      "code": "et",
+      "strings": 352
+    },
+    {
+      "code": "eu",
+      "strings": 348
+    },
+    {
+      "code": "fa",
+      "strings": 342
+    },
+    {
+      "code": "fi",
+      "strings": 352
     },
     {
       "code": "fr",
-      "strings": 347
+      "strings": 352
     },
     {
-      "code": "xx",
-      "strings": 325
+      "code": "ga",
+      "strings": 351
+    },
+    {
+      "code": "gl",
+      "strings": 332
+    },
+    {
+      "code": "he",
+      "strings": 311
+    },
+    {
+      "code": "hi",
+      "strings": 350
+    },
+    {
+      "code": "hu",
+      "strings": 351
+    },
+    {
+      "code": "id",
+      "strings": 351
+    },
+    {
+      "code": "it",
+      "strings": 350
+    },
+    {
+      "code": "ja",
+      "strings": 352
+    },
+    {
+      "code": "ko",
+      "strings": 350
+    },
+    {
+      "code": "lt",
+      "strings": 352
+    },
+    {
+      "code": "lv",
+      "strings": 352
+    },
+    {
+      "code": "ms",
+      "strings": 351
+    },
+    {
+      "code": "nb",
+      "strings": 352
+    },
+    {
+      "code": "nl",
+      "strings": 352
     }
   ]
 }

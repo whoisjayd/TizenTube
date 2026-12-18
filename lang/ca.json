@@ -1,0 +1,542 @@
+{
+  "__enHash": "c4c7df14",
+  "captionRules": {
+    "allowAuto": "Usa títols automàtics",
+    "auto": "Activa els títols automàticament",
+    "languages": "Idiomes del títol (en ordre prioritat)",
+    "languagesSubtitle": "Seleccioneu les llengües en l' ordre que preferiu",
+    "offWhenNative": "Apaga els títols quan l' àudio és al meu idioma",
+    "skipMusic": "Omet els canals de tema de música",
+    "skipShorts": "Salta els vídeos sota 1 minut",
+    "title": "Regles del títol",
+    "translate": "Tradueix quan res coincideix"
+  },
+  "common": {
+    "back": "Enrere"
+  },
+  "pin": {
+    "choose": "Escolliu un PIN 4 dígits",
+    "current": "Introduïu el PIN actual",
+    "enter": "Introduïu el PIN",
+    "mismatch": "Els PIN no van coincidir. Res ha canviat.",
+    "remove": {
+      "subtitle": "Deixa de demanar un PIN",
+      "title": "Elimina el PIN"
+    },
+    "removed": "PIN eliminat.",
+    "repeat": "Repeteix el PIN",
+    "saved": "PIN establert. Es demana per cada vegada que comença l'aplicació.",
+    "set": {
+      "subtitle": "Pregunta per un PIN de 4 dígits cada vegada que s' iniciï l' aplicació",
+      "title": "Estableix el PIN"
+    },
+    "wait": "Massa intents. Espera {{seconds}} segons.",
+    "wrong": "PIN incorrecte"
+  },
+  "player": {
+    "blockChannel": "Canal de bloc",
+    "endsAt": "Acaba {{time}}",
+    "likes": "{{likes}} li agrada, {{dislikes}} no agrada",
+    "miniPlayer": "Mini jugador",
+    "next": "Següent",
+    "pictureInPicture": "Imatge a imatge",
+    "playbackSpeed": {
+      "button": "Controls de velocitat",
+      "fixStuttering": "Arreglant el tartamudeig (1. 0001x)",
+      "title": "Velocitat de reproducció"
+    },
+    "previous": "Anterior",
+    "queue": {
+      "clear": "Neteja la cua",
+      "title": "En cua de vídeos"
+    },
+    "screenOff": "Apaga la pantalla",
+    "share": {
+      "button": "Comparteix",
+      "qrCodeScanMessage": "Escaneja el codi QR a sota per a compartir aquest vídeo.",
+      "title": "Comparteix"
+    },
+    "subtitles": {
+      "otherLanguages": "Altres idiomes"
+    },
+    "withTizenTube": "amb tub"
+  },
+  "settings": {
+    "groups": {
+      "appearance": {
+        "subtitle": "Colors, rellotge, miniatures i atenció a la pantalla",
+        "title": "Aparença"
+      },
+      "captions": {
+        "subtitle": "Quins títols mostrar i com semblen",
+        "title": "Títols"
+      },
+      "device": {
+        "subtitle": "Temporitzador, còpia de seguretat de l' arranjament i el missatge de benvinguda",
+        "title": "Aquesta TV"
+      },
+      "feed": {
+        "subtitle": "El que apareix, el que s' oculta i a on comença l' aplicació",
+        "title": "Inici, fonts i barra laterals"
+      },
+      "playback": {
+        "subtitle": "Velocitat, cerca, reprendre i la pantalla del reproductor",
+        "title": "Reproducció i reproducció"
+      },
+      "quality": {
+        "subtitle": "Resolució, còdecs i taxa de marc",
+        "title": "Qualitat del vídeo"
+      },
+      "security": {
+        "subtitle": "PIN lock, que està mirant i signant els recordatoris",
+        "title": "Privadesa i accés"
+      }
+    },
+    "options": {
+      "about": {
+        "fork": "El tub és una forquilla de TizenTube per Reis Can (reisxd), https://github.com/reisxd/TizenTube. Gràcies per la feina original.",
+        "license": "Programari lliure sota la Llicència Pública General GNU v3.0 Els drets d'autor originals es mantenen, veuen l'Edmo i la NOIC.",
+        "source": "Codi font i temes: https://github.com/quiisjayd/TizenTube",
+        "sponsor": "Sponsor el manteniment: https://github.com/spobles/quiisjayd",
+        "subtitle": "Versió {{version}}",
+        "title": "Quant al tub"
+      },
+      "adBlock": "Bloc Ad",
+      "backup": {
+        "instructions": "Escaneja el codi QR o escriu el codi de sota. Per a restaurar, escriviu- lo a la caixa de cerca i cerca. Els espais s' ignoren. També podeu escriure ttrestore i un enllaç a un fitxer de text que el manté.",
+        "instructionsNoQr": "Els vostres arranjaments són massa grans per a un codi QR. Escriviu el codi de sota. Per a restaurar, escriviu- lo a la caixa de cerca i cerca. Els espais s' ignoren. També podeu escriure ttrestore i un enllaç a un fitxer de text que el manté.",
+        "subtitle": "Mostra un codi que restaura les preferències a qualsevol TV",
+        "title": "Arranjament de darrere"
+      },
+      "dearrow": {
+        "options": {
+          "enableDA": "Habilita DeArrow",
+          "enableDAThumbnails": "Habilita les miniatures DeArrow"
+        },
+        "title": "Arranjament DeArrow"
+      },
+      "language": {
+        "auto": "Automàtic",
+        "current": "Ara: {{name}}",
+        "recache": {
+          "lastUpdated": "Desat {{date}}",
+          "never": "Encara no s' ha desat en aquest dispositiu",
+          "subtitle": "Descarrega aquest idioma una altra vegada i substitueix la còpia desada.",
+          "title": "Traduccions de re- mal"
+        },
+        "subtitle": "Idioma pels menús i missatges del tub. YouTube segueix el vostre compte YouTube.",
+        "title": "Idioma"
+      },
+      "misc": {
+        "options": {
+          "endScreenCards": "Oculta les cartes de la pantalla final",
+          "fixUI": "Esmena l' IU",
+          "guestSignInReminder": "Mostra la signatura d' invitat en el recordatori",
+          "hideYouTubeLogo": "Oculta el logotip YouTube",
+          "hqThumbnails": "Habilita les miniatures d' alta qualitat",
+          "longPress": "Habilita les accions de Long Press",
+          "paidPromoOverlay": "Habilita l' promoció pagat 'Inclusa'",
+          "reloadHomeOnStartup": "Recarrega la llar a l' inici",
+          "shorts": "Habilita les marques curtes",
+          "showDislikes": "Mostra els signes com ara i descom ara",
+          "showVideoEndTime": "Mostra l' hora en què s' acabarà el vídeo",
+          "sleepTimer": {
+            "off": "Inactiu",
+            "subtitle": "Pausa la reproducció després d' un temps. Treballa a Samsung i a la televisió d'Android.",
+            "title": "Temporitzador per dormir"
+          },
+          "ttWelcomeMsg": "Mostra el missatge de benvinguda",
+          "videoPreviews": "Habilita les vistes prèvies de vídeo",
+          "whosWatching": {
+            "options": {
+              "enableWW": "Habilita el menú de visualització",
+              "enableWWOnExit": "Habilita qui està visualitzant el menú en sortir de l' aplicació",
+              "permaEnableWW": "Habilita permanentment el menú de visualització"
+            },
+            "title": "Qui està visualitzant el menú"
+          },
+          "youThereRenderer": "Habilitar encara estàs veient? Render"
+        },
+        "title": "Arranjaments diversos"
+      },
+      "socialMedia": {
+        "announcements": "Anuncis",
+        "githubSponsors": "Sponsor a GitHub",
+        "group": "Grup",
+        "issues": "Informeu d'un problema",
+        "original": "Original TizenTube per Reis Can",
+        "qrCodeScanMessage": "Podeu visitar la pàgina {{name}} explorant el codi QR a sota.",
+        "title": "Enllaços i patrocinadors",
+        "website": "Lloc web"
+      },
+      "sponsorblock": {
+        "options": {
+          "categories": {
+            "filler": "Salta els segments Tangent/Jokes",
+            "highlights": "Habilita els ressaltats",
+            "interaction": "Omet els segments de recordatoris d' interacció",
+            "intro": "Salta els segments de Intro",
+            "music_offtopic": "Salta els segments de música Epic",
+            "outro": "Salta els segments de l' exterior",
+            "preview": "Salta els segments de vista prèvia/ apagats",
+            "selfpromo": "Omet els segments d' autopromoció",
+            "sponsor": "Salta els segments Sponsor"
+          },
+          "enableSB": "Habilita SponsorBlock",
+          "manualSkip": "Manual SponsorBlock Salta el segment",
+          "minSegmentLength": {
+            "off": "Apaga (plona tot)",
+            "subtitle": "No saltis els segments més curts que això",
+            "title": "Ignora els segments curts"
+          },
+          "segments": "Segments",
+          "showSBToasts": "Mostra SponsorBlock Tots"
+        },
+        "title": "Arranjament SponsorBlock"
+      },
+      "subtitles": {
+        "options": {
+          "persistCaptionStyle": "Recorda l' estil del títol",
+          "showHiddenSubtitles": "Mostra subtítols ocults",
+          "showLocalSubtitle": "Mostra els subtítols locals"
+        },
+        "title": "Opcions dels subtítols"
+      },
+      "time": {
+        "minute": "{{count}} minut",
+        "minutes": "{{count}} minuts",
+        "second": "{{count}} segon",
+        "seconds": "{{count}} segons"
+      },
+      "uiSettings": {
+        "options": {
+          "autoRemoveWatchLater": "Elimina els vídeos acabats de veure més tard",
+          "blockedChannels": {
+            "none": "No hi ha canals bloquejats. Usa \" canal de bloqueig\" en un menú de vídeo per afegir- ne un.",
+            "subtitle": "Els canals marcats estan ocults. Desmarqueu un canal per desbloquejar- lo.",
+            "title": "Canals blocs"
+          },
+          "blockedKeywords": {
+            "none": "No hi ha paraules bloquejades. Escriviu \"tlock word\" a la caixa de cerca per afegir- ne un.",
+            "subtitle": "Els vídeos amb una paraula marcada al títol estan ocults. Desmarqueu una paraula per eliminar- la.",
+            "title": "Paraules blocades"
+          },
+          "categories": {
+            "gaming": "Gaming",
+            "home": "Inici",
+            "library": "Biblioteca",
+            "live": "En directe",
+            "more": "Més",
+            "moviesAndTv": "Pel· lícules i TV",
+            "music": "Música",
+            "news": "Notícies",
+            "podcasts": "Podcasts",
+            "search": "Cerca",
+            "searchResults": "Resultats de la cerca",
+            "shorts": "Curts",
+            "sports": "Sports",
+            "subscriptions": "Subscripció"
+          },
+          "clock": {
+            "options": {
+              "clockBurnInShift": "Desplaça el rellotge per reduir el cremador OLED",
+              "clockHideWhenVideoPlaying": "Oculta el rellotge mentre el vídeo està en reproducció",
+              "clockShowSeconds": "Mostra els segons al rellotge",
+              "enableClock": "Habilita el rellotge",
+              "isClock12HourFormat": "Usa el format de 12 anys per al Rellotge"
+            },
+            "subtitle": "Mostra un rellotge a la pantalla",
+            "title": "Rellotge"
+          },
+          "disableChannelsOnSidebar": "Deshabilita els canals a la barra lateral",
+          "disableEnlargingThumbnails": "No augmentis les miniatures en el focus",
+          "disableSidebarContents": {
+            "subtitle": "Seleccioneu el contingut de la barra lateral a deshabilitar",
+            "title": "Deshabilita el contingut de la barra lateral"
+          },
+          "enableShrinkingThumbnails": "Encongeix les miniatures",
+          "hiddenVideos": {
+            "clear": "Mostra tots els vídeos ocults de nou",
+            "count_one": "{{count}} vídeo ocult",
+            "count_other": "{{count}} vídeos ocults",
+            "subtitle": "Els vídeos s' oculten amb \"no interessats\" es mantenen en una llista local.",
+            "title": "Vídeos ocults"
+          },
+          "hideLiveVideos": "Oculta els corrent de dades en directe",
+          "hideShortVideos": "Oculta els vídeos sota 4 minuts",
+          "hideShortsOnHome": "Oculta només els curts a la pàgina d' inici",
+          "hideWatchedVideos": "Oculta els vídeos vigilats",
+          "launchToOnStartup": {
+            "subtitle": "Escolliu el tub de pàgina per omissió s' obre a l' inici",
+            "title": "Inicia a l' inici"
+          },
+          "longPressExtras": "Opcions de més Long-Pres",
+          "pauseWhenHidden": "Pausa quan l' App Gos a fons",
+          "progressBarColor": {
+            "colors": {
+              "blue": "Blau",
+              "cyan": "Cian",
+              "default": "Omissió",
+              "green": "Verd",
+              "orange": "Taronja",
+              "pink": "Rosa",
+              "purple": "Purpra",
+              "red": "Vermell",
+              "white": "Blanc",
+              "yellow": "Groc"
+            },
+            "subtitle": "Escolliu el color de la barra de progrés del vídeo",
+            "title": "Color de la barra de progrés"
+          },
+          "rememberSpeedPerChannel": "Recorda la velocitat per canal",
+          "resetSpeedEachVideo": "Reinicia la velocitat de cada vídeo",
+          "resumeLocally": "Continua els vídeos a on vaig sortir (en aquesta televisió)",
+          "screenDimming": {
+            "options": {
+              "dimmingOpacity": {
+                "subtitle": "Estableix el nivell de l' opacitat de la pantalla enfosquiment",
+                "title": "Opacitat del resum"
+              },
+              "dimmingTimeout": {
+                "subtitle": "Estableix l' expiració d' inactivitat (en segons) abans de la pantalla enfosquiment",
+                "title": "Temps d' expiració"
+              },
+              "enableScreenDimming": "Habilita la gestió de pantalla"
+            },
+            "title": "Diminsió de pantalla"
+          },
+          "seekButtons": {
+            "off": "Omissió",
+            "subtitle": "A quina distància salten els botons de desplaçament i a distància remot.",
+            "title": "Rebobina i botons ràpid"
+          },
+          "sidebarRefresh": "Refresca el botó a la barra lateral",
+          "sortSidebarContents": {
+            "addToSidebar": "Afegeix canal a la barra lateral",
+            "moveDown": {
+              "subtitle": "Mou aquest element a la barra lateral",
+              "title": "Mou avall"
+            },
+            "moveUp": {
+              "subtitle": "Mou aquest element a la barra lateral",
+              "title": "Mou amunt"
+            },
+            "removeFromSidebar": "Elimina el canal de la barra lateral",
+            "subtitle": "Torna a ordenar els continguts de la barra lateral a la vostra preferència",
+            "title": "Ordena els continguts de la barra lateral"
+          },
+          "sortSubscriptionsByAlphabet": "Ordena les subscripcions alfabèticament",
+          "speedCycleKey": "Velocitat del cicle de la reproducció del botó groc",
+          "trueBlackBackground": "Fons negre Cert"
+        },
+        "subtitle": "Personalitza la IU al vostre gust",
+        "title": "Arranjament de la interfície d' usuari"
+      },
+      "updater": {
+        "checkFailed": {
+          "subtitle": "No s' ha pogut comprovar les actualitzacions.",
+          "title": "Ha fallat la comprovació d' actualització del tub"
+        },
+        "downloading": {
+          "subtitle": "Obrint el gestor de baixades i instal·lacions.",
+          "title": "S' està preparant l' actualització"
+        },
+        "howTo": {
+          "restart": "Tanca el tub i obre'l de nou. Si aquesta pantalla torna, la TV segueix usant una còpia desada de l' antiga versió."
+        },
+        "menuSubtitle": "Comprova les noves versions del tub",
+        "noCompatibleApk": "No hi ha disponible cap actualització compatible del PPK per a aquest dispositiu.",
+        "options": {
+          "checkForUpdates": "Comprova les actualitzacions",
+          "checkForUpdatesOnStartup": "Comprova les actualitzacions en iniciar"
+        },
+        "releaseDate": "Data de llançament: {{date}}",
+        "remindLater": {
+          "subtitle": "Comprova les actualitzacions més tard.",
+          "title": "Recorda- m' ho més tard"
+        },
+        "skipVersion": {
+          "subtitle": "No tornis a preguntar sobre aquesta versió. Encara s'anunciarà un de nou.",
+          "title": "Salta la versió {{version}}"
+        },
+        "startFailed": {
+          "subtitle": "Torneu-ho a provar.",
+          "title": "No s' ha pogut iniciar l' actualització"
+        },
+        "title": "Gravador d' actualitzacions",
+        "upToDate": {
+          "subtitle": "Esteu usant l' última versió ({{version}}) del tub.",
+          "title": "El tub està actualitzat"
+        },
+        "updateAvailable": {
+          "subtitle": "Hi ha disponible una nova versió del tub: {{latestVersion}}, actual: {{currentVersion}}",
+          "title": "Actualitza disponible"
+        },
+        "updateNow": {
+          "subtitle": "Descarrega la nova versió i instal· la' l.",
+          "subtitleSize": "Descarrega la nova versió ({{size}}) i l' instal· la.",
+          "title": "Actualitza ara"
+        },
+        "versionSubtitle": "Versió actual: {{version}}"
+      },
+      "videoPlayer": {
+        "options": {
+          "afr": "Velocitat automàtica del marc",
+          "afrPauseDuration": {
+            "subtitle": "Estableix la durada (en segons) per aturar la reproducció de vídeo en ajustar la taxa de fotogrames",
+            "title": "Velocitat automàtica del marc Pausa la durada"
+          },
+          "codecAny": "Qualsevol",
+          "formatPriority": {
+            "codec": "Primer codic",
+            "resolution": "Primer resolució",
+            "subtitle": "Seleccioneu el que guanya quan falta el còdec de vídeo preferit a la resolució més alta",
+            "title": "Còdec o resolució primer"
+          },
+          "hideRelatedVideosPlayer": "Oculta els vídeos relacionats",
+          "maxVideoResolution": {
+            "auto": "Sense límit",
+            "subtitle": "Limita la resolució més alta que s' ha ofert al jugador. Ignorat si no existeix cap resolució inferior",
+            "title": "Resolució màxima"
+          },
+          "patching": {
+            "options": {
+              "addMPBtn": "Mostra el botó Mini jugador",
+              "enableVPUIPatching": "Habilita el pedaç per a la IU del reproductor de vídeo",
+              "previousNextBtns": "Habilita els botons Anterior i Següent",
+              "showAIAskBtn": "Mostra el botó de pregunta",
+              "showBlockChannelBtn": "Mostra el botó del canal de bloc",
+              "showSpeedCtrlBtn": "Mostra el botó dels controls de velocitat",
+              "showSuperThxBtn": "Mostra el botó Super Gràcies",
+              "swapMPWithPIP": "Botó d' intercanvi de Mini jugadors amb el botó PP"
+            },
+            "title": "Reproductor UI de vídeo de pedaç"
+          },
+          "preferHighFrameRate": "Prefereix 60 FPS",
+          "preferredAudioCodec": {
+            "subtitle": "Escolliu el còdec d' àudio preferit. Cau automàticament si un vídeo no l' ofereix",
+            "title": "Còdec d' àudio preferit"
+          },
+          "preferredAudioQuality": {
+            "auto": "Auto",
+            "highest": "Més alta",
+            "subtitle": "El més alt només toca la millor pista d' àudio de la taxa de bits i mai canvia",
+            "title": "Qualitat d' àudio"
+          },
+          "preferredVideoCodec": {
+            "subtitle": "Seleccioneu el còdec de vídeo preferit per a la reproducció",
+            "title": "Còdec de vídeo preferit"
+          },
+          "preferredVideoQuality": {
+            "subtitle": "Tria la millor qualitat preferida o següent del vídeo aplicada en iniciar la reproducció",
+            "title": "Qualitat preferida del vídeo"
+          },
+          "qualityAuto": "Auto",
+          "speedSettings": {
+            "subtitle": "Estableix l' increment de la velocitat dels ajustos de velocitat de la reproducció del vídeo",
+            "title": "Paràmetres de velocitat"
+          }
+        },
+        "subtitle": "Personalitza les característiques del reproductor de vídeo",
+        "title": "Arranjament del reproductor de vídeo"
+      }
+    },
+    "supportTT": {
+      "content": {
+        "1": "El tub és lliure, codi obert i no té anuncis. És una forquilla de TizenTube per Reis Can (reisxd).",
+        "2": "1. Estrella del projecte: https://github.com/quiisjayd/TizenTube",
+        "3": "2. Compartiu tub amb altres, i informeu de problemes de GitHub.",
+        "4": "Si voleu donar suport al manteniment, podeu patrocir-lo:",
+        "5": "- GitHub Sponsors: https://github.com/sols/quidisjayd",
+        "6": "Gràcies. L'obra de l'autor original és crèdit a la pantalla de Quant."
+      },
+      "subtitle": "El tub és lliure i codi obert",
+      "title": "Programa tub"
+    },
+    "ttSettings": {
+      "madeByText": "Versió {{version}}. Es manté una forquilla de TizenTube per Reis Can.",
+      "summary": "Obre l' arranjament del tub",
+      "title": "Arranjament del tub"
+    }
+  },
+  "sidebar": {
+    "refresh": "Refresca"
+  },
+  "sponsorblock": {
+    "segments": {
+      "filler": "tangents",
+      "interaction": "Recordatori d' interacció",
+      "intro": "intro",
+      "music_offtopic": "part no música",
+      "outro": "outro",
+      "poi_highlight": "Ressaltat",
+      "preview": "recapa o vista prèvia",
+      "selfpromo": "autopromoció",
+      "sponsor": "segment patrocinat"
+    },
+    "toasts": {
+      "notSkipping": "No salteu {{segment}} (es van saltar {{count}} vegades)",
+      "skip": "Salta {{segment}}",
+      "skipToHighlight": "Salta al ressaltat",
+      "skipping": "S' està ometent {{segment}}"
+    }
+  },
+  "toasts": {
+    "channelBlocked": "{{name}} bloquejat. Els seus vídeos desapareixen després de les actualitzacions de la pàgina.",
+    "channelNotRecommended": "El canal ja no serà recomanat.",
+    "feedbackSent": "Han enviat comentaris.",
+    "hiddenVideosCleared": "Vídeos ocults netas. reapareixen després de les actualitzacions de la pàgina.",
+    "keywordBlocked": "Els vídeos amb \"{{word}}\" al títol s' oculten després de les refresces de la pàgina.",
+    "keywordUnblocked": "\"{{word}}\" ja no està bloquejat.",
+    "languageEnglish": "L'anglès es construeix, així que no hi ha res a descarregar.",
+    "languageRecacheFailed": "No es pot descarregar {{name}}. Comproveu la vostra connexió. La còpia desada encara està en ús.",
+    "playNextAdded": "Aquest vídeo toca el següent.",
+    "removeFromHistoryFailed": "No s' ha pogut eliminar de la història.",
+    "removedFromHistory": "Eliminat de la història.",
+    "removedFromWatchLater": "Eliminat de la Guàrdia més tard.",
+    "settingsRestoreFailed": {
+      "subtitle": "Aquest codi de còpia de seguretat o enllaç no s' ha pogut llegir.",
+      "title": "Ha fallat la restauració"
+    },
+    "settingsRestored": {
+      "subtitle": "S' han aplicat els paràmetres {{count}}. Reinicia per a usar-los a tot arreu.",
+      "title": "Arranjament restaurat"
+    },
+    "sidebarContentsUpdated": {
+      "subtitle": "S' ha actualitzat el contingut de la barra lateral. @ info",
+      "title": "Continguts de la barra lateral actualitzats"
+    },
+    "sleepTimerDone": "El temporitzador de dormir ha acabat. La reproducció està pausada.",
+    "speedChanged": "Velocitat de reproducció {{speed}} x",
+    "subscribed": "Subscriut a {{name}}.",
+    "subscriptionFailed": "No s' ha pogut canviar la subscripció. Estàs signat?",
+    "unsubscribed": "Cancel· lada des de {{name}}.",
+    "videoAddedToQueue": "El vídeo ha afegit a la cua.",
+    "videoHidden": "Vídeo amagat. Desapareix després de les actualitzacions de la pàgina.",
+    "videoQueueCleared": "S' ha netejat la cua de vídeo."
+  },
+  "videoMenu": {
+    "addToQueue": "Afegeix a la cua",
+    "blockChannel": "Canal de bloc",
+    "dontRecommendChannel": "No recomanes el canal",
+    "goToChannel": "Vés al canal",
+    "hideVideo": "Oculta aquest vídeo",
+    "notInterested": "No interessat",
+    "play": "Reprodueix",
+    "playNext": "Reprodueix el següent",
+    "removeFromHistory": "Elimina de la història",
+    "removeFromWatchLater": "Elimina de vigilant més tard",
+    "saveToPlaylist": "Desa a la llista de reproducció",
+    "saveToWatchLater": "Desa per a vigilar més tard",
+    "shareQr": "Enllaç de compartició (codi QR)",
+    "subscribe": "Subscriure al canal",
+    "unsubscribe": "Cancel· la la subscripció del canal",
+    "videoOptions": "Opcions del vídeo"
+  },
+  "welcomeMsg": {
+    "subtitle": "Versió {{version}}. Obre els paràmetres del tub per canviar qualsevol cosa.",
+    "title": "tub",
+    "tunedSubtitle": "Les vistes prèvies del vídeo s' han de mantenir suau aquesta televisió. Podeu activar-los en els paràmetres del tub.",
+    "tunedTitle": "Afinat per la teva televisió"
+  }
+}

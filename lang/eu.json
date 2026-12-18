@@ -1,0 +1,541 @@
+{
+  "__enHash": "c4c7df14",
+  "captionRules": {
+    "allowAuto": "Erabili automatikoki sortutako epigrafeak",
+    "auto": "Automatikoki aktibatzen ditu epigrafeak",
+    "languages": "Gaitasun-hizkuntzak (lehentasun-ordenan)",
+    "languagesSubtitle": "Aukeratu hizkuntzak nahiago dituzun ordenan",
+    "offWhenNative": "Audioa nire hizkuntzan dagoenean",
+    "skipMusic": "Saltatu musika gaiaren kanalak",
+    "skipShorts": "Saltatu bideoak minutu bat baino gutxiagora",
+    "title": "Epigrafeen arauak",
+    "translate": "Itzuli Bat datorrenik ez dagoenean"
+  },
+  "common": {
+    "back": "Atzera"
+  },
+  "pin": {
+    "choose": "Aukeratu 4 digituko PINa",
+    "current": "Sartu uneko PINa",
+    "enter": "Sartu PINa",
+    "mismatch": "PINak ez ziren bat etorri. Ez da ezer aldatu.",
+    "remove": {
+      "subtitle": "Utzi PINa eskatzeari",
+      "title": "Kendu PINa"
+    },
+    "removed": "PINa kendu da.",
+    "repeat": "Errepikatu PINa",
+    "saved": "PINa ezarrita. Aplikazioa hasten den bakoitzean eskatzen da.",
+    "set": {
+      "subtitle": "Eskatu 4 digituko PINa aplikazioa hasten den bakoitzean",
+      "title": "Ezarri PINa"
+    },
+    "wait": "Saiakera gehiegi. Itxaron {{seconds}} segundoak.",
+    "wrong": "PIN okerra"
+  },
+  "player": {
+    "blockChannel": "Blokeatu kanala",
+    "endsAt": "Amaiera: {{time}}",
+    "likes": "{{likes}} atsegin du, {{dislikes}} ez zaio gustatzen",
+    "miniPlayer": "Mini Player",
+    "next": "Hurrengoa",
+    "pictureInPicture": "Irudia irudian",
+    "playbackSpeed": {
+      "button": "Abiadura-kontrolak",
+      "fixStuttering": "Finkoa (1.0001x)",
+      "title": "Erreprodukzio abiadura"
+    },
+    "previous": "Aurrekoa",
+    "queue": {
+      "clear": "Garbitu ilara",
+      "title": "Bideo ilaratuak"
+    },
+    "screenOff": "Itzali pantaila",
+    "share": {
+      "button": "Partekatu",
+      "qrCodeScanMessage": "Eskaneatu beheko QR kodea bideo hau partekatzeko.",
+      "title": "Partekatu"
+    },
+    "subtitles": {
+      "otherLanguages": "Beste hizkuntza batzuk"
+    },
+    "withTizenTube": "hodiarekin"
+  },
+  "settings": {
+    "groups": {
+      "appearance": {
+        "subtitle": "Koloreak, erlojua, koadro txikiak eta pantailako arreta",
+        "title": "Itxura"
+      },
+      "captions": {
+        "subtitle": "Zein epigrafe erakutsi eta nola begiratzen duten",
+        "title": "Kaperak"
+      },
+      "device": {
+        "subtitle": "Lo egiteko ordua, ezarpenen babeskopia eta ongietorriko mezua",
+        "title": "Telebista hau"
+      },
+      "feed": {
+        "subtitle": "Zer agertzen den, zer ezkutatzen den eta non hasten den aplikazioa",
+        "title": "Etxea, iturria eta albo-barra"
+      },
+      "playback": {
+        "subtitle": "Abiadura, bilaketa, jarraipena eta jokalariaren pantaila",
+        "title": "Erreprodukzioa eta jokalaria"
+      },
+      "quality": {
+        "subtitle": "Bereizmena, kodekak eta marko-tasa",
+        "title": "Bideoaren kalitatea"
+      },
+      "security": {
+        "subtitle": "PIN blokeoa, oroigarriak zaintzen eta sinatzen dituena",
+        "title": "Pribatutasuna eta sarbidea"
+      }
+    },
+    "options": {
+      "about": {
+        "fork": "hodia TizenTube-ko sardexka mantentzen du Reis Can-ek (reisxd), https://github.com/reisxd/TizenTube. Eskerrik asko jatorrizko lanagatik.",
+        "license": "Software librea GNU Lizentzia Publiko Orokorraren v3.0 pean. Jatorrizko copyright-oharrak gorde egiten dira, ikusi LIZENTZIA eta OHARRA.",
+        "source": "Iturburu-kodea eta gaiak: https://github.com/whoisjayd/TizenTube",
+        "sponsor": "Babestu mantentze-lanak: https://github.com/sponsors/whoisjayd",
+        "subtitle": "{{version}} bertsioa",
+        "title": "Hodiari buruz"
+      },
+      "adBlock": "Ad Block",
+      "backup": {
+        "instructions": "Eskaneatu QR kodea edo idatzi beheko kodea. Leheneratzeko, idatzi bilaketa-koadroan eta bilatu. Espazioei ez ikusi egiten zaie. ttrestore ere idatz dezakezu, eta hari eusten dion testu-fitxategi baterako esteka.",
+        "instructionsNoQr": "Zure ezarpenak handiegiak dira QR kode batentzat. Idatzi beheko kodea. Leheneratzeko, idatzi bilaketa-koadroan eta bilatu. Espazioei ez ikusi egiten zaie. ttrestore ere idatz dezakezu, eta hari eusten dion testu-fitxategi baterako esteka.",
+        "subtitle": "Erakutsi zure ezarpenak leheneratzen dituen kodea edozein telebistatan",
+        "title": "Atzera ezarpenak"
+      },
+      "dearrow": {
+        "options": {
+          "enableDA": "Gaitu DeArrow",
+          "enableDAThumbnails": "Gaitu DeArrow Koadro txikiak"
+        },
+        "title": "DeArrow ezarpenak"
+      },
+      "language": {
+        "auto": "Automatikoa",
+        "current": "Orain: {{name}}",
+        "recache": {
+          "lastUpdated": "Gordeta {{date}}",
+          "never": "Oraindik ez da gailu honetan gorde",
+          "subtitle": "Deskargatu hizkuntza hau berriro eta ordeztu gordetako kopia.",
+          "title": "Itzuli itzulpenak"
+        },
+        "subtitle": "Tutuaren menu eta mezuetarako hizkuntza. YouTube zure YouTube kontuari jarraitzen dio.",
+        "title": "Hizkuntza"
+      },
+      "misc": {
+        "options": {
+          "endScreenCards": "Ezkutatu pantaila amaierako txartelak",
+          "fixUI": "Konpondu UI",
+          "guestSignInReminder": "Erakutsi gonbidatuaren sinadura oroigarrian",
+          "hideYouTubeLogo": "Ezkutatu YouTube logotipoa",
+          "hqThumbnails": "Gaitu kalitate handiko koadroak",
+          "longPress": "Gaitu prentsa-ekintza luzeak",
+          "paidPromoOverlay": "Gaitu ordaindutako promozioa",
+          "reloadHomeOnStartup": "Birkargatu etxea abioan",
+          "shorts": "Gaitu galtzak",
+          "showDislikes": "Erakutsi Like and Dislike Counts",
+          "showVideoEndTime": "Erakutsi zein ordutan amaitzen den bideoa",
+          "sleepTimer": {
+            "off": "Itzalita",
+            "subtitle": "Gelditu erreprodukzioa une batez. Samsung eta Android TV-n egiten du lan.",
+            "title": "Lo egiteko ordua"
+          },
+          "ttWelcomeMsg": "Erakutsi ongietorri-mezua",
+          "videoPreviews": "Gaitu bideoaren aurrebistak",
+          "whosWatching": {
+            "options": {
+              "enableWW": "Gaitu nork begiratzen duen menua",
+              "enableWWOnExit": "Gaitu Who's watching Menu on App Exit",
+              "permaEnableWW": "Gaitu nork begiratzen duen menua"
+            },
+            "title": "Nork begiratzen du menua"
+          },
+          "youThereRenderer": "Gaitu 'oraindik begira zaude?' Errendatzailea"
+        },
+        "title": "Hainbat ezarpen"
+      },
+      "socialMedia": {
+        "announcements": "Iragarkiak",
+        "githubSponsors": "Babeslea GitHub(e)n",
+        "group": "Taldea",
+        "issues": "Arazo baten berri eman",
+        "qrCodeScanMessage": "{{name}} orrialdea bisita dezakezu beheko QR kodea eskaneatuz.",
+        "title": "Estekak eta babesleak",
+        "website": "Webgunea"
+      },
+      "sponsorblock": {
+        "options": {
+          "categories": {
+            "filler": "Saltatu Tangents/Jokes segmentuak",
+            "highlights": "Gaitu nabarmentzeak",
+            "interaction": "Saltatu oroigarrien segmentu elkarreragilea",
+            "intro": "Saltatu sarrerako segmentuak",
+            "music_offtopic": "Kendu goi-mailako musika-segmentuak",
+            "outro": "Saltatu Outro segmentuak",
+            "preview": "Saltatu aurrebista-segmentuak",
+            "selfpromo": "Baztertu auto-promozio segmentuak",
+            "sponsor": "Babesleen segmentuak saltatu"
+          },
+          "enableSB": "Gaitu SponsorBlock",
+          "manualSkip": "Eskuzko SponsorBlock segmentua Saltatu",
+          "minSegmentLength": {
+            "off": "Irtetean (segitu denak)",
+            "subtitle": "Ez saltatu hau baino segmentu laburragoak",
+            "title": "Ez ikusi egin segmentu laburrei"
+          },
+          "segments": "Segmentuak",
+          "showSBToasts": "Erakutsi SponsorBlock Toasts"
+        },
+        "title": "SponsorBlock ezarpenak"
+      },
+      "subtitles": {
+        "options": {
+          "persistCaptionStyle": "Gogoratu epigrafe-estiloa",
+          "showHiddenSubtitles": "Erakutsi ezkutuko azpitituluak",
+          "showLocalSubtitle": "Erakutsi azpititulu lokalak"
+        },
+        "title": "Azpitituluen ezarpenak"
+      },
+      "time": {
+        "minute": "{{count}} minutua",
+        "minutes": "{{count}} minutu",
+        "second": "{{count}} bigarren",
+        "seconds": "{{count}} segundo"
+      },
+      "uiSettings": {
+        "options": {
+          "autoRemoveWatchLater": "Kendu amaitutako bideoak Watch-etik Geroago",
+          "blockedChannels": {
+            "none": "Ez dago kanalik blokeatuta. Erabili \"Block channel\" bideoaren menuan bat gehitzeko.",
+            "subtitle": "Kanal egiaztatuak ezkutaturik daude. Desautatu kanala desblokeatzeko.",
+            "title": "Kanal blokeatuak"
+          },
+          "blockedKeywords": {
+            "none": "Ez dago hitzik blokeatuta. Idatzi \"ttblock word\" bilaketa-koadroan bat gehitzeko.",
+            "subtitle": "Tituluan egiaztatutako hitza duten bideoak ezkutatuta daude. Kendu hitza kentzeko.",
+            "title": "Blokeatutako hitzak"
+          },
+          "categories": {
+            "gaming": "Jokoa",
+            "home": "Etxea",
+            "library": "Liburutegia",
+            "live": "Live",
+            "more": "Gehiago",
+            "moviesAndTv": "Filmak eta telebista",
+            "music": "Musika",
+            "news": "Berriak",
+            "podcasts": "Podcastak",
+            "search": "Bilatu",
+            "searchResults": "Bilaketaren emaitzak",
+            "shorts": "Galtzak",
+            "sports": "Kirolak",
+            "subscriptions": "Harpidetzak"
+          },
+          "clock": {
+            "options": {
+              "clockBurnInShift": "Maius Erlojua OLED erredura murrizteko",
+              "clockHideWhenVideoPlaying": "Ezkutatu erlojua bideoa erreproduzitzen ari den bitartean",
+              "clockShowSeconds": "Erakutsi segundoak erlojuan",
+              "enableClock": "Gaitu erlojua",
+              "isClock12HourFormat": "Erabili 12 orduko formatua erlojurako"
+            },
+            "subtitle": "Bistaratu erloju bat pantailan",
+            "title": "Erlojua"
+          },
+          "disableChannelsOnSidebar": "Desgaitu kanalak albo-barratik",
+          "disableEnlargingThumbnails": "Ez handitu koadro txikiak fokuan",
+          "disableSidebarContents": {
+            "subtitle": "Hautatu albo-barraren edukia desgaitzeko",
+            "title": "Desgaitu albo-panelaren edukia"
+          },
+          "enableShrinkingThumbnails": "Txikitu koadro txikiak",
+          "hiddenVideos": {
+            "clear": "Erakutsi berriro ezkutuko bideo guztiak",
+            "count_one": "{{count}} bideo ezkutua",
+            "count_other": "{{count}} bideo ezkutuak",
+            "subtitle": "\"Interesik ez\" duten bideoak zerrenda lokal batean gordetzen dira.",
+            "title": "Ezkutuko bideoak"
+          },
+          "hideLiveVideos": "Ezkutatu korronte biziak",
+          "hideShortVideos": "Ezkutatu bideoak 4 minutu baino gutxiagoan",
+          "hideShortsOnHome": "Ezkutatu galtzak etxeko orrialdean soilik",
+          "hideWatchedVideos": "Ezkutatu ikusitako bideoak",
+          "launchToOnStartup": {
+            "subtitle": "Aukeratu hasierako orrialde-hodi lehenetsia",
+            "title": "Abioan jaurti"
+          },
+          "longPressExtras": "Prentsa luzeko aukera gehiago",
+          "pauseWhenHidden": "Pausatu aplikazioa atzeko planora joaten denean",
+          "progressBarColor": {
+            "colors": {
+              "blue": "Urdina",
+              "cyan": "Ziana",
+              "default": "Lehenetsia",
+              "green": "Berdea",
+              "orange": "Laranja",
+              "pink": "Arrosa",
+              "purple": "Morea",
+              "red": "Gorria",
+              "white": "Zuria",
+              "yellow": "Horia"
+            },
+            "subtitle": "Aukeratu bideoaren progresio-barraren kolorea",
+            "title": "Progresio-barraren kolorea"
+          },
+          "rememberSpeedPerChannel": "Gogoratu abiadura kanaleko",
+          "resetSpeedEachVideo": "Berrezarri abiadura bideo bakoitzean",
+          "resumeLocally": "Jarraitu bideoak utzitako tokian (Telebista honetan)",
+          "screenDimming": {
+            "options": {
+              "dimmingOpacity": {
+                "subtitle": "Ezarri pantailaren opakutasunaren maila",
+                "title": "Opakutasuna murriztea"
+              },
+              "dimmingTimeout": {
+                "subtitle": "Ezarri inaktibitatearen denbora-muga (segundotan) pantaila ilundu aurretik",
+                "title": "Dimming denbora-muga"
+              },
+              "enableScreenDimming": "Gaitu pantaila itzaltzea"
+            },
+            "title": "Pantaila itzaltzea"
+          },
+          "seekButtons": {
+            "off": "Lehenetsia",
+            "subtitle": "Urruneko botoien atzera-aurrera eta atzera-aurrera.",
+            "title": "Atzera eta aurrerako botoi azkarrak"
+          },
+          "sidebarRefresh": "Freskatu botoia albo-barran",
+          "sortSidebarContents": {
+            "addToSidebar": "Gehitu kanala albo-barrari",
+            "moveDown": {
+              "subtitle": "Eraman elementu hau albo-barran behera",
+              "title": "Eraman behera"
+            },
+            "moveUp": {
+              "subtitle": "Eraman elementu hau albo-barrara",
+              "title": "Eraman gora"
+            },
+            "removeFromSidebar": "Kendu kanala albo-barratik",
+            "subtitle": "Ordenatu albo-barraren edukia zure hobespenera",
+            "title": "Ordenatu albo-barra edukia"
+          },
+          "sortSubscriptionsByAlphabet": "Ordenatu harpidetzak alfabetikoki",
+          "speedCycleKey": "Button Yellow Cycles Playback Speed",
+          "trueBlackBackground": "Atzeko plano beltza"
+        },
+        "subtitle": "Pertsonalizatu UIa zure gustura",
+        "title": "Interfazearen ezarpenak"
+      },
+      "updater": {
+        "checkFailed": {
+          "subtitle": "Ezin izan dira eguneraketak egiaztatu.",
+          "title": "hodiaren eguneratze-kontrolak huts egin du"
+        },
+        "downloading": {
+          "subtitle": "Deskarga eta instalazio-kudeatzailea irekitzen.",
+          "title": "Eguneraketa prestatzen"
+        },
+        "howTo": {
+          "restart": "Itxi hodia eta ireki berriro. Pantaila hau itzultzen bada, telebistak bertsio zaharraren kopia gordea erabiltzen jarraitzen du."
+        },
+        "menuSubtitle": "Egiaztatu hodiaren bertsio berriak",
+        "noCompatibleApk": "Ez dago APK bertsio bateragarririk gailu honetan.",
+        "options": {
+          "checkForUpdates": "Begiratu eguneraketak",
+          "checkForUpdatesOnStartup": "Begiratu eguneraketak abioan"
+        },
+        "releaseDate": "Argitalpen data: {{date}}",
+        "remindLater": {
+          "subtitle": "Begiratu eguneraketak geroago.",
+          "title": "Gogora nazazu geroago"
+        },
+        "skipVersion": {
+          "subtitle": "Ez galdetu berriro bertsio honi buruz. Oraindik berri bat iragarriko da.",
+          "title": "Saltatu {{version}} bertsioa"
+        },
+        "startFailed": {
+          "subtitle": "Saiatu berriro.",
+          "title": "Ezin izan da eguneratzen hasi"
+        },
+        "title": "hodi-eguneratzailea",
+        "upToDate": {
+          "title": "hodia eguneratuta dago"
+        },
+        "updateAvailable": {
+          "subtitle": "Hodiaren bertsio berria eskuragarri dago: {{latestVersion}}, unekoa: {{currentVersion}}",
+          "title": "Eguneratuta"
+        },
+        "updateNow": {
+          "subtitle": "Deskargatu bertsio berria eta instalatu.",
+          "subtitleSize": "Deskargatu bertsio berria ({{size}}) eta instalatu.",
+          "title": "Eguneratu orain"
+        },
+        "versionSubtitle": "Uneko bertsioa: {{version}}"
+      },
+      "videoPlayer": {
+        "options": {
+          "afr": "Marko automatikoaren tasa",
+          "afrPauseDuration": {
+            "subtitle": "Ezarri iraupena (segundotan) bideoaren erreprodukzioa gelditzeko marko-tasa doitzeko",
+            "title": "Automatikoki fotograma-emaria pausatzea"
+          },
+          "codecAny": "Edozein",
+          "formatPriority": {
+            "codec": "Kodeka lehenik",
+            "resolution": "Lehenengo erabakia",
+            "subtitle": "Aukeratu zer irabazten duen bideo-kodeka hobetsia bereizmen gorenean falta denean.",
+            "title": "Kodeka edo bereizmena lehenik"
+          },
+          "hideRelatedVideosPlayer": "Ezkutatu erlazionatutako bideoak",
+          "maxVideoResolution": {
+            "auto": "Mugarik gabe",
+            "subtitle": "Mugatu jokalariari eskainitako bereizmen gorena. Ez ikusi egin bereizmen txikiagorik ez badago",
+            "title": "Gehienezko bereizmena"
+          },
+          "patching": {
+            "options": {
+              "addMPBtn": "Erakutsi Mini Player botoia",
+              "enableVPUIPatching": "Gaitu bideo-erreproduzitzailearen UI adabakia",
+              "previousNextBtns": "Gaitu aurreko eta hurrengo botoiak",
+              "showAIAskBtn": "Erakutsi galdetu botoia",
+              "showBlockChannelBtn": "Erakutsi bloke-kanalaren botoia",
+              "showSpeedCtrlBtn": "Erakutsi abiadura-kontrolaren botoia",
+              "showSuperThxBtn": "Erakutsi esker oneko botoia",
+              "swapMPWithPIP": "Swap Mini Player botoia PiP botoiarekin"
+            },
+            "title": "Patch Video Player UI"
+          },
+          "preferHighFrameRate": "Hobe 60 FPS",
+          "preferredAudioCodec": {
+            "subtitle": "Aukeratu audio-kodeka hobetsia. Itzuli automatikoki bideo batek eskaintzen ez badu",
+            "title": "Audio-kodeka hobetsia"
+          },
+          "preferredAudioQuality": {
+            "auto": "Auto",
+            "highest": "Handiena",
+            "subtitle": "Goi-goikoak bit-emariaren audio-pistarik onena bakarrik jokatzen du eta ez da inoiz itzaltzen",
+            "title": "Audioaren kalitatea"
+          },
+          "preferredVideoCodec": {
+            "subtitle": "Aukeratu bideo-kodeka hobetsia erreproduzitzeko",
+            "title": "Bideo-kodeka hobetsia"
+          },
+          "preferredVideoQuality": {
+            "subtitle": "Aukeratu bideoaren kalitaterik onena edo gogokoena erreprodukzioa hasten denean.",
+            "title": "Bideoaren kalitatea hobetsia"
+          },
+          "qualityAuto": "Auto",
+          "speedSettings": {
+            "subtitle": "Bideoaren erreproduzitzeko abiadura doitzeko abiadura handitzeak ezartzen ditu",
+            "title": "Abiadura-ezarpenak"
+          }
+        },
+        "subtitle": "Bideo-erreproduzitzailearen ezaugarriak",
+        "title": "Bideo-erreproduzitzailearen ezarpenak"
+      }
+    },
+    "supportTT": {
+      "content": {
+        "1": "hodia librea da, iturburu irekia du eta ez du iragarkirik. Reis Can-ek (reisxd) TizenTube-ko sardexka mantentzen du.",
+        "2": "1. Sortu proiektua: https://github.com/whoisjayd/TizenTube",
+        "3": "2. Partekatu hodia beste batzuekin eta eman arazoen berri GitHub-ri.",
+        "4": "Mantentze-lanak babestu nahi badituzu, babes dezakezu:",
+        "5": "- GitHub Babesleak: https://github.com/sponsors/whoisjayd",
+        "6": "Eskerrik asko. Jatorrizko egilearen lana Honi buruzko pantailan aitortzen da."
+      },
+      "subtitle": "hodia libre eta iturburu irekia da",
+      "title": "Euskarri-hodia"
+    },
+    "ttSettings": {
+      "madeByText": "{{version}} bertsioa. Reis Canen TizenTube sardexka bat.",
+      "summary": "Ireki hodiaren ezarpenak",
+      "title": "hodiaren ezarpenak"
+    }
+  },
+  "sidebar": {
+    "refresh": "Freskatu"
+  },
+  "sponsorblock": {
+    "segments": {
+      "filler": "tangenteak",
+      "interaction": "Interakzio-abisua",
+      "intro": "Intro",
+      "music_offtopic": "musikarik gabeko zatia",
+      "outro": "outro",
+      "poi_highlight": "Nabarmendu",
+      "preview": "recap edo aurrebista",
+      "selfpromo": "auto-promozioa",
+      "sponsor": "segmentu babestua"
+    },
+    "toasts": {
+      "notSkipping": "{{segment}} saltatu gabe ({{count}} aldiz saltatu zen)",
+      "skip": "Saltatu {{segment}}",
+      "skipToHighlight": "Saltatu nabarmentzeko",
+      "skipping": "{{segment}} saltatzen"
+    }
+  },
+  "toasts": {
+    "channelBlocked": "{{name}} blokeatuta. Bere bideoak desagertu egiten dira orria freskatu ondoren.",
+    "channelNotRecommended": "Kanala ez da gehiago gomendatzen.",
+    "feedbackSent": "Ohar-bidaltzea bidali da.",
+    "hiddenVideosCleared": "Ezkutatutako bideoak garbitu dira. Orria freskatu ondoren agertzen dira berriro.",
+    "keywordBlocked": "Tituluan \"{{word}}\" duten bideoak ezkutatu egiten dira orria freskatu ondoren.",
+    "keywordUnblocked": "\"{{word}}\" ez dago jadanik blokeatuta.",
+    "languageEnglish": "Ingelesa barruan dago, beraz, ez dago ezer deskargatzeko.",
+    "languageRecacheFailed": "Ezin izan da {{name}} deskargatu. Egiaztatu konexioa. Gordetako kopia oraindik erabiltzen da.",
+    "languageRecached": "{{name}} itzulpenak eguneratuak ({{count}} kateak).",
+    "playNextAdded": "Bideo hau hurrengoa da.",
+    "removeFromHistoryFailed": "Ezin izan da historiatik kendu.",
+    "removedFromHistory": "Historiatik ezabatua.",
+    "removedFromWatchLater": "Geroago Guardiatik kendu zuten.",
+    "settingsRestoreFailed": {
+      "subtitle": "Ezin izan da babeskopia-kodea edo esteka irakurri.",
+      "title": "Huts egin du berreskuratzeak"
+    },
+    "settingsRestored": {
+      "subtitle": "{{count}} ezarpenak aplikatuta. Berrabiarazi edonon erabiltzeko.",
+      "title": "Berreskuratutako ezarpenak"
+    },
+    "sidebarContentsUpdated": {
+      "subtitle": "Albo-barraren edukia eguneratu egin da.",
+      "title": "Albo-panelaren edukia eguneratua"
+    },
+    "sleepTimerDone": "Lo egiteko ordua amaitu da. Erreprodukzioa pausarazita dago.",
+    "speedChanged": "Erreprodukzio-abiadura {{speed}}x",
+    "subscribed": "{{name}}(e)ra harpidetua.",
+    "subscriptionFailed": "Ezin izan da harpidetza aldatu. Sinatuta zaude?",
+    "unsubscribed": "{{name}}(e)tik harpidetzarik gabe.",
+    "videoAddedToQueue": "Bideoa ilaran gehitu da.",
+    "videoHidden": "Bideoa ezkutatua. Orria freskatu ondoren desagertzen da.",
+    "videoQueueCleared": "Bideo-ilara garbitu da."
+  },
+  "videoMenu": {
+    "addToQueue": "Gehitu ilarari",
+    "blockChannel": "Bloke-kanala",
+    "dontRecommendChannel": "Ez gomendatu kanala",
+    "goToChannel": "Joan kanalera",
+    "hideVideo": "Ezkutatu bideo hau",
+    "notInterested": "Interesik ez",
+    "play": "Erreproduzitu",
+    "playNext": "Erreproduzitu hurrengoa",
+    "removeFromHistory": "Kendu historiatik",
+    "removeFromWatchLater": "Kendu zaintzatik gero",
+    "saveToPlaylist": "Gorde erreprodukzio-zerrendara",
+    "saveToWatchLater": "Gorde beranduago ikusteko",
+    "shareQr": "Partekatu esteka (QR kodea)",
+    "subscribe": "Harpidetu kanalera",
+    "unsubscribe": "Kendu harpidetza kanaletik",
+    "videoOptions": "Bideoaren aukerak"
+  },
+  "welcomeMsg": {
+    "subtitle": "{{version}} bertsioa. Ireki hodiaren ezarpenak edozer aldatzeko.",
+    "title": "hodia",
+    "tunedSubtitle": "Bideoen aurrebistak itzalita daude telebista hau ondo mantentzeko. Hodi-ezarpenetan piztu ditzakezu.",
+    "tunedTitle": "Zure telebistarako tuntuna"
+  }
+}

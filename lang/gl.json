@@ -1,0 +1,525 @@
+{
+  "__enHash": "c4c7df14",
+  "captionRules": {
+    "allowAuto": "Uso de capas automáticas",
+    "auto": "Activar as capas automaticamente",
+    "languages": "Linguas (por orde de prioridade)",
+    "languagesSubtitle": "Selecciona linguas na orde que prefiras",
+    "offWhenNative": "Descargar cancións de Audio Is In My Language",
+    "skipMusic": "Skip Music Topic Canles",
+    "skipShorts": "Descargar vídeo en 1 minuto",
+    "title": "Regras de captura",
+    "translate": "Traducir cando non hai partido"
+  },
+  "common": {
+    "back": "atrás"
+  },
+  "pin": {
+    "choose": "Seleccione un PIN de 4 díxitos",
+    "current": "Introduza o PIN actual",
+    "enter": "Introduce o PIN",
+    "mismatch": "Os pins non coinciden. Nada cambiou.",
+    "remove": {
+      "subtitle": "Deixar de buscar un PIN",
+      "title": "Eliminar PIN"
+    },
+    "removed": "PIN eliminado.",
+    "repeat": "Repita o PIN",
+    "saved": "PIN Set. Cada vez que comeza a app.",
+    "set": {
+      "subtitle": "Pídelle un PIN de 4 díxitos cada vez que inicie a aplicación",
+      "title": "Configurar PIN"
+    },
+    "wait": "Demasiados intentos. Esperar {{seconds}} segundos.",
+    "wrong": "PIN incorrecto"
+  },
+  "player": {
+    "blockChannel": "Canle Bloque",
+    "endsAt": "Fins {{time}}",
+    "miniPlayer": "Mini Player",
+    "next": "Seguinte",
+    "pictureInPicture": "Fotografía en foto",
+    "playbackSpeed": {
+      "button": "Control de velocidade",
+      "fixStuttering": "Clasificación (1.0001x)",
+      "title": "Playback Speed"
+    },
+    "previous": "Anterior",
+    "queue": {
+      "clear": "Clara cola",
+      "title": "Vídeos cola"
+    },
+    "screenOff": "Apaga a pantalla",
+    "share": {
+      "button": "Compartir",
+      "qrCodeScanMessage": "Escane o código QR para compartir este vídeo.",
+      "title": "Compartir"
+    },
+    "subtitles": {
+      "otherLanguages": "Outras linguas"
+    },
+    "withTizenTube": "con tubo"
+  },
+  "settings": {
+    "groups": {
+      "appearance": {
+        "subtitle": "Cores, reloxo, miniaturas e coidado de pantalla",
+        "title": "Aparencia"
+      },
+      "captions": {
+        "subtitle": "Que imaxe mostrar e como se ve",
+        "title": "Captacións"
+      },
+      "device": {
+        "subtitle": "Tempo de sono, configuración de copia de seguridade e mensaxe de benvida",
+        "title": "Esta TV"
+      },
+      "feed": {
+        "subtitle": "O que aparece, o que está oculto e onde comeza a aplicación",
+        "title": "Casa, alimentación e sidebar"
+      },
+      "playback": {
+        "subtitle": "Velocidade, busca, currículo e pantalla do xogador",
+        "title": "Playback y jugador"
+      },
+      "quality": {
+        "subtitle": "Resolución, códecs e tipos de marco",
+        "title": "Video calidade"
+      },
+      "security": {
+        "subtitle": "Pronúncia de vivíparos vivíparos [es]",
+        "title": "Privacidade e acceso"
+      }
+    },
+    "options": {
+      "about": {
+        "license": "Software libre baixo a licenza pública xeral de GNU v3.0. Os avisos orixinais de dereitos de autor son mantidos, ver publicidade e noticio.",
+        "source": "Código fonte e problemas: https://github.com/whoisjayd/TizenTube",
+        "sponsor": "Páxina oficial: https://github.com/sponsors/whoisjayd",
+        "subtitle": "Versión {{version}}",
+        "title": "Sobre tube"
+      },
+      "adBlock": "Ad Block",
+      "backup": {
+        "instructions": "Escanea o código QR ou escribe o código abaixo. Para restaurar, introduza na caixa de busca e busca. Os espazos son ignorados. Tamén pode escribir ttrestore e unha ligazón a un ficheiro de texto que o contén.",
+        "instructionsNoQr": "A configuración é demasiado grande para un código QR. Escriba o código abaixo. Para restaurar, introduza na caixa de busca e busca. Os espazos son ignorados. Tamén pode escribir ttrestore e unha ligazón a un ficheiro de texto que o contén.",
+        "subtitle": "Amosa un código que restaurará a túa configuración en calquera TV",
+        "title": "Back Up Configuración"
+      },
+      "dearrow": {
+        "options": {
+          "enableDA": "Habilitado DeArrow",
+          "enableDAThumbnails": "DeArrow Tumbnails"
+        },
+        "title": "DeArrow Configuración"
+      },
+      "language": {
+        "auto": "automático",
+        "current": "Agora: {{name}}",
+        "recache": {
+          "lastUpdated": "Salvado {{date}}",
+          "never": "Aínda non está dispoñible neste dispositivo",
+          "subtitle": "Descargue este idioma e substitúe a copia gardada.",
+          "title": "Recaches traducións"
+        },
+        "title": "Lingua"
+      },
+      "misc": {
+        "options": {
+          "endScreenCards": "Ocultar as tarxetas de pantalla",
+          "fixUI": "Fixar UI",
+          "guestSignInReminder": "Mostrar o signo convidado en memoria",
+          "hideYouTubeLogo": "Descargar cancións de YouTube",
+          "hqThumbnails": "Activar tubos de alta calidade",
+          "longPress": "Permitir accións de prensa longa",
+          "paidPromoOverlay": "Activar 'Incluidos de promoción paga'",
+          "reloadHomeOnStartup": "Volver a casa en Startup",
+          "shorts": "Permitir Shorts",
+          "showDislikes": "Como e como contar",
+          "showVideoEndTime": "A que hora remata o vídeo",
+          "sleepTimer": {
+            "off": "Off",
+            "subtitle": "Deixar de xogar despois dun tempo. Funciona en Samsung e Android TV.",
+            "title": "Sleep Timer"
+          },
+          "ttWelcomeMsg": "Mensaxe de benvida",
+          "videoPreviews": "Permite visualizacións de vídeo",
+          "whosWatching": {
+            "options": {
+              "enableWW": "Quen pode ver o menú",
+              "enableWWOnExit": "Activar quen está a ver o menú na saída da aplicación",
+              "permaEnableWW": "A ver quen mira o menú"
+            },
+            "title": "Quen está a ver o menú"
+          },
+          "youThereRenderer": "\"Aínda estás vendo\" Renderer"
+        },
+        "title": "Miscelos axustes"
+      },
+      "socialMedia": {
+        "announcements": "Anuncios",
+        "githubSponsors": "Patrocinadores GitHub",
+        "group": "Grupo",
+        "issues": "Informe sobre un tema",
+        "qrCodeScanMessage": "Podes visitar a páxina {{name}} escaneando o código QR máis abaixo.",
+        "title": "Enlaces e patrocinadores",
+        "website": "Sitio web"
+      },
+      "sponsorblock": {
+        "options": {
+          "categories": {
+            "filler": "Skip Tangents/Jokes Segmentos",
+            "highlights": "Permite destacar",
+            "interaction": "Skip Interaction Reminder Segmentos",
+            "intro": "Skip Intro Segmentos",
+            "music_offtopic": "Skip Off-Topic Music Segmentos de música",
+            "outro": "Saltar outros segmentos",
+            "preview": "Skip Preview/Recap Segmentos",
+            "selfpromo": "Saltar segmentos de promoción",
+            "sponsor": "Skip Sponsor Segmentos"
+          },
+          "enableSB": "Habilitado SponsorBlock",
+          "manualSkip": "Manual SponsorBlock Segmento",
+          "minSegmentLength": {
+            "off": "Fóra (todo)",
+            "subtitle": "Non botes segmentos máis curtos que este.",
+            "title": "Ignorar os segmentos curtos"
+          },
+          "segments": "Segmentos"
+        },
+        "title": "SponsorBlock Configuración"
+      },
+      "subtitles": {
+        "options": {
+          "persistCaptionStyle": "Lembrar o estilo de captura",
+          "showHiddenSubtitles": "Mostrar subtítulos ocultos",
+          "showLocalSubtitle": "Mostrar subtítulo local"
+        },
+        "title": "Subtitle Configuración"
+      },
+      "time": {
+        "second": "{{count}} segundo",
+        "seconds": "{{count}} segundos"
+      },
+      "uiSettings": {
+        "options": {
+          "autoRemoveWatchLater": "Descargar cancións de Watch Later",
+          "blockedChannels": {
+            "none": "Non hai canles bloqueados. Use \"Canle de bloqueo\" no menú do vídeo para engadir un.",
+            "subtitle": "As canles están ocultas. Bloquear unha canle para desbloquealo.",
+            "title": "Canales bloqueados"
+          },
+          "blockedKeywords": {
+            "none": "Non hai palabras bloqueadas. Escriba 'tttblock word' na caixa de busca para engadir un.",
+            "subtitle": "Os vídeos cunha palabra verificada no título están ocultos. Descobre unha palabra para eliminala.",
+            "title": "Palabras Bloqueadas"
+          },
+          "categories": {
+            "gaming": "Gaming",
+            "home": "Home",
+            "library": "Biblioteca",
+            "live": "Live",
+            "more": "Máis",
+            "moviesAndTv": "Filmes e televisión",
+            "music": "Música",
+            "news": "Noticias",
+            "podcasts": "podcasts",
+            "search": "Busca",
+            "searchResults": "Resultados de busca",
+            "shorts": "Shorts",
+            "sports": "Deportes",
+            "subscriptions": "Subscricións"
+          },
+          "clock": {
+            "options": {
+              "clockBurnInShift": "Baixar OLED Burn-in",
+              "clockHideWhenVideoPlaying": "Ocultar o reloxo mentres o vídeo xoga",
+              "clockShowSeconds": "Amosar segundos no reloxo",
+              "enableClock": "Permite o reloxo",
+              "isClock12HourFormat": "Formato de 12 horas para reloxo"
+            },
+            "subtitle": "Mostrar un reloxo na pantalla",
+            "title": "reloxo"
+          },
+          "disableChannelsOnSidebar": "Canles desmontables na lateral",
+          "disableEnlargingThumbnails": "Non aumentar os axustes no foco",
+          "disableSidebarContents": {
+            "subtitle": "Seleccione o contido da barra lateral para desactivar",
+            "title": "Discapacitados contidos"
+          },
+          "enableShrinkingThumbnails": "Borrando Tumbnails",
+          "hiddenVideos": {
+            "clear": "Mostrar todos os vídeos ocultos de novo",
+            "subtitle": "Os vídeos ocultos con \"Non interesados\" son mantidos nunha lista local.",
+            "title": "Vídeos ocultos"
+          },
+          "hideLiveVideos": "Hide Live Streams",
+          "hideShortVideos": "Ocultar vídeos en 4 minutos",
+          "hideShortsOnHome": "Ocultar Curtos na Páxina só",
+          "hideWatchedVideos": "Ocultar vídeos vistos",
+          "launchToOnStartup": {
+            "subtitle": "Escolla o tubo de páxina por defecto abre para startup",
+            "title": "Lanzamento para Startup"
+          },
+          "longPressExtras": "Máis opcións de prensa longa",
+          "pauseWhenHidden": "Cando a aplicación vai ao fondo",
+          "progressBarColor": {
+            "colors": {
+              "blue": "Azul",
+              "cyan": "Cyan",
+              "default": "Por defecto",
+              "green": "Verde",
+              "orange": "Orange",
+              "pink": "rosa",
+              "purple": "Purple",
+              "red": "Red",
+              "white": "Branco",
+              "yellow": "Amarelo"
+            },
+            "subtitle": "Escolla a cor do vídeo progress bar",
+            "title": "Progreso Bar Color"
+          },
+          "rememberSpeedPerChannel": "Velocidade por canle",
+          "resetSpeedEachVideo": "Velocidade de reprodución para cada vídeo",
+          "resumeLocally": "Vídeos onde deixei (en inglés)",
+          "screenDimming": {
+            "options": {
+              "dimmingOpacity": {
+                "subtitle": "Establecer o nivel de opacidade para atenuar a pantalla",
+                "title": "← Opacidade"
+              },
+              "dimmingTimeout": {
+                "subtitle": "Establecer o tempo de inactividade (en segundos) antes do dims de pantalla.",
+                "title": "Baixar Timeout"
+              },
+              "enableScreenDimming": "Baixar Screen Dimming"
+            },
+            "title": "Screen Dimming"
+          },
+          "seekButtons": {
+            "off": "Por defecto",
+            "subtitle": "Que lonxe está o rebobino do remoto e os botóns rápidos saltar.",
+            "title": "Botóns para atrás e para atrás"
+          },
+          "sidebarRefresh": "Botón refrescante na barra lateral",
+          "sortSidebarContents": {
+            "addToSidebar": "Engadir canal para Barra lateral",
+            "moveDown": {
+              "subtitle": "Move este elemento na barra lateral",
+              "title": "Baixar"
+            },
+            "moveUp": {
+              "subtitle": "Move este elemento na barra lateral",
+              "title": "Move Up"
+            },
+            "removeFromSidebar": "Descargar cancións de Later",
+            "subtitle": "Reordena o contido da barra lateral á túa preferencia",
+            "title": "Ordenar contido lateral"
+          },
+          "sortSubscriptionsByAlphabet": "Subscrición alfabético",
+          "speedCycleKey": "Yellow Button Cycles Playback Speed",
+          "trueBlackBackground": "Antecedentes negros verdadeiros"
+        },
+        "subtitle": "Personaliza o teu gusto",
+        "title": "Configuración de interfaces de usuario"
+      },
+      "updater": {
+        "checkFailed": {
+          "subtitle": "Non se pode comprobar as actualizacións.",
+          "title": "Revisión de actualización fallou"
+        },
+        "downloading": {
+          "subtitle": "Abrir o xestor de descarga e instalación.",
+          "title": "Preparación da actualización"
+        },
+        "howTo": {
+          "restart": "Pechar o tubo e abrilo de novo. Se esta pantalla volve, a televisión segue usando unha copia gardada da versión anterior."
+        },
+        "menuSubtitle": "Ver novas versións de tube",
+        "noCompatibleApk": "Ningunha actualización compatible APK está dispoñible para este dispositivo.",
+        "options": {
+          "checkForUpdates": "Comprobar actualizacións",
+          "checkForUpdatesOnStartup": "Comprobar actualizacións en startup"
+        },
+        "releaseDate": "Data de publicación: {{date}}",
+        "remindLater": {
+          "subtitle": "Comprobe actualizacións máis tarde.",
+          "title": "Recordarme despois"
+        },
+        "skipVersion": {
+          "subtitle": "Non me preguntes máis sobre esta versión. Un novo aínda será anunciado.",
+          "title": "Skip Versión {{version}}"
+        },
+        "startFailed": {
+          "subtitle": "Por favor, téntao de novo.",
+          "title": "Non se pode actualizar"
+        },
+        "title": "Tubo actualización",
+        "upToDate": {
+          "subtitle": "Está usando a última versión ({{version}}).",
+          "title": "O tubo está actualizado"
+        },
+        "updateAvailable": {
+          "subtitle": "Unha nova versión do tubo está dispoñible: {{latestVersion}}, actual: {{currentVersion}}",
+          "title": "Actualización dispoñible"
+        },
+        "updateNow": {
+          "subtitle": "Descarga a nova versión e instalala.",
+          "subtitleSize": "Descarga a nova versión ({{size}}) e instala-la",
+          "title": "Actualizar agora"
+        },
+        "versionSubtitle": "Versión actual: {{version}}"
+      },
+      "videoPlayer": {
+        "options": {
+          "afr": "Auto Frame Rate",
+          "afrPauseDuration": {
+            "subtitle": "Establece a duración (en segundos) para deter a reprodución de vídeo ao axustar a taxa de cadro.",
+            "title": "Auto Frame Rate Pause Duración"
+          },
+          "codecAny": "Calquera",
+          "formatPriority": {
+            "codec": "Codec primeiro",
+            "resolution": "Resolución primeira",
+            "subtitle": "Escolla o que gaña cando o códec de vídeo favorito está ausente na maior resolución.",
+            "title": "Resolución ou código primeiro"
+          },
+          "hideRelatedVideosPlayer": "Ocultar vídeos relacionados",
+          "maxVideoResolution": {
+            "auto": "Sen límite",
+            "subtitle": "Limitar a máxima resolución que se lle ofrece ao xogador. Ignorar se non existe unha resolución menor",
+            "title": "Resolución máxima"
+          },
+          "patching": {
+            "options": {
+              "addMPBtn": "Baixar Mini Player Button",
+              "enableVPUIPatching": "Baixar Video Player UI Patching",
+              "previousNextBtns": "Activar botóns anteriores e seguintes",
+              "showAIAskBtn": "Preguntar Button",
+              "showBlockChannelBtn": "Botón de Canal Bloque",
+              "showSpeedCtrlBtn": "Mostrar o botón de control de velocidade",
+              "showSuperThxBtn": "Mostrar o botón Super Thanks",
+              "swapMPWithPIP": "Botón Mini Player con botón PiP"
+            },
+            "title": "Patch Video Player UI"
+          },
+          "preferHighFrameRate": "Prefire 60 FPS",
+          "preferredAudioCodec": {
+            "subtitle": "Selecciona o código de audio preferido. Volve automaticamente se un vídeo non o ofrece.",
+            "title": "Código de audio preferido"
+          },
+          "preferredAudioQuality": {
+            "auto": "Auto",
+            "highest": "máis alto",
+            "subtitle": "O máis alto só toca a mellor pista de audio de bitrate e nunca se apaga.",
+            "title": "Calidade de audio"
+          },
+          "preferredVideoCodec": {
+            "subtitle": "Escolle o códec de vídeo preferido para reproducir",
+            "title": "Comentarios en Video Codec"
+          },
+          "preferredVideoQuality": {
+            "subtitle": "Selecciona a mellor calidade de vídeo aplicada cando comeza a reprodución",
+            "title": "Mellor calidade de vídeo"
+          },
+          "qualityAuto": "Auto",
+          "speedSettings": {
+            "subtitle": "Configurar os incrementos de velocidade para os axustes de velocidade de reprodución de vídeo",
+            "title": "Configuración de velocidade Incrementacións"
+          }
+        },
+        "subtitle": "Personalización de video player características",
+        "title": "Configuración do reprodutor de vídeo"
+      }
+    },
+    "supportTT": {
+      "content": {
+        "2": "1. Este é o proxecto: https://github.com/whoisjayd/TizenTube",
+        "4": "Se queres apoiar o mantemento, podes patrocinalo:",
+        "5": "GitHub Patrocinadores: https://github.com/patrocinadores/whoisjayd",
+        "6": "Gracias. A obra do autor orixinal está acreditada na pantalla Sobre a pantalla."
+      },
+      "subtitle": "O tubo é de código aberto e libre",
+      "title": "tubo de apoio"
+    },
+    "ttSettings": {
+      "summary": "Instalación de tubos abertos",
+      "title": "Tubos de configuración"
+    }
+  },
+  "sidebar": {
+    "refresh": "refresco"
+  },
+  "sponsorblock": {
+    "segments": {
+      "filler": "tanxentes",
+      "interaction": "Recuerdo de interacción",
+      "intro": "Intro",
+      "music_offtopic": "Parte non musical",
+      "outro": "Outro",
+      "poi_highlight": "Destacado",
+      "preview": "Reenviar ou previsualizar",
+      "selfpromo": "Autopromoción",
+      "sponsor": "segmento patrocinado"
+    },
+    "toasts": {
+      "skip": "Saltar {{segment}}",
+      "skipToHighlight": "Skip to Destacar",
+      "skipping": "Saltar {{segment}}"
+    }
+  },
+  "toasts": {
+    "channelNotRecommended": "A canle xa non se recomenda.",
+    "feedbackSent": "Feedback enviado.",
+    "hiddenVideosCleared": "Vídeos eliminados. Aparecen despois de que a páxina refresca.",
+    "keywordBlocked": "Os vídeos con \"{{word}}\" no título están ocultos despois de que a páxina refresca.",
+    "languageEnglish": "O inglés está construído e non hai nada que descargar.",
+    "playNextAdded": "Este vídeo toca a continuación.",
+    "removeFromHistoryFailed": "Non se pode borrar da historia.",
+    "removedFromHistory": "Retirado da historia.",
+    "removedFromWatchLater": "Baixar Watch Later",
+    "settingsRestoreFailed": {
+      "subtitle": "Este código de copia de seguridade ou enlace non se pode ler.",
+      "title": "Restaurar fallou"
+    },
+    "settingsRestored": {
+      "title": "Axustes restaurados"
+    },
+    "sidebarContentsUpdated": {
+      "subtitle": "O contido da barra lateral foi actualizado.",
+      "title": "Contidos actualizados"
+    },
+    "sleepTimerDone": "Tempo de sono acabado. O playback está parado.",
+    "speedChanged": "velocidade de reprodución {{speed}}x",
+    "subscribed": "Suscribirse a {{name}}",
+    "subscriptionFailed": "Non se pode cambiar a subscrición. Estás subscrito?",
+    "unsubscribed": "Sinatura de {{name}}.",
+    "videoAddedToQueue": "Vídeo engadido á cola.",
+    "videoHidden": "Vídeo escondido. Desaparece despois de que a páxina refresca.",
+    "videoQueueCleared": "Video chat eliminado."
+  },
+  "videoMenu": {
+    "addToQueue": "Engadir á cola",
+    "blockChannel": "Bloquear canal",
+    "dontRecommendChannel": "Non recomendo o canal",
+    "goToChannel": "Ir ao canal",
+    "hideVideo": "Ocultar este vídeo",
+    "notInterested": "Non interesado",
+    "play": "Play",
+    "playNext": "Xogar Seguinte",
+    "removeFromHistory": "Eliminar da Historia",
+    "removeFromWatchLater": "Baixar Watch Later",
+    "saveToPlaylist": "Salvemos para Playlist",
+    "saveToWatchLater": "Para ver máis tarde",
+    "shareQr": "Conexión (Código QR)",
+    "subscribe": "Subscribe to canle",
+    "unsubscribe": "darse de baixa do canal",
+    "videoOptions": "Opcións de vídeo"
+  },
+  "welcomeMsg": {
+    "subtitle": "Versión {{version}}. Abre os axustes do tubo para cambiar calquera cousa.",
+    "title": "tubo",
+    "tunedSubtitle": "As previsións de vídeo están fóra para manter esta TV suave. Podes colocalos en configuracións de tubo.",
+    "tunedTitle": "Atún pola túa televisión"
+  }
+}
