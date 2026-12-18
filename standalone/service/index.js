@@ -5,7 +5,7 @@
 const express = require('express');
 const app = express();
 const PORT = 8100;
-const fetch = require('node-fetch');
+const fetch = require('./utils/httpFetch');
 const cobaltSetup = require('./utils/cobaltSetup.js');
 const startServer = require('./utils/cobaltProxyServer.js');
 const URL = require('url');
@@ -90,7 +90,7 @@ app.get('/tizentube/debugger', (req, res) => {
     }, 50);
 });
 
-app.all('*', (req, res) => {
+app.all('/{*splat}', (req, res) => {
     const isCorsBypass = req.path.indexOf('/cors-bypass/') === 0;
 
     let targetUrl;
