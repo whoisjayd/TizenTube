@@ -13,14 +13,14 @@
   "dependencies": {
     "adbhost": "0.0.2",
     "chrome-remote-interface": "0.25.7",
-    "express": "4.22.2",
-    "node-forge": "1.4.5"
+    "express": "4.22.3",
+    "node-forge": "1.6.0"
   },
   "devDependencies": {
     "@babel/cli": "8.1.8",
-    "@babel/core": "8.1.8",
+    "@babel/core": "8.1.9",
     "@babel/preset-env": "8.1.5",
     "@vercel/ncc": "0.45.1",
-    "fast-xml-parser": "5.12.1"
+    "fast-xml-parser": "5.12.2"
   }
 }
