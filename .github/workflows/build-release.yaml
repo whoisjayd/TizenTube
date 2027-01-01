@@ -110,7 +110,7 @@ jobs:
           cp release/*.wgt "$GITHUB_WORKSPACE/release/"
 
       - name: Publish
-        uses: softprops/action-gh-release@v3.0.6
+        uses: softprops/action-gh-release@v3.1.1
         with:
           tag_name: ${{ github.ref_name }}
           prerelease: ${{ contains(github.ref_name, '-') }}
